@@ -3,10 +3,12 @@ export enum HeroClass {
 	"MAGE" = "MAGE",
 	"ROGUE" = "ROGUE",
 	"HUNTRESS" = "HUNTRESS",
+	"DUELIST" = "DUELIST",
+	"CLERIC" = "CLERIC",
 }
 
 export enum HeroSubClass {
-	"" = "",
+	"NONE" = "NONE",
 	"BERSERKER" = "BERSERKER",
 	"GLADIATOR" = "GLADIATOR",
 	"BATTLEMAGE" = "BATTLEMAGE",
@@ -15,6 +17,10 @@ export enum HeroSubClass {
 	"FREERUNNER" = "FREERUNNER",
 	"WARDEN" = "WARDEN",
 	"SNIPER" = "SNIPER",
+	"CHAMPION" = "CHAMPION",
+	"MONK" = "MONK",
+	"PRIEST" = "PRIEST",
+	"PALADIN" = "PALADIN",
 }
 
 export interface Item {
@@ -157,4 +163,12 @@ export interface GameData {
 	version: number;
 	win_mult: number;
 	won: boolean;
+	// Fields present in newer (v3.x / v4.x) saves
+	daily_replay?: boolean;
+	generated_levels?: number[];
+	hazard_assists?: number;
+	item_types_discovered?: string[];
+	last_played?: number;
+	qualifiedForBossRemainsBadge?: boolean;
+	qualifiedForRandomVictory?: boolean;
 }

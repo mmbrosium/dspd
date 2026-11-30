@@ -22,6 +22,20 @@
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.DragonScaleArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.BrigandineArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherPlateArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherScaleArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.BreastplateArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatherMailArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.HideArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.LeatheretteArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.LightCloak;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.BrownTunic;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.MantleArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.YellowRobes;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.PaddedArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClericArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.ClothArmor;
@@ -485,9 +499,15 @@ public class Generator {
 					RogueArmor.class,
 					HuntressArmor.class,
 					DuelistArmor.class,
-					ClericArmor.class
+					ClericArmor.class,
+					//seshpd armours (dropped through randomArmor's tier lists)
+					PaddedArmor.class, YellowRobes.class, MantleArmor.class, BrownTunic.class, LightCloak.class,
+					LeatheretteArmor.class, HideArmor.class, LeatherMailArmor.class,
+					BreastplateArmor.class, LeatherScaleArmor.class,
+					LeatherPlateArmor.class, BrigandineArmor.class,
+					DragonScaleArmor.class
 			};
-			ARMOR.probs = new float[]{ 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0 };
+			ARMOR.probs = new float[]{ 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 			
 			//see Generator.randomMissile
 			MISSILE.classes = new Class<?>[]{};
@@ -781,7 +801,8 @@ public class Generator {
 
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 		
-		Armor a = (Armor)Reflection.newInstance(Category.ARMOR.classes[Random.chances(floorSetTierProbs[floorSet])]);
+		//seshpd: pick the tier as before, then any armour of that tier
+		Armor a = SeshpdArmors.ofTier(Random.chances(floorSetTierProbs[floorSet]) + 1);
 		a.random();
 		return a;
 	}

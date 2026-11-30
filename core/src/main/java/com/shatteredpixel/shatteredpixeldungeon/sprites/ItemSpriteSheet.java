@@ -29,7 +29,7 @@ public class ItemSpriteSheet {
 	public static final int SIZE = 16;
 
 	private static final int TX_WIDTH = 256;
-	private static final int TX_HEIGHT = 512;
+	private static final int TX_HEIGHT = 576; //seshpd: 4 extra rows
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
 
@@ -819,6 +819,40 @@ public class ItemSpriteSheet {
 	}
 
 	//for smaller 8x8 icons that often accompany an item sprite
+	private static final int SESHPD =                                       xy(1, 33);  //seshpd items, 32 slots
+	public static final int PADDED        = SESHPD+0;
+	public static final int YELLOW_ROBES  = SESHPD+1;
+	public static final int MANTLE        = SESHPD+2;
+	public static final int BROWN_TUNIC   = SESHPD+3;
+	public static final int LIGHT_CLOAK   = SESHPD+4;
+	public static final int LEATHERETTE   = SESHPD+5;
+	public static final int HIDE          = SESHPD+6;
+	public static final int LEATHER_MAIL  = SESHPD+7;
+	public static final int BREASTPLATE   = SESHPD+8;
+	public static final int LEATHER_SCALE = SESHPD+9;
+	public static final int LEATHER_PLATE = SESHPD+10;
+	public static final int BRIGANDINE    = SESHPD+11;
+	public static final int DRAGON_SCALE  = SESHPD+12;
+	public static final int GOO_JELLY     = SESHPD+13;
+	public static final int BIG_SHARD     = SESHPD+14;
+	static{
+		assignItemRect(PADDED,         14, 13);
+		assignItemRect(YELLOW_ROBES,   15, 15);
+		assignItemRect(MANTLE,         14, 12);
+		assignItemRect(BROWN_TUNIC,    15, 12);
+		assignItemRect(LIGHT_CLOAK,    13, 15);
+		assignItemRect(LEATHERETTE,    14, 13);
+		assignItemRect(HIDE,           14, 13);
+		assignItemRect(LEATHER_MAIL,   14, 12);
+		assignItemRect(BREASTPLATE,    12, 12);
+		assignItemRect(LEATHER_SCALE,  14, 11);
+		assignItemRect(LEATHER_PLATE,  12, 12);
+		assignItemRect(BRIGANDINE,     14, 11);
+		assignItemRect(DRAGON_SCALE,   14, 11);
+		assignItemRect(GOO_JELLY,      10, 9);
+		assignItemRect(BIG_SHARD,      8, 10);
+	}
+
 	public static class Icons {
 
 		private static final int WIDTH = 16;

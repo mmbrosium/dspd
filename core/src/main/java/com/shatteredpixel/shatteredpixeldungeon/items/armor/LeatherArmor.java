@@ -27,6 +27,7 @@ public class LeatherArmor extends Armor {
 
 	{
 		image = ItemSpriteSheet.ARMOR_LEATHER;
+		weight = Weight.LIGHT; //seshpd
 	}
 	
 	public LeatherArmor() {

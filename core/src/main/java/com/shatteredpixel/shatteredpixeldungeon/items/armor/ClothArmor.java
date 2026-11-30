@@ -27,6 +27,7 @@ public class ClothArmor extends Armor {
 
 	{
 		image = ItemSpriteSheet.ARMOR_CLOTH;
+		weight = Weight.HEAVY; //seshpd
 
 		bones = false; //Finding them in bones would be semi-frequent and disappointing.
 	}

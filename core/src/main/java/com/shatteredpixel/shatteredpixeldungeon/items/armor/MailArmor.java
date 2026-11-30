@@ -27,6 +27,7 @@ public class MailArmor extends Armor {
 
 	{
 		image = ItemSpriteSheet.ARMOR_MAIL;
+		weight = Weight.HEAVY; //seshpd
 	}
 	
 	public MailArmor() {

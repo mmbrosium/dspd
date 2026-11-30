@@ -24,6 +24,7 @@ package com.shatteredpixel.shatteredpixeldungeon.items.armor;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.GooPolish;
 import com.shatteredpixel.shatteredpixeldungeon.Statistics;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Char;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
@@ -112,6 +113,39 @@ public class Armor extends EquipableItem {
 	}
 	
 	public Augment augment = Augment.NONE;
+
+	//seshpd: armour weight. Light armour gives up defence for evasion, heavy armour the opposite.
+	// Heroes get extra benefit from armour that matches their build (see SeshpdArmors.heavyClass),
+	// and the Goo Jelly (GooPolish) permanently strengthens each weight's speciality.
+	public enum Weight { NEUTRAL, LIGHT, HEAVY }
+	public Weight weight = Weight.NEUTRAL;
+
+	public boolean seshpdAffinity(){
+		if (Dungeon.hero == null || weight == Weight.NEUTRAL) return false;
+		return (weight == Weight.HEAVY) == SeshpdArmors.heavyClass(Dungeon.hero.heroClass);
+	}
+
+	private static boolean seshpdPolished(){
+		return Dungeon.hero != null && Dungeon.hero.buff(GooPolish.class) != null;
+	}
+
+	public float seshpdDefenseMult(){
+		switch (weight){
+			case LIGHT: return 0.75f;
+			case HEAVY: return (seshpdAffinity() ? 1.35f : 1.25f) + (seshpdPolished() ? 0.15f : 0f);
+			default:    return 1f + (seshpdPolished() ? 0.05f : 0f);
+		}
+	}
+
+	public int seshpdEvasionBonus(int lvl){
+		float f;
+		switch (weight){
+			case LIGHT: f = (seshpdAffinity() ? 1.5f : 1f) + (seshpdPolished() ? 0.5f : 0f); break;
+			case HEAVY: f = seshpdAffinity() ? -0.5f : -0.75f; break;
+			default:    f = seshpdPolished() ? 0.25f : 0f;
+		}
+		return Math.round((2 + Math.max(0, lvl)) * f);
+	}
 	
 	public Glyph glyph;
 	public boolean glyphHardened = false;
@@ -381,7 +415,7 @@ public class Armor extends EquipableItem {
 			return 1 + tier + lvl + augment.defenseFactor(lvl);
 		}
 
-		int max = tier * (2 + lvl) + augment.defenseFactor(lvl);
+		int max = Math.round(tier * (2 + lvl) * seshpdDefenseMult()) + augment.defenseFactor(lvl);
 		if (lvl > max){
 			return ((lvl - max)+1)/2;
 		} else {
@@ -427,7 +461,9 @@ public class Armor extends EquipableItem {
 			}
 		}
 		
-		return evasion + augment.evasionFactor(buffedLvl());
+		int weightBonus = seshpdEvasionBonus(buffedLvl());
+		float result = evasion + augment.evasionFactor(buffedLvl()) + weightBonus;
+		return weightBonus < 0 ? Math.max(0, result) : result;
 	}
 	
 	public float speedFactor( Char owner, float speed ){
@@ -607,6 +643,19 @@ public class Armor extends EquipableItem {
 				info += " " + Messages.get(Armor.class, "defense");
 				break;
 			case NONE:
+		}
+
+		//seshpd: explain the armour weight
+		if (weight == Weight.LIGHT){
+			info += "\n\nArmadura _leve_: protege menos, mas aumenta sua esquiva.";
+		} else if (weight == Weight.HEAVY){
+			info += "\n\nArmadura _pesada_: protege mais, mas diminui sua esquiva.";
+		}
+		if (seshpdAffinity()){
+			info += " Combina com o seu herói, então o efeito é mais forte.";
+		}
+		if (weight != Weight.NEUTRAL && seshpdPolished()){
+			info += " Polida pela geleia de Goo.";
 		}
 
 		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null

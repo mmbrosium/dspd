@@ -122,6 +122,7 @@ abstract public class ClassArmor extends Armor {
 		
 		classArmor.level(armor.trueLevel());
 		classArmor.tier = armor.tier;
+		classArmor.weight = armor.weight; //seshpd
 		classArmor.augment = armor.augment;
 		classArmor.inscribe(armor.glyph);
 		if (armor.seal != null) {
@@ -150,6 +151,7 @@ abstract public class ClassArmor extends Armor {
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( ARMOR_TIER, tier );
+		bundle.put( "seshpd_weight", weight ); //seshpd
 		bundle.put( CHARGE, charge );
 	}
 
@@ -157,6 +159,7 @@ abstract public class ClassArmor extends Armor {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		tier = bundle.getInt( ARMOR_TIER );
+		if (bundle.contains("seshpd_weight")) weight = bundle.getEnum("seshpd_weight", Weight.class); //seshpd
 		charge = bundle.getFloat(CHARGE);
 	}
 	
@@ -239,6 +242,7 @@ abstract public class ClassArmor extends Armor {
 								}
 								level(armor.trueLevel());
 								tier = armor.tier;
+								weight = armor.weight; //seshpd
 								augment = armor.augment;
 								cursed = armor.cursed;
 								curseInfusionBonus = armor.curseInfusionBonus;

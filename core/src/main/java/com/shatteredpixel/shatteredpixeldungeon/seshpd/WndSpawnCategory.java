@@ -20,6 +20,7 @@ import com.shatteredpixel.shatteredpixeldungeon.items.LiquidMetal;
 import com.shatteredpixel.shatteredpixeldungeon.items.Stylus;
 import com.shatteredpixel.shatteredpixeldungeon.items.TengusMask;
 import com.shatteredpixel.shatteredpixeldungeon.items.Torch;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.MagicalHolster;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.PotionBandolier;
 import com.shatteredpixel.shatteredpixeldungeon.items.bags.ScrollHolder;
@@ -86,6 +87,12 @@ public class WndSpawnCategory extends Window {
 		return out;
 	}
 
+	private static List<Class<?>> armorsByTier() {
+		ArrayList<Class<?>> out = new ArrayList<>();
+		for (Class<?>[] tier : SeshpdArmors.TIERS) out.addAll(Arrays.asList(tier));
+		return out;
+	}
+
 	private static List<Class<?>> list(Class<?>... classes) {
 		return new ArrayList<>(Arrays.asList(classes));
 	}
@@ -106,7 +113,7 @@ public class WndSpawnCategory extends Window {
 		Object[][] cats = {
 				{"Armas", from(Generator.Category.WEP_T1, Generator.Category.WEP_T2, Generator.Category.WEP_T3,
 						Generator.Category.WEP_T4, Generator.Category.WEP_T5)},
-				{"Armaduras", from(Generator.Category.ARMOR)},
+				{"Armaduras", armorsByTier()},
 				{"Arremesso", from(Generator.Category.MIS_T1, Generator.Category.MIS_T2, Generator.Category.MIS_T3,
 						Generator.Category.MIS_T4, Generator.Category.MIS_T5)},
 				{"Varinhas", from(Generator.Category.WAND)},
@@ -130,7 +137,7 @@ public class WndSpawnCategory extends Window {
 						PhaseShift.class, ReclaimTrap.class, Recycle.class, SummonElemental.class,
 						TelekineticGrab.class, UnstableSpell.class, WildEnergy.class,
 						ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)},
-				{"Outros", list(Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
+				{"Outros", list(GooJelly.class, BigShard.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
 						TengusMask.class, VelvetPouch.class, ScrollHolder.class, PotionBandolier.class,
 						MagicalHolster.class)},
 		};

@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.levels;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
@@ -334,16 +335,16 @@ public class VaultLevel extends CityLevel {
 		switch (lootTier) {
 			default:
 			case 0:
-				loot = new LeatherArmor();
+				loot = SeshpdArmors.ofTier(2); //seshpd
 				break;
 			case 1:
-				loot = new MailArmor();
+				loot = SeshpdArmors.ofTier(3); //seshpd
 				break;
 			case 2:
-				loot = new ScaleArmor();
+				loot = SeshpdArmors.ofTier(4); //seshpd
 				break;
 			case 3:
-				loot = new PlateArmor();
+				loot = SeshpdArmors.ofTier(5); //seshpd
 				break;
 		}
 		//skip duplicate check, only 1 armor per tier atm anyway

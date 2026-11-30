@@ -27,6 +27,7 @@ public class ScaleArmor extends Armor {
 
 	{
 		image = ItemSpriteSheet.ARMOR_SCALE;
+		weight = Weight.HEAVY; //seshpd
 	}
 	
 	public ScaleArmor() {

@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.BigShard;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
@@ -586,6 +587,9 @@ public class DM300 extends Mob {
 			} while (!Dungeon.level.passable[pos + ofs]);
 			Dungeon.level.drop( new MetalShard(), pos + ofs ).sprite.drop( pos );
 		}
+
+		//seshpd: plus the large dwarven shard
+		Dungeon.level.drop( new BigShard(), pos ).sprite.drop( pos );
 
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){

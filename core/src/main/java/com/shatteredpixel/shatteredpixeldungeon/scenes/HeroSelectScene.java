@@ -53,6 +53,7 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage;
 import com.shatteredpixel.shatteredpixeldungeon.windows.WndVictoryCongrats;
 import com.watabou.gltextures.TextureCache;
 import com.watabou.input.PointerEvent;
+import com.watabou.input.GameAction;
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
@@ -91,6 +92,11 @@ public class HeroSelectScene extends PixelScene {
 	private IconButton btnOptions;
 	private GameOptions optionsPane;
 	private IconButton btnExit;
+
+	//seshpd: portrait layout pieces
+	private ColorBlock portraitPanel;
+	private StyledButton btnBackP, btnOptionsP;
+	private float portraitGridTop, portraitW;
 
 	private RectF insets;
 
@@ -141,6 +147,10 @@ public class HeroSelectScene extends PixelScene {
 		fadeRight.y = background.y + background.height();
 		fadeRight.angle = 180;
 		add(fadeRight);
+
+		portraitPanel = new ColorBlock(1, 1, 0xD8000000);
+		portraitPanel.visible = false;
+		add(portraitPanel);
 
 		title = PixelScene.renderTextBlock(Messages.get(this, "title"), 12);
 		title.hardlight(Window.TITLE_COLOR);
@@ -236,7 +246,7 @@ public class HeroSelectScene extends PixelScene {
 		if (!Badges.isUnlocked(Badges.Badge.VICTORY) && !DeviceCompat.isDebug()){
 			Dungeon.challenges = 0;
 			SPDSettings.challenges(0);
-			SPDSettings.customSeed("");
+			//seshpd: custom seeds are always allowed (the seed finder relies on them)
 		}
 
 		if (landscape()){
@@ -294,7 +304,7 @@ public class HeroSelectScene extends PixelScene {
 			heroDesc.setPos(insets.left, heroName.bottom()+5);
 			add(heroDesc);
 
-			startBtn.text(Messages.titleCase(Messages.get(this, "start")));
+			startBtn.text("Descender"); //seshpd
 			startBtn.setSize(startBtn.reqWidth()+8, 21);
 			startBtn.setPos(insets.left + (leftArea - startBtn.width())/2f, title.top() + uiHeight - startBtn.height());
 			align(startBtn);
@@ -323,21 +333,82 @@ public class HeroSelectScene extends PixelScene {
 			optionsPane.setPos(btnOptions.right(), btnOptions.top() - optionsPane.height() - 2);
 			align(optionsPane);
 		} else {
+			//seshpd: portrait layout. Heroes as labelled tiles in two columns, a dark panel
+			// so the description stays readable over the art, and one aligned bottom row:
+			// [back] [Descender] [options]
 			background.visible = false;
+			portraitW = w;
 
-			int btnWidth = HeroBtn.MIN_WIDTH;
+			final float m = 3;
+			final float rowH = 21;
+			float rowY = insets.top + h - rowH - m;
 
-			float curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
-			if (curX > 0) {
-				btnWidth += Math.min(curX / (heroBtns.size() / 2f), 15);
-				curX = insets.left + (w - btnWidth * heroBtns.size()) / 2f;
+			float btnW = (w - 2*m - 2)/2f;
+			float btnH = 22;
+			portraitGridTop = rowY - m - 3*btnH - 2*2;
+			for (int i = 0; i < heroBtns.size(); i++) {
+				HeroBtn button = (HeroBtn) heroBtns.get(i);
+				button.showName();
+				button.setRect(insets.left + m + (i % 2)*(btnW + 2), portraitGridTop + (i / 2)*(btnH + 2), btnW, btnH);
+				align(button);
 			}
-			float curY = insets.top + h - HeroBtn.HEIGHT + 3;
 
-			for (StyledButton button : heroBtns) {
-				button.setRect(curX, curY, btnWidth, HeroBtn.HEIGHT + insets.bottom);
-				curX += btnWidth;
-			}
+			portraitPanel.visible = true;
+			portraitPanel.x = 0;
+			portraitPanel.y = portraitGridTop - 6;
+			portraitPanel.size(Camera.main.width, Camera.main.height - portraitPanel.y);
+
+			title.setPos(insets.left + (w - title.width()) / 2f, portraitGridTop - title.height() - 12);
+			align(title);
+
+			heroName = renderTextBlock(9);
+			heroName.visible = false;
+			add(heroName);
+			heroDesc = renderTextBlock(6);
+			heroDesc.align(RenderedTextBlock.CENTER_ALIGN);
+			heroDesc.visible = false;
+			add(heroDesc);
+
+			btnBackP = new StyledButton(Chrome.Type.GREY_BUTTON_TR, ""){
+				@Override
+				protected void onClick() {
+					ShatteredPixelDungeon.switchNoFade( TitleScene.class );
+				}
+				@Override
+				public GameAction keyAction() {
+					return GameAction.BACK;
+				}
+			};
+			btnBackP.icon(Icons.get(Icons.LEFTARROW));
+			btnBackP.setRect(insets.left + m, rowY, 22, rowH);
+			add(btnBackP);
+
+			btnOptionsP = new StyledButton(Chrome.Type.GREY_BUTTON_TR, ""){
+				@Override
+				protected void onClick() {
+					optionsPane.visible = !optionsPane.visible;
+					optionsPane.active = !optionsPane.active;
+				}
+			};
+			btnOptionsP.icon(Icons.get(Icons.PREFS));
+			btnOptionsP.setRect(insets.left + w - m - 22, rowY, 22, rowH);
+			btnOptionsP.visible = btnOptionsP.active = !SPDSettings.intro();
+			add(btnOptionsP);
+			btnOptions.visible = btnOptions.active = false;
+
+			startBtn.text("Descender");
+			startBtn.setRect(btnBackP.right() + 2, rowY, btnOptionsP.left() - btnBackP.right() - 4, rowH);
+			startBtn.visible = true;
+			startBtn.active = false;
+			startBtn.enable(false);
+
+			infoButton.setSize(20, 21);
+
+			//optionsPane is added before the panel pieces, so bring it back on top
+			remove(optionsPane);
+			add(optionsPane);
+			optionsPane.setPos(insets.left + m, rowY - optionsPane.height() - 2);
+			align(optionsPane);
 
 			//add a darkening bar along bottom
 			if (insets.bottom > 0){
@@ -348,18 +419,13 @@ public class HeroSelectScene extends PixelScene {
 				PointerArea blocker = new PointerArea(0, Camera.main.width - insets.bottom, Camera.main.width, insets.bottom);
 				add(blocker);
 			}
-
-			title.setPos(insets.left + (w - title.width()) / 2f, insets.top + (h - HeroBtn.HEIGHT - title.height() - 4));
-
-			btnOptions.setRect(heroBtns.get(0).left() + 16, Camera.main.height-HeroBtn.HEIGHT-16, 20, 21);
-			optionsPane.setPos(heroBtns.get(0).left(), 0);
 		}
 
 		btnExit = new ExitButton();
 		int ofs = PixelScene.landscape() ? 0 : 4;
 		btnExit.setPos( Camera.main.width - btnExit.width() - ofs, ofs );
 		add( btnExit );
-		btnExit.visible = btnExit.active = !SPDSettings.intro();
+		btnExit.visible = btnExit.active = !SPDSettings.intro() && landscape();
 
 		PointerArea fadeResetter = new PointerArea(0, 0, Camera.main.width, Camera.main.height){
 			@Override
@@ -402,12 +468,15 @@ public class HeroSelectScene extends PixelScene {
 	}
 
 	private void updateOptionsColor(){
-		if (!SPDSettings.customSeed().isEmpty()){
-			btnOptions.icon().hardlight(1f, 1.5f, 0.67f);
-		} else if (SPDSettings.challenges() != 0){
-			btnOptions.icon().hardlight(2f, 1.33f, 0.5f);
-		} else {
-			btnOptions.icon().resetColor();
+		for (Image icon : new Image[]{btnOptions.icon(), btnOptionsP != null ? btnOptionsP.icon() : null}) {
+			if (icon == null) continue;
+			if (!SPDSettings.customSeed().isEmpty()){
+				icon.hardlight(1f, 1.5f, 0.67f);
+			} else if (SPDSettings.challenges() != 0){
+				icon.hardlight(2f, 1.33f, 0.5f);
+			} else {
+				icon.resetColor();
+			}
 		}
 	}
 
@@ -457,23 +526,30 @@ public class HeroSelectScene extends PixelScene {
 			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
 
 		} else {
+			//seshpd: name + description in the dark panel above the hero tiles
 			title.visible = false;
 
-			startBtn.visible = startBtn.active = true;
-			startBtn.text(Messages.titleCase(cl.title()));
-			startBtn.setSize(startBtn.reqWidth() + 8, 21);
+			heroDesc.text(cl.shortDesc());
+			heroDesc.maxWidth((int)(portraitW - 10));
+			heroDesc.setPos(insets.left + (portraitW - heroDesc.width())/2f, portraitGridTop - 8 - heroDesc.height());
+			heroDesc.visible = true;
+			align(heroDesc);
 
-			startBtn.setPos((Camera.main.width - startBtn.width())/2f, (Camera.main.height - insets.bottom - HeroBtn.HEIGHT + 2 - startBtn.height()));
-			PixelScene.align(startBtn);
+			heroName.text(Messages.titleCase(cl.title()));
+			heroName.hardlight(Window.TITLE_COLOR);
+			heroName.setPos(insets.left + (portraitW - heroName.width() - 20)/2f, heroDesc.top() - heroName.height() - 5);
+			heroName.visible = true;
+			align(heroName);
 
 			infoButton.visible = infoButton.active = true;
-			infoButton.setPos(startBtn.right(), startBtn.top());
+			infoButton.setPos(heroName.right(), heroName.top() + (heroName.height() - infoButton.height())/2f);
+			align(infoButton);
 
-			btnOptions.visible = btnOptions.active = !SPDSettings.intro();
-			btnOptions.setPos(startBtn.left()-btnOptions.width(), startBtn.top());
+			portraitPanel.y = heroName.top() - 8;
+			portraitPanel.size(Camera.main.width, Camera.main.height - portraitPanel.y);
 
-			optionsPane.setPos(heroBtns.get(0).left(), startBtn.top() - optionsPane.height() - 2);
-			align(optionsPane);
+			startBtn.visible = startBtn.active = true;
+			startBtn.enable(true);
 		}
 
 		updateOptionsColor();
@@ -487,7 +563,7 @@ public class HeroSelectScene extends PixelScene {
 		if (SPDSettings.intro() && Rankings.INSTANCE.totalNumber > 0){
 			SPDSettings.intro(false);
 		}
-		btnExit.visible = btnExit.active = !SPDSettings.intro();
+		btnExit.visible = btnExit.active = !SPDSettings.intro() && landscape();
 		//do not fade when a window is open
 		for (Object v : members){
 			if (v instanceof Window) resetFade();
@@ -510,10 +586,12 @@ public class HeroSelectScene extends PixelScene {
 		if (heroName != null){
 			heroName.alpha(alpha);
 			heroDesc.alpha(alpha);
-			btnFade.enable(alpha != 0);
-			btnFade.icon().alpha(alpha);
+			if (btnFade != null) { //seshpd: only exists in landscape
+				btnFade.enable(alpha != 0);
+				btnFade.icon().alpha(alpha);
+			}
 		}
-		startBtn.enable(alpha != 0);
+		startBtn.enable(alpha != 0 && (landscape() || GamesInProgress.selectedClass != null));
 		startBtn.alpha(alpha);
 		btnExit.enable(btnExit.visible && alpha != 0);
 		btnExit.icon().alpha(alpha);
@@ -523,6 +601,14 @@ public class HeroSelectScene extends PixelScene {
 		btnOptions.icon().alpha(alpha);
 		infoButton.enable(alpha != 0);
 		infoButton.icon().alpha(alpha);
+		//seshpd: portrait panel and bottom row fade together with the rest of the UI
+		if (portraitPanel != null && portraitPanel.visible) portraitPanel.alpha(alpha);
+		for (StyledButton b : new StyledButton[]{btnBackP, btnOptionsP}){
+			if (b != null) {
+				b.enable(alpha != 0);
+				b.alpha(alpha);
+			}
+		}
 
 		if (landscape()){
 
@@ -570,12 +656,21 @@ public class HeroSelectScene extends PixelScene {
 		private static final int HEIGHT = 24;
 
 		HeroBtn ( HeroClass cl ){
-			super(Chrome.Type.GREY_BUTTON_TR, "");
+			super(Chrome.Type.GREY_BUTTON_TR, "", 7);
 
 			this.cl = cl;
 
 			icon(new Image(cl.spritesheet(), 0, 90, 12, 15));
 
+		}
+
+		//seshpd: portrait tiles show the hero's name next to the icon
+		private boolean named = false;
+		private int lastColor = -1;
+
+		void showName(){
+			named = true;
+			text(Messages.titleCase(cl.title()));
 		}
 
 		@Override
@@ -589,6 +684,14 @@ public class HeroSelectScene extends PixelScene {
 				}
 			} else {
 				icon.brightness(1f);
+			}
+			if (named) {
+				int color = cl == GamesInProgress.selectedClass ? Window.TITLE_COLOR
+						: (cl.isUnlocked() ? 0xCCCCCC : 0x666666);
+				if (color != lastColor) {
+					lastColor = color;
+					textColor(color);
+				}
 			}
 		}
 
@@ -639,7 +742,7 @@ public class HeroSelectScene extends PixelScene {
 			StyledButton seedButton = new StyledButton(Chrome.Type.BLANK, Messages.get(HeroSelectScene.class, "custom_seed"), 6){
 				@Override
 				protected void onClick() {
-					if (!Badges.isUnlocked(Badges.Badge.VICTORY) && !DeviceCompat.isDebug()){
+					if (false){ //seshpd: custom seeds are always allowed
 						ShatteredPixelDungeon.scene().addToFront( new WndTitledMessage(
 								Icons.get(Icons.SEED),
 								Messages.get(HeroSelectScene.class, "custom_seed"),

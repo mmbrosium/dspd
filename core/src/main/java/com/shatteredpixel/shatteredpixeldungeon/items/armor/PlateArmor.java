@@ -27,6 +27,7 @@ public class PlateArmor extends Armor {
 
 	{
 		image = ItemSpriteSheet.ARMOR_PLATE;
+		weight = Weight.HEAVY; //seshpd
 	}
 	
 	public PlateArmor() {

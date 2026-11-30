@@ -104,6 +104,21 @@ public class WndEditor extends Window {
 		identify.setRect(0, pos, width, BTN_H);
 		pos = identify.bottom() + GAP;
 
+		//debug builds only (desktop testing): die to a rat, to preview the death animation
+		if (com.watabou.utils.DeviceCompat.isDebug()) {
+			RedButton die = new RedButton("[teste] morrer para um rato") {
+				@Override
+				protected void onClick() {
+					hide();
+					Dungeon.hero.HP = 0;
+					Dungeon.hero.die(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat());
+				}
+			};
+			add(die);
+			die.setRect(0, pos, width, BTN_H);
+			pos = die.bottom() + GAP;
+		}
+
 		RedButton spawn = new RedButton("Criar item...") {
 			@Override
 			protected void onClick() {

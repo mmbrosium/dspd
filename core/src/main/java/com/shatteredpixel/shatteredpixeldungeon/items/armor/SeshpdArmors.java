@@ -13,6 +13,7 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.effects.Flare;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
@@ -147,6 +148,8 @@ public class SeshpdArmors {
 				if (tracker.found < 2 && Random.Float() < chance) {
 					tracker.found++;
 					Dungeon.level.drop(Generator.random(Generator.Category.SEED), hero.pos).sprite.drop();
+					//green version of the scroll of terror's flare
+					if (hero.sprite != null) new Flare(5, 32).color(0x33FF55, true).show(hero.sprite, 2f);
 					GLog.i("Sua capa se enrosca na grama e traz uma semente.");
 				}
 			}

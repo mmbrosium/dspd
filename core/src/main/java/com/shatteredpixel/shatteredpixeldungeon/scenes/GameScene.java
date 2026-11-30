@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.scenes;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdDeath;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Challenges;
 import com.shatteredpixel.shatteredpixeldungeon.Chrome;
@@ -1545,6 +1546,17 @@ public class GameScene extends PixelScene {
 	}
 
 	public static void gameOver() {
+		if (scene == null) return;
+
+		//seshpd: play the death animation first, then show the usual game over
+		if (SeshpdDeath.play(scene, new Callback() {
+			@Override
+			public void call() { gameOverUI(); }
+		})) return;
+		gameOverUI();
+	}
+
+	private static void gameOverUI() {
 		if (scene == null) return;
 
 		Banner gameOver = new Banner( BannerSprites.get( BannerSprites.Type.GAME_OVER ) );

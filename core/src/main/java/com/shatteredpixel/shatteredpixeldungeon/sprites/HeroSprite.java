@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdDeath;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
@@ -62,6 +63,13 @@ public class HeroSprite extends CharSprite {
 			idle();
 		else
 			die();
+	}
+
+	@Override
+	public void die() {
+		//seshpd: deaths with their own animation keep the hero standing; SeshpdDeath takes over
+		if (SeshpdDeath.wantsScene()) return;
+		super.die();
 	}
 
 	public void disguise(HeroClass cls){

@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdDeath;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.MantleArmor;
 import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.seshpd.BigShardBuff;
@@ -2263,6 +2264,7 @@ public class Hero extends Char {
 		}
 		
 		Actor.fixTime();
+		SeshpdDeath.cause = cause; //seshpd: remembered for the death animation
 		super.die( cause );
 		reallyDie( cause );
 	}

@@ -840,7 +840,7 @@ public class ItemSpriteSheet {
 		assignItemRect(YELLOW_ROBES,   15, 12);
 		assignItemRect(MANTLE,         14, 12);
 		assignItemRect(BROWN_TUNIC,    15, 12);
-		assignItemRect(LIGHT_CLOAK,    13, 15);
+		assignItemRect(LIGHT_CLOAK,    13, 11);
 		assignItemRect(LEATHERETTE,    14, 13);
 		assignItemRect(HIDE,           14, 13);
 		assignItemRect(LEATHER_MAIL,   14, 13);

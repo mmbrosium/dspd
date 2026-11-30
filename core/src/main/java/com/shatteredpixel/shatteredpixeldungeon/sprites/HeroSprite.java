@@ -22,6 +22,7 @@
 package com.shatteredpixel.shatteredpixeldungeon.sprites;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.HeroDisguise;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
@@ -70,7 +71,9 @@ public class HeroSprite extends CharSprite {
 	
 	public void updateArmor() {
 
-		TextureFilm film = new TextureFilm( tiers(), Dungeon.hero.tier(), FRAME_WIDTH, FRAME_HEIGHT );
+		//seshpd: the Huntress has her own look when wearing the light cloak (extra row 7 of her sheet)
+		int tier = SeshpdArmors.lightCloakLook(Dungeon.hero) ? 7 : Dungeon.hero.tier();
+		TextureFilm film = new TextureFilm( tiers(), tier, FRAME_WIDTH, FRAME_HEIGHT );
 		
 		idle = new Animation( 1, true );
 		idle.frames( film, 0, 0, 0, 1, 0, 0, 1, 1 );
@@ -178,7 +181,7 @@ public class HeroSprite extends CharSprite {
 		if (hero.buff(HeroDisguise.class) != null){
 			return avatar(hero.buff(HeroDisguise.class).getDisguise(), hero.tier());
 		} else {
-			return avatar(hero.heroClass, hero.tier());
+			return avatar(hero.heroClass, SeshpdArmors.lightCloakLook(hero) ? 7 : hero.tier()); //seshpd
 		}
 	}
 	

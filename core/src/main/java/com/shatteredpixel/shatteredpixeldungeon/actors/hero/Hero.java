@@ -22,6 +22,8 @@
 package com.shatteredpixel.shatteredpixeldungeon.actors.hero;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.MantleArmor;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors;
 import com.shatteredpixel.shatteredpixeldungeon.seshpd.BigShardBuff;
 import com.shatteredpixel.shatteredpixeldungeon.Badges;
 import com.shatteredpixel.shatteredpixeldungeon.Bones;
@@ -728,6 +730,11 @@ public class Hero extends Char {
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
+		}
+
+		//seshpd: the rogue's mantle makes him faster while invisible
+		if (invisible > 0 && SeshpdArmors.ownerBonus(this, MantleArmor.class)) {
+			speed *= 1.25f;
 		}
 		
 		Momentum momentum = buff(Momentum.class);
@@ -1535,6 +1542,12 @@ public class Hero extends Char {
 	@Override
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
+
+		//seshpd: the duelist's cloth armour adds a little to surprise attacks
+		if (enemy instanceof Mob && ((Mob) enemy).surprisedBy(this)
+				&& SeshpdArmors.ownerBonus(this, ClothArmor.class)) {
+			damage = Math.round(damage * 1.2f);
+		}
 
 		KindOfWeapon wep;
 		if (RingOfForce.fightingUnarmed(this) && !RingOfForce.unarmedGetsWeaponEnchantment(this)){
@@ -2346,6 +2359,9 @@ public class Hero extends Char {
 		boolean wasHighGrass = Dungeon.level.map[step] == Terrain.HIGH_GRASS;
 
 		super.move( step, travelling);
+
+		//seshpd: keepsake armour bonuses that work per step
+		if (travelling) SeshpdArmors.onStep(this, wasHighGrass ? Terrain.HIGH_GRASS : Terrain.EMPTY);
 		
 		if (!flying && travelling) {
 			if (Dungeon.level.water[pos]) {

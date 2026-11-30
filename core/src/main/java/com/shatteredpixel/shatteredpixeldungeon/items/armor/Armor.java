@@ -132,7 +132,8 @@ public class Armor extends EquipableItem {
 	public float seshpdDefenseMult(){
 		switch (weight){
 			case LIGHT: return 0.75f;
-			case HEAVY: return (seshpdAffinity() ? 1.35f : 1.25f) + (seshpdPolished() ? 0.15f : 0f);
+			case HEAVY: return (seshpdAffinity() ? 1.35f : 1.25f) + (seshpdPolished() ? 0.15f : 0f)
+					+ (SeshpdArmors.ownerBonus(Dungeon.hero, PaddedArmor.class) && this instanceof PaddedArmor ? 0.25f : 0f);
 			default:    return 1f + (seshpdPolished() ? 0.05f : 0f);
 		}
 	}
@@ -141,7 +142,11 @@ public class Armor extends EquipableItem {
 		float f;
 		switch (weight){
 			case LIGHT: f = (seshpdAffinity() ? 1.5f : 1f) + (seshpdPolished() ? 0.5f : 0f); break;
-			case HEAVY: f = seshpdAffinity() ? -0.5f : -0.75f; break;
+			case HEAVY:
+				f = seshpdAffinity() ? -0.5f : -0.75f;
+				//keepsake: the warrior's padded armour doesn't cost evasion
+				if (this instanceof PaddedArmor && SeshpdArmors.ownerBonus(Dungeon.hero, PaddedArmor.class)) f = 0;
+				break;
 			default:    f = seshpdPolished() ? 0.25f : 0f;
 		}
 		return Math.round((2 + Math.max(0, lvl)) * f);
@@ -656,6 +661,9 @@ public class Armor extends EquipableItem {
 		}
 		if (weight != Weight.NEUTRAL && seshpdPolished()){
 			info += " Polida pela geleia de Goo.";
+		}
+		if (SeshpdArmors.isKeepsake(this)){
+			info += "\n\n" + SeshpdArmors.keepsakeDesc(this);
 		}
 
 		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null

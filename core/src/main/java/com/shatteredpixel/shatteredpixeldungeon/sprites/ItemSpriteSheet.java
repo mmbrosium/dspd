@@ -836,19 +836,19 @@ public class ItemSpriteSheet {
 	public static final int GOO_JELLY     = SESHPD+13;
 	public static final int BIG_SHARD     = SESHPD+14;
 	static{
-		assignItemRect(PADDED,         14, 13);
-		assignItemRect(YELLOW_ROBES,   15, 15);
+		assignItemRect(PADDED,         12, 12);
+		assignItemRect(YELLOW_ROBES,   15, 12);
 		assignItemRect(MANTLE,         14, 12);
 		assignItemRect(BROWN_TUNIC,    15, 12);
 		assignItemRect(LIGHT_CLOAK,    13, 15);
 		assignItemRect(LEATHERETTE,    14, 13);
 		assignItemRect(HIDE,           14, 13);
-		assignItemRect(LEATHER_MAIL,   14, 12);
+		assignItemRect(LEATHER_MAIL,   14, 13);
 		assignItemRect(BREASTPLATE,    12, 12);
-		assignItemRect(LEATHER_SCALE,  14, 11);
-		assignItemRect(LEATHER_PLATE,  12, 12);
-		assignItemRect(BRIGANDINE,     14, 11);
-		assignItemRect(DRAGON_SCALE,   14, 11);
+		assignItemRect(LEATHER_SCALE,  14, 13);
+		assignItemRect(LEATHER_PLATE,  14, 13);
+		assignItemRect(BRIGANDINE,     14, 13);
+		assignItemRect(DRAGON_SCALE,   14, 13);
 		assignItemRect(GOO_JELLY,      10, 9);
 		assignItemRect(BIG_SHARD,      8, 10);
 	}

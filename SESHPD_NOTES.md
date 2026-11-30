@@ -1,0 +1,93 @@
+# seshpd — anotações para continuar o trabalho
+
+Este arquivo é o "ponto de partida" para uma sessão nova do Claude Code (ou qualquer pessoa) continuar o projeto.
+
+## O que é
+
+App Android **seshpd**: Shattered Pixel Dungeon **4.0.3** modificado, com Seed Finder, editor dentro da partida e
+mudanças de gameplay. Instala **ao lado** do jogo oficial (`com.mmbrosium.seshpd`), com saves próprios.
+
+- Repositório: `mmbrosium/seshpd`
+  - branch **`app`**: código do jogo (este arquivo)
+  - branch `main`: editor de save em Svelte (site em https://mmbrosium.github.io/seshpd/)
+  - branch `gh-pages`: site publicado + o APK em `app/seshpd.apk`
+- Link do APK: https://mmbrosium.github.io/seshpd/app/seshpd.apk
+- O jogador joga **no celular, em pé (retrato)**. Teste sempre nesse formato.
+- Idioma do jogador: português. Textos novos em PT (e EN em `items.properties` quando for item).
+
+## O que já existe
+
+| Recurso | Onde |
+|---|---|
+| Seed Finder (tela inicial, no lugar do botão de apoio) | `seshpd/SeedFinder.java`, `WndSeedFinder.java`, `WndSeedInfo.java`, `scenes/TitleScene.java` |
+| Simulação não suja o diário global | `journal/Catalog.java`, `journal/Bestiary.java` (`seshpdSuppress`) |
+| Seed personalizada sempre liberada | `scenes/HeroSelectScene.java` (2 trechos `//seshpd`) |
+| Editor na partida (menu → "Editor seshpd") | `seshpd/WndEditor.java`, `WndSpawnCategory.java`, `WndSpawnList.java`, `WndSpawnItem.java`, `windows/WndGame.java` |
+| Armaduras leves/pesadas + afinidade de classe | `items/armor/Armor.java` (enum `Weight`, `seshpdDefenseMult`, `seshpdEvasionBonus`) |
+| 18 armaduras, armadura inicial por classe, sorteio por tier | `items/armor/SeshpdArmors.java` + 13 classes novas em `items/armor/` |
+| "Lembrança de casa": bônus da armadura inicial só para a classe dona | `SeshpdArmors.ownerBonus/onStep/keepsakeDesc`, ganchos em `actors/hero/Hero.java` |
+| Geleia de Goo (cai do Goo, no lugar da gosma) | `seshpd/GooJelly.java`, `GooPolish.java`, `actors/mobs/Goo.java` |
+| Estilhaço grande dwarven (cai do DM-300) | `seshpd/BigShard.java`, `BigShardBuff.java`, `actors/mobs/DM300.java`, `Hero.damage` |
+| Visual da Caçadora com a Capa Leve (linha 7 de `huntress.png`) | `sprites/HeroSprite.java`, `SeshpdArmors.lightCloakLook` |
+| Animação de morte por ataque de inimigo | `seshpd/SeshpdDeath.java`, ganchos em `Hero.die`, `HeroSprite.die`, `GameScene.gameOver` |
+
+Tudo que foi mexido no código original está marcado com o comentário `seshpd`.
+
+### Números atuais (ajustáveis)
+- Leve: defesa ×0.75, esquiva +1×(2+nível) (afinidade +1.5×; geleia +0.5×)
+- Pesada: defesa ×1.25 (afinidade ×1.35; geleia +0.15), esquiva −0.75×(2+nível) (afinidade −0.5×)
+- Classes pesadas: Guerreiro, Duelista. Leves: Mago, Ladino, Caçadora, Clérigo.
+- Estilhaço: absorve 1/3 do dano mágico (até 1/2 com armadura melhor/força); 10 de dano = 1 carga de varinha, ou 2 turnos de recarga de artefato.
+- Lembrança de casa: Guerreiro +25% defesa sem perder esquiva; Mago 0,1 carga de varinha a cada 10 passos; Ladino +25% velocidade invisível; Duelista +20% em ataque surpresa; Clérigo 1 turno de artefato a cada 10 passos; Caçadora semente na grama (1,5% / 3% na alta, máx. 2 por andar) com brilho verde.
+
+## Sprites
+
+- `core/src/main/assets/sprites/items.png` ganhou 4 linhas (256×576). Itens novos começam no índice 512 (`ItemSpriteSheet.SESHPD`).
+- Os ícones são gerados por script Python (recolorir/compor a partir dos sprites originais), não desenhados à mão.
+  Ao mudar um ícone, atualizar também o `assignItemRect` correspondente.
+- `huntress.png`: linha 7 (y 105–119) é o visual da Capa Leve.
+
+## Pendências / ideias do jogador
+
+1. **Outras animações de morte** (a base já existe em `SeshpdDeath`): fogo (queima de baixo pra cima, vira cinzas sopradas),
+   veneno (cai de joelhos, fica roxo, mãos no peito), corrosão (derrete de cima pra baixo), eletrocutado (raios, explode
+   como os esqueletos), gás tóxico (igual veneno, rosto verde em degradê), gosma (corrosão com gosma preta), bomba (um lado
+   explode, o outro é arremessado), queda (só equipamentos e sangue no chão), fome (rasteja até uma ração e não alcança),
+   frio (congela, estático), raio da morte (igual eletrocutado, roxo).
+2. **Ouro**: o jogador quer dar mais uso ao ouro (ideia ainda não detalhada).
+3. Broche dourado também no visual da Caçadora no mapa (hoje só no ícone).
+4. Equilíbrio das armaduras e bônus: ajustar depois de o jogador testar.
+5. Gosma de Goo agora só vem dos Slimes Cáusticos (4 receitas de alquimia ficaram mais raras).
+
+## Como compilar
+
+O ambiente de nuvem `seshpd` tem um script que instala o Android SDK em `/opt/android-sdk`.
+
+```bash
+echo "sdk.dir=/opt/android-sdk" > local.properties
+./gradlew --no-daemon --max-workers=1 android:assembleRelease
+```
+
+- Use `--max-workers=1`: o Maven Central às vezes responde 429 com downloads em paralelo; se falhar, repita.
+- O APK sai em `android/build/outputs/apk/release/android-release.apk`.
+- **Assinatura:** precisa do `seshpd.keystore` na raiz (NÃO está no repositório). O jogador guardou uma cópia; peça a ele
+  se não estiver na sessão. Senhas padrão `seshpd` (ou `SESHPD_STORE_PASS` / `SESHPD_KEY_PASS`).
+  Sem a mesma chave, o APK novo não instala por cima e o jogador perderia as partidas do app.
+- Suba `appVersionCode` em `build.gradle` a cada APK publicado (atual: 935).
+- Publicar: copiar o APK para `app/seshpd.apk` na branch `gh-pages` e dar push.
+
+## Como testar sem celular
+
+A versão de PC roda numa tela virtual e dá para clicar/tirar print:
+
+```bash
+Xvfb :99 -screen 0 1100x900x24 &
+DISPLAY=:99 ./gradlew --no-daemon -q --max-workers=1 desktop:debug &
+# depois: xdotool search --name seshpd ; xdotool windowsize <id> 405 880  (formato celular)
+# prints: import -window <id> arquivo.png
+```
+
+- Saves de teste ficam em `~/.local/share/.mmbrosium/seshpd/`. Para pular a introdução, adicionar
+  `<entry key="intro">false</entry>` e `<entry key="language">pt</entry>` no `settings.xml`.
+- A versão de PC roda em modo "debug": o editor mostra um botão extra "[teste] morrer para um rato" (não aparece no APK).
+- Erros de `GitHubUpdates` no log da versão de PC são normais (sem internet para o verificador de atualização).

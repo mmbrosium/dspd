@@ -29,7 +29,7 @@ mudanças de gameplay. Instala **ao lado** do jogo oficial (`com.mmbrosium.seshp
 | Geleia de Goo (cai do Goo, no lugar da gosma) | `seshpd/GooJelly.java`, `GooPolish.java`, `actors/mobs/Goo.java` |
 | Estilhaço grande dwarven (cai do DM-300) | `seshpd/BigShard.java`, `BigShardBuff.java`, `actors/mobs/DM300.java`, `Hero.damage` |
 | Visual da Caçadora com a Capa Leve (linha 7 de `huntress.png`) | `sprites/HeroSprite.java`, `SeshpdArmors.lightCloakLook` |
-| Animação de morte por ataque de inimigo | `seshpd/SeshpdDeath.java`, ganchos em `Hero.die`, `HeroSprite.die`, `GameScene.gameOver` |
+| Animações de morte (12 tipos, pela causa) | `seshpd/SeshpdDeath.java`, ganchos em `Hero.die`, `Dungeon.fail`, `HeroSprite.die`, `GameScene.gameOver` |
 
 Tudo que foi mexido no código original está marcado com o comentário `seshpd`.
 
@@ -49,11 +49,9 @@ Tudo que foi mexido no código original está marcado com o comentário `seshpd`
 
 ## Pendências / ideias do jogador
 
-1. **Outras animações de morte** (a base já existe em `SeshpdDeath`): fogo (queima de baixo pra cima, vira cinzas sopradas),
-   veneno (cai de joelhos, fica roxo, mãos no peito), corrosão (derrete de cima pra baixo), eletrocutado (raios, explode
-   como os esqueletos), gás tóxico (igual veneno, rosto verde em degradê), gosma (corrosão com gosma preta), bomba (um lado
-   explode, o outro é arremessado), queda (só equipamentos e sangue no chão), fome (rasteja até uma ração e não alcança),
-   frio (congela, estático), raio da morte (igual eletrocutado, roxo).
+1. **Animações de morte: feitas.** Tipos: BASIC (inimigo e outros), FIRE, POISON, TOXIC, CORROSION, OOZE, ELECTRIC,
+   DEATH_RAY, BOMB, FALL, HUNGER, FROST. A causa é classificada pelo nome da classe em `SeshpdDeath.classify`.
+   Na versão de PC (debug), o editor tem "[teste] animações de morte" para ver cada uma.
 2. **Ouro**: o jogador quer dar mais uso ao ouro (ideia ainda não detalhada).
 3. Broche dourado também no visual da Caçadora no mapa (hoje só no ícone).
 4. Equilíbrio das armaduras e bônus: ajustar depois de o jogador testar.
@@ -73,7 +71,7 @@ echo "sdk.dir=/opt/android-sdk" > local.properties
 - **Assinatura:** precisa do `seshpd.keystore` na raiz (NÃO está no repositório). O jogador guardou uma cópia; peça a ele
   se não estiver na sessão. Senhas padrão `seshpd` (ou `SESHPD_STORE_PASS` / `SESHPD_KEY_PASS`).
   Sem a mesma chave, o APK novo não instala por cima e o jogador perderia as partidas do app.
-- Suba `appVersionCode` em `build.gradle` a cada APK publicado (atual: 935).
+- Suba `appVersionCode` em `build.gradle` a cada APK publicado (atual: 936).
 - Publicar: copiar o APK para `app/seshpd.apk` na branch `gh-pages` e dar push.
 
 ## Como testar sem celular

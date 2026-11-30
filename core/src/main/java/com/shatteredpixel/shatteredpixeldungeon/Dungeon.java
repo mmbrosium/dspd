@@ -870,6 +870,7 @@ public class Dungeon {
 	}
 	
 	public static void fail( Object cause ) {
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdDeath.recordFail(cause); //seshpd: picks the death animation
 		if (WndResurrect.instance == null) {
 			updateLevelExplored();
 			Statistics.gameWon = false;

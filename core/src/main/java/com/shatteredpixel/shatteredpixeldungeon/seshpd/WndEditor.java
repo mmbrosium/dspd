@@ -104,14 +104,24 @@ public class WndEditor extends Window {
 		identify.setRect(0, pos, width, BTN_H);
 		pos = identify.bottom() + GAP;
 
-		//debug builds only (desktop testing): die to a rat, to preview the death animation
+		//debug builds only (desktop testing): preview each death animation
 		if (com.watabou.utils.DeviceCompat.isDebug()) {
-			RedButton die = new RedButton("[teste] morrer para um rato") {
+			RedButton die = new RedButton("[teste] animações de morte") {
 				@Override
 				protected void onClick() {
 					hide();
-					Dungeon.hero.HP = 0;
-					Dungeon.hero.die(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat());
+					final SeshpdDeath.Kind[] kinds = SeshpdDeath.Kind.values();
+					String[] names = new String[kinds.length];
+					for (int i = 0; i < kinds.length; i++) names[i] = kinds[i].name();
+					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+							"Teste", "Escolha a morte:", names) {
+						@Override
+						protected void onSelect(int index) {
+							SeshpdDeath.forced = kinds[index];
+							Dungeon.hero.HP = 0;
+							Dungeon.hero.die(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat());
+						}
+					});
 				}
 			};
 			add(die);

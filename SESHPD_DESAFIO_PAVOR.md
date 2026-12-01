@@ -89,3 +89,53 @@ PPPPPPPP
    Tratamento: álcool para limpar e depois bandagem. Cada ação gasta 1 turno.
 5. Itens novos aparecem **no chão e na loja**. **Pano rasgado** sai de rasgar **armaduras leves** (nunca pesadas) — detalhes depois.
 6. Efeitos por inimigo: o jogador preenche a tabela `SESHPD_INIMIGOS.tsv` (sugestões já preenchidas).
+
+## 8. Moodle "Cansado" (detalhes do jogador)
+- Um contador de cansaço sobe com as ações. A cada **1000** pontos o estado piora:
+  **Cansado** → **Muito cansado** → **Exausto**. Dormir na cama do quarto seguro zera.
+- Efeito: dano causado reduzido em **40% / 60% / 80%** e esquiva reduzida (percentual da esquiva: a confirmar).
+- Quanto soma cada ação:
+  - 1 por turno de ação (base).
+  - +0,5 se **com fome**; +0,5 se **com sede**. Se **faminto** / **sedento**: +1 cada.
+    Ex.: faminto e sedento → cada ação soma 3 (faltavam 500 → passa a 497).
+  - **Cada ataque**: +0,2.
+  - Velocidade de movimento reduz o custo do passo (ex. do jogador: velocidade 150% → 0,5 por passo).
+    Fórmula proposta: custo do passo = max(0, 2 − multiplicador de velocidade).
+
+## 9. Moodle "Pânico" (detalhes do jogador)
+- Surge quando **2 ou mais inimigos adjacentes estão lutando com você** (não basta estar no campo de visão).
+- Níveis: **Pânico** (2 inimigos) → **Estressado** (3) → **Surtado** (4+).
+  Efeito: precisão e dano reduzidos em **20% / 40% / 60%**.
+- Só some ao **entrar numa sala nova**. Nenhuma poção remove.
+- Ataque surpresa ao passar por uma porta não conta como "lutar com vários".
+- **Perder o medo:** depois de derrotar **5** do mesmo tipo de inimigo, esse tipo não causa mais pânico.
+  Mensagem: "Você não tem mais medo de X".
+
+## 10. Andar 0 (introdução)
+- Área curta ao ar livre (~20x10), em degradê: **cascalho → grama → muralha da fortaleza** (a masmorra).
+  Entrada com paredes, uma porta e **duas salas** (esquerda: sala para descer; direita: entrada da masmorra — a confirmar).
+- No andar 0 nada acontece: sem fome, sem moodles, sem morte.
+- Antes de começar, opções: **Pular introdução** (itens iniciais aleatórios entre as escolhas) e
+  **Começar ao lado da escada** (desce direto).
+
+## 11. História e escolha de itens (estilo Fear and Hunger)
+Cada herói tem sua história e **3 perguntas** direcionadas; cada resposta dá um bônus ou item. Histórias diferentes por classe.
+
+### Guerreiro
+1. **Como é sua personalidade?**
+   - Resposta 1: + esquiva base
+   - Resposta 2: + defesa base
+2. **Suas motivações**
+   - 1: o selo quebrado vem com um aprimoramento extra
+   - 2: pergaminho do terror
+   - 3: poção de pureza
+   - 4: +1 de força base
+   - 5: +5 de vida extra (começa com 30 em vez de 25 — conferir o valor base no código)
+3. **Item familiar**
+   - 1: **Dardos longos** (item novo, 10 de força, parecido com a lança de pesca, dano menor, vem 2)
+   - 2: **Capa rasgada** (consumível, 1 uso, cura 5, escala com o nível do herói)
+   - 3: **Broquel** (consumível, reduz em 50% os golpes físicos, até 5 golpes; o jogo avisa quantos faltam)
+   - (a mensagem do jogador foi cortada aqui — pode haver mais opções)
+
+### Mago, Ladino, Caçadora, Duelista, Clérigo
+A definir pelo jogador.

@@ -51,6 +51,8 @@ public class Artifact extends KindofMisc {
 	protected int exp = 0;
 	//levelCap is the artifact's maximum level
 	protected int levelCap = 0;
+	//seshpd: editor needs the cap to map +0..+10 to internal levels
+	public int seshpdLevelCap() { return levelCap; }
 
 	//the current artifact charge
 	protected int charge = 0;

@@ -14,7 +14,6 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
-import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
@@ -22,47 +21,46 @@ import com.watabou.utils.Reflection;
 
 public class WndSpawnItem extends Window {
 
-	private static final int WIDTH = 124;
+	private static final int WIDTH_P = 124;
+	private static final int WIDTH_L = 160;
 	private static final int BTN_H = 18;
-	private static final int GAP = 2;
-	private static final int MAX_LEVEL = 15;
-	private static final int MAX_QTY = 99;
+	private static final int GAP = 3;
+	static final int MAX_QTY = 99;
 
 	private final Class<?> cls;
 	private final Item preview;
 	private int qty = 1;
 	private int level = 0;
 
-	private RenderedTextBlock lblQty, lblLevel;
-	private float qtyY, levelY;
-	private float pos;
-
 	public WndSpawnItem(Class<?> cls) {
 		super();
 		this.cls = cls;
 		preview = (Item) Reflection.newInstance(cls);
+		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
 
 		IconTitle title = new IconTitle(preview);
 		title.label(preview.trueName());
-		title.setRect(0, 0, WIDTH, 0);
+		title.setRect(0, 0, width, 0);
 		add(title);
-		pos = title.bottom() + 4;
+		float pos = title.bottom() + 4;
 
 		if (preview.stackable) {
-			qtyY = pos;
-			lblQty = stepper(new Runnable() {
-				public void run() { qty = Math.max(1, qty - (qty > 10 ? 10 : 1)); refresh(); }
-			}, new Runnable() {
-				public void run() { qty = Math.min(MAX_QTY, qty + (qty >= 10 ? 10 : 1)); refresh(); }
-			});
+			SeshpdStepper s = new SeshpdStepper("Quantidade", "", 1, MAX_QTY, 1, 10,
+					new SeshpdStepper.Listener() {
+						public void onChange(int v) { qty = v; }
+					});
+			add(s);
+			s.setRect(0, pos, width, SeshpdStepper.HEIGHT);
+			pos = s.bottom() + GAP;
 		}
-		if (preview.isUpgradable()) {
-			levelY = pos;
-			lblLevel = stepper(new Runnable() {
-				public void run() { level = Math.max(0, level - 1); refresh(); }
-			}, new Runnable() {
-				public void run() { level = Math.min(MAX_LEVEL, level + 1); refresh(); }
-			});
+		if (SeshpdLevels.levelable(preview)) {
+			SeshpdStepper s = new SeshpdStepper("Nível", "+", 0, SeshpdLevels.max(preview), 0, 5,
+					new SeshpdStepper.Listener() {
+						public void onChange(int v) { level = v; }
+					});
+			add(s);
+			s.setRect(0, pos, width, SeshpdStepper.HEIGHT);
+			pos = s.bottom() + GAP;
 		}
 
 		RedButton create = new RedButton("Criar") {
@@ -75,64 +73,27 @@ public class WndSpawnItem extends Window {
 		create.icon(Icons.PLUS.get());
 		create.textColor(TITLE_COLOR);
 		add(create);
-		create.setRect(0, pos, WIDTH, BTN_H + 2);
+		create.setRect(0, pos, width, BTN_H + 2);
 		pos = create.bottom();
 
-		resize(WIDTH, (int) pos);
-		refresh();
-	}
-
-	private RenderedTextBlock stepper(final Runnable minus, final Runnable plus) {
-		RedButton m = new RedButton("-") {
-			@Override
-			protected void onClick() { minus.run(); }
-		};
-		RedButton p = new RedButton("+") {
-			@Override
-			protected void onClick() { plus.run(); }
-		};
-		add(m);
-		add(p);
-		m.setRect(0, pos, BTN_H + 4, BTN_H);
-		p.setRect(WIDTH - BTN_H - 4, pos, BTN_H + 4, BTN_H);
-		RenderedTextBlock lbl = PixelScene.renderTextBlock(7);
-		add(lbl);
-		lbl.setPos(0, pos); // centred in refresh()
-		pos += BTN_H + GAP;
-		return lbl;
-	}
-
-	private void refresh() {
-		if (lblQty != null) {
-			lblQty.text("Quantidade: " + qty);
-			lblQty.setPos((WIDTH - lblQty.width()) / 2f, qtyY + (BTN_H - lblQty.height()) / 2f);
-			PixelScene.align(lblQty);
-		}
-		if (lblLevel != null) {
-			lblLevel.text("Nível: +" + level);
-			lblLevel.setPos((WIDTH - lblLevel.width()) / 2f, levelY + (BTN_H - lblLevel.height()) / 2f);
-			PixelScene.align(lblLevel);
-		}
+		resize(width, (int) pos);
 	}
 
 	private void spawn() {
 		if (Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 
-		// stackable items come as one stack; anything else as separate copies
-		int copies = preview.stackable ? 1 : qty;
-		for (int n = 0; n < copies; n++) {
-			Item item = (Item) Reflection.newInstance(cls);
-			if (item == null) return;
-			if (level > 0) item.upgrade(level);
-			if (item.stackable) item.quantity(qty);
-			item.cursed = false;
-			item.identify();
-			if (!item.collect()) {
-				Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
-			}
+		Item item = (Item) Reflection.newInstance(cls);
+		if (item == null) return;
+		if (level > 0) SeshpdLevels.set(item, level);
+		if (item.stackable) item.quantity(qty);
+		item.cursed = false;
+		item.identify();
+		if (!item.collect()) {
+			Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
+			GLog.w("Mochila cheia: o item caiu no chão.");
 		}
 		Item.updateQuickslot();
-		GLog.p("Criado: " + preview.trueName() + (level > 0 ? " +" + level : "")
-				+ (qty > 1 ? " x" + qty : ""));
+		GLog.p("Criado: " + item.trueName() + (level > 0 ? " +" + level : "")
+				+ (item.stackable && qty > 1 ? " x" + qty : ""));
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * seshpd - in-game editor: change the hero and spawn items mid-run.
+ * seshpd - in-game editor (cheat menu): Status, Itens, Voltar.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -12,168 +12,351 @@ package com.shatteredpixel.shatteredpixeldungeon.seshpd;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.items.EquipableItem;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
 import com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfExperience;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.HeroSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.CheckBox;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RedButton;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.shatteredpixel.shatteredpixeldungeon.windows.IconTitle;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndBag;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndGame;
+import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
+import com.watabou.noosa.Image;
+import com.watabou.utils.DeviceCompat;
 
 public class WndEditor extends Window {
 
-	private static final int WIDTH_P = 124;
-	private static final int WIDTH_L = 170;
-	private static final int BTN_H = 18;
-	private static final int GAP = 2;
+	static final int WIDTH_P = 124;
+	static final int WIDTH_L = 160;
+	static final int BTN_H = 18;
+	static final int GAP = 2;
 
-	private final int width;
-	private float pos;
-	private final RenderedTextBlock stats;
+	static int width() {
+		return PixelScene.landscape() ? WIDTH_L : WIDTH_P;
+	}
 
 	public WndEditor() {
 		super();
-		width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
+		int width = width();
 
 		IconTitle title = new IconTitle(Icons.TALENT.get(), "Editor seshpd");
 		title.setRect(0, 0, width, 0);
 		add(title);
-		pos = title.bottom() + 3;
+		float pos = title.bottom() + 4;
 
-		stats = PixelScene.renderTextBlock(6);
-		stats.maxWidth(width);
-		add(stats);
-		stats.setPos(0, pos);
-		pos += 20; // reserved for two lines of stats
-
-		row(new Action("Curar tudo") {
-			void run(Hero h) {
-				h.HP = h.HT;
-				Hunger hunger = h.buff(Hunger.class);
-				if (hunger != null) hunger.satisfy(Hunger.STARVING);
-			}
-		}, new Action("+1 nível") {
-			void run(Hero h) {
-				h.earnExp(h.maxExp() - h.exp, PotionOfExperience.class);
-			}
+		pos = bigButton(this, "Status", HeroSprite.avatar(Dungeon.hero), pos, width, new Runnable() {
+			public void run() { hide(); GameScene.show(new WndStatus()); }
+		});
+		pos = bigButton(this, "Itens", Icons.BACKPACK.get(), pos, width, new Runnable() {
+			public void run() { hide(); GameScene.show(new WndItems()); }
+		});
+		pos = bigButton(this, "Voltar", Icons.EXIT.get(), pos, width, new Runnable() {
+			public void run() { hide(); GameScene.show(new WndGame()); }
 		});
 
-		row(new Action("Vida máx -5") {
-			void run(Hero h) {
-				h.HTBoost -= 5;
-				h.updateHT(false);
-				h.HP = Math.min(h.HP, h.HT);
-			}
-		}, new Action("Vida máx +5") {
-			void run(Hero h) {
-				h.HTBoost += 5;
-				h.updateHT(true);
-			}
-		});
+		resize(width, (int) pos - GAP);
+	}
 
-		row(new Action("Força -1") {
-			void run(Hero h) { if (h.STR > 1) h.STR--; }
-		}, new Action("Força +1") {
-			void run(Hero h) { h.STR++; }
-		});
-
-		row(new Action("Ouro +100") {
-			void run(Hero h) { Dungeon.gold += 100; }
-		}, new Action("Ouro +1000") {
-			void run(Hero h) { Dungeon.gold += 1000; }
-		});
-
-		row(new Action("Energia +10") {
-			void run(Hero h) { Dungeon.energy += 10; }
-		}, new Action("Energia +100") {
-			void run(Hero h) { Dungeon.energy += 100; }
-		});
-
-		RedButton identify = new RedButton("Identificar a mochila") {
+	static float bigButton(Window w, String text, Image icon, float pos, int width, final Runnable action) {
+		RedButton b = new RedButton(text) {
 			@Override
-			protected void onClick() {
-				for (Item i : Dungeon.hero.belongings) i.identify();
-				Item.updateQuickslot();
-				refresh();
-			}
+			protected void onClick() { action.run(); }
 		};
-		identify.icon(Icons.MAGNIFY.get());
-		add(identify);
-		identify.setRect(0, pos, width, BTN_H);
-		pos = identify.bottom() + GAP;
+		if (icon != null) b.icon(icon);
+		w.add(b);
+		b.setRect(0, pos, width, BTN_H + 4);
+		return b.bottom() + GAP;
+	}
 
-		//debug builds only (desktop testing): preview each death animation
-		if (com.watabou.utils.DeviceCompat.isDebug()) {
-			RedButton die = new RedButton("[teste] animações de morte") {
+	static float backButton(final Window w, float pos, int width) {
+		RedButton b = new RedButton("Voltar", 7) {
+			@Override
+			protected void onClick() { w.hide(); GameScene.show(new WndEditor()); }
+		};
+		b.icon(Icons.LEFTARROW.get());
+		w.add(b);
+		b.setRect(0, pos + 2, width, BTN_H);
+		return b.bottom();
+	}
+
+	// ---------------------------------------------------------------- Status
+
+	public static class WndStatus extends Window {
+
+		private final int width;
+		private float pos;
+		private final RenderedTextBlock stats;
+
+		public WndStatus() {
+			super();
+			width = width();
+
+			IconTitle title = new IconTitle(HeroSprite.avatar(Dungeon.hero), "Status");
+			title.setRect(0, 0, width, 0);
+			add(title);
+			pos = title.bottom() + 3;
+
+			stats = PixelScene.renderTextBlock(6);
+			stats.maxWidth(width);
+			add(stats);
+			stats.setPos(0, pos);
+			pos += 20;
+
+			row(new Action("Curar tudo") {
+				void run(Hero h) {
+					h.HP = h.HT;
+					Hunger hunger = h.buff(Hunger.class);
+					if (hunger != null) hunger.satisfy(Hunger.STARVING);
+				}
+			}, new Action("+1 nível") {
+				void run(Hero h) { h.earnExp(h.maxExp() - h.exp, PotionOfExperience.class); }
+			});
+			row(new Action("Vida máx -5") {
+				void run(Hero h) {
+					h.HTBoost -= 5;
+					h.updateHT(false);
+					h.HP = Math.min(h.HP, h.HT);
+				}
+			}, new Action("Vida máx +5") {
+				void run(Hero h) { h.HTBoost += 5; h.updateHT(true); }
+			});
+			row(new Action("Força -1") {
+				void run(Hero h) { if (h.STR > 1) h.STR--; }
+			}, new Action("Força +1") {
+				void run(Hero h) { h.STR++; }
+			});
+			row(new Action("Ouro +100") {
+				void run(Hero h) { Dungeon.gold += 100; }
+			}, new Action("Ouro +1000") {
+				void run(Hero h) { Dungeon.gold += 1000; }
+			});
+			row(new Action("Energia +10") {
+				void run(Hero h) { Dungeon.energy += 10; }
+			}, new Action("Energia +100") {
+				void run(Hero h) { Dungeon.energy += 100; }
+			});
+
+			CheckBox show = new CheckBox("Atributos na tela") {
 				@Override
 				protected void onClick() {
-					hide();
-					final SeshpdDeath.Kind[] kinds = SeshpdDeath.Kind.values();
-					String[] names = new String[kinds.length];
-					for (int i = 0; i < kinds.length; i++) names[i] = kinds[i].name();
-					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
-							"Teste", "Escolha a morte:", names) {
+					super.onClick();
+					SeshpdStatsPane.setEnabled(checked());
+				}
+			};
+			show.checked(SeshpdStatsPane.enabled());
+			add(show);
+			show.setRect(0, pos, width, BTN_H);
+			pos = show.bottom() + GAP;
+
+			//debug builds only (desktop testing): preview each death animation
+			if (DeviceCompat.isDebug()) {
+				RedButton die = new RedButton("[teste] animações de morte", 7) {
+					@Override
+					protected void onClick() {
+						hide();
+						final SeshpdDeath.Kind[] kinds = SeshpdDeath.Kind.values();
+						String[] names = new String[kinds.length];
+						for (int i = 0; i < kinds.length; i++) names[i] = kinds[i].name();
+						GameScene.show(new WndOptions("Teste", "Escolha a morte:", names) {
+							@Override
+							protected void onSelect(int index) {
+								SeshpdDeath.forced = kinds[index];
+								Dungeon.hero.HP = 0;
+								Dungeon.hero.die(new Rat());
+							}
+						});
+					}
+				};
+				add(die);
+				die.setRect(0, pos, width, BTN_H);
+				pos = die.bottom() + GAP;
+			}
+
+			pos = backButton(this, pos, width);
+			resize(width, (int) pos);
+			refresh();
+		}
+
+		private abstract class Action extends RedButton {
+			Action(String label) { super(label, 7); }
+
+			abstract void run(Hero h);
+
+			@Override
+			protected void onClick() {
+				Hero h = Dungeon.hero;
+				if (h == null || !h.isAlive()) return;
+				run(h);
+				refresh();
+			}
+		}
+
+		private void row(RedButton left, RedButton right) {
+			float half = (width - GAP) / 2f;
+			add(left);
+			left.setRect(0, pos, half, BTN_H);
+			add(right);
+			right.setRect(left.right() + GAP, pos, width - left.right() - GAP, BTN_H);
+			pos += BTN_H + GAP;
+		}
+
+		private void refresh() {
+			Hero h = Dungeon.hero;
+			if (h == null) return;
+			stats.text("Vida _" + h.HP + "/" + h.HT + "_   Força _" + h.STR + "_   Nível _" + h.lvl + "_\n"
+					+ "Ouro _" + Dungeon.gold + "_   Energia _" + Dungeon.energy + "_", width);
+		}
+	}
+
+	// ---------------------------------------------------------------- Itens
+
+	public static class WndItems extends Window {
+
+		public WndItems() {
+			super();
+			int width = width();
+
+			IconTitle title = new IconTitle(Icons.BACKPACK.get(), "Itens");
+			title.setRect(0, 0, width, 0);
+			add(title);
+			float pos = title.bottom() + 4;
+
+			pos = bigButton(this, "Criar item", Icons.PLUS.get(), pos, width, new Runnable() {
+				public void run() { GameScene.show(new WndSpawnCategory()); }
+			});
+			pos = bigButton(this, "Inventário", Icons.BACKPACK_LRG.get(), pos, width, new Runnable() {
+				public void run() { pickToEdit(); }
+			});
+			pos = bigButton(this, "Identificar a mochila", Icons.MAGNIFY.get(), pos, width, new Runnable() {
+				public void run() {
+					for (Item i : Dungeon.hero.belongings) i.identify();
+					Item.updateQuickslot();
+					GLog.p("Todos os itens da mochila foram identificados.");
+				}
+			});
+
+			pos = backButton(this, pos, width);
+			resize(width, (int) pos);
+		}
+	}
+
+	static void pickToEdit() {
+		GameScene.selectItem(new WndBag.ItemSelector() {
+			@Override
+			public String textPrompt() { return "Escolha o item para editar"; }
+
+			@Override
+			public boolean itemSelectable(Item item) { return true; }
+
+			@Override
+			public void onSelect(Item item) {
+				if (item != null) GameScene.show(new WndEditItem(item));
+			}
+		});
+	}
+
+	// ---------------------------------------------------------------- editar item
+
+	public static class WndEditItem extends Window {
+
+		public WndEditItem(final Item item) {
+			super();
+			final int width = width();
+			final Hero hero = Dungeon.hero;
+
+			final IconTitle title = new IconTitle(item);
+			title.label(com.shatteredpixel.shatteredpixeldungeon.messages.Messages.titleCase(item.name()));
+			title.setRect(0, 0, width, 0);
+			add(title);
+			float pos = title.bottom() + 4;
+
+			if (item instanceof EquipableItem && ((EquipableItem) item).isEquipped(hero)) {
+				RenderedTextBlock eq = PixelScene.renderTextBlock("(equipado)", 6);
+				add(eq);
+				eq.setPos((width - eq.width()) / 2f, pos);
+				pos = eq.bottom() + 3;
+			}
+
+			if (item.stackable) {
+				SeshpdStepper s = new SeshpdStepper("Quantidade", "", 1, WndSpawnItem.MAX_QTY,
+						Math.min(item.quantity(), WndSpawnItem.MAX_QTY), 10, new SeshpdStepper.Listener() {
+					public void onChange(int v) {
+						item.quantity(v);
+						Item.updateQuickslot();
+						title.icon(new ItemSprite(item));
+					}
+				});
+				add(s);
+				s.setRect(0, pos, width, SeshpdStepper.HEIGHT);
+				pos = s.bottom() + 3;
+			}
+
+			if (SeshpdLevels.levelable(item)) {
+				SeshpdStepper s = new SeshpdStepper("Nível", "+", 0, SeshpdLevels.max(item),
+						Math.min(SeshpdLevels.get(item), SeshpdLevels.max(item)), 5, new SeshpdStepper.Listener() {
+					public void onChange(int v) {
+						SeshpdLevels.set(item, v);
+						item.identify();
+						title.icon(new ItemSprite(item));
+						if (hero.sprite instanceof HeroSprite) ((HeroSprite) hero.sprite).updateArmor();
+					}
+				});
+				add(s);
+				s.setRect(0, pos, width, SeshpdStepper.HEIGHT);
+				pos = s.bottom() + 3;
+			}
+
+			RedButton del = new RedButton("Excluir item", 7) {
+				@Override
+				protected void onClick() {
+					GameScene.show(new WndOptions(new ItemSprite(item), item.title(),
+							"Excluir este item? Não dá para desfazer.", "Excluir", "Cancelar") {
 						@Override
 						protected void onSelect(int index) {
-							SeshpdDeath.forced = kinds[index];
-							Dungeon.hero.HP = 0;
-							Dungeon.hero.die(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat());
+							if (index != 0) return;
+							delete(item);
+							WndEditItem.this.hide();
 						}
 					});
 				}
 			};
-			add(die);
-			die.setRect(0, pos, width, BTN_H);
-			pos = die.bottom() + GAP;
+			del.icon(Icons.CLOSE.get());
+			del.textColor(0xFF6666);
+			add(del);
+			del.setRect(0, pos, width, BTN_H);
+			pos = del.bottom() + GAP;
+
+			RedButton other = new RedButton("Editar outro item", 7) {
+				@Override
+				protected void onClick() { hide(); pickToEdit(); }
+			};
+			other.icon(Icons.BACKPACK.get());
+			add(other);
+			other.setRect(0, pos, width, BTN_H);
+			pos = other.bottom();
+
+			resize(width, (int) pos);
 		}
 
-		RedButton spawn = new RedButton("Criar item...") {
-			@Override
-			protected void onClick() {
-				GameScene.show(new WndSpawnCategory());
+		static void delete(Item item) {
+			Hero hero = Dungeon.hero;
+			String name = item.title();
+			if (item instanceof EquipableItem && ((EquipableItem) item).isEquipped(hero)) {
+				((EquipableItem) item).doUnequip(hero, false, false);
 			}
-		};
-		spawn.icon(Icons.BACKPACK.get());
-		spawn.textColor(TITLE_COLOR);
-		add(spawn);
-		spawn.setRect(0, pos, width, BTN_H + 2);
-		pos = spawn.bottom();
-
-		resize(width, (int) pos);
-		refresh();
-	}
-
-	private abstract class Action extends RedButton {
-		Action(String label) {
-			super(label, 7);
+			item.detachAll(hero.belongings.backpack);
+			Dungeon.quickslot.clearItem(item);
+			Item.updateQuickslot();
+			GLog.w("Excluído: " + name);
 		}
-
-		abstract void run(Hero h);
-
-		@Override
-		protected void onClick() {
-			Hero h = Dungeon.hero;
-			if (h == null || !h.isAlive()) return;
-			run(h);
-			refresh();
-		}
-	}
-
-	private void row(RedButton left, RedButton right) {
-		float half = (width - GAP) / 2f;
-		add(left);
-		left.setRect(0, pos, half, BTN_H);
-		add(right);
-		right.setRect(left.right() + GAP, pos, width - left.right() - GAP, BTN_H);
-		pos += BTN_H + GAP;
-	}
-
-	private void refresh() {
-		Hero h = Dungeon.hero;
-		if (h == null) return;
-		stats.text("Vida _" + h.HP + "/" + h.HT + "_   Força _" + h.STR + "_   Nível _" + h.lvl + "_\n"
-				+ "Ouro _" + Dungeon.gold + "_   Energia _" + Dungeon.energy + "_", width);
 	}
 }

@@ -222,6 +222,9 @@ public class Hero extends Char {
 	
 	private int attackSkill = 10;
 	private int defenseSkill = 5;
+	//seshpd: base values for the on-screen stats panel
+	public int seshpdBaseAccuracy() { return attackSkill; }
+	public int seshpdBaseEvasion() { return defenseSkill; }
 
 	public boolean ready = false;
 	public boolean damageInterrupt = true;

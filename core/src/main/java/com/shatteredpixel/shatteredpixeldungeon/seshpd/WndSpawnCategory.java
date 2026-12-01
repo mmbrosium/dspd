@@ -154,11 +154,20 @@ public class WndSpawnCategory extends Window {
 					GameScene.show(new WndSpawnList(label, classes));
 				}
 			};
+			//seshpd: show the first item of the category as the button icon
+			for (Class<?> c : classes) {
+				if (!isItem(c)) continue;
+				try {
+					b.icon(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(
+							(Item) com.watabou.utils.Reflection.newInstance(c)));
+					break;
+				} catch (Throwable t) { /* try the next one */ }
+			}
 			add(b);
 			boolean left = i % 2 == 0;
 			boolean lastAlone = left && i == cats.length - 1;
-			b.setRect(left ? 0 : half + GAP, pos, lastAlone ? width : half, BTN_H);
-			if (!left || lastAlone) pos += BTN_H + GAP;
+			b.setRect(left ? 0 : half + GAP, pos, lastAlone ? width : half, BTN_H + 2);
+			if (!left || lastAlone) pos += BTN_H + 2 + GAP;
 		}
 
 		resize(width, (int) pos - GAP);

@@ -228,7 +228,8 @@ public class Belongings implements Iterable<Item> {
 			if (armor instanceof ClassArmor){
 				info.armorTier = 6;
 			} else {
-				info.armorTier = armor.tier;
+				int row = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors.lookRow(info.heroClass, armor); //seshpd
+				info.armorTier = row >= 0 ? row : armor.tier;
 			}
 		} else {
 			info.armorTier = 0;

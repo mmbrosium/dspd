@@ -110,7 +110,7 @@ public enum Rankings {
 		rec.cause = cause instanceof Class ? (Class)cause : cause.getClass();
 		rec.win		= win;
 		rec.heroClass	= Dungeon.hero.heroClass;
-		rec.armorTier	= Dungeon.hero.tier();
+		rec.armorTier	= com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors.spriteRow(Dungeon.hero); //seshpd
 		rec.herolevel	= Dungeon.hero.lvl;
 		if (Statistics.highestAscent == 0){
 			rec.depth = Statistics.deepestFloor;

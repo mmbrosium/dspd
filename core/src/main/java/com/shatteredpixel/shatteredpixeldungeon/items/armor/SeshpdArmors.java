@@ -67,6 +67,41 @@ public class SeshpdArmors {
 				&& hero.belongings.armor() instanceof LightCloak;
 	}
 
+	// ---------------- per-armour looks on the hero sprite ----------------
+	// Rows 8..20 of each hero sheet hold one look per seshpd armour (same order as below).
+	// Only classes listed in LOOK_CLASSES have those rows drawn so far; others fall back to the tier row.
+
+	public static final Class<?>[] LOOK_ORDER = {
+			PaddedArmor.class, YellowRobes.class, MantleArmor.class, BrownTunic.class, LightCloak.class,
+			LeatheretteArmor.class, HideArmor.class, LeatherMailArmor.class,
+			BreastplateArmor.class, LeatherScaleArmor.class,
+			LeatherPlateArmor.class, BrigandineArmor.class,
+			DragonScaleArmor.class
+	};
+
+	public static final java.util.EnumSet<HeroClass> LOOK_CLASSES = java.util.EnumSet.of(HeroClass.WARRIOR);
+
+	/** Sprite row for the hero's current armour, or -1 to use the normal tier row. */
+	public static int lookRow(Hero hero) {
+		if (hero == null || hero.buff(HeroDisguise.class) != null) return -1;
+		if (lightCloakLook(hero)) return 7;
+		return lookRow(hero.heroClass, hero.belongings.armor());
+	}
+
+	public static int lookRow(HeroClass cl, Armor a) {
+		if (a == null || !LOOK_CLASSES.contains(cl)) return -1;
+		for (int i = 0; i < LOOK_ORDER.length; i++) {
+			if (LOOK_ORDER[i] == a.getClass()) return 8 + i;
+		}
+		return -1;
+	}
+
+	/** Row to draw: the armour's own look if there is one, else the tier row. */
+	public static int spriteRow(Hero hero) {
+		int r = lookRow(hero);
+		return r >= 0 ? r : hero.tier();
+	}
+
 	// ---------------- "keepsake" bonuses of the starting armours ----------------
 	// Each starting armour gives a small extra bonus, but only to the hero it belongs to.
 

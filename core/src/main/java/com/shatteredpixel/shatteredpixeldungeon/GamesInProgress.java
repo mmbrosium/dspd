@@ -158,7 +158,7 @@ public class GamesInProgress {
 		info.shld = Dungeon.hero.shielding();
 		info.heroClass = Dungeon.hero.heroClass;
 		info.subClass = Dungeon.hero.subClass;
-		info.armorTier = Dungeon.hero.tier();
+		info.armorTier = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors.spriteRow(Dungeon.hero); //seshpd
 		
 		info.goldCollected = Statistics.goldCollected;
 		info.maxDepth = Statistics.deepestFloor;

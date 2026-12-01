@@ -79,8 +79,8 @@ public class HeroSprite extends CharSprite {
 	
 	public void updateArmor() {
 
-		//seshpd: the Huntress has her own look when wearing the light cloak (extra row 7 of her sheet)
-		int tier = SeshpdArmors.lightCloakLook(Dungeon.hero) ? 7 : Dungeon.hero.tier();
+		//seshpd: armours with their own look use extra rows of the sheet (see SeshpdArmors.lookRow)
+		int tier = SeshpdArmors.spriteRow(Dungeon.hero);
 		TextureFilm film = new TextureFilm( tiers(), tier, FRAME_WIDTH, FRAME_HEIGHT );
 		
 		idle = new Animation( 1, true );
@@ -189,7 +189,7 @@ public class HeroSprite extends CharSprite {
 		if (hero.buff(HeroDisguise.class) != null){
 			return avatar(hero.buff(HeroDisguise.class).getDisguise(), hero.tier());
 		} else {
-			return avatar(hero.heroClass, SeshpdArmors.lightCloakLook(hero) ? 7 : hero.tier()); //seshpd
+			return avatar(hero.heroClass, SeshpdArmors.spriteRow(hero)); //seshpd
 		}
 	}
 	

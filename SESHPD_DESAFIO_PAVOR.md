@@ -3,7 +3,7 @@
 Pedido do jogador (dez/2026). Inspiração: Fear and Hunger, Project Zomboid, Funger.
 Tudo isso só vale quando o desafio estiver ativado (como os desafios do jogo, ex.: "Chefes mais fortes").
 
-Status: **definido, aguardando implementação** (respostas do jogador no fim). Tabela de inimigos: `SESHPD_INIMIGOS.tsv`.
+Status: **definido, aguardando implementação** (respostas do jogador no fim). Tabela de inimigos: `SESHPD_INIMIGOS.xlsx` (planilha enviada ao jogador para preencher; `.tsv` é a mesma coisa em texto).
 
 ## 1. Um desafio só
 Tudo fica num único desafio novo: **Pavor e Inanição**.
@@ -88,12 +88,13 @@ PPPPPPPP
 4. Tábuas com pregos sem tratamento viram o moodle **"Corroendo por parasitas"** (parecido com "Corroendo por gosma").
    Tratamento: álcool para limpar e depois bandagem. Cada ação gasta 1 turno.
 5. Itens novos aparecem **no chão e na loja**. **Pano rasgado** sai de rasgar **armaduras leves** (nunca pesadas) — detalhes depois.
-6. Efeitos por inimigo: o jogador preenche a tabela `SESHPD_INIMIGOS.tsv` (sugestões já preenchidas).
+6. Efeitos por inimigo: o jogador preenche `SESHPD_INIMIGOS.xlsx` (63 criaturas, sem chefes, andares conferidos no
+   `MobSpawner`; sugestões já preenchidas). Quando voltar preenchida, substituir o arquivo.
 
 ## 8. Moodle "Cansado" (detalhes do jogador)
 - Um contador de cansaço sobe com as ações. A cada **1000** pontos o estado piora:
-  **Cansado** → **Muito cansado** → **Exausto**. Dormir na cama do quarto seguro zera.
-- Efeito: dano causado reduzido em **40% / 60% / 80%** e esquiva reduzida (percentual da esquiva: a confirmar).
+  **Com sono** → **Cansado** → **Exausto**. Dormir na cama do quarto seguro zera.
+- Efeito por nível: dano causado reduzido em **40% / 60% / 80%** e esquiva reduzida em **15% / 30% / 60%**.
 - Quanto soma cada ação:
   - 1 por turno de ação (base).
   - +0,5 se **com fome**; +0,5 se **com sede**. Se **faminto** / **sedento**: +1 cada.
@@ -103,7 +104,8 @@ PPPPPPPP
     Fórmula proposta: custo do passo = max(0, 2 − multiplicador de velocidade).
 
 ## 9. Moodle "Pânico" (detalhes do jogador)
-- Surge quando **2 ou mais inimigos adjacentes estão lutando com você** (não basta estar no campo de visão).
+- Surge quando há **2 ou mais inimigos adjacentes** ao herói (confirmado: basta estarem colados, mesmo sem ter atacado;
+  não basta estar no campo de visão).
 - Níveis: **Pânico** (2 inimigos) → **Estressado** (3) → **Surtado** (4+).
   Efeito: precisão e dano reduzidos em **20% / 40% / 60%**.
 - Só some ao **entrar numa sala nova**. Nenhuma poção remove.
@@ -112,8 +114,15 @@ PPPPPPPP
   Mensagem: "Você não tem mais medo de X".
 
 ## 10. Andar 0 (introdução)
-- Área curta ao ar livre (~20x10), em degradê: **cascalho → grama → muralha da fortaleza** (a masmorra).
-  Entrada com paredes, uma porta e **duas salas** (esquerda: sala para descer; direita: entrada da masmorra — a confirmar).
+- Só existe com o desafio **Pavor e Inanição** ativo. Funciona como **tutorial** do modo difícil.
+- Área curta ao ar livre (~20x10), em degradê: **cascalho → grama (jardim) → muralha da fortaleza** com o **portão grande**.
+- Passando o portão: um **corredor 3x3**; à **esquerda** uma sala 3x3 (com a escada para descer) e à **direita** o
+  **quarto seguro** (safe room).
+- Cada quarto seguro tem um **tutorial** do que ele ensina:
+  - Andar 0: **água e fome** (odre, poças, caldeirão).
+  - Andar 5: **preciso dormir** (cama e Cansado).
+  - Andar 10: **armazém!** (baú compartilhado).
+  - Andar 15 em diante: dicas curtas/curiosidades.
 - No andar 0 nada acontece: sem fome, sem moodles, sem morte.
 - Antes de começar, opções: **Pular introdução** (itens iniciais aleatórios entre as escolhas) e
   **Começar ao lado da escada** (desce direto).
@@ -135,7 +144,6 @@ Cada herói tem sua história e **3 perguntas** direcionadas; cada resposta dá 
    - 1: **Dardos longos** (item novo, 10 de força, parecido com a lança de pesca, dano menor, vem 2)
    - 2: **Capa rasgada** (consumível, 1 uso, cura 5, escala com o nível do herói)
    - 3: **Broquel** (consumível, reduz em 50% os golpes físicos, até 5 golpes; o jogo avisa quantos faltam)
-   - (a mensagem do jogador foi cortada aqui — pode haver mais opções)
 
 ### Mago, Ladino, Caçadora, Duelista, Clérigo
-A definir pelo jogador.
+O jogador vai mandar as perguntas e respostas de cada um.

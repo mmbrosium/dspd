@@ -49,6 +49,8 @@ Tudo que foi mexido no código original está marcado com o comentário `seshpd`
 
 ## Pendências / ideias do jogador
 
+0. **Desafio "Pavor e Inanição"**: especificação em `SESHPD_DESAFIO_PAVOR.md` (em definição).
+
 1. **Animações de morte: feitas.** Tipos: BASIC (inimigo e outros), FIRE, POISON, TOXIC, CORROSION, OOZE, ELECTRIC,
    DEATH_RAY, BOMB, FALL, HUNGER, FROST. A causa é classificada pelo nome da classe em `SeshpdDeath.classify`.
    Na versão de PC (debug), o editor tem "[teste] animações de morte" para ver cada uma.

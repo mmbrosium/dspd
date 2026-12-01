@@ -57,7 +57,7 @@ Tudo que foi mexido no código original está marcado com o comentário `seshpd`
 2. **Ouro**: o jogador quer dar mais uso ao ouro (ideia ainda não detalhada).
 3. Broche dourado também no visual da Caçadora no mapa (hoje só no ícone).
 4. Equilíbrio das armaduras e bônus: ajustar depois de o jogador testar.
-6. **Editor v2 (pedido de 01/12, em alinhamento):**
+6. **Editor v2: feito (versão 937).** Pendente só confirmar o bug do toque na lista no celular.
    - Menu "Editor seshpd" com 3 botões: **Status**, **Itens**, **Voltar**. Botões com ícones.
    - Status: os ajustes de hoje (vida, nível, força, ouro, energia) com - e +.
    - Itens: **Criar item** e **Inventário** (editar nível/quantidade ou excluir item da mochila).
@@ -66,8 +66,11 @@ Tudo que foi mexido no código original está marcado com o comentário `seshpd`
      (nível visível; converter com `levelCap`). Botões de nível: -máx, -5, -1, +1, +5, +máx.
    - Painel de atributos no canto superior esquerdo (debaixo do retrato), em tempo real
      (anéis, buffs etc.): esquiva, defesa e outros a definir.
-7. **Visual das armaduras no herói:** hoje só os ícones mudaram; o herói usa a linha do tier.
-   Fazer o visual de cada armadura no sprite do herói, começando pelo Guerreiro.
+7. **Visual das armaduras no herói:** linhas 8–20 de cada `<classe>.png` (agora 256x320) = as 13 armaduras novas, na
+   ordem de `SeshpdArmors.LOOK_ORDER`. Geradas por `tools/armorlooks.py` (recolorir uma linha base + padrão no tronco).
+   Feito: Guerreiro (`LOOK_CLASSES`). Falta: Mago, Ladino, Caçadora, Duelista, Clérigo (adicionar a classe em
+   `LOOK_CLASSES` quando as linhas dela existirem; os grupos de cores em `GROUPS` são do Guerreiro).
+8. **Animações de ataque dos inimigos:** até 3 por inimigo; o jogador preenche `SESHPD_ATAQUES.xlsx`.
 5. Gosma de Goo agora só vem dos Slimes Cáusticos (4 receitas de alquimia ficaram mais raras).
 
 ## Como compilar

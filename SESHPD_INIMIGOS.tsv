@@ -1,0 +1,64 @@
+Região	Criatura	O que causa (sugestão)	Como curar (sugestão)
+Esgoto (1-4)	Rato marsupial	Infecção leve (mordida suja)	Álcool + bandagem
+Esgoto (1-4)	Rato albino	Sangramento leve	Bandagem ou pano rasgado
+Esgoto (1-4)	Rato fétido	Enjoo (menos precisão) + Infecção	Álcool / esperar passar
+Esgoto (1-4)	Gnoll explorador	Sangramento (lança)	Bandagem
+Esgoto (1-4)	Caranguejo de esgoto	Aleijado (pinça na perna)	Descansar / dormir
+Esgoto (1-4)	Cobra de esgoto	Veneno leve	Esperar / poção de cura
+Esgoto (1-4)	Slime	Corrosão leve	Lavar na água
+Esgoto (1-4)	Slime cáustico	Corroendo por gosma	Lavar na água
+Esgoto (1-4)	Grande caranguejo	Aleijado + Machucado	Descansar / dormir
+Esgoto (chefe 5)	Goo	Corroendo por gosma + Pânico	Lavar na água
+Prisão (6-9)	Esqueleto	Machucado (golpe forte)	Dormir na cama
+Prisão (6-9)	Ladrão louco	Sangramento (faca)	Bandagem
+Prisão (6-9)	Bandido louco	Sangramento + Cegueira	Bandagem / esperar
+Prisão (6-9)	Morcego vampiro	Sangramento + Infecção	Álcool + bandagem
+Prisão (6-9)	Guarda da prisão	Aleijado (corrente puxa)	Descansar / dormir
+Prisão (6-9)	Necromante	Pavor (pânico forte)	Sair da vista dele / tempo
+Prisão (6-9)	Necromante espectral	Pavor	Sair da vista dele / tempo
+Prisão (6-9)	Espírito atormentado	Pavor	Tempo
+Prisão (chefe 10)	Tengu	Laceração grande (shuriken)	Kit de costura
+Cavernas (11-14)	Gnoll bruto	Sangramento e/ou Aleijado	Bandagem / descansar
+Cavernas (11-14)	Bruto encouraçado	Machucado + Aleijado	Dormir na cama
+Cavernas (11-14)	Gnoll xamã	Fraqueza	Tempo
+Cavernas (11-14)	Aranha da caverna	Veneno + Teia	Esperar / poção de cura
+Cavernas (11-14)	DM-100	Choque (paralisia curta)	Tempo
+Cavernas (11-14)	Guarda gnoll	Sangramento (lança longa)	Bandagem
+Cavernas (11-14)	Gnoll sapador	Machucado (pedras)	Dormir na cama
+Cavernas (11-14)	Gnoll trapaceiro	Veneno (dardo) + Queimadura	Esperar / água
+Minas (missão)	Caranguejo eremita	Aleijado	Descansar
+Minas (missão)	Fragmento de cristal	Cegueira (brilho)	Tempo
+Minas (missão)	Guardião de cristal	Machucado	Dormir na cama
+Minas (missão)	Aranha fúngica	Infecção por fungos	Álcool
+Minas (missão)	Sentinela fúngica	Infecção por fungos	Álcool
+Minas (missão)	Núcleo fúngico	Infecção por fungos	Álcool
+Minas (missão)	Gnoll geomante	Machucado (pedras)	Dormir na cama
+Cavernas (chefe 15)	DM-300	Gás tóxico + Machucado	Ar livre / dormir
+Cidade (16-19)	Ghoul anão	Infecção grave (mordida)	Álcool + bandagem
+Cidade (16-19)	Monge anão	Desarme + Machucado	Dormir na cama
+Cidade (16-19)	Monge sênior	Machucado forte	Dormir na cama
+Cidade (16-19)	Anão bruxo	Vulnerável	Tempo
+Cidade (16-19)	Golem	Machucado + Aleijado	Dormir na cama
+Cidade (16-19)	Elemental de fogo	Queimadura	Água
+Cidade (16-19)	Elemental de gelo	Congelamento	Tempo / fogo
+Cidade (16-19)	Elemental de choque	Choque	Tempo
+Cidade (16-19)	Elemental do caos	Efeito aleatório	Depende do efeito
+Cidade (chefe 20)	Rei dos Anões	Pavor + Laceração grande	Kit de costura
+Salões (21-24)	Súcubo	Encanto + Infecção	Tempo / álcool
+Salões (21-24)	Olho demoníaco	Pavor	Tempo
+Salões (21-24)	Escorpião	Aleijado + Veneno	Esperar / poção de cura
+Salões (21-24)	Escorpião ácido	Corrosão	Lavar na água
+Salões (21-24)	Demônio estripador	Laceração grande	Kit de costura
+Salões (21-24)	Espectro	Pavor	Tempo
+Salões (21-24)	Forja demoníaca	Pânico (invoca demônios)	Destruir a forja
+Salões (chefe 25)	Yog-Dzewa e punhos	Pavor + efeito de cada punho	Depende do punho
+Qualquer lugar	Piranha gigante	Laceração (na água)	Kit de costura / bandagem
+Qualquer lugar	Piranha fantasma	Laceração	Kit de costura / bandagem
+Qualquer lugar	Abelha dourada	Veneno leve (ferroada)	Esperar
+Qualquer lugar	Enxame de moscas	Infecção	Álcool
+Qualquer lugar	Mímico (todos)	Machucado	Dormir na cama
+Qualquer lugar	Estátua animada	Machucado	Dormir na cama
+Qualquer lugar	Estátua encouraçada	Machucado + Aleijado	Dormir na cama
+Qualquer lugar	Chicoteadora pútrida	Raízes + Veneno	Esperar
+Qualquer lugar	Coração pútrido	Gás tóxico	Ar livre
+Qualquer lugar	Gnoll exilado (NPC)	—	—

@@ -82,9 +82,15 @@ public class DesktopPlatformSupport extends PlatformSupport {
 					if (monitors.length <= monitorNum) {
 						monitorNum = 0;
 					}
-					Gdx.graphics.setFullscreenMode(Gdx.graphics.getDisplayMode(monitors[monitorNum]));
+					//seshpd: borderless window covering the monitor instead of exclusive fullscreen (alt-tab friendly)
+					Graphics.DisplayMode mode = Gdx.graphics.getDisplayMode(monitors[monitorNum]);
+					Lwjgl3Graphics.Lwjgl3Monitor mon = (Lwjgl3Graphics.Lwjgl3Monitor) monitors[monitorNum];
+					Gdx.graphics.setUndecorated(true);
+					Gdx.graphics.setWindowedMode(mode.width, mode.height);
+					((Lwjgl3Graphics) Gdx.graphics).getWindow().setPosition(mon.virtualX, mon.virtualY);
 					SPDSettings.fulLScreenMonitor(monitorNum);
 				} else {
+					Gdx.graphics.setUndecorated(false); //seshpd
 					Point p = SPDSettings.windowResolution();
 					Gdx.graphics.setWindowedMode( p.x, p.y );
 				}

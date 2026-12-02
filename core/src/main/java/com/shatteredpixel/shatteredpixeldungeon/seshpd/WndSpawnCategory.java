@@ -159,8 +159,7 @@ public class WndSpawnCategory extends Window {
 			for (Class<?> c : classes) {
 				if (!isItem(c)) continue;
 				try {
-					b.icon(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(
-							(Item) com.watabou.utils.Reflection.newInstance(c)));
+					b.icon(SafeIcon.of((Item) com.watabou.utils.Reflection.newInstance(c)));
 					break;
 				} catch (Throwable t) { /* try the next one */ }
 			}

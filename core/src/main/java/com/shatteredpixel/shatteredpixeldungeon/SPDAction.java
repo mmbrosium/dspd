@@ -132,11 +132,13 @@ public class SPDAction extends GameAction {
 		defaultBindings.put( Input.Keys.F5,             SPDAction.BAG_5 );
 
 		defaultBindings.put( Input.Keys.E,              SPDAction.EXAMINE );
-		defaultBindings.put( Input.Keys.Z,              SPDAction.REST );
+		defaultBindings.put( Input.Keys.Z,              SPDAction.WAIT_OR_PICKUP ); //seshpd: Z interage (pegar/esperar)
+		defaultBindings.put( Input.Keys.T,              SPDAction.REST );           //seshpd: descansar foi para o T
 
 		defaultBindings.put( Input.Keys.Q,              SPDAction.TAG_ATTACK );
 		defaultBindings.put( Input.Keys.TAB,            SPDAction.CYCLE);
-		defaultBindings.put( Input.Keys.X,              SPDAction.TAG_ACTION );
+		defaultBindings.put( Input.Keys.X,              SPDAction.EXAMINE );        //seshpd: X explora (procurar/examinar)
+		defaultBindings.put( Input.Keys.V,              SPDAction.TAG_ACTION );
 		defaultBindings.put( Input.Keys.C,              SPDAction.TAG_LOOT );
 		defaultBindings.put( Input.Keys.ENTER,          SPDAction.TAG_LOOT );
 		defaultBindings.put( Input.Keys.R,              SPDAction.TAG_RESUME );

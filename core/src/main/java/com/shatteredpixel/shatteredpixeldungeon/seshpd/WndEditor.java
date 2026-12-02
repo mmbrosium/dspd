@@ -59,6 +59,9 @@ public class WndEditor extends Window {
 		pos = bigButton(this, "Itens", Icons.BACKPACK.get(), pos, width, new Runnable() {
 			public void run() { hide(); GameScene.show(new WndItems()); }
 		});
+		pos = bigButton(this, "Teleporte de andar", Icons.STAIRS.get(), pos, width, new Runnable() {
+			public void run() { hide(); GameScene.show(new WndTeleport()); }
+		});
 		pos = bigButton(this, "Voltar", Icons.EXIT.get(), pos, width, new Runnable() {
 			public void run() { hide(); GameScene.show(new WndGame()); }
 		});
@@ -86,6 +89,50 @@ public class WndEditor extends Window {
 		w.add(b);
 		b.setRect(0, pos + 2, width, BTN_H);
 		return b.bottom();
+	}
+
+	// ---------------------------------------------------------------- Teleporte
+
+	public static class WndTeleport extends Window {
+		private int target;
+
+		public WndTeleport() {
+			super();
+			int width = width();
+			target = Math.max(1, Dungeon.depth);
+
+			IconTitle title = new IconTitle(Icons.STAIRS.get(), "Teleporte de andar");
+			title.setRect(0, 0, width, 0);
+			add(title);
+			float pos = title.bottom() + 4;
+
+			SeshpdStepper s = new SeshpdStepper("Andar", "", 1, 26, target, 5, new SeshpdStepper.Listener() {
+				public void onChange(int v) { target = v; }
+			});
+			add(s);
+			s.setRect(0, pos, width, SeshpdStepper.HEIGHT);
+			pos = s.bottom() + 3;
+
+			RenderedTextBlock note = PixelScene.renderTextBlock("Você chega na escada de entrada do andar. Andares novos são gerados pela seed da partida.", 6);
+			note.maxWidth(width);
+			add(note);
+			note.setPos(0, pos);
+			pos = note.bottom() + 4;
+
+			pos = bigButton(this, "Ir", Icons.STAIRS.get(), pos, width, new Runnable() {
+				public void run() {
+					if (target == Dungeon.depth && Dungeon.branch == 0) { hide(); return; }
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.mode =
+							com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.Mode.RETURN;
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnDepth = target;
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnBranch = 0;
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnPos = -1;
+					com.watabou.noosa.Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.class);
+				}
+			});
+			pos = backButton(this, pos, width);
+			resize(width, (int) pos);
+		}
 	}
 
 	// ---------------------------------------------------------------- Status
@@ -145,6 +192,14 @@ public class WndEditor extends Window {
 				void run(Hero h) { Dungeon.energy += 100; }
 			});
 
+			RedButton constants = new RedButton("Efeitos constantes...", 7) {
+				@Override
+				protected void onClick() { GameScene.show(new WndConstants()); }
+			};
+			add(constants);
+			constants.setRect(0, pos, width, BTN_H);
+			pos = constants.bottom() + GAP;
+
 			CheckBox show = new CheckBox("Atributos na tela") {
 				@Override
 				protected void onClick() {
@@ -158,7 +213,7 @@ public class WndEditor extends Window {
 			pos = show.bottom() + GAP;
 
 			//debug builds only (desktop testing): preview each death animation
-			if (DeviceCompat.isDebug()) {
+			if (SeshpdRun.dev()) {
 				RedButton die = new RedButton("[teste] animações de morte", 7) {
 					@Override
 					protected void onClick() {
@@ -254,6 +309,37 @@ public class WndEditor extends Window {
 			if (h == null) return;
 			stats.text("Vida _" + h.HP + "/" + h.HT + "_   Força _" + h.STR + "_   Nível _" + h.lvl + "_\n"
 					+ "Ouro _" + Dungeon.gold + "_   Energia _" + Dungeon.energy + "_", width);
+		}
+	}
+
+	public static class WndConstants extends Window {
+		public WndConstants() {
+			super();
+			int width = width();
+			IconTitle title = new IconTitle(Icons.BUFFS.get(), "Efeitos constantes");
+			title.setRect(0, 0, width, 0);
+			add(title);
+			float pos = title.bottom() + 3;
+			RenderedTextBlock note = PixelScene.renderTextBlock("Marcados ficam sempre ativos no herói, até desmarcar.", 6);
+			note.maxWidth(width);
+			add(note);
+			note.setPos(0, pos);
+			pos = note.bottom() + 3;
+			for (int i = 0; i < ConstantEffects.NAMES.length; i++) {
+				final int idx = i;
+				CheckBox cb = new CheckBox(ConstantEffects.NAMES[i]) {
+					@Override
+					protected void onClick() {
+						super.onClick();
+						ConstantEffects.toggle(Dungeon.hero, idx, checked());
+					}
+				};
+				cb.checked(ConstantEffects.has(Dungeon.hero, i));
+				add(cb);
+				cb.setRect(0, pos, width, BTN_H);
+				pos = cb.bottom() + GAP;
+			}
+			resize(width, (int) pos - GAP);
 		}
 	}
 

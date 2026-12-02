@@ -62,8 +62,20 @@ public class WndGame extends Window {
 		});
 		curBtn.icon(Icons.get(Icons.PREFS));
 
-		//seshpd: in-game editor
-		if (Dungeon.hero != null && Dungeon.hero.isAlive()) {
+		//seshpd: quick key list on PC
+		if (com.watabou.utils.DeviceCompat.isDesktop()) {
+			addButton( curBtn = new RedButton( "Comandos" ) {
+				@Override
+				protected void onClick() {
+					hide();
+					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.seshpd.WndControls());
+				}
+			});
+			curBtn.icon(Icons.get(Icons.KEYBOARD));
+		}
+
+		//seshpd: in-game editor (only in runs started with cheats on)
+		if (Dungeon.hero != null && Dungeon.hero.isAlive() && com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.cheats) {
 			addButton( curBtn = new RedButton( "Editor seshpd" ) {
 				@Override
 				protected void onClick() {

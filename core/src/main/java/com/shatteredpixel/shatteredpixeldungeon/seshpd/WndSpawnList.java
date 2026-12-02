@@ -85,7 +85,8 @@ public class WndSpawnList extends Window {
 	private static class Row extends Component {
 		final Class<?> cls;
 		private final ColorBlock bg;
-		private final ItemSprite icon;
+		private final com.watabou.noosa.Image icon;
+		private final RenderedTextBlock mark;
 		private final RenderedTextBlock text;
 
 		Row(Class<?> cls, Item item, int width) {
@@ -93,8 +94,13 @@ public class WndSpawnList extends Window {
 			this.cls = cls;
 			bg = new ColorBlock(1, 1, 0x22FFFFFF);
 			add(bg);
-			icon = new ItemSprite(item);
+			icon = SafeIcon.of(item);
 			add(icon);
+			if (SafeIcon.hidden(item)) {
+				mark = PixelScene.renderTextBlock("?", 8);
+				mark.hardlight(0xFFFF44);
+				add(mark);
+			} else mark = null;
 			text = PixelScene.renderTextBlock(item.trueName(), 7);
 			add(text);
 		}
@@ -107,6 +113,10 @@ public class WndSpawnList extends Window {
 			icon.x = x + 1 + (16 - icon.width()) / 2f;
 			icon.y = y + (height - icon.height()) / 2f;
 			PixelScene.align(icon);
+			if (mark != null) {
+				mark.setPos(icon.x + (icon.width() - mark.width()) / 2f, icon.y + (icon.height() - mark.height()) / 2f);
+				PixelScene.align(mark);
+			}
 			text.maxWidth((int) (width - 20));
 			text.setPos(x + 19, y + (height - text.height()) / 2f);
 			PixelScene.align(text);

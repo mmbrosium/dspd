@@ -798,7 +798,7 @@ public class HeroSelectScene extends PixelScene {
 			challengeButton = new StyledButton(Chrome.Type.BLANK, Messages.get(WndChallenges.class, "title"), 6){
 				@Override
 				protected void onClick() {
-					if (!Badges.isUnlocked(Badges.Badge.VICTORY) && !DeviceCompat.isDebug()){
+					if (false && !Badges.isUnlocked(Badges.Badge.VICTORY) && !DeviceCompat.isDebug()){ //seshpd: challenges always available
 						ShatteredPixelDungeon.scene().addToFront( new WndTitledMessage(
 								Icons.get(Icons.CHALLENGE_GREY),
 								Messages.get(WndChallenges.class, "title"),
@@ -820,6 +820,43 @@ public class HeroSelectScene extends PixelScene {
 			challengeButton.icon(Icons.get(SPDSettings.challenges() > 0 ? Icons.CHALLENGE_COLOR : Icons.CHALLENGE_GREY));
 			add(challengeButton);
 			buttons.add(challengeButton);
+
+			//seshpd: cheats (editor) on/off for the new run, and developer mode
+			StyledButton cheatsButton = new StyledButton(Chrome.Type.BLANK, "", 6){
+				{ refreshCheats(); }
+				void refreshCheats() {
+					boolean on = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.cheatsSetting();
+					text("Trapaças: " + (on ? "ligadas" : "desligadas"));
+					icon(Icons.get(on ? Icons.TALENT : Icons.CLOSE));
+				}
+				@Override
+				protected void onClick() {
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.cheatsSetting(
+							!com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.cheatsSetting());
+					refreshCheats();
+				}
+			};
+			cheatsButton.leftJustify = true;
+			add(cheatsButton);
+			buttons.add(cheatsButton);
+
+			StyledButton devButton = new StyledButton(Chrome.Type.BLANK, "", 6){
+				{ refreshDev(); }
+				void refreshDev() {
+					boolean on = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.dev();
+					text("Modo dev: " + (on ? "ligado" : "desligado"));
+					icon(Icons.get(on ? Icons.WARNING : Icons.CLOSE));
+				}
+				@Override
+				protected void onClick() {
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.dev(
+							!com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.dev());
+					refreshDev();
+				}
+			};
+			devButton.leftJustify = true;
+			add(devButton);
+			buttons.add(devButton);
 
 			int unlockedCount = 0;
 			for (HeroClass cls : HeroClass.values()){

@@ -22,6 +22,8 @@ import com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon;
 import com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene;
 import com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
 import com.watabou.noosa.ColorBlock;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.ui.Component;
@@ -39,26 +41,53 @@ public class SeshpdStatsPane extends Component {
 		SPDSettings.put(KEY, value);
 	}
 
+	//icons: damage, accuracy, evasion, defense, speed, hunger, thirst
+	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK,
+			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.HUNGER, BuffIndicator.HUNGER};
+	private static final int ROWS = ICONS.length;
+
 	private ColorBlock bg;
-	private RenderedTextBlock text;
+	private BuffIcon[] icons;          //created in createChildren (runs before field initialisers)
+	private RenderedTextBlock[] texts;
 	private float timer = 0;
 	private String last = "";
+	private int shown = 0;
 
 	@Override
 	protected void createChildren() {
 		bg = new ColorBlock(1, 1, 0x88000000);
 		add(bg);
-		text = PixelScene.renderTextBlock(6);
-		add(text);
+		icons = new BuffIcon[ROWS];
+		texts = new RenderedTextBlock[ROWS];
+		for (int i = 0; i < ROWS; i++) {
+			icons[i] = new BuffIcon(ICONS[i], false);
+			if (i == 2) icons[i].hardlight(0.3f, 0.6f, 1f);   // evasion: blue target
+			if (i == 6) icons[i].hardlight(0.35f, 0.65f, 1f); // thirst: blue
+			add(icons[i]);
+			texts[i] = PixelScene.renderTextBlock(6);
+			add(texts[i]);
+		}
 	}
 
 	@Override
 	protected void layout() {
-		text.setPos(x + 2, y + 2);
-		PixelScene.align(text);
+		float w = 0;
+		float yy = y + 2;
+		for (int i = 0; i < ROWS; i++) {
+			boolean vis = i < shown;
+			icons[i].visible = texts[i].visible = vis;
+			if (!vis) continue;
+			icons[i].x = x + 2;
+			icons[i].y = yy;
+			PixelScene.align(icons[i]);
+			texts[i].setPos(x + 2 + icons[i].width() + 2, yy + (icons[i].height() - texts[i].height()) / 2f);
+			PixelScene.align(texts[i]);
+			w = Math.max(w, texts[i].right() - x);
+			yy += Math.max(icons[i].height(), texts[i].height()) + 1;
+		}
 		bg.x = x;
 		bg.y = y;
-		bg.size(text.width() + 4, text.height() + 4);
+		bg.size(w + 2, yy - y + 1);
 		width = bg.width();
 		height = bg.height();
 	}
@@ -71,20 +100,22 @@ public class SeshpdStatsPane extends Component {
 		timer -= Game.elapsed;
 		if (timer > 0) return;
 		timer = 0.2f;
-		String s;
+		String[] rows;
 		try {
-			s = describe(Dungeon.hero);
+			rows = describe(Dungeon.hero);
 		} catch (Throwable t) {
-			s = last;
+			return;
 		}
-		if (!s.equals(last)) {
-			last = s;
-			text.text(s);
+		String key = String.join("|", rows);
+		if (!key.equals(last)) {
+			last = key;
+			shown = rows.length;
+			for (int i = 0; i < rows.length; i++) texts[i].text(rows[i]);
 			layout();
 		}
 	}
 
-	static String describe(Hero h) {
+	static String[] describe(Hero h) {
 		KindOfWeapon wep = h.belongings.attackingWeapon();
 		boolean unarmed = RingOfForce.fightingUnarmed(h);
 
@@ -136,10 +167,21 @@ public class SeshpdStatsPane extends Component {
 
 		int speed = Math.round(h.speed() * 100);
 
-		return "Dano _" + dmin + "-" + dmax + "_\n"
-				+ "Precisão _" + Math.max(1, Math.round(acc)) + "_\n"
-				+ "Esquiva _" + Math.max(1, Math.round(eva)) + "_\n"
-				+ "Defesa _" + bmin + "-" + bmax + "_\n"
-				+ "Velocidade _" + speed + "%_";
+		java.util.ArrayList<String> out = new java.util.ArrayList<>();
+		out.add("Dano _" + dmin + "-" + dmax + "_");
+		out.add("Precisão _" + Math.max(1, Math.round(acc)) + "_");
+		out.add("Esquiva _" + Math.max(1, Math.round(eva)) + "_");
+		out.add("Defesa _" + bmin + "-" + bmax + "_");
+		out.add("Velocidade _" + speed + "%_");
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger hunger = h.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger.class);
+		if (hunger != null) {
+			out.add("Fome _" + Math.round(100f * hunger.hunger() / com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger.STARVING) + "%_");
+		}
+		Thirst thirst = h.buff(Thirst.class);
+		if (thirst != null) {
+			if (hunger == null) out.add("");
+			out.add("Sede _" + Math.round(100f * thirst.level() / Thirst.PARCHED) + "%_");
+		}
+		return out.toArray(new String[0]);
 	}
 }

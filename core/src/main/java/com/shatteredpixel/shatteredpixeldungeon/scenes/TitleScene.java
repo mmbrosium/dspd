@@ -64,6 +64,14 @@ import java.util.Date;
 
 public class TitleScene extends PixelScene {
 
+	//seshpd: on PC, Esc/Backspace on the title screen does not close the game (use Alt+F4 or the exit button)
+	@Override
+	protected void onBackPressed() {
+		if (com.watabou.utils.DeviceCompat.isDesktop()) return;
+		super.onBackPressed();
+	}
+
+
 	private Image title;
 	private Fireball leftFB;
 	private Fireball rightFB;

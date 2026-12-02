@@ -234,6 +234,7 @@ public class Dungeon {
 
 		initialVersion = version = Game.versionCode;
 		challenges = SPDSettings.challenges();
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.init(); //seshpd
 		mobsToChampion = 1;
 
 		Actor.clear();
@@ -633,6 +634,7 @@ public class Dungeon {
 			bundle.put( DAILY_REPLAY, dailyReplay );
 			bundle.put( LAST_PLAYED, lastPlayed = Game.realTime);
 			bundle.put( CHALLENGES, challenges );
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.save(bundle); //seshpd
 			bundle.put( MOBS_TO_CHAMPION, mobsToChampion );
 			bundle.put( HERO, hero );
 			bundle.put( DEPTH, depth );
@@ -740,6 +742,7 @@ public class Dungeon {
 		Toolbar.swappedQuickslots = false;
 
 		Dungeon.challenges = bundle.getInt( CHALLENGES );
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.load(bundle); //seshpd
 		Dungeon.mobsToChampion = bundle.getFloat( MOBS_TO_CHAMPION );
 		
 		Dungeon.level = null;

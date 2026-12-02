@@ -38,8 +38,7 @@ public class WndSpawnItem extends Window {
 		preview = (Item) Reflection.newInstance(cls);
 		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
 
-		IconTitle title = new IconTitle(preview);
-		title.label(preview.trueName());
+		IconTitle title = new IconTitle(SafeIcon.of(preview), preview.trueName());
 		title.setRect(0, 0, width, 0);
 		add(title);
 		float pos = title.bottom() + 4;
@@ -87,7 +86,13 @@ public class WndSpawnItem extends Window {
 		if (level > 0) SeshpdLevels.set(item, level);
 		if (item.stackable) item.quantity(qty);
 		item.cursed = false;
-		item.identify();
+		if (SafeIcon.hidden(item)) {
+			//keep unknown potions/scrolls/rings unknown, so the journal still has to be discovered
+			item.levelKnown = true;
+			item.cursedKnown = true;
+		} else {
+			item.identify();
+		}
 		if (!item.collect()) {
 			Dungeon.level.drop(item, Dungeon.hero.pos).sprite.drop();
 			GLog.w("Mochila cheia: o item caiu no chão.");

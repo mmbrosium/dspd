@@ -1,4 +1,4 @@
-# seshpd — Lista de testes (versão 946)
+# seshpd — Lista de testes (versão 947)
 
 Missões curtas para caçar bugs. Marque com [x] o que passou. Se algo der errado, anote **o andar**, **o que você
 fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo dev** na seleção de herói
@@ -44,6 +44,13 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] E9. No esgoto os móveis têm musgo/limo; na prisão não.
 - [ ] E10. Examinar chão, parede, tapete, água e mato com o Pavor ligado: textos com clima (não "nada de interessante").
 - [ ] E11. Salvar, sair e voltar: as salas continuam iguais e o que foi vasculhado continua vasculhado.
+
+## E2. Equipamento danificado (novo, 947)
+- [ ] K1. Botão "[teste] equipamento danificado": ganha 3 armas (com arranhões, ferrugem, rachaduras), 1 armadura, pedras e creme.
+- [ ] K2. O nome mostra o estado e o texto diz quanto perde (-20/-40/-60%). Equipar: dano/precisão ou defesa caem no painel.
+- [ ] K3. Pedra de amolar só deixa escolher armas danificadas; o creme só armaduras. Depois o item volta ao normal.
+- [ ] K4. Ferreiro (andares 11-14): oferece "Limpar" por ouro; sem ouro avisa; "Outro assunto" segue a conversa normal.
+- [ ] K5. Vasculhar bastante: às vezes aparece pedra de amolar ou creme. Loja (com Pavor) vende os dois.
 
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.

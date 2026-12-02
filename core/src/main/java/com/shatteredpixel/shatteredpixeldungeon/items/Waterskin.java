@@ -207,14 +207,17 @@ public class Waterskin extends Item {
 			GLog.w( Messages.get(this, "empty") );
 			return;
 		}
+		//in this challenge the waterskin only quenches thirst; it does not heal
 		Thirst thirst = hero.buff(Thirst.class);
 		int forThirst = thirst == null ? 0 : thirst.sipsNeeded();
-		float missing = 1f - (hero.HP / (float) hero.HT);
-		int forHealth = (int) Math.ceil(missing / 0.05f - 0.01f);
-		int sipsToUse = (int) GameMath.gate(1, Math.max(forThirst, forHealth), volume);
+		if (forThirst <= 0) {
+			GLog.i("Você não está com sede agora.");
+			return;
+		}
+		int sipsToUse = (int) GameMath.gate(1, forThirst, volume);
 
-		Dewdrop.consumeDew(sipsToUse, hero, true);
-		if (thirst != null) thirst.quench(sipsToUse * Thirst.PER_SIP);
+		thirst.quench(sipsToUse * Thirst.PER_SIP);
+		GLog.i(sipsToUse == 1 ? "Você toma um gole d'água." : "Você toma " + sipsToUse + " goles d'água.");
 		volume -= sipsToUse;
 		int before = maxVolume();
 		sips += sipsToUse;
@@ -242,10 +245,14 @@ public class Waterskin extends Item {
 	@Override
 	public String info() {
 		String info = super.info();
-		if (Pavor.active()) {
-			info += "\n\nCabem " + maxVolume() + " goles (cresce conforme você bebe). "
+ 		if (Pavor.active()) {
+			//seshpd: replace the healing text, the waterskin only holds drinking water here
+			info = desc() + "\n\nNeste desafio o odre guarda _água para beber_: mata a sede, mas não cura."
+					+ "\n\nCabem " + maxVolume() + " goles (cresce conforme você bebe). "
 					+ (volume == 0 ? "Está vazio." : impure ? "_A água está contaminada_: 1 em 10 de envenenar. Purifique perto de um caldeirão." : "A água está pura.");
 		}
+
+		if (Pavor.active()) return info;
 
 		if (volume == 0){
 			info += "\n\n" + Messages.get(this, "desc_water");

@@ -55,6 +55,14 @@ public class WaterOfHealth extends WellWater {
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );
 
 		PotionOfHealing.cure( hero );
+		//seshpd: the well of health removes every ailment, and quenches thirst
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b : hero.buffs()) {
+			if (b.type == com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE
+					&& !(b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory)
+					&& !(b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.AllyBuff)) b.detach();
+		}
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Thirst th = hero.buff(com.shatteredpixel.shatteredpixeldungeon.seshpd.Thirst.class);
+		if (th != null) th.quench(com.shatteredpixel.shatteredpixeldungeon.seshpd.Thirst.PARCHED);
 		hero.belongings.uncurseEquipped();
 		hero.buff( Hunger.class ).satisfy( Hunger.STARVING );
 

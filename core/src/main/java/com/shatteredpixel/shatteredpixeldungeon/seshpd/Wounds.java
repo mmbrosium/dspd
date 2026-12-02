@@ -281,6 +281,16 @@ public class Wounds {
 		}
 	}
 
+	/** healing potion, well of health, healing darts...: removes all Pavor wounds and moodles */
+	public static void cureAll(com.shatteredpixel.shatteredpixeldungeon.actors.Char ch) {
+		Buff.detach(ch, Laceration.class);
+		Buff.detach(ch, Infection.class);
+		Buff.detach(ch, Parasites.class);
+		Buff.detach(ch, Hurt.class);
+		Buff.detach(ch, Nausea.class);
+		Buff.detach(ch, Dread.class);
+	}
+
 	// ------------------------------------------------------------ hooks used by Hero
 
 	public static float accuracyMultiplier(Hero h) {

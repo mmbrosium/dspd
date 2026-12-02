@@ -480,10 +480,8 @@ public class WndRanking extends WndTabbed {
 				cb.checked( (Dungeon.challenges & Challenges.MASKS[i]) != 0 );
 				cb.active = false;
 
-				if (i > 0) {
-					pos += 1;
-				}
-				cb.setRect( 0, pos, WIDTH-16, 15 );
+				//seshpd: 10 challenges now, rows a bit shorter so they fit above the tabs
+				cb.setRect( 0, pos, WIDTH-16, 12 );
 
 				add( cb );
 
@@ -496,7 +494,7 @@ public class WndRanking extends WndTabbed {
 						);
 					}
 				};
-				info.setRect(cb.right(), pos, 16, 15);
+				info.setRect(cb.right(), pos, 16, 12);
 				add(info);
 
 				pos = cb.bottom();

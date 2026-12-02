@@ -83,6 +83,7 @@ public class PotionOfHealing extends Potion {
 		Buff.detach( ch, Drowsy.class );
 		Buff.detach( ch, Slow.class );
 		Buff.detach( ch, Vertigo.class);
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.cureAll( ch ); //seshpd: Pavor wounds too
 	}
 
 	@Override

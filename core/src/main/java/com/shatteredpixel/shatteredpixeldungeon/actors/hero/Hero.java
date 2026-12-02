@@ -2008,7 +2008,7 @@ public class Hero extends Char {
 		Char ch = Actor.findChar( cell );
 		Heap heap = Dungeon.level.heaps.get( cell );
 
-		if (cell != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd
+		if (cell != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.searchableAt(cell)) { //seshpd
 
 			curAction = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction( cell );
 

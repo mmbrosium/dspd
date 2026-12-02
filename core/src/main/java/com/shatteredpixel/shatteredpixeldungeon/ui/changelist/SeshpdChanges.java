@@ -43,8 +43,14 @@ public class SeshpdChanges {
 				+ "_Pânico_: cercado por 2, 3 ou 4+ inimigos, menos precisão e dano. Só passa numa sala nova. Derrote 5 de um tipo e perca o medo dele."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.KEEPSAKE), "Perguntas e lembranças",
 				"Antes de começar: _alinhamento_, _intenção_ e uma _lembrança antiga_ da sua classe (24 lembranças diferentes), com bônus que crescem a cada andar e chefe."));
-		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CRATE_ICON), "Cenário vasculhável",
-				"Barris, caixas, estantes e escombros podem ser vasculhados (toque neles estando ao lado). Às vezes têm ouro ou itens."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CRATE_ICON), "Salas com história",
+				"No esgoto e na prisão, 1 em cada 3 salas vira um cômodo: depósito, cozinha, latrina, toca de ratos, refeitório, "
+				+ "arsenal, cela, sala dos guardas, sala de tortura e capela. Cada um tem sua frase ao entrar.\n\n"
+				+ "Móveis feitos a partir da arte original: mesa comprida de mogno com bancos, estantes e camas altas (a parte de cima "
+				+ "fica na frente do herói e fica transparente quando ele está atrás), prateleiras, rachaduras, olhos no escuro, "
+				+ "ganchos, correntes, algemas, papéis com diários de sobreviventes, livros queimados...\n\n"
+				+ "Tudo tem descrição própria ao examinar. O que pode ser vasculhado _brilha_ até você vasculhar. "
+				+ "Raramente (1 em 100) você acha uma arma ou armadura de verdade."));
 
 		changes = new ChangeInfo("Ferramentas", false, null);
 		changes.hardlight(Window.TITLE_COLOR);

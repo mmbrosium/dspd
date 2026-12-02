@@ -192,6 +192,15 @@ brilho do pergaminho de remover maldição) só no cenário; some depois de vasc
 **Armas/armaduras achadas no cenário vêm "Danificadas"** (só não-drops): menos precisão e dano (armadura: menos
 defesa). **NADA de durabilidade que quebra item.** Restaurar: **pedra de amolar** (armas; sprite de pedra com furinhos,
 cor ocre/dourada) e **creme de polir** (armaduras). Só voltam ao estado original.
+**Respostas (02/12):** Danificado em 3 níveis: **Arranhado -20% / Enferrujado -40% / Quebrado -60%** (dano e precisão
+na arma; defesa na armadura). Sempre usável. O **ferreiro limpa** o item (volta ao normal); pedra de amolar / creme também.
+Pedra e creme podem ser achados em caixas etc. **Achar arma/armadura no cenário: ~1% por objeto vasculhado**, raridade
+e nível aleatórios (pode sair algo lendário +5 na primeira caixa — "como ganhar na loteria").
+**945: feito o passo 1** (`SceneryDefs`/`SceneryRooms`/`SceneryView`/`SceneryTexts`, folha `sprites/seshpd_props.png` gerada por
+`tools/props_export.py`; botão de teste "ir para sala com tema"). Próximo: Danificado + pedra/creme.
+Ordem combinada: 1) móveis no jogo (camadas, brilho, vasculhar, descrições) no esgoto e prisão; 2) Danificado + pedra/creme.
+Filosofia do jogador: "a graça não é como você sobrevive, é como você morre" (Project Zomboid / Pathologic 2) — pode
+morrer por descuido, mas sempre por algo que dava para evitar.
 **Ideias futuras:** espada quebrada em 3 partes (pomo na prisão, bainha mais à frente, lâmina nas cavernas) que o
 ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver acima).
 
@@ -202,6 +211,6 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - **NPCs** nas salas com história; **companheiros inteligentes** se der.
 
 ## Estado atual
-- Versão publicada: **944** (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.
+- Versão publicada: **945** (salas com história no esgoto/prisão, camadas lado A/B, brilho, descrições) (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.
 - Fila depois das salas: armadilha de tábua com prego, quartos seguros (cama, baú), andar 0, bolsos, menu de missões,
   Seed Finder em janela, seed na partida, modo celular no PC, visual das armaduras nas outras 5 classes.

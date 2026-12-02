@@ -1,10 +1,11 @@
 /*
- * seshpd - Pavor e Inanição: searchable scenery. Barrels and crates (sewers to caves), shelves, tables and broken chairs
- * (dwarven city), rubble and bone piles (demon halls). Each takes one tile, blocks walking and missiles but not sight,
- * and can be searched once by tapping it while standing next to it (1 turn, 1/4 turn with the Greed intention).
+ * seshpd - Pavor e Inanição: scenery (furniture, wall and floor details). The pieces are listed in SceneryDefs; the
+ * themed rooms are built by SceneryRooms; the drawing (ground layer, "lado B" layer over characters, glint on
+ * searchable things) is SceneryView.
  *
- * Stored as a blob (value = type+1 unsearched, type+101 searched) so it saves with the level, and drawn as images
- * over the floor (the tile itself is CUSTOM_DECO: floor look, solid).
+ * State is a blob so it saves with the level: value = id+1 (not searched) or id+101 (searched). A second array
+ * "extra" holds a variant (what lies on a table, what sits on a wall shelf). Themed rooms are kept to announce them
+ * once when the hero walks in.
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -14,8 +15,8 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.seshpd;
 
+import com.shatteredpixel.shatteredpixeldungeon.Assets;
 import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
-import com.shatteredpixel.shatteredpixeldungeon.actors.Actor;
 import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroAction;
@@ -25,36 +26,19 @@ import com.shatteredpixel.shatteredpixeldungeon.effects.Speck;
 import com.shatteredpixel.shatteredpixeldungeon.items.Generator;
 import com.shatteredpixel.shatteredpixeldungeon.items.Gold;
 import com.shatteredpixel.shatteredpixeldungeon.items.Item;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
 import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
-import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom;
-import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
-import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
-import com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 import com.watabou.noosa.Image;
 import com.watabou.noosa.audio.Sample;
-import com.shatteredpixel.shatteredpixeldungeon.Assets;
-import com.watabou.utils.PathFinder;
+import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
-
-import java.util.ArrayList;
-import java.util.HashMap;
 
 public class Scenery extends Blob {
 
-	public static final String TEXTURE = "sprites/seshpd_scenery.png";
+	public int[] extra;                 // per cell variant, may be null
+	public int[] rooms = new int[0];    // themed rooms: left, top, right, bottom, theme, announced (6 ints each)
 
-	public static final int BARREL = 0, CRATE = 1, CRATE_FOOD = 2, CRATE_WEAPONS = 3, CRATE_WANDS = 4,
-			SHELF = 5, TABLE = 6, CHAIR = 7, RUBBLE = 8, BONES = 9;
-	public static final String[] NAMES = {"barril", "caixa", "caixa de comida", "caixa de armas", "caixa de varinhas",
-			"estante", "mesa", "cadeira quebrada", "escombros", "pilha de ossos"};
-
-	// ------------------------------------------------------------ blob (state + drawing)
-
+	// ------------------------------------------------------------ blob
 	@Override
 	protected void evolve() {
 		int cell;
@@ -69,26 +53,10 @@ public class Scenery extends Blob {
 		}
 	}
 
-	private transient HashMap<Integer, Image> images;
-
 	@Override
 	public void use(BlobEmitter emitter) {
 		super.use(emitter);
-		images = new HashMap<>();
-		for (int cell = 0; cell < cur.length; cell++) {
-			if (cur[cell] > 0) draw(emitter, cell);
-		}
-	}
-
-	private void draw(BlobEmitter emitter, int cell) {
-		int v = cur[cell];
-		int type = (v > 100 ? v - 101 : v - 1);
-		Image img = new Image(TEXTURE);
-		img.frame(img.texture.uvRect(type * 16, 0, type * 16 + 16, 16));
-		img.point(DungeonTilemap.tileToWorld(cell));
-		if (v > 100) img.brightness(0.7f);
-		emitter.add(img);
-		images.put(cell, img);
+		SceneryView.build(this);
 	}
 
 	@Override
@@ -96,97 +64,166 @@ public class Scenery extends Blob {
 		return null;
 	}
 
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		if (extra != null) bundle.put("seshpd_extra", extra);
+		bundle.put("seshpd_rooms", rooms);
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		if (bundle.contains("seshpd_extra")) extra = bundle.getIntArray("seshpd_extra");
+		if (bundle.contains("seshpd_rooms")) rooms = bundle.getIntArray("seshpd_rooms");
+	}
+
+	// ------------------------------------------------------------ queries
+	public static Scenery get() {
+		return Dungeon.level == null ? null : (Scenery) Dungeon.level.blobs.get(Scenery.class);
+	}
+
 	public static int typeAt(int cell) {
-		Blob b = Dungeon.level.blobs.get(Scenery.class);
+		Scenery b = get();
 		if (b == null || cell < 0 || cell >= b.cur.length || b.cur[cell] <= 0) return -1;
 		int v = b.cur[cell];
 		return v > 100 ? v - 101 : v - 1;
 	}
 
+	/** same as typeAt, for a level that is still being built (Dungeon.level is not it yet) */
+	public static int typeAt0(com.shatteredpixel.shatteredpixeldungeon.levels.Level level, int cell) {
+		Blob b = level.blobs.get(Scenery.class);
+		if (b == null || cell < 0 || cell >= b.cur.length || b.cur[cell] <= 0) return -1;
+		int v = b.cur[cell];
+		return v > 100 ? v - 101 : v - 1;
+	}
+
+	public static SceneryDefs.Def defAt(int cell) {
+		return SceneryDefs.get(typeAt(cell));
+	}
+
 	public static boolean searched(int cell) {
-		Blob b = Dungeon.level.blobs.get(Scenery.class);
-		return b != null && b.cur[cell] > 100;
+		Scenery b = get();
+		return b != null && cell >= 0 && cell < b.cur.length && b.cur[cell] > 100;
 	}
 
-	// ------------------------------------------------------------ placement (level generation)
-
-	private static int[] poolFor(int depth) {
-		if (depth <= 15) return new int[]{BARREL, BARREL, CRATE, CRATE, CRATE_FOOD, CRATE_WEAPONS, CRATE_WANDS};
-		if (depth <= 20) return new int[]{SHELF, SHELF, TABLE, CHAIR, BARREL, CRATE};
-		return new int[]{RUBBLE, RUBBLE, BONES};
+	public static int extraAt(int cell) {
+		Scenery b = get();
+		return b == null || b.extra == null || cell < 0 || cell >= b.extra.length ? 0 : b.extra[cell];
 	}
 
+	/** tapping it walks next to it and searches (only things that can hold loot) */
+	public static boolean searchableAt(int cell) {
+		SceneryDefs.Def d = defAt(cell);
+		return d != null && d.searchable();
+	}
+
+	/** frame of the ground part, taking the variant into account */
+	public static int frameAt(int cell) {
+		int t = typeAt(cell);
+		SceneryDefs.Def d = SceneryDefs.get(t);
+		if (d == null) return -1;
+		if (t == SceneryDefs.WALL_SHELF_L_ || t == SceneryDefs.WALL_SHELF_R_) return d.frame + 2 * (extraAt(cell) % 4);
+		return d.frame;
+	}
+
+	public static Image image(int frame) {
+		Image img = new Image(SceneryArt.TEXTURE);
+		int x = (frame % SceneryArt.COLS) * 16, y = (frame / SceneryArt.COLS) * 16;
+		img.frame(img.texture.uvRect(x, y, x + 16, y + 16));
+		return img;
+	}
+
+	/** inspection window: name */
+	public static String name(int cell) {
+		SceneryDefs.Def d = defAt(cell);
+		if (d == null) return null;
+		String n = d.bare();
+		return Character.toUpperCase(n.charAt(0)) + n.substring(1);
+	}
+
+	/** inspection window: description */
+	public static String describe(int cell) {
+		int t = typeAt(cell);
+		SceneryDefs.Def d = SceneryDefs.get(t);
+		if (d == null) return null;
+		String txt = (t == SceneryDefs.PAPERS_ || t == SceneryDefs.OPEN_BOOK_)
+				? (t == SceneryDefs.PAPERS_ ? "Páginas soltas, com letra apressada:\n\n" : "Um diário aberto. A última página diz:\n\n")
+				+ SceneryTexts.pick(SceneryTexts.LORE, cell)
+				: SceneryTexts.pick(d.desc, cell);
+		if (d.searchable()) {
+			txt += searched(cell) ? "\n\nVocê já vasculhou aqui." : "\n\nToque para vasculhar.";
+		}
+		int on = extraAt(cell);
+		if (on > 0 && t >= SceneryDefs.TABLE_FAR_L_ && t <= SceneryDefs.TABLE_NEAR_R_) {
+			String[] things = {"uma caneca", "faca e garfo", "um prato com restos", "um pano sujo", "uma gaze manchada", "uma garrafa vazia"};
+			txt += "\n\nEm cima: " + things[(on - 1) % things.length] + ".";
+		}
+		return txt;
+	}
+
+	// ------------------------------------------------------------ level generation
 	/** called at the end of RegularLevel.createItems when the challenge is on */
 	public static void place(RegularLevel level) {
-		if (!Pavor.active() || Dungeon.depth <= 0) return;
-		int[] pool = poolFor(Dungeon.depth);
-		int w = level.width();
-		Scenery blob = null;
-		int placed = 0;
-		for (Room r : level.rooms()) {
-			if (!(r instanceof StandardRoom) || r instanceof FountainRoom || r.isEntrance() || r.isExit()) continue;
-			if (r instanceof SpecialRoom || r instanceof SecretRoom) continue;
-			if (r.width() < 4 || r.height() < 4) continue;
-			int want = Random.IntRange(1, 3);
-			ArrayList<Integer> cells = new ArrayList<>();
-			for (int y = r.top + 1; y < r.bottom; y++) {
-				for (int x = r.left + 1; x < r.right; x++) {
+		SceneryRooms.place(level);
+	}
+
+	/** puts a piece in the blob (no terrain change here) */
+	public static Scenery put(com.shatteredpixel.shatteredpixeldungeon.levels.Level level, int cell, int id, int variant) {
+		Scenery b = (Scenery) level.blobs.get(Scenery.class);
+		if (b == null) b = Blob.seed(cell, id + 1, Scenery.class, level);
+		else {
+			b.cur[cell] = 0;
+			b.seed(level, cell, id + 1);
+		}
+		if (variant != 0) {
+			if (b.extra == null) b.extra = new int[level.length()];
+			b.extra[cell] = variant;
+		}
+		return b;
+	}
+
+	// ------------------------------------------------------------ themed room announcement
+	/** called every hero turn: the first time the hero steps inside a themed room, say what it is */
+	public static void checkRoom(Hero hero) {
+		Scenery b = get();
+		if (b == null || b.rooms.length == 0) return;
+		int w = Dungeon.level.width();
+		int x = hero.pos % w, y = hero.pos / w;
+		for (int i = 0; i + 5 < b.rooms.length; i += 6) {
+			if (b.rooms[i + 5] != 0) continue;
+			if (x > b.rooms[i] && x < b.rooms[i + 2] && y > b.rooms[i + 1] && y < b.rooms[i + 3]) {
+				b.rooms[i + 5] = 1;
+				String[] lines = SceneryTexts.ROOM_LINES[b.rooms[i + 4]];
+				GLog.i(SceneryTexts.pick(lines, b.rooms[i] + b.rooms[i + 1] * w));
+			}
+		}
+	}
+
+	private static int nextRoom = 0;
+
+	/** dev: a free floor cell inside the next themed room (cycles through them), -1 if none */
+	public static int nextThemedRoomCell() {
+		Scenery b = get();
+		if (b == null || b.rooms.length < 6) return -1;
+		int n = b.rooms.length / 6;
+		int w = Dungeon.level.width();
+		for (int k = 0; k < n; k++) {
+			int i = ((nextRoom + k) % n) * 6;
+			for (int y = b.rooms[i + 3] - 1; y > b.rooms[i + 1]; y--) {
+				for (int x = b.rooms[i] + 1; x < b.rooms[i + 2]; x++) {
 					int c = x + y * w;
-					if (ok(level, c)) cells.add(c);
+					if (Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) {
+						nextRoom = (nextRoom + k + 1) % n;
+						return c;
+					}
 				}
 			}
-			Random.shuffle(cells);
-			for (int c : cells) {
-				if (want <= 0) break;
-				if (!ok(level, c)) continue;
-				int reachBefore = reachable(level);
-				Level.set(c, Terrain.CUSTOM_DECO, level);
-				if (reachable(level) < reachBefore - 1) {
-					Level.set(c, Terrain.EMPTY, level);   // would cut a path: undo
-					continue;
-				}
-				if (blob == null) blob = Blob.seed(c, pool[Random.Int(pool.length)] + 1, Scenery.class, level);
-				else blob.seed(level, c, pool[Random.Int(pool.length)] + 1);
-				want--;
-				placed++;
-			}
 		}
-	}
-
-	private static boolean ok(Level level, int c) {
-		int t0 = level.map[c];
-		if ((t0 != Terrain.EMPTY && t0 != Terrain.GRASS && t0 != Terrain.EMPTY_DECO) || level.heaps.get(c) != null || level.traps.get(c) != null) return false;
-		if (level.findMob(c) != null) return false;
-		boolean nearWall = false;
-		for (int n : PathFinder.NEIGHBOURS4) {
-			if (level.map[c + n] == Terrain.WALL || level.map[c + n] == Terrain.WALL_DECO) nearWall = true;
-		}
-		if (!nearWall) return false;
-		for (int n : PathFinder.NEIGHBOURS8) {
-			int t = level.map[c + n];
-			if (t == Terrain.DOOR || t == Terrain.OPEN_DOOR || t == Terrain.LOCKED_DOOR || t == Terrain.CUSTOM_DECO
-					|| t == Terrain.ENTRANCE || t == Terrain.EXIT || t == Terrain.ALCHEMY || t == Terrain.WELL) return false;
-		}
-		return true;
-	}
-
-	private static int reachable(Level level) {
-		int start = level.entrance();
-		if (start < 0) return 0;
-		PathFinder.setMapSize(level.width(), level.height());
-		boolean[] pass = new boolean[level.length()];
-		for (int i = 0; i < pass.length; i++) {
-			pass[i] = level.map[i] != Terrain.CUSTOM_DECO && (Terrain.flags[level.map[i]] & (Terrain.PASSABLE | Terrain.AVOID)) != 0
-					|| level.map[i] == Terrain.DOOR || level.map[i] == Terrain.LOCKED_DOOR || level.map[i] == Terrain.SECRET_DOOR;
-		}
-		PathFinder.buildDistanceMap(start, pass);
-		int n = 0;
-		for (int i = 0; i < pass.length; i++) if (PathFinder.distance[i] < Integer.MAX_VALUE) n++;
-		return n;
+		return -1;
 	}
 
 	// ------------------------------------------------------------ searching
-
 	/** hero action: walk next to the object, then search it */
 	public static class SearchAction extends HeroAction {
 		public SearchAction(int dst) { this.dst = dst; }
@@ -194,56 +231,57 @@ public class Scenery extends Blob {
 
 	/** searches the object at cell; returns the time it took */
 	public static float search(Hero hero, int cell) {
-		Scenery blob = (Scenery) Dungeon.level.blobs.get(Scenery.class);
+		Scenery blob = get();
 		int type = typeAt(cell);
-		if (blob == null || type < 0) return 0;
+		SceneryDefs.Def d = SceneryDefs.get(type);
+		if (blob == null || d == null) return 0;
+		if (!d.searchable()) {
+			GLog.i(SceneryTexts.pick(d.desc, cell));
+			return 0;
+		}
 		if (blob.cur[cell] > 100) {
-			GLog.i("Você já vasculhou esta " + NAMES[type] + ".");
+			GLog.i("Você já vasculhou " + d.name + ".");
 			return 0;
 		}
 		blob.cur[cell] = type + 101;
 		blob.off[cell] = type + 101;
-		if (blob.images != null && blob.images.get(cell) != null) blob.images.get(cell).brightness(0.7f);
+		SceneryView.searched(cell);
 		hero.sprite.turnTo(hero.pos, cell);
 		CellEmitter.get(cell).burst(Speck.factory(Speck.DUST), 4);
 		Sample.INSTANCE.play(Assets.Sounds.OPEN, 0.5f, 1.3f);
 
 		float luck = SeshpdStory.intent == SeshpdStory.GREED ? 1.5f + SeshpdStory.progress() : 1f;
-		Item found = loot(type, luck);
+		Item found = loot(d.loot, luck);
 		if (found == null) {
-			GLog.i("Você vasculha a " + NAMES[type] + ". Não encontrou nada.");
+			GLog.i("Você vasculha " + d.name + ". Não encontrou nada.");
 		} else {
 			if (found instanceof Gold) found.quantity(Math.max(1, Math.round(found.quantity() * SeshpdStory.goldMult())));
-			GLog.p("Você vasculha a " + NAMES[type] + " e encontra: " + found.title() + ".");
+			GLog.p("Você vasculha " + d.name + " e encontra: " + found.title() + ".");
 			if (!found.doPickUp(hero, hero.pos)) Dungeon.level.drop(found, hero.pos).sprite.drop();
 		}
 		return SeshpdStory.intent == SeshpdStory.GREED ? 0.25f : 1f;
 	}
 
-	private static Item loot(int type, float luck) {
+	private static Item loot(int table, float luck) {
+		// a real weapon or armor is a lottery ticket: about 1 in 100 (any tier, any level)
+		if (Random.Float() < 0.01f * luck) {
+			return Generator.random(Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR);
+		}
 		float r = Random.Float();
-		switch (type) {
-			case BARREL:        if (r < 0.25f * luck) return Generator.random(Generator.Category.FOOD); break;
-			case CRATE:         if (r < 0.20f * luck) return Generator.random(); break;
-			case CRATE_FOOD:    if (r < 0.45f * luck) return Generator.random(Generator.Category.FOOD); break;
-			case CRATE_WEAPONS: if (r < 0.25f * luck) return Generator.random(Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.MISSILE); break;
-			case CRATE_WANDS:   if (r < 0.06f * luck) return Generator.random(Generator.Category.WAND);
-			                    if (r < 0.25f * luck) return Generator.random(Generator.Category.STONE); break;
-			case SHELF:         if (r < 0.25f * luck) return Generator.random(Generator.Category.SCROLL); break;
-			case TABLE:         if (r < 0.20f * luck) return Generator.random(Random.Int(2) == 0 ? Generator.Category.POTION : Generator.Category.FOOD); break;
-			case CHAIR:         break;
-			case RUBBLE:        if (r < 0.15f * luck) return Generator.random(); break;
-			case BONES:         if (r < 0.20f * luck) return Generator.random(); break;
+		switch (table) {
+			case SceneryDefs.L_FOOD:        if (r < 0.25f * luck) return Generator.random(Generator.Category.FOOD); break;
+			case SceneryDefs.L_ANY:         if (r < 0.15f * luck) return Generator.random(); break;
+			case SceneryDefs.L_WEAPON:      if (r < 0.20f * luck) return Generator.random(Generator.Category.MISSILE); break;
+			case SceneryDefs.L_STONE:       if (r < 0.05f * luck) return Generator.random(Generator.Category.WAND);
+			                                if (r < 0.22f * luck) return Generator.random(Generator.Category.STONE); break;
+			case SceneryDefs.L_SCROLL:      if (r < 0.20f * luck) return Generator.random(Generator.Category.SCROLL); break;
+			case SceneryDefs.L_POTION_FOOD: if (r < 0.18f * luck) return Generator.random(Random.Int(2) == 0 ? Generator.Category.POTION : Generator.Category.FOOD); break;
+			case SceneryDefs.L_SHELF:       if (r < 0.15f * luck) return Generator.random(Random.Int(2) == 0 ? Generator.Category.POTION : Generator.Category.SCROLL); break;
+			case SceneryDefs.L_MED:         if (r < 0.20f * luck && Pavor.active()) return Pavor.randomMedical(); break;
+			case SceneryDefs.L_BONES:       if (r < 0.15f * luck) return Generator.random(); break;
 		}
 		if (Random.Float() < 0.15f * luck) return new Gold(Random.IntRange(5 + Dungeon.depth * 2, 15 + Dungeon.depth * 5));
-		if (Pavor.active() && Random.Float() < 0.08f * luck) return Pavor.randomMedical();
+		if (Pavor.active() && Random.Float() < 0.06f * luck) return Pavor.randomMedical();
 		return null;
-	}
-
-	/** short description when the hero examines the tile */
-	public static String describe(int cell) {
-		int t = typeAt(cell);
-		if (t < 0) return null;
-		return "Um(a) " + NAMES[t] + ". " + (searched(cell) ? "Você já vasculhou." : "Toque estando ao lado para vasculhar.");
 	}
 }

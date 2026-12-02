@@ -40,6 +40,9 @@ public class WndInfoCell extends Window {
 	private static final int WIDTH = 120;
 
 	public static Image cellImage( int cell ){
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd
+			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.image(com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.frameAt(cell));
+		}
 		int tile = Dungeon.level.map[cell];
 		if (Dungeon.level.water[cell]) {
 			tile = Terrain.WATER;
@@ -84,6 +87,9 @@ public class WndInfoCell extends Window {
 	}
 
 	public static String cellName( int cell ){
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd
+			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.name(cell);
+		}
 
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();
@@ -153,8 +159,9 @@ public class WndInfoCell extends Window {
 		IconTitle titlebar = new IconTitle();
 		titlebar.icon(cellImage(cell));
 		titlebar.label(cellName(cell));
+		boolean seshpdProp = com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0; //seshpd
 
-		if (customTile != null){
+		if (customTile != null && !seshpdProp){
 			String customDesc = customTile.desc(x, y);
 			if (customDesc != null) {
 				desc += customDesc;
@@ -162,9 +169,14 @@ public class WndInfoCell extends Window {
 				desc += Dungeon.level.tileDesc(Dungeon.level.map[cell]);
 			}
 
+		} else if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd: scenery piece
+			desc += com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.describe(cell);
 		} else {
 
 			desc += Dungeon.level.tileDesc(Dungeon.level.map[cell]);
+			//seshpd: moodier texts for the game's own tiles under Pavor
+			String flav = com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryTexts.tileDesc(cell, Dungeon.level.map[cell], desc);
+			if (flav != null) desc = flav;
 		}
 		titlebar.setRect(0, 0, WIDTH, 0);
 		add(titlebar);

@@ -283,6 +283,8 @@ public class GameScene extends PixelScene {
 		levelVisuals = Dungeon.level.addVisuals();
 		add(levelVisuals);
 
+		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryView.makeGround()); //seshpd: scenery under characters
+
 		floorEmitters = new Group();
 		add(floorEmitters);
 
@@ -322,6 +324,8 @@ public class GameScene extends PixelScene {
 
 		levelWallVisuals = Dungeon.level.addWallVisuals();
 		add( levelWallVisuals );
+
+		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryView.makeUpper()); //seshpd: scenery over characters (lado B)
 
 		wallBlocking = new WallBlockingTilemap();
 		add (wallBlocking);

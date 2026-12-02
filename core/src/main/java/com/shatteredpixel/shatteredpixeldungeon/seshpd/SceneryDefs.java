@@ -1,0 +1,176 @@
+/*
+ * seshpd - Pavor e Inanição: every piece of scenery (furniture, wall and floor details) with its art, kind, loot and
+ * inspection texts. Ids 0..9 keep the meaning they had in the first version (old saves).
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.seshpd;
+
+import static com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryArt.*;
+
+public class SceneryDefs {
+
+	/** SOLID: blocks walking (terrain CUSTOM_DECO). FLOOR: walkable, drawn under characters. WALL: on a wall face. */
+	public static final int SOLID = 0, FLOOR = 1, WALL = 2;
+
+	/** loot tables used when searching */
+	public static final int L_NONE = -1, L_FOOD = 0, L_ANY = 1, L_WEAPON = 2, L_STONE = 3, L_SCROLL = 4,
+			L_POTION_FOOD = 5, L_MED = 6, L_SHELF = 7, L_BONES = 8;
+
+	public static class Def {
+		public final String name;      // with article, e.g. "o barril"
+		public final int frame, up;    // up = frame of the part drawn over characters (lado B), -1 if none
+		public final int kind, loot;
+		public final String[] desc;
+
+		Def(String name, int frame, int up, int kind, int loot, String... desc) {
+			this.name = name; this.frame = frame; this.up = up; this.kind = kind; this.loot = loot; this.desc = desc;
+		}
+
+		public boolean searchable() { return loot != L_NONE; }
+
+		/** "barril" (without article) */
+		public String bare() { return name.substring(name.indexOf(' ') + 1); }
+	}
+
+	// ids
+	public static final int BARREL_ = 0, CRATE_ = 1, CRATE_FOOD_ = 2, WEAPONS_ = 3, CRATE_STONE_ = 4, BOOKCASE_ = 5,
+			TABLE_ = 6, CHAIR_ = 7, RUBBLE_ = 8, BONES_ = 9, SHIELD_RACK_ = 10, TABLE_SET_ = 11, STOOL_ = 12,
+			STRAW_BED_ = 13, BED_ = 14, BOOKCASE_SEW_ = 15, POTION_SHELF_ = 16, CANDLES_ = 17, RAT_NEST_ = 18,
+			BUCKET_ = 19, TABLE_FAR_L_ = 20, TABLE_FAR_M_ = 21, TABLE_FAR_R_ = 22, TABLE_NEAR_L_ = 23,
+			TABLE_NEAR_M_ = 24, TABLE_NEAR_R_ = 25, BENCH_L_ = 26, BENCH_M_ = 27, BENCH_R_ = 28,
+			WALL_SHELF_L_ = 29, WALL_SHELF_R_ = 30, WALL_CRACK_ = 31, WALL_HOLE_ = 32, WALL_EYES_ = 33,
+			WALL_HOOKS_ = 34, WALL_TAP_ = 35, PAPERS_ = 36, OPEN_BOOK_ = 37, BURNED_BOOKS_ = 38, FOOD_SCRAPS_ = 39,
+			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45;
+
+	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
+
+	public static final Def[] DEFS = {
+			new Def("o barril", BARREL, -1, SOLID, L_FOOD,
+					"Um barril de madeira com aros enferrujados. Algo balança lá dentro.",
+					"O barril cheira a vinagre e mofo. Talvez ainda tenha algo aproveitável.",
+					"Alguém marcou o barril com um X de carvão. Marcou por quê?"),
+			new Def("a caixa", CRATE, -1, SOLID, L_ANY,
+					"Uma caixa de tábuas pregadas. Os pregos estão frouxos.",
+					"Uma caixa de mantimentos esquecida. A madeira inchou com a umidade.",
+					"Tem um nome riscado na tampa, ilegível. Nunca voltaram para buscar."),
+			new Def("a caixa de comida", CRATE_FOOD, -1, SOLID, L_FOOD,
+					"Uma caixa aberta com restos de comida. Os ratos chegaram primeiro, mas talvez não em tudo.",
+					"O cheiro é forte. Carne, frutas... e algo que já foi carne."),
+			new Def("a pilha de armas", WEAPON_PILE, -1, SOLID, L_WEAPON,
+					"Espadas e um escudo jogados num canto. A maioria está cega e torta.",
+					"Armas de quem não precisa mais delas. O sangue seco ainda está no cabo."),
+			new Def("a caixa de pedra", CRATE_STONE, -1, SOLID, L_STONE,
+					"Uma caixa talhada em pedra. Pesada demais para alguém ter levado embora.",
+					"A tampa de pedra está rachada. Há marcas de dedos na poeira."),
+			new Def("a estante", BOOKCASE, BOOKCASE_UP, SOLID, L_SCROLL,
+					"Uma estante alta, cheia de livros inchados de umidade. Dá para se esconder atrás dela.",
+					"Livros de registro: nomes, datas, sentenças. Muitos nomes estão riscados."),
+			new Def("a mesa", TABLE, -1, SOLID, L_POTION_FOOD,
+					"Uma mesa de tábuas. Ainda tem migalhas e manchas de vela.",
+					"A mesa balança numa perna mais curta. Alguém calçou com um osso."),
+			new Def("a cadeira", CHAIR, -1, SOLID, L_NONE,
+					"Uma cadeira de madeira. Está virada para a porta, como se alguém esperasse alguém.",
+					"Uma cadeira simples. O assento afundou de tanto uso."),
+			new Def("os escombros", RUBBLE, -1, SOLID, L_ANY,
+					"Pedras caídas do teto. Pode haver algo soterrado.",
+					"Um monte de entulho. Melhor não ficar embaixo do que restou do teto."),
+			new Def("a pilha de ossos", BONES, -1, SOLID, L_BONES,
+					"Ossos amontoados e uma caveira. Alguém morreu aqui, ou foi trazido para cá.",
+					"Os ossos têm marcas de dentes pequenos. Ratos. Muitos ratos.",
+					"Uma caveira sorri para você. Pelo menos alguém está de bom humor."),
+			new Def("o suporte de escudos", SHIELD_RACK, SHIELD_RACK_UP, SOLID, L_WEAPON,
+					"Um suporte de madeira com escudos amassados. Dá para se esconder atrás dele.",
+					"Escudos da guarda da prisão. Pelo estado, a guarda perdeu."),
+			new Def("a mesa posta", TABLE_SET, -1, SOLID, L_FOOD,
+					"Um prato e uma vela derretida até o fim. A refeição foi interrompida.",
+					"A comida no prato endureceu. Quem estava comendo saiu com pressa."),
+			new Def("o banquinho de pedra", STOOL, -1, SOLID, L_NONE,
+					"Um banquinho de pedra, frio e liso de tanto uso."),
+			new Def("a cama de palha", STRAW_BED, -1, SOLID, L_MED,
+					"Palha úmida e um trapo dobrado como travesseiro. Ainda está quente? Não... é só impressão.",
+					"Uma cama de palha de prisioneiro. Coisas pequenas se escondem embaixo dela."),
+			new Def("a cama", BED, BED_UP, SOLID, L_MED,
+					"Uma cama de verdade, com cobertor vermelho. Um luxo aqui embaixo. Dá para se esconder atrás da cabeceira.",
+					"O cobertor está bordado em dourado, mas cheira a doença."),
+			new Def("a estante", BOOKCASE_SEW, BOOKCASE_SEW_UP, SOLID, L_SCROLL,
+					"Uma estante velha encostada no esgoto. Os livros incharam de umidade. Dá para se esconder atrás dela.",
+					"Manuais de manutenção dos canos. Alguém anotou nas margens: \"NÃO abra a comporta 3\"."),
+			new Def("a prateleira", POTION_SHELF, -1, SOLID, L_SHELF,
+					"Frascos coloridos numa tábua. Os rótulos apagaram.",
+					"Uma prateleira de boticário. Alguns frascos ainda estão cheios."),
+			new Def("as velas", CANDLES, -1, SOLID, L_NONE,
+					"Velas acesas. Alguém as acendeu, e não faz muito tempo.",
+					"A cera escorreu até o chão. As chamas tremem sem vento nenhum."),
+			new Def("o ninho de rato", RAT_NEST, -1, SOLID, L_ANY,
+					"Palha, pano e ossinhos. Ratos guardam coisas brilhantes, às vezes.",
+					"Um ninho de rato fedorento. Algo se mexe lá dentro... ou se mexia."),
+			new Def("o balde", BUCKET, -1, SOLID, L_NONE,
+					"Um balde de madeira com água turva. Melhor não perguntar para que era usado.",
+					"O balde da latrina. O cheiro responde todas as perguntas."),
+			new Def("a mesa comprida", TABLE_FAR_L, -1, SOLID, L_NONE, LONG_TABLE),
+			new Def("a mesa comprida", TABLE_FAR_M, -1, SOLID, L_NONE, LONG_TABLE),
+			new Def("a mesa comprida", TABLE_FAR_R, -1, SOLID, L_NONE, LONG_TABLE),
+			new Def("a mesa comprida", TABLE_NEAR_L, -1, SOLID, L_NONE, LONG_TABLE),
+			new Def("a mesa comprida", TABLE_NEAR_M, -1, SOLID, L_NONE, LONG_TABLE),
+			new Def("a mesa comprida", TABLE_NEAR_R, -1, SOLID, L_NONE, LONG_TABLE),
+			new Def("o banco", BENCH_L, -1, FLOOR, L_NONE, "Um banco de mogno, gasto no meio. Dá para sentar."),
+			new Def("o banco", BENCH_M, -1, FLOOR, L_NONE, "Um banco de mogno, gasto no meio. Dá para sentar."),
+			new Def("o banco", BENCH_R, -1, FLOOR, L_NONE, "Um banco de mogno, gasto no meio. Dá para sentar."),
+			new Def("a prateleira de parede", WALL_SHELF_L_0, -1, WALL, L_SHELF,
+					"Uma tábua presa na parede com coisas em cima.", "Uma prateleira torta. Ainda segura alguma coisa."),
+			new Def("a prateleira de parede", WALL_SHELF_R_0, -1, WALL, L_SHELF,
+					"Uma tábua presa na parede com coisas em cima.", "Uma prateleira torta. Ainda segura alguma coisa."),
+			new Def("a rachadura", WALL_CRACK, -1, WALL, L_NONE,
+					"Uma rachadura funda na parede. Um ar frio sai de dentro.",
+					"A parede está rachando. Você ouve pedrinhas caindo do outro lado."),
+			new Def("o tijolo faltando", WALL_HOLE, -1, WALL, L_NONE,
+					"Falta um tijolo aqui. O buraco é escuro demais para ver o fundo.",
+					"Alguém tirou esse tijolo de propósito. Para olhar, ou para esconder algo?"),
+			new Def("o tijolo faltando", WALL_EYES, -1, WALL, L_NONE,
+					"Espere... esses olhos estavam aqui? Quem está aí?",
+					"Dois pontos amarelos piscam no escuro do buraco. Quando você olha direito, somem.",
+					"Algo te observa pela parede. Não ataca. Só observa."),
+			new Def("os ganchos", WALL_HOOKS, -1, WALL, L_NONE,
+					"Ganchos de ferro pendurados em correntes. Para carne. Você espera que seja só carne.",
+					"Correntes balançam devagar, mesmo sem ninguém por perto."),
+			new Def("a torneira", WALL_TAP, -1, WALL, L_NONE,
+					"Uma torneira de ferro. Você gira: só sai ferrugem. Está seca há muito tempo.",
+					"A torneira pinga uma gota marrom de vez em quando. Não dá para beber isso."),
+			new Def("os papéis", PAPERS, -1, FLOOR, L_NONE),          // lore: SceneryTexts.lore
+			new Def("o livro aberto", OPEN_BOOK, -1, FLOOR, L_NONE),  // lore: SceneryTexts.lore
+			new Def("os livros queimados", BURNED_BOOKS, -1, FLOOR, L_NONE,
+					"Alguém queimou esses livros às pressas. Uma página escapou do fogo: \"...não confie no guarda do terceiro...\"",
+					"Cinzas e capas queimadas. Ainda tem uma brasa acesa. Quem queimou estava aqui agora há pouco.",
+					"Só sobraram as capas. O que quer que estivesse escrito, alguém não queria que fosse lido."),
+			new Def("os restos de comida", FOOD_SCRAPS, -1, FLOOR, L_NONE,
+					"Restos roídos e ossinhos. Os ratos deixaram isso. Você não está com tanta fome... ainda.",
+					"Um pedaço de carne velha, cheio de moscas."),
+			new Def("as correntes", CHAINS, -1, FLOOR, L_NONE,
+					"Correntes jogadas no chão. Os elos estão gastos de tanto puxarem.",
+					"Correntes pesadas. Prenderam alguém por muito tempo."),
+			new Def("as algemas", SHACKLES, -1, FLOOR, L_NONE,
+					"Algemas abertas. Alguém conseguiu sair delas. Ou foi solto. Ou foi tirado.",
+					"As algemas estão abertas... por dentro."),
+			new Def("a bola de prisioneiro", BALL_CHAIN, -1, FLOOR, L_NONE,
+					"Uma bola de ferro presa a uma corrente partida. O prisioneiro levou o resto da corrente.",
+					"Pesada demais para carregar. Alguém arrastou isso por anos."),
+			new Def("o caldeirão seco", CAULDRON_DRY, -1, SOLID, L_NONE,
+					"Um caldeirão vazio. No fundo, uma crosta seca do último ensopado.",
+					"Seco há muito tempo. Ainda cheira a fumaça e cebola."),
+			new Def("a maca do torturador", TORTURE_TOP, -1, SOLID, L_NONE,
+					"Uma maca de tábuas com manchas escuras. Melhor não pensar em quem deitou aqui.",
+					"As tábuas estão marcadas de unhas."),
+			new Def("a maca do torturador", TORTURE_BOTTOM, -1, SOLID, L_BONES,
+					"Correias de couro e argolas de ferro. Alguém deixou coisas embaixo da maca.",
+					"As correias foram cortadas. Alguém saiu daqui com ajuda."),
+	};
+
+	public static Def get(int id) {
+		return id >= 0 && id < DEFS.length ? DEFS[id] : null;
+	}
+}

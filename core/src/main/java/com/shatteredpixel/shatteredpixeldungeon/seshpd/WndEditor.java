@@ -257,6 +257,21 @@ public class WndEditor extends Window {
 				fountain.setRect(0, pos, width, BTN_H);
 				pos = fountain.bottom() + GAP;
 
+				RedButton themed = new RedButton("[teste] ir para sala com tema", 7) {
+					@Override
+					protected void onClick() {
+						int dest = Scenery.nextThemedRoomCell();
+						if (dest < 0) { GLog.w("Sem salas com tema neste andar (só esgoto e prisão, com Pavor)."); return; }
+						com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(Dungeon.hero, dest);
+						Dungeon.observe();
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+						hide();
+					}
+				};
+				add(themed);
+				themed.setRect(0, pos, width, BTN_H);
+				pos = themed.bottom() + GAP;
+
 				RedButton wounds = new RedButton("[teste] ferimentos", 7) {
 					@Override
 					protected void onClick() {

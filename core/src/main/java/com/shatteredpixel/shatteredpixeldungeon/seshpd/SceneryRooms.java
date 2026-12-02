@@ -1,0 +1,388 @@
+/*
+ * seshpd - Pavor e Inanição: furnishing the level. One in three ordinary rooms (plain rectangles) of the sewers and
+ * the prison becomes a themed room (storeroom, kitchen, latrine, rat den / dining hall, armoury, cell, guard room,
+ * torture room, chapel). The other rooms get a few loose barrels and crates as before. Every solid piece is checked
+ * so it never cuts a path.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.seshpd;
+
+import static com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryDefs.*;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Level;
+import com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.secret.SecretRoom;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.special.SpecialRoom;
+import com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.StandardRoom;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+
+public class SceneryRooms {
+
+	public static void place(RegularLevel level) {
+		if (!Pavor.active() || Dungeon.depth <= 0) return;
+
+		ArrayList<Room> plain = new ArrayList<>(), other = new ArrayList<>();
+		for (Room r : level.rooms()) {
+			if (!(r instanceof StandardRoom) || r instanceof FountainRoom || r.isEntrance() || r.isExit()) continue;
+			if (r instanceof SpecialRoom || r instanceof SecretRoom) continue;
+			if (r.width() < 5 || r.height() < 5) continue;
+			if (isPlain(level, r) && Dungeon.depth <= 10) plain.add(r);
+			else other.add(r);
+		}
+
+		// 1 in 3 rooms becomes a themed room (at least one when there is a plain room)
+		int total = plain.size() + other.size();
+		int themed = Math.min(plain.size(), Math.max(plain.isEmpty() ? 0 : 1, Math.round(total / 3f)));
+		Random.shuffle(plain);
+		int[] pool = Dungeon.depth <= 5
+				? new int[]{SceneryTexts.DEPOSITO, SceneryTexts.COZINHA, SceneryTexts.LATRINA, SceneryTexts.TOCA}
+				: new int[]{SceneryTexts.REFEITORIO, SceneryTexts.ARSENAL, SceneryTexts.CELA, SceneryTexts.GUARDAS,
+				SceneryTexts.TORTURA, SceneryTexts.CAPELA};
+		ArrayList<Integer> themes = new ArrayList<>();
+		for (int t : pool) themes.add(t);
+		Random.shuffle(themes);
+
+		for (int i = 0; i < plain.size(); i++) {
+			Room r = plain.get(i);
+			if (i < themed) {
+				int theme = themes.get(i % themes.size());
+				new Ctx(level, r).paint(theme);
+				Scenery b = (Scenery) level.blobs.get(Scenery.class);
+				if (b != null) {
+					int[] old = b.rooms, n = new int[old.length + 6];
+					System.arraycopy(old, 0, n, 0, old.length);
+					n[old.length] = r.left; n[old.length + 1] = r.top; n[old.length + 2] = r.right; n[old.length + 3] = r.bottom;
+					n[old.length + 4] = theme; n[old.length + 5] = 0;
+					b.rooms = n;
+				}
+			} else {
+				other.add(r);
+			}
+		}
+		for (Room r : other) new Ctx(level, r).scatter();
+	}
+
+	/** room with enough ordinary floor to furnish (pillars, deco lines, cells etc. are fine: every piece checks
+	 *  its own cell) - at least half of the inside and 9 cells */
+	private static boolean isPlain(Level level, Room r) {
+		int w = level.width(), free = 0, all = 0;
+		for (int y = r.top + 1; y < r.bottom; y++) {
+			for (int x = r.left + 1; x < r.right; x++) {
+				int t = level.map[x + y * w];
+				all++;
+				if (t == Terrain.EMPTY || t == Terrain.EMPTY_DECO || t == Terrain.GRASS) free++;
+			}
+		}
+		return free >= 9 && free * 2 >= all;
+	}
+
+	// ------------------------------------------------------------ painting one room
+	private static class Ctx {
+		final Level level;
+		final Room r;
+		final int w;
+		final HashSet<Integer> used = new HashSet<>();
+
+		Ctx(Level level, Room r) {
+			this.level = level; this.r = r; this.w = level.width();
+		}
+
+		int cell(int x, int y) { return x + y * w; }
+
+		boolean floorFree(int c) {
+			int t = level.map[c];
+			if (t != Terrain.EMPTY && t != Terrain.EMPTY_DECO && t != Terrain.GRASS) return false;
+			if (used.contains(c) || Scenery.typeAt0(level, c) >= 0) return false;
+			return level.heaps.get(c) == null && level.traps.get(c) == null && level.findMob(c) == null;
+		}
+
+		boolean nearDoor(int c) {
+			for (int n : PathFinder.NEIGHBOURS9) {
+				int t = level.map[c + n];
+				if (t == Terrain.DOOR || t == Terrain.OPEN_DOOR || t == Terrain.LOCKED_DOOR || t == Terrain.SECRET_DOOR
+						|| t == Terrain.ENTRANCE || t == Terrain.EXIT || t == Terrain.WELL || t == Terrain.ALCHEMY) return true;
+			}
+			return false;
+		}
+
+		boolean nearWall(int c) {
+			for (int n : PathFinder.NEIGHBOURS4) {
+				int t = level.map[c + n];
+				if (t == Terrain.WALL || t == Terrain.WALL_DECO) return true;
+			}
+			return false;
+		}
+
+		/** blocking piece; refused if it would cut a path */
+		boolean solid(int c, int id) { return solid(c, id, 0); }
+
+		boolean solid(int c, int id, int variant) {
+			if (!floorFree(c) || nearDoor(c)) return false;
+			int before = reachable();
+			int old = level.map[c];
+			Level.set(c, Terrain.CUSTOM_DECO, level);
+			if (reachable() < before - 1) {
+				Level.set(c, old, level);
+				return false;
+			}
+			Scenery.put(level, c, id, variant);
+			used.add(c);
+			return true;
+		}
+
+		/** walkable piece drawn under characters */
+		boolean floor(int c, int id) {
+			if (!floorFree(c)) return false;
+			int t = level.map[c];
+			if (t == Terrain.DOOR) return false;
+			Scenery.put(level, c, id, 0);
+			used.add(c);
+			return true;
+		}
+
+		/** piece on the wall face above the room's top row */
+		boolean wall(int x, int id, int variant) {
+			if (x <= r.left || x >= r.right) return false;
+			int c = cell(x, r.top);
+			if (level.map[c] != Terrain.WALL && level.map[c] != Terrain.WALL_DECO) return false;
+			if (Scenery.typeAt0(level, c) >= 0) return false;
+			Scenery.put(level, c, id, variant);
+			return true;
+		}
+
+		ArrayList<Integer> cells(boolean edge, boolean center) {
+			ArrayList<Integer> l = new ArrayList<>();
+			for (int y = r.top + 1; y < r.bottom; y++) {
+				for (int x = r.left + 1; x < r.right; x++) {
+					int c = cell(x, y);
+					boolean e = nearWall(c);
+					if ((e && edge) || (!e && center)) l.add(c);
+				}
+			}
+			Random.shuffle(l);
+			return l;
+		}
+
+		void some(int count, boolean edge, boolean center, boolean isSolid, int... ids) {
+			for (int c : cells(edge, center)) {
+				if (count <= 0) return;
+				int id = ids[Random.Int(ids.length)];
+				if (isSolid ? solid(c, id) : floor(c, id)) count--;
+			}
+		}
+
+		/** solid tall piece against the top wall (its upper part covers the wall) */
+		void tallTop(int count, int... ids) {
+			ArrayList<Integer> xs = new ArrayList<>();
+			for (int x = r.left + 1; x < r.right; x++) xs.add(x);
+			Random.shuffle(xs);
+			for (int x : xs) {
+				if (count <= 0) return;
+				if (solid(cell(x, r.top + 1), ids[Random.Int(ids.length)])) count--;
+			}
+		}
+
+		void wallSome(int count, int... ids) {
+			ArrayList<Integer> xs = new ArrayList<>();
+			for (int x = r.left + 1; x < r.right; x++) xs.add(x);
+			Random.shuffle(xs);
+			for (int x : xs) {
+				if (count <= 0) return;
+				if (wall(x, ids[Random.Int(ids.length)], 0)) count--;
+			}
+		}
+
+		/** a 2-wide shelf on the wall */
+		void wallShelf() {
+			for (int tries = 0; tries < 6; tries++) {
+				int x = Random.IntRange(r.left + 1, r.right - 2);
+				int ca = cell(x, r.top), cb = cell(x + 1, r.top);
+				if (Scenery.typeAt0(level, ca) >= 0 || Scenery.typeAt0(level, cb) >= 0) continue;
+				if (level.map[ca] != Terrain.WALL || level.map[cb] != Terrain.WALL) continue;
+				wall(x, WALL_SHELF_L_, Random.Int(4));
+				wall(x + 1, WALL_SHELF_R_, Random.Int(4));
+				return;
+			}
+		}
+
+		/** long mahogany table, 2 rows deep, with benches on both sides and things on top */
+		boolean longTable() {
+			int iw = r.width() - 2, ih = r.height() - 2;
+			if (iw < 5 || ih < 4) return false;
+			int len = Math.min(6, iw - 2);
+			int x0 = r.left + 1 + (iw - len) / 2;
+			int y0 = r.top + 1 + (ih - 2) / 2;      // table rows y0, y0+1; benches y0-1 and y0+2
+			for (int i = 0; i < len; i++) {
+				for (int y = y0; y <= y0 + 1; y++) {           // benches are optional (only where there is floor)
+					if (!floorFree(cell(x0 + i, y))) return false;
+				}
+				if (nearDoor(cell(x0 + i, y0)) || nearDoor(cell(x0 + i, y0 + 1))) return false;
+			}
+			int before = reachable();
+			for (int i = 0; i < len; i++) {
+				Level.set(cell(x0 + i, y0), Terrain.CUSTOM_DECO, level);
+				Level.set(cell(x0 + i, y0 + 1), Terrain.CUSTOM_DECO, level);
+			}
+			if (reachable() < before - 2 * len) {
+				for (int i = 0; i < len; i++) {
+					Level.set(cell(x0 + i, y0), Terrain.EMPTY, level);
+					Level.set(cell(x0 + i, y0 + 1), Terrain.EMPTY, level);
+				}
+				return false;
+			}
+			for (int i = 0; i < len; i++) {
+				int part = i == 0 ? 0 : i == len - 1 ? 2 : 1;
+				int far = cell(x0 + i, y0), near = cell(x0 + i, y0 + 1);
+				Scenery.put(level, far, TABLE_FAR_L_ + part, Random.Int(3) == 0 ? 0 : 1 + Random.Int(6));
+				Scenery.put(level, near, TABLE_NEAR_L_ + part, Random.Int(3) == 0 ? 0 : 1 + Random.Int(6));
+				used.add(far); used.add(near);
+				floor(cell(x0 + i, y0 - 1), BENCH_L_ + part);
+				floor(cell(x0 + i, y0 + 2), BENCH_L_ + part);
+			}
+			return true;
+		}
+
+		/** the torturer's table: two tiles, top and bottom */
+		boolean torture() {
+			for (int c : cells(false, true)) {
+				int below = c + w;
+				if (!floorFree(c) || !floorFree(below) || nearDoor(c) || nearDoor(below)) continue;
+				if (solid(c, TORTURE_TOP_)) {
+					if (solid(below, TORTURE_BOTTOM_)) return true;
+					undo(c);
+				}
+			}
+			return false;
+		}
+
+		void undo(int c) {
+			Level.set(c, Terrain.EMPTY, level);
+			Scenery b = (Scenery) level.blobs.get(Scenery.class);
+			if (b != null) { b.cur[c] = 0; }
+			used.remove(c);
+		}
+
+		void paint(int theme) {
+			switch (theme) {
+				case SceneryTexts.DEPOSITO:
+					some(Random.IntRange(4, 7), true, false, true, BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, CRATE_STONE_);
+					wallSome(Random.IntRange(1, 2), WALL_CRACK_, WALL_HOOKS_);
+					some(Random.IntRange(0, 2), false, true, false, PAPERS_, FOOD_SCRAPS_);
+					break;
+				case SceneryTexts.COZINHA:
+					if (!longTable()) some(1, false, true, true, TABLE_SET_);
+					some(1, true, false, true, CAULDRON_);
+					some(Random.IntRange(1, 2), true, false, true, BUCKET_, BARREL_, CRATE_FOOD_);
+					wallShelf();
+					some(Random.IntRange(1, 2), false, true, false, FOOD_SCRAPS_);
+					break;
+				case SceneryTexts.LATRINA:
+					some(Random.IntRange(2, 3), true, false, true, BUCKET_);
+					wallSome(Random.IntRange(1, 2), WALL_TAP_);
+					wallSome(1, WALL_CRACK_, WALL_HOLE_);
+					some(Random.IntRange(1, 2), false, true, false, PAPERS_, FOOD_SCRAPS_);
+					break;
+				case SceneryTexts.TOCA:
+					some(Random.IntRange(2, 3), true, true, true, RAT_NEST_);
+					some(Random.IntRange(1, 2), true, false, true, BONES_);
+					some(Random.IntRange(2, 3), false, true, false, FOOD_SCRAPS_, FOOD_SCRAPS_, PAPERS_);
+					wallSome(1, Random.Int(3) == 0 ? WALL_EYES_ : WALL_HOLE_);
+					break;
+				case SceneryTexts.REFEITORIO:
+					if (!longTable()) { some(2, false, true, true, TABLE_SET_); some(2, false, true, true, CHAIR_); }
+					wallShelf();
+					some(Random.IntRange(1, 2), true, false, true, CANDLES_, BUCKET_, BARREL_);
+					some(1, false, true, false, FOOD_SCRAPS_);
+					break;
+				case SceneryTexts.ARSENAL:
+					some(Random.IntRange(2, 3), true, false, true, WEAPONS_);
+					tallTop(Random.IntRange(1, 2), SHIELD_RACK_);
+					some(Random.IntRange(1, 2), true, false, true, CRATE_, CRATE_STONE_);
+					wallSome(1, WALL_HOOKS_);
+					break;
+				case SceneryTexts.CELA:
+					some(1, true, false, true, STRAW_BED_);
+					some(1, true, false, true, BUCKET_);
+					some(Random.IntRange(2, 3), false, true, false, CHAINS_, SHACKLES_, BALL_CHAIN_);
+					wallSome(1, WALL_HOOKS_);
+					wallSome(1, WALL_CRACK_, Random.Int(4) == 0 ? WALL_EYES_ : WALL_HOLE_);
+					break;
+				case SceneryTexts.GUARDAS:
+					some(1, false, true, true, TABLE_SET_);
+					some(Random.IntRange(1, 2), false, true, true, CHAIR_, STOOL_);
+					tallTop(1, BOOKCASE_);
+					wallShelf();
+					some(Random.IntRange(1, 2), false, true, false, PAPERS_, OPEN_BOOK_);
+					some(1, true, false, true, CRATE_);
+					break;
+				case SceneryTexts.TORTURA:
+					torture();
+					some(Random.IntRange(2, 3), false, true, false, CHAINS_, SHACKLES_, BALL_CHAIN_);
+					wallSome(Random.IntRange(1, 2), WALL_HOOKS_);
+					some(1, true, false, true, BUCKET_, BONES_);
+					break;
+				case SceneryTexts.CAPELA:
+					tallTop(Random.IntRange(2, 3), CANDLES_);
+					pews();
+					some(1, false, true, false, OPEN_BOOK_);
+					some(1, true, false, true, STOOL_);
+					break;
+			}
+		}
+
+		/** rows of benches facing the top wall */
+		void pews() {
+			int iw = r.width() - 2;
+			if (iw < 3) return;
+			int len = Math.min(4, iw - 2);
+			int x0 = r.left + 1 + (iw - len) / 2;
+			for (int y = r.top + 3; y < r.bottom - 1; y += 2) {
+				for (int i = 0; i < len; i++) {
+					floor(cell(x0 + i, y), len == 1 ? BENCH_M_ : i == 0 ? BENCH_L_ : i == len - 1 ? BENCH_R_ : BENCH_M_);
+				}
+			}
+		}
+
+		/** ordinary room: a few loose barrels and crates as before */
+		void scatter() {
+			int[] pool;
+			if (Dungeon.depth <= 15) pool = new int[]{BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, WEAPONS_, CRATE_STONE_};
+			else if (Dungeon.depth <= 20) pool = new int[]{BOOKCASE_, TABLE_, CHAIR_, BARREL_, CRATE_};
+			else pool = new int[]{RUBBLE_, RUBBLE_, BONES_};
+			int want = Random.IntRange(0, 2);
+			for (int c : cells(true, false)) {
+				if (want <= 0) break;
+				int id = pool[Random.Int(pool.length)];
+				if (id == BOOKCASE_ && c - w >= 0 && Scenery.typeAt0(level, c - w) >= 0) continue;
+				if (solid(c, id)) want--;
+			}
+		}
+
+		int reachable() {
+			int start = level.entrance();
+			if (start < 0) return 0;
+			PathFinder.setMapSize(level.width(), level.height());
+			boolean[] pass = new boolean[level.length()];
+			for (int i = 0; i < pass.length; i++) {
+				pass[i] = level.map[i] != Terrain.CUSTOM_DECO && (Terrain.flags[level.map[i]] & (Terrain.PASSABLE | Terrain.AVOID)) != 0
+						|| level.map[i] == Terrain.DOOR || level.map[i] == Terrain.LOCKED_DOOR || level.map[i] == Terrain.SECRET_DOOR;
+			}
+			PathFinder.buildDistanceMap(start, pass);
+			int n = 0;
+			for (int i = 0; i < pass.length; i++) if (PathFinder.distance[i] < Integer.MAX_VALUE) n++;
+			return n;
+		}
+	}
+}

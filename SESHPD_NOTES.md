@@ -172,6 +172,29 @@ Imagem `props_antes_depois.png`.
 fica meio transparente (só visual). Usar os ícones do jogo "?" (perdeu de vista) / "!" (viu). Ideia dele: sistema de
 furtividade + "lugares para se esconder" (proposta na conversa de 02/12).
 
+## Cenário — pedidos do jogador (02/12, rodada 3) — LER ANTES DE MEXER EM CENÁRIO
+Aprovado: a dessaturação ("ficou magnífica"). Os sprites feitos até agora serão usados (só polir).
+**Peças de vários quadrados (lado A/B e módulos):**
+- Pensar como as cercas do Stardew: peças de início / meio / fim que se encaixam (2x1, 3x1, até 4 quadrados).
+- Mesa longa **2x6 de mogno** (madeira escura) com **bancos** dos dois lados; em cima, itens só visuais (copo, talher,
+  garfo, gaze, pano, prato com restos).
+- **Maca do torturador** (tiles 0/16 de `prison_quest.png`): parte de cima + parte de baixo — o modelo de 2 partes.
+- Regra: móvel fica DENTRO do quadrado; só "estoura" de propósito (maca, estante alta, cama).
+**Parede:** prateleira presa na parede (com poção, vela, papel, caveira em cima); rachadura; tijolo faltando;
+tijolo faltando com **olhos amarelos piscando** ("Espere... esses olhos estavam aqui? Quem está aí?"); ganchos
+pendurados; torneira (seca).
+**Chão:** papéis jogados, livros, livros queimados, cinzas, restos de comida, ossos, correntes, algemas, bola de
+prisioneiro, caldeirão seco. **Livros abertos / diários perdidos de sobreviventes** (lore, enquanto não há NPCs).
+**Inspecionar:** cada peça tem descrição própria. Trocar também textos padrão chatos do jogo (canteiro d'água, tapete...
+"nada de interessante aqui") por textos com clima, quando o Pavor estiver ligado.
+**Pontos de interesse:** caixas, barris, ossos etc. vasculháveis ganham um **brilho de 4 pontas** (versão pequena do
+brilho do pergaminho de remover maldição) só no cenário; some depois de vasculhado.
+**Armas/armaduras achadas no cenário vêm "Danificadas"** (só não-drops): menos precisão e dano (armadura: menos
+defesa). **NADA de durabilidade que quebra item.** Restaurar: **pedra de amolar** (armas; sprite de pedra com furinhos,
+cor ocre/dourada) e **creme de polir** (armaduras). Só voltam ao estado original.
+**Ideias futuras:** espada quebrada em 3 partes (pomo na prisão, bainha mais à frente, lâmina nas cavernas) que o
+ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver acima).
+
 ## Ideias futuras do jogador (não fazer agora)
 - **Andar 0 como mini vila** com historinha: começar com ~500 de ouro para gastar em lojas da vila antes de descer
   (ele lembra de uma versão/mod do jogo que fazia isso). Junta com o plano do andar 0 (jardim, portão, quartos seguros).

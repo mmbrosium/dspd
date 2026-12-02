@@ -105,3 +105,11 @@ DISPLAY=:99 ./gradlew --no-daemon -q --max-workers=1 desktop:debug &
   `<entry key="intro">false</entry>` e `<entry key="language">pt</entry>` no `settings.xml`.
 - A versão de PC roda em modo "debug": o editor mostra um botão extra "[teste] morrer para um rato" (não aparece no APK).
 - Erros de `GitHubUpdates` no log da versão de PC são normais (sem internet para o verificador de atualização).
+
+## Versão de PC (Windows)
+
+Link: https://mmbrosium.github.io/seshpd/app/seshpd-pc.zip (pasta com `jre/` do Windows, `seshpd.jar` e `Jogar seshpd.bat`).
+Como gerar: `./gradlew desktop:release` → `desktop/build/libs/desktop-4.0.3.jar`; tirar do jar os nativos que não são
+de Windows x64 (`zip -d seshpd.jar '*.so' '*.dylib' 'linux/*' 'macos/*' 'windows/x86/*' 'windows/arm64/*'`);
+juntar com o JRE 17 Temurin de Windows (github.com/adoptium/temurin17-binaries, arquivo `..._jre_x64_windows_...zip`).
+O pacote tem ~85 MB (o GitHub aceita até 100 MB por arquivo).

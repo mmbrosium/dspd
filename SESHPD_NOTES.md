@@ -113,3 +113,12 @@ Como gerar: `./gradlew desktop:release` → `desktop/build/libs/desktop-4.0.3.ja
 de Windows x64 (`zip -d seshpd.jar '*.so' '*.dylib' 'linux/*' 'macos/*' 'windows/x86/*' 'windows/arm64/*'`);
 juntar com o JRE 17 Temurin de Windows (github.com/adoptium/temurin17-binaries, arquivo `..._jre_x64_windows_...zip`).
 O pacote tem ~85 MB (o GitHub aceita até 100 MB por arquivo).
+
+## Fila de pedidos (02/12)
+1. **Perguntas iniciais + lembranças** do Pavor (em andamento).
+2. **Menu de missões** no editor: escolher variação de cada missão (Fantasma, Varinhas, Ferreiro, Imp), marcar concluída,
+   escolher recompensa e se já foi pega.
+3. **Seed Finder** estilo app original: abre como um "segundo app" numa janela, com filtros por lista.
+4. **Seed na partida:** com trapaças → ver e mexer na seed + informações; sem trapaças → só informações da seed.
+   Vale para partidas com seed escolhida ou aleatória.
+5. **Modo celular no PC** com as laterais mostrando o mapa borrado.

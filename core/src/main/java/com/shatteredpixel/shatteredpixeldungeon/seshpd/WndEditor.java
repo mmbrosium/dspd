@@ -179,6 +179,28 @@ public class WndEditor extends Window {
 				add(die);
 				die.setRect(0, pos, width, BTN_H);
 				pos = die.bottom() + GAP;
+
+				RedButton fountain = new RedButton("[teste] ir para a fonte", 7) {
+					@Override
+					protected void onClick() {
+						com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b =
+								Dungeon.level.blobs.get(FountainRoom.Fountain.class);
+						if (b == null) { GLog.w("Sem fonte neste andar."); return; }
+						for (int i = 0; i < b.cur.length; i++) {
+							if (b.cur[i] > 0) {
+								int dest = i + Dungeon.level.width() * 2;
+								com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(Dungeon.hero, dest);
+								Dungeon.observe();
+								com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+								hide();
+								return;
+							}
+						}
+					}
+				};
+				add(fountain);
+				fountain.setRect(0, pos, width, BTN_H);
+				pos = fountain.bottom() + GAP;
 			}
 
 			pos = backButton(this, pos, width);

@@ -22,6 +22,14 @@
 package com.shatteredpixel.shatteredpixeldungeon.items;
 
 import com.shatteredpixel.shatteredpixeldungeon.Assets;
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
+import com.shatteredpixel.shatteredpixeldungeon.levels.Terrain;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor;
+import com.shatteredpixel.shatteredpixeldungeon.seshpd.Thirst;
+import com.watabou.utils.PathFinder;
+import com.watabou.utils.Random;
 import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Barrier;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Talent;
@@ -39,6 +47,41 @@ import java.util.ArrayList;
 public class Waterskin extends Item {
 
 	private static final int MAX_VOLUME	= 20;
+
+	//seshpd (Pavor e Inanição): the waterskin starts smaller and grows with use; fountain water is impure
+	public static final String AC_PURIFY = "PURIFY";
+	private boolean impure = false;
+	private int sips = 0;
+
+	public int maxVolume() {
+		if (!Pavor.active()) return MAX_VOLUME;
+		return Math.min(MAX_VOLUME, 10 + sips / 5);
+	}
+
+	public boolean impure() {
+		return impure && volume > 0;
+	}
+
+	private static boolean nearAlchemy(Hero hero) {
+		if (Dungeon.level.map[hero.pos] == Terrain.ALCHEMY) return true;
+		for (int n : PathFinder.NEIGHBOURS8) {
+			int c = hero.pos + n;
+			if (Dungeon.level.insideMap(c) && Dungeon.level.map[c] == Terrain.ALCHEMY) return true;
+		}
+		return false;
+	}
+
+	/** fills from a fountain: free action, but the water is not clean */
+	public void fillFromFountain() {
+		if (volume >= maxVolume()) {
+			GLog.i("O odre já está cheio.");
+			return;
+		}
+		volume = maxVolume();
+		impure = true;
+		GLog.i("Você enche o odre na fonte. A água parece turva...");
+		updateQuickslot();
+	}
 
 	private static final String AC_DRINK	= "DRINK";
 
@@ -62,12 +105,16 @@ public class Waterskin extends Item {
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		bundle.put( VOLUME, volume );
+		bundle.put( "seshpd_impure", impure );
+		bundle.put( "seshpd_sips", sips );
 	}
 
 	@Override
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		volume	= bundle.getInt( VOLUME );
+		impure	= bundle.getBoolean( "seshpd_impure" );
+		sips	= bundle.getInt( "seshpd_sips" );
 	}
 
 	@Override
@@ -76,6 +123,9 @@ public class Waterskin extends Item {
 		if (volume > 0) {
 			actions.add( AC_DRINK );
 		}
+		if (Pavor.active() && impure() && nearAlchemy(hero)) {
+			actions.add( AC_PURIFY );
+		}
 		return actions;
 	}
 
@@ -83,6 +133,22 @@ public class Waterskin extends Item {
 	public void execute( final Hero hero, String action ) {
 
 		super.execute( hero, action );
+
+		if (action.equals( AC_PURIFY )) {
+			impure = false;
+			hero.spend(TIME_TO_DRINK);
+			hero.busy();
+			hero.sprite.operate(hero.pos);
+			Sample.INSTANCE.play(Assets.Sounds.PUFF);
+			GLog.p("Você ferve a água no caldeirão. Agora ela está pura.");
+			updateQuickslot();
+			return;
+		}
+
+		if (action.equals( AC_DRINK ) && Pavor.active()) {
+			drinkPavor(hero);
+			return;
+		}
 
 		if (action.equals( AC_DRINK )) {
 
@@ -135,9 +201,51 @@ public class Waterskin extends Item {
 		}
 	}
 
+	//seshpd: drinking quenches thirst and still heals like dew
+	private void drinkPavor(Hero hero) {
+		if (volume <= 0) {
+			GLog.w( Messages.get(this, "empty") );
+			return;
+		}
+		Thirst thirst = hero.buff(Thirst.class);
+		int forThirst = thirst == null ? 0 : thirst.sipsNeeded();
+		float missing = 1f - (hero.HP / (float) hero.HT);
+		int forHealth = (int) Math.ceil(missing / 0.05f - 0.01f);
+		int sipsToUse = (int) GameMath.gate(1, Math.max(forThirst, forHealth), volume);
+
+		Dewdrop.consumeDew(sipsToUse, hero, true);
+		if (thirst != null) thirst.quench(sipsToUse * Thirst.PER_SIP);
+		volume -= sipsToUse;
+		int before = maxVolume();
+		sips += sipsToUse;
+		if (maxVolume() > before) GLog.p("O odre ficou mais folgado: agora cabem " + maxVolume() + " goles.");
+
+		if (impure && Random.Int(10) == 0) {
+			Buff.affect(hero, Poison.class).set(3 + Dungeon.scalingDepth() / 4f);
+			GLog.n("A água estava contaminada!");
+		}
+		if (volume == 0) impure = false;
+
+		hero.spend(TIME_TO_DRINK);
+		hero.busy();
+		Sample.INSTANCE.play(Assets.Sounds.DRINK);
+		hero.sprite.operate(hero.pos);
+		updateQuickslot();
+	}
+
+	@Override
+	public String actionName(String action, Hero hero) {
+		if (action.equals(AC_PURIFY)) return "PURIFICAR";
+		return super.actionName(action, hero);
+	}
+
 	@Override
 	public String info() {
 		String info = super.info();
+		if (Pavor.active()) {
+			info += "\n\nCabem " + maxVolume() + " goles (cresce conforme você bebe). "
+					+ (volume == 0 ? "Está vazio." : impure ? "_A água está contaminada_: 1 em 10 de envenenar. Purifique perto de um caldeirão." : "A água está pura.");
+		}
 
 		if (volume == 0){
 			info += "\n\n" + Messages.get(this, "desc_water");
@@ -168,15 +276,15 @@ public class Waterskin extends Item {
 	}
 
 	public boolean isFull() {
-		return volume >= MAX_VOLUME;
+		return volume >= maxVolume();
 	}
 
 	public void collectDew( Dewdrop dew ) {
 
 		GLog.i( Messages.get(this, "collected") );
 		volume += dew.quantity;
-		if (volume >= MAX_VOLUME) {
-			volume = MAX_VOLUME;
+		if (volume >= maxVolume()) {
+			volume = maxVolume();
 			GLog.p( Messages.get(this, "full") );
 		}
 
@@ -184,13 +292,13 @@ public class Waterskin extends Item {
 	}
 
 	public void fill() {
-		volume = MAX_VOLUME;
+		volume = maxVolume();
 		updateQuickslot();
 	}
 
 	@Override
 	public String status() {
-		return Messages.format( TXT_STATUS, volume, MAX_VOLUME );
+		return Messages.format( TXT_STATUS, volume, maxVolume() );
 	}
 
 }

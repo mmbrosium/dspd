@@ -231,3 +231,29 @@ Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a s
 
 ## 17. Ideias para depois
 - Rei de Amarelo (Fear & Hunger 2) como chefe bônus.
+
+## 18. Respostas de 02/12 (fecham as seções 12–16)
+- **Lembranças:** a pessoa escolhe 1 entre 4 (Família, Amigos, Tesouro, Infância); cada uma dá o item da sua classe.
+  Ordem sempre: Guerreiro, Mago, Ladino, Caçadora, Duelista, Clérigo.
+  - Amigos do **Ladino**: *Polimento de lâmina* — dano bônus em inimigos dormindo/desavisados (diferente da runa de surpresa).
+    Ícone a definir (frasco de óleo + pano).
+  - Tesouro: Guerreiro bainha, Mago página, Ladino rubi, **Caçadora linha de costura**, **Duelista óleo de manutenção**
+    (armaduras sem penalidades para ela), Clérigo terço.
+- O questionário antigo do Guerreiro (seção 11) foi **substituído** pela seção 12.
+- **Alinhamento:** usa a mesma escala da Intenção (até 30%, chefes + andares). Bom = inimigos notam mais rápido;
+  Mau = inimigos com **acerto reduzido** contra o herói (não perdem turno). Desconto/aumento muda **a cada loja nova**
+  (4 lojas: andares 6, 11, 16, 21): bom 5→25%, mau 2→10%.
+- **Grana:** o "0,25" é o **tempo para vasculhar** um objeto (¼ de turno).
+- **Glória:** livre para qualquer classe (sem divisão fixa). O bônus é "puro": não é afetado por pedras de aumento
+  (ex.: pedra de defesa que tira esquiva não reduz o bônus de esquiva da Glória).
+- **Sede / odre:**
+  - Sem "Terra estéril": gotas de orvalho entram no odre e são **puras**.
+  - Com "Terra estéril": a única água vem das **fontes** (impura, 1 em 10 envenena).
+  - O odre começa com **10** goles e cresce com o uso até 20 (estilo chifre da fartura, sem gerar água sozinho).
+  - Encher na fonte **não gasta turno**; beber gasta 1 turno. Purificar perto de um caldeirão.
+  - **Sala da fonte:** 7x7 redonda (layout do jogador: tapete em losango, fonte no meio, pontos para objetos), uma por
+    andar comum (não no 0 nem em andar de chefe), **somada** às salas normais.
+
+### Implementado (versão 938)
+- Desafio na lista; sede (Com sede 360 / Sedento 510, mesmo ritmo da fome); odre 10→20, impuro/puro, beber tira sede e
+  cura como orvalho, purificar perto do caldeirão; sala da fonte (por enquanto usa o desenho do poço).

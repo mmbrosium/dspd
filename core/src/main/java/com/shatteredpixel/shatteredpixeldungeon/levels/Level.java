@@ -1260,6 +1260,7 @@ public abstract class Level implements Bundlable {
 			
 		case Terrain.WELL:
 			WellWater.affectCell( cell );
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.FountainRoom.pressCell( cell ); //seshpd
 			break;
 			
 		case Terrain.DOOR:

@@ -144,6 +144,10 @@ public abstract class RegularLevel extends Level {
 		if (Dungeon.shopOnLevel())
 			initRooms.add(new ShopRoom());
 
+		//seshpd: Pavor e Inanição adds a fountain room on regular floors (an extra room, nothing else changes)
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.wantsFountain())
+			initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.FountainRoom());
+
 		//force max special rooms and add one more for large levels
 		int specials = specialRooms(feeling == Feeling.LARGE);
 		if (feeling == Feeling.LARGE){

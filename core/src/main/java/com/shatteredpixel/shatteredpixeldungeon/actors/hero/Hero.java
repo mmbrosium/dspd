@@ -466,6 +466,7 @@ public class Hero extends Char {
 		}
 		Buff.affect( this, Regeneration.class );
 		Buff.affect( this, Hunger.class );
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.live(this); //seshpd
 	}
 	
 	public int tier() {

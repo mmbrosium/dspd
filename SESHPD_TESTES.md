@@ -45,7 +45,7 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] E10. Examinar chão, parede, tapete, água e mato com o Pavor ligado: textos com clima (não "nada de interessante").
 - [ ] E11. Salvar, sair e voltar: as salas continuam iguais e o que foi vasculhado continua vasculhado.
 
-## E2. Equipamento danificado (novo, 947)
+## K. Equipamento danificado (novo, 947)
 - [ ] K1. Botão "[teste] equipamento danificado": ganha 3 armas (com arranhões, ferrugem, rachaduras), 1 armadura, pedras e creme.
 - [ ] K2. O nome mostra o estado e o texto diz quanto perde (-20/-40/-60%). Equipar: dano/precisão ou defesa caem no painel.
 - [ ] K3. Pedra de amolar só deixa escolher armas danificadas; o creme só armaduras. Depois o item volta ao normal.

@@ -286,3 +286,16 @@ Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a s
   ataque padrão; Rei dos Anões sempre 1→2→3→padrão (só o visual; empurrão/atordoar/área ainda não).
 - Efeito visual ao pegar um efeito de inimigo (texto + partículas).
 - Ícones novos: 5 versões de cada (planilha `icones-seshpd.xlsx` enviada); no jogo está a versão 1 até a escolha.
+
+### Implementado (versão 944)
+- Infecção vira parasitas em **300** turnos; dano bem baixo (infecção 1 a cada 30 turnos, grave 18; parasitas 1 a cada 12,
+  limpos 30) e **nunca matam sozinhos** (param em 1 de vida).
+- **Álcool com 3 usos** por frasco.
+- **Lavar a ferida**: odre (LAVAR FERIDA, 2 goles) ou pisar na fonte. Parasitas → infecção comum; infecção → recomeça a
+  contagem. Água impura: 50% de veneno curto (2 turnos).
+- **Cenário vasculhável** (`seshpd/Scenery.java`): 1–3 objetos por sala comum (não na entrada, saída, fonte, loja e salas
+  especiais), encostados na parede, sem bloquear caminho. Esgoto→cavernas: barril e caixas (comum, comida, armas,
+  varinhas); cidade: estante, mesa, cadeira quebrada; salões: escombros e ossos. Toque estando ao lado: 1 turno
+  (¼ com Grana, que também aumenta a sorte). Prêmio: item conforme o objeto, ouro, às vezes item de cura.
+- **Registro de mudanças**: seção "seshpd" no topo da aba v4.X da tela Mudanças, antes do registro original.
+- Ideia anotada: corredores com 2 de largura (para caber objetos) — ainda não feito.

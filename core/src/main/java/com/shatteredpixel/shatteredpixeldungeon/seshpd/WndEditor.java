@@ -310,6 +310,21 @@ public class WndEditor extends Window {
 				add(mob);
 				mob.setRect(0, pos, width, BTN_H);
 				pos = mob.bottom() + GAP;
+
+				RedButton map = new RedButton("[teste] revelar mapa", 7) {
+					@Override
+					protected void onClick() {
+						for (int i = 0; i < Dungeon.level.length(); i++) {
+							Dungeon.level.mapped[i] = true;
+							Dungeon.level.visited[i] = true;
+						}
+						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+						hide();
+					}
+				};
+				add(map);
+				map.setRect(0, pos, width, BTN_H);
+				pos = map.bottom() + GAP;
 			}
 
 			pos = backButton(this, pos, width);

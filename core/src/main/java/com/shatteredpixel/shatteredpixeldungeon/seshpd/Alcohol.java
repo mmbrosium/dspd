@@ -17,9 +17,36 @@ import com.watabou.utils.Random;
 
 public class Alcohol extends MedItem {
 
+	public static final int USES = 3;
+	public int uses = USES;
+
 	{
 		image = ItemSpriteSheet.SESHPD_ALCOHOL;
+		stackable = false;   // each bottle keeps its own uses
 	}
+
+	@Override
+	protected boolean useUp() {
+		uses--;
+		updateQuickslot();
+		return uses <= 0;
+	}
+
+	@Override
+	public String status() { return uses + "/" + USES; }
+
+	@Override
+	public void storeInBundle(com.watabou.utils.Bundle bundle) {
+		super.storeInBundle(bundle);
+		bundle.put("uses", uses);
+	}
+
+	@Override
+	public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		if (bundle.contains("uses")) uses = bundle.getInt("uses");
+	}
+
 
 	@Override
 	protected boolean treat(Hero hero) {

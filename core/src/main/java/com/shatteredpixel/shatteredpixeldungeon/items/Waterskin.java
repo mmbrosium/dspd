@@ -50,6 +50,7 @@ public class Waterskin extends Item {
 
 	//seshpd (Pavor e Inanição): the waterskin starts smaller and grows with use; fountain water is impure
 	public static final String AC_PURIFY = "PURIFY";
+	public static final String AC_WASH = "WASH";
 	private boolean impure = false;
 	private int sips = 0;
 
@@ -126,6 +127,10 @@ public class Waterskin extends Item {
 		if (Pavor.active() && impure() && nearAlchemy(hero)) {
 			actions.add( AC_PURIFY );
 		}
+		if (Pavor.active() && volume >= 2 && (hero.buff(com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.Infection.class) != null
+				|| hero.buff(com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.Parasites.class) != null)) {
+			actions.add( AC_WASH );
+		}
 		return actions;
 	}
 
@@ -142,6 +147,19 @@ public class Waterskin extends Item {
 			Sample.INSTANCE.play(Assets.Sounds.PUFF);
 			GLog.p("Você ferve a água no caldeirão. Agora ela está pura.");
 			updateQuickslot();
+			return;
+		}
+
+		if (action.equals( AC_WASH )) {
+			if (volume >= 2 && com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.wash(hero, impure())) {
+				volume -= 2;
+				if (volume == 0) impure = false;
+				hero.spend(TIME_TO_DRINK);
+				hero.busy();
+				hero.sprite.operate(hero.pos);
+				Sample.INSTANCE.play(Assets.Sounds.DRINK);
+				updateQuickslot();
+			}
 			return;
 		}
 
@@ -239,6 +257,7 @@ public class Waterskin extends Item {
 	@Override
 	public String actionName(String action, Hero hero) {
 		if (action.equals(AC_PURIFY)) return "PURIFICAR";
+		if (action.equals(AC_WASH)) return "LAVAR FERIDA";
 		return super.actionName(action, hero);
 	}
 

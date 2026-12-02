@@ -711,6 +711,9 @@ public abstract class RegularLevel extends Level {
 			}
 		Random.popGenerator();
 
+
+		//seshpd: Pavor e Inanição searchable scenery
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.place(this);
 	}
 
 	private static HashMap<Document, Dungeon.LimitedDrops> limitedDocs = new HashMap<>();

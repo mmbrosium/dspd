@@ -954,6 +954,9 @@ public class Hero extends Char {
 				
 			} else if (curAction instanceof HeroAction.Alchemy) {
 				actResult = actAlchemy( (HeroAction.Alchemy)curAction );
+
+			} else if (curAction instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction) { //seshpd
+				actResult = actSeshpdSearch( curAction.dst );
 				
 			} else {
 				actResult = false;
@@ -1108,6 +1111,25 @@ public class Hero extends Char {
 
 			return true;
 
+		} else {
+			ready();
+			return false;
+		}
+	}
+
+	//seshpd: walk next to a barrel/crate/shelf and search it
+	private boolean actSeshpdSearch( int dst ) {
+		if (Dungeon.level.distance(dst, pos) <= 1) {
+			curAction = null;
+			float t = com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.search(this, dst);
+			if (t > 0) {
+				spendAndNext(t);
+			} else {
+				ready();
+			}
+			return false;
+		} else if (getCloser( dst )) {
+			return true;
 		} else {
 			ready();
 			return false;
@@ -1986,7 +2008,11 @@ public class Hero extends Char {
 		Char ch = Actor.findChar( cell );
 		Heap heap = Dungeon.level.heaps.get( cell );
 
-		if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
+		if (cell != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd
+
+			curAction = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction( cell );
+
+		} else if (Dungeon.level.map[cell] == Terrain.ALCHEMY && cell != pos) {
 			
 			curAction = new HeroAction.Alchemy( cell );
 			

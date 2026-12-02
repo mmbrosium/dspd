@@ -158,6 +158,7 @@ public class ChangesScene extends PixelScene {
 		
 		switch (changesSelected){
 			case 0: default:
+				com.shatteredpixel.shatteredpixeldungeon.ui.changelist.SeshpdChanges.addAllChanges(changeInfos); //seshpd: our changes first
 				v4_X_Changes.addAllChanges(changeInfos);
 				break;
 			case 1:

@@ -1,0 +1,78 @@
+/*
+ * seshpd - changelog of the seshpd mod, shown above the original v4.X changelog.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.ui.changelist;
+
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
+
+import java.util.ArrayList;
+
+public class SeshpdChanges {
+
+	public static void addAllChanges(ArrayList<ChangeInfo> changeInfos) {
+
+		ChangeInfo changes = new ChangeInfo("seshpd", true, "Mudanças desta versão modificada (o registro original do jogo vem logo abaixo).");
+		changes.hardlight(0x88DDFF);
+		changeInfos.add(changes);
+
+		changes = new ChangeInfo("Pavor e Inanição", false, null);
+		changes.hardlight(Window.TITLE_COLOR);
+		changeInfos.add(changes);
+
+		changes.addButton(new ChangeButton(Icons.CHALLENGE_COLOR.get(), "Novo desafio",
+				"_Pavor e Inanição_: um desafio de sobrevivência inspirado em Fear & Hunger e Project Zomboid.\n\n"
+				+ "- _Sede_: beba do odre. Ele começa com 10 goles e cresce com o uso. No desafio o odre só mata a sede, não cura.\n"
+				+ "- _Sala da fonte_ em cada andar comum: pise na fonte para encher o odre (água turva: 1 em 10 de envenenar). Purifique perto de um caldeirão.\n"
+				+ "- Os desafios agora ficam liberados sem precisar vencer o jogo."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_BANDAGE), "Ferimentos e cura",
+				"Inimigos podem causar _sangramento_, _laceração grande_, _infecção_, _parasitas_, _machucado_, _enjoo_, _pavor_ e outros (1 em 4 golpes; os fortes 1 em 8).\n\n"
+				+ "Itens novos: _bandagem_, _álcool_ (3 usos), _kit de costura_, _pano rasgado_ (rasgue armaduras leves) e _tala_. Aparecem no chão e na loja.\n\n"
+				+ "Infecção vira parasitas em 300 turnos e nunca mata sozinha. Lavar a ferida com água (odre ou fonte) ganha tempo.\n\n"
+				+ "Poção de cura e Poço de Saúde curam tudo isso."));
+		changes.addButton(new ChangeButton(Icons.BUFFS.get(), "Cansado e Pânico",
+				"_Cansado_: Com sono / Cansado / Exausto, menos dano e esquiva. Descansar recupera (até as camas existirem).\n\n"
+				+ "_Pânico_: cercado por 2, 3 ou 4+ inimigos, menos precisão e dano. Só passa numa sala nova. Derrote 5 de um tipo e perca o medo dele."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.KEEPSAKE), "Perguntas e lembranças",
+				"Antes de começar: _alinhamento_, _intenção_ e uma _lembrança antiga_ da sua classe (24 lembranças diferentes), com bônus que crescem a cada andar e chefe."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CRATE_ICON), "Cenário vasculhável",
+				"Barris, caixas, estantes e escombros podem ser vasculhados (toque neles estando ao lado). Às vezes têm ouro ou itens."));
+
+		changes = new ChangeInfo("Ferramentas", false, null);
+		changes.hardlight(Window.TITLE_COLOR);
+		changeInfos.add(changes);
+
+		changes.addButton(new ChangeButton(Icons.SEED.get(), "Seed Finder",
+				"Na tela inicial: procure seeds com os itens que você quer e jogue com elas."));
+		changes.addButton(new ChangeButton(Icons.TALENT.get(), "Editor seshpd",
+				"No menu da partida (se as trapaças estiverem ligadas): _Status_ (vida, força, nível, ouro, efeitos constantes), "
+				+ "_Itens_ (criar qualquer item, editar e excluir itens da mochila, níveis de -máx a +máx, artefatos +0 a +10) e "
+				+ "_Teleporte de andar_.\n\nNa seleção de herói: _Trapaças_ e _Modo dev_."));
+		changes.addButton(new ChangeButton(Icons.STATS.get(), "Atributos na tela",
+				"Dano, precisão, esquiva, defesa, velocidade, fome e sede no canto da tela, atualizados na hora."));
+		changes.addButton(new ChangeButton(Icons.KEYBOARD.get(), "Versão de PC",
+				"Layout de celular por padrão, tela cheia sem bordas, Esc não fecha mais o jogo, Z interage, X explora, T descansa e botão _Comandos_ no menu."));
+
+		changes = new ChangeInfo("Jogo", false, null);
+		changes.hardlight(Window.TITLE_COLOR);
+		changeInfos.add(changes);
+
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.DRAGON_SCALE), "Armaduras leves e pesadas",
+				"18 armaduras, leves (mais esquiva) ou pesadas (mais defesa), com afinidade de classe. Cada classe começa com a sua, que dá um bônus de _lembrança de casa_. "
+				+ "Cada armadura tem seu visual no Guerreiro."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.GOO_JELLY), "Prêmios dos chefes",
+				"_Geleia de Goo_ (polimento permanente da armadura) e _Estilhaço grande dwarven_ do DM-300 (absorve dano mágico e vira carga)."));
+		changes.addButton(new ChangeButton(Icons.SKULL.get(), "Animações de morte",
+				"12 animações diferentes conforme o que te matou: inimigo, fogo, veneno, gás, corrosão, gosma, choque, raio da morte, bomba, queda, fome e frio."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.WORN_SHORTSWORD), "Ataques dos inimigos",
+				"Cada inimigo tem até 3 ataques animados próprios (mordida, pulo, corte de vento, garras, cuspe...). 1 em 4 continua sendo o ataque padrão."));
+	}
+}

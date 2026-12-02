@@ -49,7 +49,9 @@ public class Wounds {
 				if (partial >= 1) {
 					int d = (int) partial;
 					partial -= d;
-					target.damage(d, this);
+					//infection and parasites wear you down but never kill on their own
+					if (!lethal()) d = Math.min(d, target.HP - 1);
+					if (d > 0) target.damage(d, this);
 					if (target == Dungeon.hero && !target.isAlive()) {
 						Dungeon.fail(this);
 						GLog.n("Você morreu dos ferimentos...");
@@ -64,6 +66,8 @@ public class Wounds {
 		}
 
 		protected void tick() {}
+
+		protected boolean lethal() { return true; }
 
 		@Override
 		public void storeInBundle(Bundle bundle) {
@@ -113,13 +117,16 @@ public class Wounds {
 	// ------------------------------------------------------------ Infecção
 
 	public static class Infection extends Dot {
-		public static final int TURNS_TO_PARASITES = 150;
+		public static final int TURNS_TO_PARASITES = 300;
 		public boolean grave = false;
 
 		@Override
 		protected float rate() {
-			return grave ? 1 / 6f : 1 / 12f;
+			return grave ? 1 / 18f : 1 / 30f;
 		}
+
+		@Override
+		protected boolean lethal() { return false; }
 
 		@Override
 		protected void tick() {
@@ -159,7 +166,7 @@ public class Wounds {
 		@Override
 		public String desc() {
 			return "A ferida está suja e dói. Você perde vida devagar.\n\n"
-					+ "Use _álcool_ para limpar. Se não tratar em " + Math.max(0, TURNS_TO_PARASITES - (int) age)
+					+ "Use _álcool_ para limpar (ou lave com água do odre ou da fonte para ganhar tempo). Se não tratar em " + Math.max(0, TURNS_TO_PARASITES - (int) age)
 					+ " turnos, vira _Corroendo por parasitas_.";
 		}
 	}
@@ -171,8 +178,11 @@ public class Wounds {
 
 		@Override
 		protected float rate() {
-			return cleaned ? 1 / 10f : 1 / 4f;
+			return cleaned ? 1 / 30f : 1 / 12f;
 		}
+
+		@Override
+		protected boolean lethal() { return false; }
 
 		@Override
 		public void storeInBundle(Bundle bundle) {
@@ -199,7 +209,7 @@ public class Wounds {
 		public String desc() {
 			if (cleaned) return "A ferida foi limpa, mas continua aberta. Use uma _bandagem_ para fechar.";
 			return "Parasitas corroem a ferida aberta. Você perde vida a cada poucos turnos.\n\n"
-					+ "Tratamento: primeiro _álcool_ para limpar, depois _bandagem_. Cada um gasta 1 turno.";
+					+ "Tratamento: primeiro _álcool_ para limpar, depois _bandagem_. Cada um gasta 1 turno.\n\nLavar com água (odre ou fonte) faz voltar a ser só uma infecção.";
 		}
 	}
 
@@ -279,6 +289,27 @@ public class Wounds {
 		public String desc() {
 			return "Algo nessa criatura gela seu sangue. Precisão e dano caem _15%_.\n\nPassa em " + dispTurns() + ".";
 		}
+	}
+
+	/** washing a dirty wound with water: parasites go back to a plain infection, an infection starts over.
+	 *  Impure water may poison for 2 turns. Returns false if there was nothing to wash. */
+	public static boolean wash(Hero hero, boolean impure) {
+		Parasites par = hero.buff(Parasites.class);
+		Infection inf = hero.buff(Infection.class);
+		if (par == null && inf == null) return false;
+		if (par != null) {
+			par.detach();
+			Buff.affect(hero, Infection.class);
+			GLog.i("Você lava a ferida. Os parasitas saem, mas ela continua infeccionada.");
+		} else {
+			inf.age = 0;
+			GLog.i("Você lava a ferida. A infecção não piora por enquanto.");
+		}
+		if (impure && com.watabou.utils.Random.Int(2) == 0) {
+			Buff.affect(hero, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison.class).set(2f);
+			GLog.w("A água suja te deixou enjoado...");
+		}
+		return true;
 	}
 
 	/** healing potion, well of health, healing darts...: removes all Pavor wounds and moodles */

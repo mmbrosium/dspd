@@ -26,6 +26,9 @@ public abstract class MedItem extends Item {
 		defaultAction = AC_USE;
 	}
 
+	/** true when this use spends the item (alcohol has several uses) */
+	protected boolean useUp() { return true; }
+
 	/** turns the treatment takes */
 	protected float useTime() { return 1f; }
 
@@ -50,7 +53,7 @@ public abstract class MedItem extends Item {
 		super.execute(hero, action);
 		if (action.equals(AC_USE)) {
 			if (treat(hero)) {
-				detach(hero.belongings.backpack);
+				if (useUp()) detach(hero.belongings.backpack);
 				hero.spend(useTime());
 				hero.busy();
 				hero.sprite.operate(hero.pos);

@@ -88,10 +88,12 @@ public class FountainRoom extends StandardRoom {
 		if (Dungeon.hero == null || Dungeon.hero.pos != cell) return;
 		Waterskin skin = Dungeon.hero.belongings.getItem(Waterskin.class);
 		if (skin == null) {
+			Wounds.wash(Dungeon.hero, !Keepsakes.cleanWater());
 			GLog.i("A água da fonte corre fria. Você não tem onde guardá-la.");
 			return;
 		}
 		skin.fillFromFountain();
+		Wounds.wash(Dungeon.hero, !Keepsakes.cleanWater());
 	}
 
 	/** marks the fountain cell and makes it bubble; never runs out */

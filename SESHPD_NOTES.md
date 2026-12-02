@@ -163,7 +163,14 @@ cama, prateleira, velas) e mostrar uma folha de amostras para aprovação ANTES 
 sem sangue = caixa/mesa/cadeira/cama, baú recolorido em pedra, espadas espelhadas cruzadas + escudo, palha do chão,
 tapete vermelho com borda dourada = cobertor, velas originais acesas, estantes da região com tampo = 2 tiles).
 Gera `props_sheet.png` (folha), `props_rooms.png` (maquetes + demo lado A/B) e `seshpd_props.png` (linha 0 = chão,
-linha 1 = parte de cima). Aguardando aprovação do jogador.
+linha 1 = parte de cima).
+**Rodada 2 (feedback "saturado demais"):** filtro `envify` com as regras dos objetos de cenário originais (contorno no
+tom escuro do próprio objeto, só o pé quase preto; valores baixos, máx ~200; cores fortes ficam escuras como os livros
+das estantes; ruído de textura; luz de cima; sombra de contato). Caixa e balde redesenhados só com cores do barril.
+Imagem `props_antes_depois.png`.
+**Esconderijo (resposta do jogador):** atrás de móvel alto o herói SOME para os inimigos, mas para o jogador o lado B
+fica meio transparente (só visual). Usar os ícones do jogo "?" (perdeu de vista) / "!" (viu). Ideia dele: sistema de
+furtividade + "lugares para se esconder" (proposta na conversa de 02/12).
 
 ## Ideias futuras do jogador (não fazer agora)
 - **Andar 0 como mini vila** com historinha: começar com ~500 de ouro para gastar em lojas da vila antes de descer

@@ -118,7 +118,103 @@ def rot(img, deg):
     return img.rotate(deg, resample=Image.NEAREST, expand=False)
 
 
+
+# ---------------------------------------------------------------- "environment" look
+# Rules taken from the original scenery tiles (barrel, statue, cage, bookshelf):
+#  - no pure black outline: edges are a dark shade of the object's own colour; only the foot touches near-black
+#  - low values (nothing brighter than ~200), a bit less saturation than inventory items
+#  - per-pixel texture noise (originals have 60-80 tones per tile)
+#  - light from above: top brighter, base darker; soft contact shadow on the floor
+import colorsys, random
+
+
+def envify(img, seed=1, sat=0.72, vlo=0.09, vhi=0.78):
+    rnd = random.Random(seed)
+    W, H = img.size
+    px = img.load()
+    ys = [y for y in range(H) for x in range(W) if px[x, y][3] == 255]
+    if not ys:
+        return img
+    top, bot = min(ys), max(ys)
+    out = img.copy()
+    o = out.load()
+
+    def solid(x, y):
+        return 0 <= x < W and 0 <= y < H and px[x, y][3] == 255 and px[x, y][:3] != (0, 0, 0)
+
+    for y in range(H):
+        for x in range(W):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            if (r, g, b) == (0, 0, 0) and a == 255:
+                nb = [px[x + dx, y + dy] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if solid(x + dx, y + dy)]
+                if not solid(x, y + 1) and not solid(x, y + 2) and y > (top + bot) / 2:
+                    o[x, y] = (16, 13, 14, 255)          # foot / underside
+                elif nb:
+                    ar = sum(c[0] for c in nb) / len(nb); ag = sum(c[1] for c in nb) / len(nb); ab = sum(c[2] for c in nb) / len(nb)
+                    hh, ss, vv = colorsys.rgb_to_hsv(ar / 255, ag / 255, ab / 255)
+                    rr, gg, bb = colorsys.hsv_to_rgb(hh, ss * 0.9, max(0.07, vv * 0.32))
+                    o[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), 255)
+                else:
+                    o[x, y] = (22, 18, 18, 255)
+                continue
+            if a < 255:
+                continue
+            hh, ss, vv = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+            t = (y - top) / max(1, bot - top)
+            vv = vlo + vv * (vhi - vlo)
+            vv *= 1.10 - 0.28 * t
+            vv += rnd.uniform(-0.025, 0.025)
+            ss *= sat
+            if ss > 0.45:                  # strong colours stay dark, like the books on the original shelves
+                vv = min(vv, 0.62 - 0.25 * (ss - 0.45))
+            rr, gg, bb = colorsys.hsv_to_rgb(hh, ss, min(1, max(0, vv)))
+            o[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), 255)
+    return out
+
+
+def contact(img, alpha=70):
+    """soft shadow on the floor around the foot of the prop"""
+    W, H = img.size
+    px = img.load()
+    xs = [x for y in range(H) for x in range(W) if px[x, y][3] == 255]
+    ys = [y for y in range(H) for x in range(W) if px[x, y][3] == 255]
+    if not xs:
+        return img
+    l, r, b = min(xs), max(xs), max(ys)
+    sh = blank(W, H)
+    cx, rx = (l + r) / 2, (r - l) / 2 + 1.5
+    for y in range(max(0, b - 2), min(H, b + 2)):
+        for x in range(W):
+            if ((x - cx) / rx) ** 2 + ((y - b) / 2.0) ** 2 <= 1:
+                sh.putpixel((x, y), (0, 0, 0, alpha))
+    sh.alpha_composite(img)
+    return sh
+
+
+NATIVE = set()      # props that already are scenery art (barrel, bookcase): no envify
+
+
+def native(fn):
+    NATIVE.add(fn.__name__)
+    return fn
+
+
+def finish(fn):
+    """run a prop and give it the environment look; returns (ground, upper)"""
+    g, u = fn()
+    tall = blank(16, 32)
+    if u is not None:
+        tall.alpha_composite(u, (0, 0))
+    tall.alpha_composite(g, (0, 16))
+    if getattr(fn, '__name__', '') not in NATIVE:
+        tall = contact(envify(tall, seed=hash(getattr(fn, '__name__', 'x')) & 0xffff))
+    return tall.crop((0, 16, 16, 32)), (tall.crop((0, 0, 16, 16)) if u is not None else None)
+
+
 # ---------------------------------------------------------------- palettes taken from the game
+BARREL_WOOD = [(30, 18, 8), (47, 31, 16), (66, 37, 9), (84, 55, 26), (104, 62, 21), (117, 79, 25), (126, 88, 34), (137, 99, 45)]
 WOOD = [(0x3d, 0x22, 0x10), (100, 51, 21), (135, 71, 29), (141, 89, 45), (181, 125, 79)]          # chest wood
 STONE = ramp_of(item(34))                                                                         # tomb stone
 DARK_STONE = [(60, 60, 64), (82, 82, 88), (105, 105, 110), (130, 130, 134), (160, 160, 162)]
@@ -142,6 +238,7 @@ BOARD = plank_board()
 
 
 # ---------------------------------------------------------------- props (each returns (ground, upper))
+@native
 def barrel():
     """the sewers' own barrel (statue tile), lifted off its floor"""
     t = tile(SEW, 74)
@@ -149,21 +246,37 @@ def barrel():
     return replace(t, lambda p, x, y: (0, 0, 0, 0) if p == floor.getpixel((x, y)) else None), None
 
 
-def crate_wood():
-    """the prison quest's iron-bound plank board, cleaned, shrunk to a box with a lighter top face"""
+def crate_wood(pal=None):
+    """3/4 crate in the barrel's wood: a clear plank top face catching the light, front planks with
+    corner posts, battens and one diagonal brace, nail heads. Only colours of the original barrel."""
+    P = pal or BARREL_WOOD
     out = blank()
-    front = BOARD.crop((0, 3, 16, 16)).crop((1, 0, 15, 10))
-    light = [c for c in ramp_of(BOARD) if lum(c) > 85]
-    top = remap(BOARD.crop((1, 0, 15, 3)), light)
-    paste(out, top, 1, 3)
-    paste(out, front, 1, 6)
-    paste(out, Image.new('RGBA', (14, 1), (70, 70, 70, 255)), 1, 6)
-    return shadow(outline(out)), None
+    o = out.load()
+    L, R, T, F, B = 1, 14, 2, 7, 14        # left, right, top-face start, front start, bottom
+    for y in range(T, B + 1):
+        for x in range(L, R + 1):
+            if y < F:                      # top face: planks run left-right, lit from above
+                c = P[7] if (y - T) % 2 == 0 else P[6]
+                if x in (L, R): c = P[5]
+                if y == F - 1: c = P[5]
+            else:                          # front face in shade, vertical planks
+                c = P[4] if (x // 4) % 2 else P[3]
+                if x in (5, 10): c = P[1]                          # seams
+                if x in (L, L + 1, R - 1, R): c = P[2]             # corner posts
+                if y in (F, B - 1): c = P[2]                       # battens
+                bx = L + 2 + (B - 2 - y) * 9 // 5                  # diagonal brace
+                if F < y < B - 1 and bx <= x <= bx + 1: c = P[5]
+                if y == B: c = P[0]
+            o[x, y] = c + (255,)
+    for x, y in ((L, F), (R, F), (L, B - 1), (R, B - 1)):  # nails
+        o[x, y] = (150, 146, 138, 255)
+    return outline(out), None
 
 
 def crate_stone():
-    c, _ = crate_wood()
-    return remap(c, STONE), None
+    """same crate cut in stone: the prison statue's colours"""
+    stone = [(46, 46, 41), (57, 56, 50), (70, 68, 61), (86, 82, 73), (105, 97, 81), (124, 115, 97), (161, 147, 117), (183, 167, 135)]
+    return crate_wood(stone)
 
 
 def chest_wood():
@@ -245,14 +358,19 @@ def chair():
 
 
 def straw_bed():
-    """an oval of the floor straw with a rolled rag as pillow"""
+    """a mound of the floor straw (lighter on top, darker at the rim) with a rolled rag as pillow"""
     hay = tile(SEW, 65).crop((0, 2, 16, 14))
-    hay = replace(hay, lambda p, x, y: (0, 0, 0, 0) if (x - 7.5) ** 2 / 64 + (y - 5.5) ** 2 / 36 > 1 else None)
+    hay = replace(hay, lambda p, x, y: (0, 0, 0, 0) if (x - 7.5) ** 2 / 64 + (y - 6) ** 2 / 30 > 1 else None)
+    def shade(p, x, y):
+        if not p[3]: return None
+        k = 1.25 if y < 5 else (0.75 if y > 9 else 1.0)
+        return tuple(min(255, int(c * k)) for c in p[:3]) + (255,)
+    hay = replace(hay, shade)
     m = blank()
     paste(m, hay, 0, 3)
-    rag = remap(item(176).crop((5, 2, 11, 6)), CLOTH_GREY)
-    paste(m, outline(rag), 2, 3)
-    return shadow(outline(m)), None
+    rag = remap(item(176).crop((4, 2, 12, 6)), [(70, 66, 58), (96, 90, 80), (122, 116, 104), (146, 140, 126)])
+    paste(m, outline(rag), 1, 3)
+    return outline(m), None
 
 
 def bed():
@@ -288,8 +406,8 @@ def bookcase(tiles):
     paste(tall, body.crop((0, 3, 16, 16)), 0, 7)
     cap = tile(tiles, 92).crop((0, 0, 16, 4))
     paste(tall, cap, 0, 4)
-    tall = outline(tall)
-    tall = shadow(tall)
+    tall = outline(tall, (30, 22, 14, 255))
+    tall = contact(tall)
     return tall.crop((0, 16, 16, 32)), tall.crop((0, 0, 16, 16))
 
 
@@ -336,23 +454,49 @@ def rat_nest():
 
 
 def bucket():
-    """latrine bucket: the sewers' pot overlay"""
-    t = tile(SEW, 228)
-    return t, None
+    """latrine bucket: a small pail with the barrel's hoops and wood, murky water, rope handle"""
+    P = BARREL_WOOD
+    out = blank()
+    o = out.load()
+    for y in range(7, 15):                 # tapered body
+        half = 5 if y < 11 else 4
+        for x in range(8 - half, 8 + half):
+            c = P[5] if (x % 3) else P[4]
+            if x == 8 - half: c = P[3]
+            if x == 8 + half - 1: c = P[2]
+            if y in (8, 13): c = (70, 68, 64) if x % 2 else (90, 88, 82)   # iron hoops
+            if y == 14: c = P[1]
+            o[x, y] = c + (255,)
+    for x in range(3, 13):                 # rim and dark water
+        o[x, 6] = P[7] + (255,)
+    for x in range(4, 12):
+        o[x, 7] = (44, 52, 36, 255)
+    o[6, 7] = (70, 80, 58, 255)
+    for x, y in ((3, 5), (4, 3), (5, 2), (6, 2), (9, 2), (10, 2), (11, 3), (12, 5), (3, 4), (12, 4)):
+        o[x, y] = (120, 104, 76, 255)
+    return outline(out), None
+
+
+@native
+def bookcase_pri(): return bookcase(PRI)
+
+
+@native
+def bookcase_sew(): return bookcase(SEW)
 
 
 PROPS = [
     ('Barril', barrel), ('Caixa', crate_wood), ('Caixa de pedra', crate_stone), ('Caixa c/ comida', crate_food),
     ('Baú', chest_wood), ('Baú de pedra', chest_stone), ('Pilha de armas', weapon_pile), ('Suporte de escudos', shield_rack),
     ('Mesa', table), ('Mesa posta', table_set), ('Cadeira', chair), ('Banco de pedra', stool), ('Cama de palha', straw_bed),
-    ('Cama', bed), ('Estante (prisão)', lambda: bookcase(PRI)), ('Estante (esgoto)', lambda: bookcase(SEW)),
+    ('Cama', bed), ('Estante (prisão)', bookcase_pri), ('Estante (esgoto)', bookcase_sew),
     ('Prateleira', potion_shelf), ('Velas', candles), ('Ossos', bones_pile), ('Toca de rato', rat_nest), ('Balde', bucket),
 ]
 
 
 def main(out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    made = [(n, *f()) for n, f in PROPS]
+    made = [(n, *finish(f)) for n, f in PROPS]
 
     # 16px sheet: row 0 ground, row 1 upper
     sheet = blank(16 * len(made), 32)
@@ -395,11 +539,11 @@ def hero():
     return out
 
 
-def room(tiles, w, h, props, heroes, layered=True, Z=4):
+def room(tiles, w, h, props, heroes, layered=True, Z=4, ghost=False, mobs=()):
     """mock-up of a room: walls on top, floor, ground parts, characters, then the upper parts (lado B).
     props: list of (x, y, prop_fn); heroes: list of (x, y)"""
     img = blank(w * 16, h * 16)
-    made = {(x, y): fn() for x, y, fn in props}
+    made = {(x, y): finish(fn) for x, y, fn in props}
     for y in range(h):
         for x in range(w):
             if y == 0 or x == 0 or x == w - 1:
@@ -414,9 +558,18 @@ def room(tiles, w, h, props, heroes, layered=True, Z=4):
             img.alpha_composite(u, (x * 16, (y - 1) * 16))
     for x, y in heroes:
         img.alpha_composite(hero(), (x * 16, y * 16))
+    icons = Image.open(A + 'interfaces/icons.png').convert('RGBA')
+    for x, y, icon in mobs:
+        rat = Image.open(A + 'sprites/rat.png').convert('RGBA').crop((0, 0, 16, 15))
+        img.alpha_composite(rat, (x * 16, y * 16 + 1))
+        emo = icons.crop((16, 80, 24, 88)) if icon == '!' else icons.crop((24, 80, 32, 88))
+        img.alpha_composite(emo, (x * 16 + 10, y * 16 - 6))
     if layered:
         for (x, y), (g, u) in made.items():
             if u is not None:
+                if ghost and (x, y - 1) in heroes:     # visual only: we still see our hero
+                    u = u.copy()
+                    u.putalpha(u.getchannel('A').point(lambda a: a * 45 // 100))
                 img.alpha_composite(u, (x * 16, (y - 1) * 16))
     return img.resize((w * 16 * Z, h * 16 * Z), Image.NEAREST)
 
@@ -427,16 +580,17 @@ def mockups(out_dir):
         font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)
     except OSError:
         font = None
-    pr = [(1, 1, weapon_pile), (2, 1, shield_rack), (6, 1, lambda: bookcase(PRI)), (7, 1, lambda: bookcase(PRI)),
+    pr = [(1, 1, weapon_pile), (2, 1, shield_rack), (6, 1, bookcase_pri), (7, 1, bookcase_pri),
           (2, 3, table_set), (3, 3, table), (4, 3, table_set), (2, 4, chair), (3, 4, chair), (4, 4, chair),
-          (7, 4, crate_wood), (7, 5, barrel), (1, 5, candles), (5, 2, lambda: bookcase(PRI))]
+          (7, 4, crate_wood), (7, 5, barrel), (1, 5, candles), (5, 2, bookcase_pri)]
     a = room(PRI, 9, 7, pr, [(5, 1), (6, 5)])
     sw = [(1, 1, barrel), (2, 1, barrel), (3, 1, crate_food), (6, 1, crate_wood), (7, 1, crate_stone),
           (1, 4, rat_nest), (2, 5, bones_pile), (5, 3, potion_shelf), (7, 5, bucket), (4, 5, straw_bed), (6, 4, bed)]
     b = room(SEW, 9, 7, sw, [(6, 3), (3, 3)])
-    noz = room(PRI, 4, 4, [(2, 2, lambda: bookcase(PRI))], [(2, 1)], layered=False, Z=6)
-    yez = room(PRI, 4, 4, [(2, 2, lambda: bookcase(PRI))], [(2, 1)], layered=True, Z=6)
-    W = a.width + b.width + 40
+    noz = room(PRI, 4, 4, [(2, 2, bookcase_pri)], [(2, 1)], layered=False, Z=6)
+    yez = room(PRI, 4, 4, [(2, 2, bookcase_pri)], [(2, 1)], layered=True, Z=6)
+    gho = room(PRI, 4, 4, [(2, 2, bookcase_pri)], [(2, 1)], layered=True, Z=6, ghost=True, mobs=[(1, 3, '?')])
+    W = max(a.width + b.width + 40, 3 * noz.width + 80)
     H = max(a.height, b.height) + noz.height + 90
     out = Image.new('RGBA', (W, H), (34, 32, 40, 255))
     d = ImageDraw.Draw(out)
@@ -444,7 +598,8 @@ def mockups(out_dir):
     out.alpha_composite(b, (30 + a.width, 30)); d.text((30 + a.width, 6), 'Esgoto: depósito / toca', fill=(240, 220, 140), font=font)
     y2 = 60 + max(a.height, b.height)
     out.alpha_composite(noz, (10, y2)); d.text((10, y2 - 24), 'Sem lado B (herói por cima da estante)', fill=(200, 200, 200), font=font)
-    out.alpha_composite(yez, (40 + noz.width, y2)); d.text((40 + noz.width, y2 - 24), 'Com lado B (estante na frente do herói)', fill=(140, 230, 140), font=font)
+    out.alpha_composite(yez, (40 + noz.width, y2)); d.text((40 + noz.width, y2 - 24), 'Com lado B', fill=(200, 200, 200), font=font)
+    out.alpha_composite(gho, (70 + 2 * noz.width, y2)); d.text((70 + 2 * noz.width, y2 - 24), 'Escondido + transparência só visual', fill=(140, 230, 140), font=font)
     out.save(os.path.join(out_dir, 'props_rooms.png'))
 
 

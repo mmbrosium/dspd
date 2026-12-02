@@ -148,15 +148,28 @@ Parte das salas comuns vira cômodo de quem vivia ali: móveis montados com a ar
 (ex.: "Uma mesa comprida, pratos quebrados. Alguém jantava aqui."), móveis vasculháveis com itens do tema.
 Proposta por região (aguardando confirmação final do jogador):
 - Esgoto: depósito, cozinha velha, latrina, toca dos ratos.
-- Prisão: cela com prisioneiro morto, refeitório, arsenal (pilhas de armas/escudos), sala dos guardas, **capela dos
-  ocultistas** (crucificado + ocultistas guardando um item, estilo Fear & Hunger; lutar é opcional).
+- Prisão: cela com prisioneiro morto, refeitório, arsenal (pilhas de armas/escudos), sala dos guardas, capela (só ambiente: altar, velas, bancos).
 - Cavernas: acampamento gnoll, mina abandonada, depósito de minério.
 - Cidade: sala de estar, sala de jantar, biblioteca, forja, banho de pedra, quarto.
 - Salões: altar profanado, sala de tortura, ossário, ruínas.
-Perguntas ainda em aberto: (2) quantas salas viram cômodo (sugestão: metade); (3) prêmio da capela e se os ocultistas
-são inimigos novos ou recoloridos; (4) por onde começar (sugestão: prisão e esgoto).
+**Respostas do jogador (02/12):**
+- **1 em cada 3** salas comuns vira cômodo (não poluir; o jogo precisa manter a cara do Shattered).
+- Fear & Hunger foi só EXEMPLO de ambientação. **Nada de ocultistas/crucificado/inimigos novos** agora; salas são só
+  ambiente + móveis + frase. NPCs nas salas ficam para o futuro.
+- Começar por **esgoto e prisão**; depois cavernas, cidade dos anões e salões demoníacos.
 Enquanto isso: produzir os sprites base no estilo novo (caixas/baús de pedra e madeira, pilhas de armas, mesa, cadeira,
 cama, prateleira, velas) e mostrar uma folha de amostras para aprovação ANTES de colocar no jogo.
+**Feito (02/12):** `tools/props.py` monta 21 móveis SÓ com arte original (barril do esgoto, tábua da missão da prisão
+sem sangue = caixa/mesa/cadeira/cama, baú recolorido em pedra, espadas espelhadas cruzadas + escudo, palha do chão,
+tapete vermelho com borda dourada = cobertor, velas originais acesas, estantes da região com tampo = 2 tiles).
+Gera `props_sheet.png` (folha), `props_rooms.png` (maquetes + demo lado A/B) e `seshpd_props.png` (linha 0 = chão,
+linha 1 = parte de cima). Aguardando aprovação do jogador.
+
+## Ideias futuras do jogador (não fazer agora)
+- **Andar 0 como mini vila** com historinha: começar com ~500 de ouro para gastar em lojas da vila antes de descer
+  (ele lembra de uma versão/mod do jogo que fazia isso). Junta com o plano do andar 0 (jardim, portão, quartos seguros).
+- **Novo desafio "Desprovido de tudo"**: começar sem nada (oposto da vila).
+- **NPCs** nas salas com história; **companheiros inteligentes** se der.
 
 ## Estado atual
 - Versão publicada: **944** (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.

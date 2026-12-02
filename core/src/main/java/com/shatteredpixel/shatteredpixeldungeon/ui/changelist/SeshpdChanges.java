@@ -50,7 +50,8 @@ public class SeshpdChanges {
 				+ "fica na frente do herói e fica transparente quando ele está atrás), prateleiras, rachaduras, olhos no escuro, "
 				+ "ganchos, correntes, algemas, papéis com diários de sobreviventes, livros queimados...\n\n"
 				+ "Tudo tem descrição própria ao examinar. O que pode ser vasculhado _brilha_ até você vasculhar. "
-				+ "Raramente (1 em 100) você acha uma arma ou armadura de verdade."));
+				+ "Raramente (1 em 100) você acha uma arma ou armadura de verdade.\n\n"
+				+ "No esgoto tudo tem musgo e limo. Decoração só aparece enquanto está à vista; o que dá para vasculhar fica no mapa."));
 
 		changes = new ChangeInfo("Ferramentas", false, null);
 		changes.hardlight(Window.TITLE_COLOR);

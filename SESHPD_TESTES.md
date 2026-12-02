@@ -1,0 +1,73 @@
+# seshpd — Lista de testes (versão 946)
+
+Missões curtas para caçar bugs. Marque com [x] o que passou. Se algo der errado, anote **o andar**, **o que você
+fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo dev** na seleção de herói
+(botão de engrenagem) e use o **Editor** (menu ☰ → Editor seshpd).
+
+## A. Começo da partida (Pavor e Inanição ligado)
+- [ ] A1. Escolher o desafio Pavor e começar: aparecem as 3 perguntas (alinhamento, intenção, lembrança).
+- [ ] A2. "Ao acaso" e "Voltar" funcionam; o botão "Próximo" só acende depois de escolher.
+- [ ] A3. Na janela do herói (toque no retrato) aparecem Alinhamento, Intenção, Bônus e Lembrança, sem texto cortado.
+- [ ] A4. A lembrança escolhida faz efeito (ex.: espada de madeira = ataque mais rápido; chá = poções duram mais).
+
+## B. Sede, fome e odre
+- [ ] B1. A Sede sobe com o tempo; beber do odre baixa. O texto do odre NÃO fala em "abençoar" nem cura vida.
+- [ ] B2. Achar a sala da fonte (botão "[teste] ir para a fonte"), pisar na fonte: o odre enche.
+- [ ] B3. Purificar o odre perto de um caldeirão de alquimia.
+- [ ] B4. O odre cresce: começa com 10 goles e ganha +1 a cada 5 goles bebidos.
+
+## C. Ferimentos e cura
+- [ ] C1. Botão "[teste] ferimentos": aparecem Laceração, Infecção, Machucado, Enjoo, Aleijado.
+- [ ] C2. Kit de costura fecha a laceração; bandagem só segura.
+- [ ] C3. Álcool limpa a infecção e mostra "x/3" usos; no 3º uso some.
+- [ ] C4. Infecção NUNCA mata sozinha (para em 1 de vida) e vira parasitas só depois de 300 turnos.
+- [ ] C5. Lavar ferida com o odre (LAVAR FERIDA): parasitas voltam a infecção; água suja às vezes envenena 2 turnos.
+- [ ] C6. Poção de cura e Poço de Saúde tiram TODOS os ferimentos (e o poço mata a sede).
+- [ ] C7. Rasgar uma armadura leve (RASGAR) dá panos rasgados.
+
+## D. Cansaço e Pânico
+- [ ] D1. Cansado aparece com o tempo (Com sono → Cansado → Exausto); descansar (T no PC) recupera.
+- [ ] D2. Cercado por 2+ inimigos aparece Pânico; só passa ao entrar em OUTRA sala (porta não conta).
+- [ ] D3. Matar 5 do mesmo inimigo: "Você não tem mais medo de X".
+
+## E. Salas com história (novo)
+- [ ] E1. Botão "[teste] ir para sala com tema": leva para uma sala montada; ao dar um passo aparece a frase da sala.
+- [ ] E2. Ver vários tipos: depósito, cozinha, latrina, toca (esgoto); refeitório, arsenal, cela, guardas, tortura,
+      capela (prisão). Anote se algum NUNCA aparece.
+- [ ] E3. Tocar numa peça que brilha: o herói vai até ela e vasculha; o brilho some; tocar de novo diz "já vasculhou".
+- [ ] E4. Examinar (lupa ou segurar o dedo) qualquer peça: imagem, nome e texto próprio. Papéis/livro aberto mostram
+      um diário de sobrevivente.
+- [ ] E5. Ficar ATRÁS de uma estante ou cama alta: a parte de cima fica meio transparente.
+- [ ] E6. Sair da sala: a decoração (papéis, correntes, ganchos...) some; caixas, barris e o que dá para vasculhar ficam.
+- [ ] E7. Andar em cima de bancos, papéis e correntes funciona; caixas/mesas bloqueiam.
+- [ ] E8. **Nenhuma sala fica sem saída** e nenhum item/chave fica preso atrás de móveis. (Importante!)
+- [ ] E9. No esgoto os móveis têm musgo/limo; na prisão não.
+- [ ] E10. Examinar chão, parede, tapete, água e mato com o Pavor ligado: textos com clima (não "nada de interessante").
+- [ ] E11. Salvar, sair e voltar: as salas continuam iguais e o que foi vasculhado continua vasculhado.
+
+## F. Inimigos
+- [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.
+- [ ] F2. Ataques animados diferentes (mordida, pulo, corte de vento...). 1 em 4 é o ataque normal.
+- [ ] F3. Rei Anão alterna os ataques 1, 2, 3 e o normal.
+
+## G. Editor e ferramentas (com Trapaças)
+- [ ] G1. Criar item, editar nível (-máx a +máx), excluir item, identificar.
+- [ ] G2. Artefato vai de +0 a +10.
+- [ ] G3. Teleporte de andar (1 a 26) — andares novos e já visitados.
+- [ ] G4. Efeitos constantes ligam e desligam.
+- [ ] G5. Atributos na tela mudam na hora ao equipar anel/arma.
+- [ ] G6. Seed Finder na tela inicial acha seeds e começa a partida.
+- [ ] G7. Sem Trapaças: o editor NÃO aparece no menu, só o painel de atributos.
+
+## H. Mortes e ranking
+- [ ] H1. Botão "[teste] animações de morte": todas as 12 tocam e depois aparece a tela de fim.
+- [ ] H2. Morrer de verdade: a animação toca uma vez só, sem travar.
+- [ ] H3. Rankings → aba de desafios mostra os 10 desafios sem cortar.
+
+## I. Versão de PC (Windows)
+- [ ] I1. Abre pelo "Jogar seshpd.bat".
+- [ ] I2. Esc não fecha o jogo; tela cheia sem bordas funciona.
+- [ ] I3. Z interage, X examina, T descansa; menu → Comandos mostra as teclas.
+
+## J. Atualização do app (celular)
+- [ ] J1. O APK novo instala POR CIMA do antigo e as partidas continuam lá.

@@ -308,7 +308,7 @@ public class SceneryRooms {
 					break;
 				case SceneryTexts.ARSENAL:
 					some(Random.IntRange(2, 3), true, false, true, WEAPONS_);
-					tallTop(Random.IntRange(1, 2), SHIELD_RACK_);
+					some(Random.IntRange(1, 2), true, false, true, SHIELD_RACK_);
 					some(Random.IntRange(1, 2), true, false, true, CRATE_, CRATE_STONE_);
 					wallSome(1, WALL_HOOKS_);
 					break;

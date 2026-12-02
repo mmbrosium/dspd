@@ -148,16 +148,24 @@ def envify(img, seed=1, sat=0.72, vlo=0.09, vhi=0.78):
             if a == 0:
                 continue
             if (r, g, b) == (0, 0, 0) and a == 255:
+                # player's rule (02/12): no thick black outline on scenery. The outer edge disappears (the object is
+                # "bruto", like the hero sprite); lines inside the object become a darker shade of its own colour;
+                # only the foot keeps a dark (not black) line so it sits on the floor.
                 nb = [px[x + dx, y + dy] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if solid(x + dx, y + dy)]
-                if not solid(x, y + 1) and not solid(x, y + 2) and y > (top + bot) / 2:
-                    o[x, y] = (16, 13, 14, 255)          # foot / underside
-                elif nb:
-                    ar = sum(c[0] for c in nb) / len(nb); ag = sum(c[1] for c in nb) / len(nb); ab = sum(c[2] for c in nb) / len(nb)
-                    hh, ss, vv = colorsys.rgb_to_hsv(ar / 255, ag / 255, ab / 255)
-                    rr, gg, bb = colorsys.hsv_to_rgb(hh, ss * 0.9, max(0.07, vv * 0.32))
-                    o[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), 255)
-                else:
-                    o[x, y] = (22, 18, 18, 255)
+                outer = any(not (0 <= x + dx < W and 0 <= y + dy < H) or px[x + dx, y + dy][3] == 0
+                            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                foot = not solid(x, y + 1) and not solid(x, y + 2) and y > (top + bot) / 2
+                if not nb:
+                    o[x, y] = (0, 0, 0, 0)
+                    continue
+                ar = sum(c[0] for c in nb) / len(nb); ag = sum(c[1] for c in nb) / len(nb); ab = sum(c[2] for c in nb) / len(nb)
+                hh, ss, vv = colorsys.rgb_to_hsv(ar / 255, ag / 255, ab / 255)
+                if outer and not foot:
+                    o[x, y] = (0, 0, 0, 0)
+                    continue
+                k = 0.45 if foot else 0.62
+                rr, gg, bb = colorsys.hsv_to_rgb(hh, ss * 0.9, max(0.06, vv * k))
+                o[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), 255)
                 continue
             if a < 255:
                 continue
@@ -299,29 +307,31 @@ def crate_food():
 
 
 def weapon_pile():
-    """swords crossed in a heap (mirrored copies cross the originals), round shield in front"""
+    """a low heap of swords lying on the floor (the item sprites squashed flat, crossed) with a round shield lying
+    on top - a little mound, not things standing up"""
+    def flat(i, flip=False, h=7):
+        im = item(i)
+        if flip: im = flipx(im)
+        return im.resize((15, h), Image.NEAREST)
     out = blank()
-    paste(out, flipx(item(120)), 1, -2)
-    paste(out, item(112), -1, -1)
-    paste(out, flipx(item(99)), 3, 1)
-    paste(out, item(128), 2, 0)
-    shield = item(115).crop((1, 1, 15, 15))
-    paste(out, shield.crop((0, 0, 14, 10)), 4, 6)
-    return shadow(out), None
+    paste(out, flat(120, True), 0, 8)
+    paste(out, flat(112), 1, 9)
+    paste(out, flat(99, True, 6), 2, 7)
+    paste(out, flat(128, False, 6), 0, 10)
+    shield = item(115).crop((1, 1, 15, 15)).resize((9, 5), Image.NEAREST)
+    paste(out, shield, 6, 8)
+    return out, None
 
 
 def shield_rack():
-    """wooden rack (two posts + bar) holding the round shield and the great shield; tall -> upper part"""
-    tall = blank(16, 32)
-    post = Image.new('RGBA', (2, 18), (100, 51, 21, 255))
-    paste(tall, outline(post), 0, 12)
-    paste(tall, outline(post), 13, 12)
-    bar = Image.new('RGBA', (14, 2), (135, 71, 29, 255))
-    paste(tall, outline(bar), 1, 13)
-    paste(tall, item(132).crop((0, 0, 16, 16)), 4, 10)
-    paste(tall, item(115).crop((0, 0, 16, 16)), -2, 16)
-    tall = shadow(tall)
-    return tall.crop((0, 16, 16, 32)), tall.crop((0, 0, 16, 16))
+    """a pile of shields lying flat, stacked (was a standing rack: too big, per the player)"""
+    out = blank()
+    big = item(132).crop((0, 0, 16, 16)).resize((11, 6), Image.NEAREST)
+    rnd = item(115).crop((1, 1, 15, 15)).resize((10, 5), Image.NEAREST)
+    paste(out, big, 3, 10)
+    paste(out, rnd, 1, 8)
+    paste(out, flipx(big), 4, 6)
+    return out, None
 
 
 def table():

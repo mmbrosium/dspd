@@ -31,11 +31,15 @@ public class SceneryView {
 	private static final HashMap<Integer, Image> tops = new HashMap<>();
 	private static final HashMap<Integer, Image> glints = new HashMap<>();
 	private static final HashMap<Integer, Image> eyes = new HashMap<>();
+	/** purely decorative images (nothing to search) and the cell that must be in view for them to be drawn */
+	private static final HashMap<Image, Integer> deco = new HashMap<>();
+	/** see-through strength of a tall piece's top when our hero is behind it (player: 40-65%) */
+	public static final float BEHIND_ALPHA = 0.55f;
 
 	/** GameScene: the layer under characters (added right after the level visuals) */
 	public static Group makeGround() {
 		ground = new Group();
-		tops.clear(); glints.clear(); eyes.clear();
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear();
 		return ground;
 	}
 
@@ -51,7 +55,7 @@ public class SceneryView {
 				int heroPos = Dungeon.hero == null ? -1 : Dungeon.hero.pos;
 				int w = Dungeon.level.width();
 				for (HashMap.Entry<Integer, Image> e : tops.entrySet()) {
-					float target = (heroPos == e.getKey() - w) ? 0.45f : 1f;
+					float target = (heroPos == e.getKey() - w) ? BEHIND_ALPHA : 1f;
 					Image im = e.getValue();
 					im.alpha(im.alpha() + (target - im.alpha()) * Math.min(1f, Game.elapsed * 10f));
 				}
@@ -62,9 +66,17 @@ public class SceneryView {
 					g.alpha(0.15f + 0.85f * a);
 					g.scale.set(0.6f + 0.4f * a);
 				}
+				//decoration is only drawn while in view; searchable things stay (remembered like the map)
+				boolean[] fov = Dungeon.level.heroFOV;
+				for (HashMap.Entry<Image, Integer> e : deco.entrySet()) {
+					int c = e.getValue();
+					boolean see = c >= 0 && c < fov.length && fov[c];
+					if (!see && c + w < fov.length && c + w >= 0) see = fov[c + w];   // a top is seen with its base
+					e.getKey().visible = see;
+				}
 				for (HashMap.Entry<Integer, Image> e : eyes.entrySet()) {
 					boolean blink = ((int) (time * 4 + e.getKey()) % 23) == 0;
-					int f = blink ? SceneryArt.WALL_EYES_BLINK : SceneryArt.WALL_EYES;
+					int f = Scenery.regional(blink ? SceneryArt.WALL_EYES_BLINK : SceneryArt.WALL_EYES);
 					setFrame(e.getValue(), f);
 				}
 			}
@@ -81,7 +93,7 @@ public class SceneryView {
 		if (ground == null || upper == null) return;
 		ground.clear();
 		upper.clear();
-		tops.clear(); glints.clear(); eyes.clear();
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear();
 		for (int cell = 0; cell < s.cur.length; cell++) {
 			if (s.cur[cell] > 0) add(cell);
 		}
@@ -96,22 +108,30 @@ public class SceneryView {
 
 		Image body = Scenery.image(Scenery.frameAt(cell));
 		body.point(p);
+		if (d.scale < 1f) {                       // shrink towards the foot, centred in the square
+			body.origin.set(8, 16);
+			body.scale.set(d.scale);
+		}
+		boolean decorative = !d.searchable();
+		if (decorative) deco.put(body, cell);
 		if (d.kind == SceneryDefs.WALL) upper.add(body);    // the wall face is drawn after characters
 		else ground.add(body);
 		if (t == SceneryDefs.WALL_EYES_) eyes.put(cell, body);
 
 		int on = Scenery.extraAt(cell);
 		if (on > 0 && t >= SceneryDefs.TABLE_FAR_L_ && t <= SceneryDefs.TABLE_NEAR_R_) {
-			Image thing = Scenery.image(SceneryArt.ON_TABLE_0 + (on - 1) % 6);
+			Image thing = Scenery.image(Scenery.regional(SceneryArt.ON_TABLE_0 + (on - 1) % 6));
 			thing.point(p);
 			ground.add(thing);
+			deco.put(thing, cell);
 		}
 
 		if (d.up >= 0) {
-			Image top = Scenery.image(d.up);
+			Image top = Scenery.image(Scenery.regional(d.up));
 			top.point(DungeonTilemap.tileToWorld(cell - w));
 			upper.add(top);
 			tops.put(cell, top);
+			if (decorative) deco.put(top, cell);
 		}
 
 		if (d.searchable() && !Scenery.searched(cell)) {

@@ -123,8 +123,14 @@ public class Scenery extends Blob {
 		int t = typeAt(cell);
 		SceneryDefs.Def d = SceneryDefs.get(t);
 		if (d == null) return -1;
-		if (t == SceneryDefs.WALL_SHELF_L_ || t == SceneryDefs.WALL_SHELF_R_) return d.frame + 2 * (extraAt(cell) % 4);
-		return d.frame;
+		int f = d.frame;
+		if (t == SceneryDefs.WALL_SHELF_L_ || t == SceneryDefs.WALL_SHELF_R_) f += 2 * (extraAt(cell) % 4);
+		return regional(f);
+	}
+
+	/** in the sewers every piece uses its grimy, mossy copy (visual only) */
+	public static int regional(int frame) {
+		return Dungeon.depth >= 1 && Dungeon.depth <= 5 ? frame + SceneryArt.MOSS : frame;
 	}
 
 	public static Image image(int frame) {

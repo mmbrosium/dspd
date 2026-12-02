@@ -26,6 +26,8 @@ public class SceneryDefs {
 		public final int frame, up;    // up = frame of the part drawn over characters (lado B), -1 if none
 		public final int kind, loot;
 		public final String[] desc;
+		/** drawing scale (the player asked single-tile pieces at 80-90%); set in the static block below */
+		public float scale = 1f;
 
 		Def(String name, int frame, int up, int kind, int loot, String... desc) {
 			this.name = name; this.frame = frame; this.up = up; this.kind = kind; this.loot = loot; this.desc = desc;
@@ -83,8 +85,8 @@ public class SceneryDefs {
 					"Ossos amontoados e uma caveira. Alguém morreu aqui, ou foi trazido para cá.",
 					"Os ossos têm marcas de dentes pequenos. Ratos. Muitos ratos.",
 					"Uma caveira sorri para você. Pelo menos alguém está de bom humor."),
-			new Def("o suporte de escudos", SHIELD_RACK, SHIELD_RACK_UP, SOLID, L_WEAPON,
-					"Um suporte de madeira com escudos amassados. Dá para se esconder atrás dele.",
+			new Def("a pilha de escudos", SHIELD_RACK, -1, SOLID, L_WEAPON,
+					"Escudos amassados empilhados no chão. Ninguém voltou para buscá-los.",
 					"Escudos da guarda da prisão. Pelo estado, a guarda perdeu."),
 			new Def("a mesa posta", TABLE_SET, -1, SOLID, L_FOOD,
 					"Um prato e uma vela derretida até o fim. A refeição foi interrompida.",
@@ -169,6 +171,19 @@ public class SceneryDefs {
 					"Correias de couro e argolas de ferro. Alguém deixou coisas embaixo da maca.",
 					"As correias foram cortadas. Alguém saiu daqui com ajuda."),
 	};
+
+	static {
+		//single-tile pieces a bit smaller so they sit inside their square (player, 02/12)
+		for (int id : new int[]{BARREL_, CRATE_, CRATE_FOOD_, WEAPONS_, CRATE_STONE_, CHAIR_, RUBBLE_, BONES_, SHIELD_RACK_,
+				STOOL_, STRAW_BED_, RAT_NEST_, CAULDRON_, FOOD_SCRAPS_, CHAINS_, SHACKLES_, BALL_CHAIN_, OPEN_BOOK_, BURNED_BOOKS_}) {
+			DEFS[id].scale = 0.9f;
+		}
+		DEFS[BUCKET_].scale = 0.78f;
+		DEFS[CANDLES_].scale = 0.85f;
+		DEFS[TABLE_SET_].scale = 0.92f;
+		DEFS[TABLE_].scale = 0.92f;
+		DEFS[POTION_SHELF_].scale = 0.9f;
+	}
 
 	public static Def get(int id) {
 		return id >= 0 && id < DEFS.length ? DEFS[id] : null;

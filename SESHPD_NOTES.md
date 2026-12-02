@@ -204,6 +204,19 @@ morrer por descuido, mas sempre por algo que dava para evitar.
 **Ideias futuras:** espada quebrada em 3 partes (pomo na prisão, bainha mais à frente, lâmina nas cavernas) que o
 ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver acima).
 
+## Feedback 02/12 (noite) — aplicado na 946
+- Transparência do lado B quando o herói está atrás: 40-65% (usando 55%).
+- Peças de 1 quadrado em 80-90% da escala (balde 78%). Escudos e armas DEITADOS, em montinho (pilha), não em pé.
+- Esgoto mais sujo: musgo, limo, ar tóxico (só visual) -> cópia "MOSS" de cada peça.
+- Decoração de parede menos saturada.
+- **Sem contorno preto grosso** no cenário (o herói não tem contorno; só itens no inventário/chão como chave e ouro têm).
+  Borda = tom escuro da cor do objeto, ou nada. Basear-se no barril original.
+- **Fora da visão:** decoração pura não é desenhada; o que dá para vasculhar (pontos de interesse) continua desenhado
+  como parte do mapa lembrado.
+- **Ideia para depois (perguntar):** jogo mais escuro de propósito, luz só perto de lanternas/velas/postes de luz; fora
+  da luz uma névoa. Decidir se é só visual ou se reduz a visão.
+- O jogador gostou das animações de morte ("bobinho, era isso que eu buscava"). Pediu lista de testes: `SESHPD_TESTES.md`.
+
 ## Ideias futuras do jogador (não fazer agora)
 - **Andar 0 como mini vila** com historinha: começar com ~500 de ouro para gastar em lojas da vila antes de descer
   (ele lembra de uma versão/mod do jogo que fazia isso). Junta com o plano do andar 0 (jardim, portão, quartos seguros).
@@ -211,6 +224,6 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - **NPCs** nas salas com história; **companheiros inteligentes** se der.
 
 ## Estado atual
-- Versão publicada: **945** (salas com história no esgoto/prisão, camadas lado A/B, brilho, descrições) (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.
+- Versão publicada: **946** (946: sem contorno preto, escala 80-90%, pilhas deitadas, musgo no esgoto, decoração some fora da visão, transparência 55%) | antes **945** (salas com história no esgoto/prisão, camadas lado A/B, brilho, descrições) (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.
 - Fila depois das salas: armadilha de tábua com prego, quartos seguros (cama, baú), andar 0, bolsos, menu de missões,
   Seed Finder em janela, seed na partida, modo celular no PC, visual das armaduras nas outras 5 classes.

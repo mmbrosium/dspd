@@ -291,7 +291,8 @@ public class Potion extends Item {
 		
 		hero.spend( TIME_TO_DRINK );
 		hero.busy();
-		apply( hero );
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.drinking = true; //seshpd: folhas de chá
+		try { apply( hero ); } finally { com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.drinking = false; }
 		
 		Sample.INSTANCE.play( Assets.Sounds.DRINK );
 		

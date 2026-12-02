@@ -697,6 +697,18 @@ public class AlchemyScene extends PixelScene {
 			align(energyAdd);
 			
 			result = recipe.brew(ingredients);
+
+			//seshpd: flor seca - some seeds may not be used up
+			java.util.ArrayList<Class<?>> seedTypes = new java.util.ArrayList<>();
+			for (Item ing : lastIngredients) {
+				if (ing instanceof com.shatteredpixel.shatteredpixeldungeon.plants.Plant.Seed) seedTypes.add(ing.getClass());
+			}
+			int saved = com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.seedsSaved(seedTypes.size());
+			for (int k = 0; k < saved; k++) {
+				Item back = (Item) com.watabou.utils.Reflection.newInstance(com.watabou.utils.Random.element(seedTypes));
+				if (back != null && !back.collect()) Dungeon.level.drop(back, Dungeon.hero.pos);
+			}
+			if (saved > 0) com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p("A flor seca... " + (saved == 1 ? "uma semente não foi gasta!" : saved + " sementes não foram gastas!"));
 		}
 		
 		if (result != null){

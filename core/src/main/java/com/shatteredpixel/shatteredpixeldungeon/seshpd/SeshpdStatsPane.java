@@ -135,7 +135,7 @@ public class SeshpdStatsPane extends Component {
 			dmax = Math.max(h.STR() - 8, 1);
 		}
 
-		float wm = Wounds.damageMultiplier(h);
+		float wm = Wounds.damageMultiplier(h) * SeshpdStory.damageMult(h);
 		dmin = Math.round(dmin * wm);
 		dmax = Math.round(dmax * wm);
 
@@ -143,12 +143,14 @@ public class SeshpdStatsPane extends Component {
 		float acc = h.seshpdBaseAccuracy() * RingOfAccuracy.accuracyMultiplier(h);
 		if (!unarmed && wep != null) acc *= wep.accuracyFactor(h, null);
 		acc *= Wounds.accuracyMultiplier(h);
+		acc *= Keepsakes.accuracyMult(h, wep);
 
 		// evasion
 		float eva = h.seshpdBaseEvasion() * RingOfEvasion.evasionMultiplier(h);
 		if (h.paralysed > 0) eva /= 2;
 		Armor arm = h.belongings.armor();
 		if (arm != null) eva = arm.evasionFactor(h, eva);
+		eva *= SeshpdStory.evasionMult(h);
 
 		// defense (blocking)
 		int bmin = 0, bmax = 0;
@@ -165,6 +167,8 @@ public class SeshpdStatsPane extends Component {
 			bmax += Math.max(0, w);
 		}
 
+		bmin = Math.round(bmin * SeshpdStory.defenseMult(h));
+		bmax = Math.round(bmax * SeshpdStory.defenseMult(h));
 		int speed = Math.round(h.speed() * 100);
 
 		java.util.ArrayList<String> out = new java.util.ArrayList<>();

@@ -682,7 +682,7 @@ public enum Talent {
 	}
 
 	public static float itemIDSpeedFactor( Hero hero, Item item ){
-		float factor = 1f;
+		float factor = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.identifyMult(); //seshpd: conhecimento
 
 		// Affected by both Warrior(1.75x/2.5x) and Duelist(2.5x/inst.) talents
 		if (item instanceof MeleeWeapon){

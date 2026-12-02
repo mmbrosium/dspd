@@ -264,6 +264,7 @@ public class Artifact extends KindofMisc {
 		float multiplier = 1f;
 
 		multiplier *= RingOfEnergy.rechargeSpeedMultiplier(target);
+		multiplier *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.artifactRecharge(); //seshpd
 
 		if (target instanceof Hero
 				&& ((Hero) target).heroClass != HeroClass.ROGUE

@@ -266,3 +266,12 @@ Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a s
   1–2 por andar; loja vende 2 bandagens, álcool, kit e tala. Armadura leve (não vestida) tem RASGAR → 1+tier panos.
 - Efeitos dos inimigos (`seshpd/PavorEffects.java`, da planilha): 1 em 4 por golpe que acerta; fortes (laceração,
   pavor, infecção grave) 1 em 8; um efeito por golpe. Inimigos à distância (necromante, olho) ainda não aplicam.
+
+### Implementado (versão 941) — perguntas iniciais e lembranças
+- Tela de 3 perguntas (5 textos sorteados cada) ao começar com o Pavor: alinhamento (6 opções: Bom esquiva/regeneração,
+  Neutro defesa/vida, Mau dano/surpresa), intenção (Grana/Glória/Conhecimento) e lembrança (4 categorias → item da classe).
+  "Ao acaso" sorteia a resposta. Escolhas aparecem na janela do herói (com o bônus atual).
+- Escala: chefes 1/2/4/8% + 0,6% por andar (até 15%) = até 30% (`SeshpdStory.progress`).
+- Efeitos: ver `seshpd/SeshpdStory.java` e `seshpd/Keepsakes.java` (valores ajustáveis ali).
+- Pendente: Grana nos objetos do cenário (quando existir), imunidade a Pânico da espada de madeira (quando existir o Pânico),
+  texto do 2º encantamento/glifo na descrição do item.

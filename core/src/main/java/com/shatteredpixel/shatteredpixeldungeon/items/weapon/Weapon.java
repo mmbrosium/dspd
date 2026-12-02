@@ -165,6 +165,9 @@ abstract public class Weapon extends KindOfWeapon {
 				if (enchantment != null) {
 					damage = enchantment.proc(this, attacker, defender, damage);
 				}
+				if (defender.isAlive() && seshpdEnchant2 != null) { //seshpd
+					damage = seshpdEnchant2.proc(this, attacker, defender, damage);
+				}
 
 				if (defender.isAlive() && trinityEnchant != null){
 					damage = trinityEnchant.proc(this, attacker, defender, damage);
@@ -229,6 +232,7 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( USES_LEFT_TO_ID, usesLeftToID );
 		bundle.put( AVAILABLE_USES, availableUsesToID );
 		bundle.put( ENCHANTMENT, enchantment );
+		bundle.put( "seshpd_ench2", seshpdEnchant2 ); //seshpd
 		bundle.put( ENCHANT_HARDENED, enchantHardened );
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
@@ -241,6 +245,7 @@ abstract public class Weapon extends KindOfWeapon {
 		usesLeftToID = bundle.getFloat( USES_LEFT_TO_ID );
 		availableUsesToID = bundle.getFloat( AVAILABLE_USES );
 		enchantment = (Enchantment)bundle.get( ENCHANTMENT );
+		seshpdEnchant2 = bundle.contains("seshpd_ench2") ? (Enchantment)bundle.get( "seshpd_ench2" ) : null; //seshpd
 		enchantHardened = bundle.getBoolean( ENCHANT_HARDENED );
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
@@ -451,8 +456,17 @@ abstract public class Weapon extends KindOfWeapon {
 		return this;
 	}
 	
+	//seshpd: bainha sem alça - the previous enchantment stays as a second one
+	public Enchantment seshpdEnchant2 = null;
+
 	public Weapon enchant( Enchantment ench ) {
 		if (ench == null || !ench.curse()) curseInfusionBonus = false;
+		if (ench == null) {
+			seshpdEnchant2 = null;
+		} else if (enchantment != null && enchantment.getClass() != ench.getClass() && com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.doubleEnchant()
+				&& Dungeon.hero != null && Dungeon.hero.belongings.contains(this)) {
+			seshpdEnchant2 = enchantment;
+		}
 		enchantment = ench;
 		updateQuickslot();
 		if (ench != null && isIdentified() && Dungeon.hero != null

@@ -62,6 +62,7 @@ public class Gold extends Item {
 		Catalog.setSeen(getClass());
 		Statistics.itemTypesDiscovered.add(getClass());
 
+		quantity = Math.round(quantity * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.goldMult()); //seshpd: grana
 		Dungeon.gold += quantity;
 		Statistics.goldCollected += quantity;
 		Badges.validateGoldCollected();

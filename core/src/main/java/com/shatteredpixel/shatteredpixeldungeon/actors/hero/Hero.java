@@ -270,6 +270,7 @@ public class Hero extends Char {
 		HT = 20 + 5*(lvl-1) + HTBoost;
 		float multiplier = RingOfMight.HTMultiplier(this);
 		HT = Math.round(multiplier * HT);
+		HT = Math.round(HT * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.healthMult()); //seshpd
 		
 		if (buff(ElixirOfMight.HTBoost.class) != null){
 			HT += buff(ElixirOfMight.HTBoost.class).boost();
@@ -526,6 +527,7 @@ public class Hero extends Char {
 		float accuracy = 1;
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.accuracyMultiplier(this); //seshpd
+		accuracy *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.accuracyMult(this, wep); //seshpd
 		
 		//precise assault and liquid agility
 		if (!(wep instanceof MissileWeapon)) {
@@ -620,6 +622,8 @@ public class Hero extends Char {
 			}
 		}
 
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.evasionMult(this); //seshpd
+		if (enemy != null) evasion /= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.enemyAccuracyMult(); //seshpd
 		return Math.max(1, Math.round(evasion));
 	}
 
@@ -675,6 +679,7 @@ public class Hero extends Char {
 			dr += buff(HoldFast.class).armorBonus();
 		}
 		
+		dr = Math.round(dr * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.defenseMult(this)); //seshpd
 		return dr;
 	}
 	
@@ -715,6 +720,7 @@ public class Hero extends Char {
 		}
 
 		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.damageMultiplier(this)); //seshpd
+		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.damageMult(this)); //seshpd
 		if (dmg < 0) dmg = 0;
 		return dmg;
 	}
@@ -812,7 +818,7 @@ public class Hero extends Char {
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 			
-			return delay * belongings.attackingWeapon().delayFactor( this );
+			return delay * belongings.attackingWeapon().delayFactor( this ) * com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.attackDelayMult(this); //seshpd
 			
 		} else {
 			//Normally putting furor speed on unarmed attacks would be unnecessary
@@ -1555,6 +1561,7 @@ public class Hero extends Char {
 				&& SeshpdArmors.ownerBonus(this, ClothArmor.class)) {
 			damage = Math.round(damage * 1.2f);
 		}
+		damage = com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.onAttack(this, enemy, damage); //seshpd: alignment / keepsakes
 
 		KindOfWeapon wep;
 		if (RingOfForce.fightingUnarmed(this) && !RingOfForce.unarmedGetsWeaponEnchantment(this)){

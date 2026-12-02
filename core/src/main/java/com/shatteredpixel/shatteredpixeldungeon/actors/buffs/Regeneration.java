@@ -82,6 +82,7 @@ public class Regeneration extends Buff {
 				//salt cube is turned off while regen is disabled.
 				if (target.buff(LockedFloor.class) == null) {
 					delay /= SaltCube.healthRegenMultiplier();
+					delay /= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.regenMult(); //seshpd
 				}
 
 				partialRegen += 1f / delay;

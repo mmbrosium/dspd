@@ -44,6 +44,9 @@ public class PotionOfStrength extends Potion {
 		identify();
 
 		hero.STR++;
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.has(com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.FRIENDS, com.shatteredpixel.shatteredpixeldungeon.actors.hero.HeroClass.CLERIC)) { //seshpd: folhas de chá
+			hero.HTBoost += 5; hero.updateHT(true);
+		}
 		hero.sprite.showStatusWithIcon(CharSprite.POSITIVE, "1", FloatingText.STRENGTH);
 
 		GLog.p( Messages.get(this, "msg", hero.STR()) );

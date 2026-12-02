@@ -194,7 +194,8 @@ public class WndClericSpells extends Window {
 				if(!tome.canCast(Dungeon.hero, spell)){
 					GLog.w(Messages.get(HolyTome.class, "no_spell"));
 				} else {
-					spell.onCast(tome, Dungeon.hero);
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.casting = true; //seshpd: terço partido
+					try { spell.onCast(tome, Dungeon.hero); } finally { com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.casting = false; }
 
 					if (spell.targetingFlags() != -1 && Dungeon.quickslot.contains(tome)){
 						tome.targetingSpell = spell;
@@ -231,7 +232,8 @@ public class WndClericSpells extends Window {
 							if(!tome.canCast(Dungeon.hero, spell)){
 								GLog.w(Messages.get(HolyTome.class, "no_spell"));
 							} else {
-								spell.onCast(tome, Dungeon.hero);
+								com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.casting = true; //seshpd: terço partido
+								try { spell.onCast(tome, Dungeon.hero); } finally { com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.casting = false; }
 
 								if (spell.targetingFlags() != -1 && Dungeon.quickslot.contains(tome)){
 									tome.targetingSpell = spell;

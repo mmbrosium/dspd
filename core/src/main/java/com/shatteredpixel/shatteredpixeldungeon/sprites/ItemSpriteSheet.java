@@ -840,6 +840,7 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_SEWING_KIT = SESHPD+17;
 	public static final int SESHPD_TORN_CLOTH = SESHPD+18;
 	public static final int SESHPD_SPLINT     = SESHPD+19;
+	public static final int KEEPSAKE          = SESHPD+20; //24 icons: category*6 + class
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);

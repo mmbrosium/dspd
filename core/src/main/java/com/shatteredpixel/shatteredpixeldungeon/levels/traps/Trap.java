@@ -92,6 +92,7 @@ public abstract class Trap implements Bundlable {
 	}
 
 	public void trigger() {
+		if (active && com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.trapFizzles(pos)) return; //seshpd: arame torto
 		if (active) {
 			if (Dungeon.level.heroFOV[pos]) {
 				Sample.INSTANCE.play(Assets.Sounds.TRAP);

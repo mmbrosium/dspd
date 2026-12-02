@@ -78,7 +78,7 @@ public class Waterskin extends Item {
 			return;
 		}
 		volume = maxVolume();
-		impure = true;
+		impure = !com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.cleanWater();
 		GLog.i("Você enche o odre na fonte. A água parece turva...");
 		updateQuickslot();
 	}

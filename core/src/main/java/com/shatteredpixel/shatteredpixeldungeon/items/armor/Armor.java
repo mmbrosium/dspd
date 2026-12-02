@@ -184,6 +184,7 @@ public class Armor extends EquipableItem {
 		bundle.put( USES_LEFT_TO_ID, usesLeftToID );
 		bundle.put( AVAILABLE_USES, availableUsesToID );
 		bundle.put( GLYPH, glyph );
+		bundle.put( "seshpd_glyph2", seshpdGlyph2 ); //seshpd
 		bundle.put( GLYPH_HARDENED, glyphHardened );
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
@@ -197,6 +198,7 @@ public class Armor extends EquipableItem {
 		usesLeftToID = bundle.getInt( USES_LEFT_TO_ID );
 		availableUsesToID = bundle.getInt( AVAILABLE_USES );
 		inscribe((Glyph) bundle.get(GLYPH));
+		seshpdGlyph2 = bundle.contains("seshpd_glyph2") ? (Glyph) bundle.get("seshpd_glyph2") : null; //seshpd
 		glyphHardened = bundle.getBoolean(GLYPH_HARDENED);
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
@@ -502,6 +504,7 @@ public class Armor extends EquipableItem {
 		}
 		
 		int weightBonus = seshpdEvasionBonus(buffedLvl());
+		if (weightBonus < 0 && com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.noArmorPenalty()) weightBonus = 0; //seshpd: óleo de manutenção
 		float result = evasion + augment.evasionFactor(buffedLvl()) + weightBonus;
 		return weightBonus < 0 ? Math.max(0, result) : result;
 	}
@@ -599,6 +602,9 @@ public class Armor extends EquipableItem {
 			} else {
 				if (glyph != null) {
 					damage = glyph.proc(this, attacker, defender, damage);
+				}
+				if (seshpdGlyph2 != null) { //seshpd
+					damage = seshpdGlyph2.proc(this, attacker, defender, damage);
 				}
 				if (trinityGlyph != null){
 					damage = trinityGlyph.proc( this, attacker, defender, damage );
@@ -784,6 +790,10 @@ public class Armor extends EquipableItem {
 		if (masteryPotionBonus){
 			req -= 2;
 		}
+		//seshpd: óleo de manutenção - no strength penalty
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.noArmorPenalty() && com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero != null) {
+			req = Math.min(req, com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.STR());
+		}
 		return req;
 	}
 
@@ -814,8 +824,17 @@ public class Armor extends EquipableItem {
 		return price;
 	}
 
+	//seshpd: página arrancada - the previous glyph stays as a second one
+	public Glyph seshpdGlyph2 = null;
+
 	public Armor inscribe( Glyph glyph ) {
 		if (glyph == null || !glyph.curse()) curseInfusionBonus = false;
+		if (glyph == null) {
+			seshpdGlyph2 = null;
+		} else if (this.glyph != null && this.glyph.getClass() != glyph.getClass() && com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.doubleGlyph()
+				&& Dungeon.hero != null && Dungeon.hero.belongings.contains(this)) {
+			seshpdGlyph2 = this.glyph;
+		}
 		this.glyph = glyph;
 		updateQuickslot();
 		//the hero needs runic transference to actually transfer, but we still attach the glyph here

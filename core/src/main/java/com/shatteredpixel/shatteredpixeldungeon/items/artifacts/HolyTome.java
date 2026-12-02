@@ -291,6 +291,7 @@ public class HolyTome extends Artifact {
 					if (level() > 7) missing += 5*(level() - 7)/3f;
 					float turnsToCharge = (45 - missing);
 					turnsToCharge /= rechargeSpeedMultiplier(target);
+					turnsToCharge /= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.tomeRecharge(); //seshpd
 					float chargeToGain = (1f / turnsToCharge);
 					if (!isEquipped(Dungeon.hero)){
 						chargeToGain *= 0.75f*Dungeon.hero.pointsInTalent(Talent.LIGHT_READING)/3f;
@@ -360,7 +361,8 @@ public class HolyTome extends Artifact {
 					GameScene.handleCell( QuickSlotButton.lastTarget.pos );
 				}
 			} else {
-				quickSpell.onCast(HolyTome.this, Dungeon.hero);
+				com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.casting = true; //seshpd: terço partido
+				try { quickSpell.onCast(HolyTome.this, Dungeon.hero); } finally { com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.casting = false; }
 
 				if (quickSpell.targetingFlags() != -1 && Dungeon.quickslot.contains(HolyTome.this)){
 					targetingSpell = quickSpell;

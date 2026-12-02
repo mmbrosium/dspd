@@ -57,7 +57,7 @@ import java.util.Locale;
 public class WndHero extends WndTabbed {
 	
 	private static final int WIDTH		= 120;
-	private static final int HEIGHT		= 120;
+	private static int HEIGHT		= 120; //seshpd: taller with the Pavor choices
 	
 	private StatsTab stats;
 	private TalentsTab talents;
@@ -69,6 +69,7 @@ public class WndHero extends WndTabbed {
 		
 		super();
 		
+		HEIGHT = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.align >= 0 ? 168 : 120; //seshpd
 		resize( WIDTH, HEIGHT );
 		
 		stats = new StatsTab();
@@ -210,6 +211,17 @@ public class WndHero extends WndTabbed {
 				statSlot( Messages.get(this, "custom_seed"), "_" + Dungeon.customSeedText + "_" );
 			} else {
 				statSlot( Messages.get(this, "dungeon_seed"), DungeonSeed.convertToCode(Dungeon.seed) );
+			}
+
+			//seshpd: Pavor e Inanição choices
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.align >= 0) {
+				pos += GAP;
+				int pct = Math.round(com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.progress() * 100);
+				statSlot("Alinhamento", com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.ALIGN_NAMES[com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.align]);
+				statSlot("Intenção", com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.INTENT_NAMES[com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.intent]);
+				statSlot("Bônus atual", pct + "%");
+				int ks = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.keepsake;
+				if (ks >= 0) statSlot("Lembrança", com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.KEEPSAKE_NAMES[ks][hero.heroClass.ordinal()]);
 			}
 
 			pos += GAP;

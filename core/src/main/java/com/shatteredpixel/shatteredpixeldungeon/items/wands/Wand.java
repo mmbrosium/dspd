@@ -850,6 +850,7 @@ public abstract class Wand extends Item {
 			if (Regeneration.regenOn()) {
 				float chargeToGain = (1f / turnsToCharge);
 				chargeToGain *= RingOfEnergy.rechargeSpeedMultiplier(target);
+				chargeToGain *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.wandRecharge(); //seshpd
 
 				if (target instanceof Hero
 						&& ((Hero) target).heroClass != HeroClass.CLERIC

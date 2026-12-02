@@ -467,6 +467,7 @@ abstract public class MissileWeapon extends Weapon {
 
 		if (Dungeon.hero != null) {
 			usages *= RingOfSharpshooting.durabilityMultiplier( Dungeon.hero );
+			usages *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.thrownDurability(); //seshpd
 		}
 
 		if (enchantment instanceof Crystal){

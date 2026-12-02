@@ -158,6 +158,12 @@ public class HeroSelectScene extends PixelScene {
 				Dungeon.daily = Dungeon.dailyReplay = false;
 				Dungeon.initSeed();
 				ActionIndicator.clearAction();
+
+				//seshpd: Pavor e Inanição asks the three opening questions first
+				if ((SPDSettings.challenges() & Challenges.PAVOR) != 0) {
+					Game.switchScene( com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStoryScene.class );
+					return;
+				}
 				InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 
 				Game.switchScene( InterlevelScene.class );

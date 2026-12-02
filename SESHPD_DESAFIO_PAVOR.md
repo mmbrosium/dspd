@@ -257,3 +257,12 @@ Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a s
 ### Implementado (versão 938)
 - Desafio na lista; sede (Com sede 360 / Sedento 510, mesmo ritmo da fome); odre 10→20, impuro/puro, beber tira sede e
   cura como orvalho, purificar perto do caldeirão; sala da fonte (por enquanto usa o desenho do poço).
+
+### Implementado (versão 939) — fase 2
+- Ferimentos/moodles: Laceração grande, Infecção (vira Parasitas em 150 turnos), Corroendo por parasitas (álcool → bandagem),
+  Machucado (−15% dano, 300 turnos até existirem camas), Enjoo (−20% precisão, 15 t), Pavor (−15% precisão e dano, 10 t).
+  Usa também os do jogo: Sangramento, Aleijado, Veneno, Cegueira, Raízes, Paralisia (choque), Corrosão.
+- Itens: bandagem, álcool, kit de costura (3 t), pano rasgado (50% para o sangramento), tala (3 t, cura Aleijado).
+  1–2 por andar; loja vende 2 bandagens, álcool, kit e tala. Armadura leve (não vestida) tem RASGAR → 1+tier panos.
+- Efeitos dos inimigos (`seshpd/PavorEffects.java`, da planilha): 1 em 4 por golpe que acerta; fortes (laceração,
+  pavor, infecção grave) 1 em 8; um efeito por golpe. Inimigos à distância (necromante, olho) ainda não aplicam.

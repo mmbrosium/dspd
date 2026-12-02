@@ -296,6 +296,11 @@ public class ShopRoom extends SpecialRoom {
 
 		itemsToSpawn.add( new SmallRation() );
 		itemsToSpawn.add( new SmallRation() );
+
+		//seshpd: Pavor e Inanição shops sell treatment items
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) {
+			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.shopMedical());
+		}
 		
 		switch (Random.Int(4)){
 			case 0:

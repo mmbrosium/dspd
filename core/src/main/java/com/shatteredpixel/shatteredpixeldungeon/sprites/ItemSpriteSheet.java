@@ -835,6 +835,11 @@ public class ItemSpriteSheet {
 	public static final int DRAGON_SCALE  = SESHPD+12;
 	public static final int GOO_JELLY     = SESHPD+13;
 	public static final int BIG_SHARD     = SESHPD+14;
+	public static final int SESHPD_BANDAGE    = SESHPD+15;
+	public static final int SESHPD_ALCOHOL    = SESHPD+16;
+	public static final int SESHPD_SEWING_KIT = SESHPD+17;
+	public static final int SESHPD_TORN_CLOTH = SESHPD+18;
+	public static final int SESHPD_SPLINT     = SESHPD+19;
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -851,6 +856,11 @@ public class ItemSpriteSheet {
 		assignItemRect(DRAGON_SCALE,   14, 13);
 		assignItemRect(GOO_JELLY,      10, 9);
 		assignItemRect(BIG_SHARD,      8, 10);
+		assignItemRect(SESHPD_BANDAGE,    12, 11);
+		assignItemRect(SESHPD_ALCOHOL,     8, 14);
+		assignItemRect(SESHPD_SEWING_KIT, 13, 10);
+		assignItemRect(SESHPD_TORN_CLOTH, 13, 11);
+		assignItemRect(SESHPD_SPLINT,     14, 7);
 	}
 
 	public static class Icons {

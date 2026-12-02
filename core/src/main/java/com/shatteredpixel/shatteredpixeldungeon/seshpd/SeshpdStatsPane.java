@@ -104,9 +104,14 @@ public class SeshpdStatsPane extends Component {
 			dmax = Math.max(h.STR() - 8, 1);
 		}
 
+		float wm = Wounds.damageMultiplier(h);
+		dmin = Math.round(dmin * wm);
+		dmax = Math.round(dmax * wm);
+
 		// accuracy
 		float acc = h.seshpdBaseAccuracy() * RingOfAccuracy.accuracyMultiplier(h);
 		if (!unarmed && wep != null) acc *= wep.accuracyFactor(h, null);
+		acc *= Wounds.accuracyMultiplier(h);
 
 		// evasion
 		float eva = h.seshpdBaseEvasion() * RingOfEvasion.evasionMultiplier(h);

@@ -17,6 +17,27 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 
 public class Pavor {
 
+	/** a random treatment item for floor drops */
+	public static com.shatteredpixel.shatteredpixeldungeon.items.Item randomMedical() {
+		switch (com.watabou.utils.Random.chances(new float[]{4, 3, 3, 2, 1})) {
+			case 0: default: return new Bandage();
+			case 1: return new Alcohol();
+			case 2: return new TornCloth().quantity(2);
+			case 3: return new Splint();
+			case 4: return new SewingKit();
+		}
+	}
+
+	/** what a shop sells */
+	public static java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> shopMedical() {
+		java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> out = new java.util.ArrayList<>();
+		out.add(new Bandage().quantity(2));
+		out.add(new Alcohol());
+		out.add(new SewingKit());
+		out.add(new Splint());
+		return out;
+	}
+
 	public static boolean active() {
 		return Dungeon.isChallenged(Challenges.PAVOR);
 	}

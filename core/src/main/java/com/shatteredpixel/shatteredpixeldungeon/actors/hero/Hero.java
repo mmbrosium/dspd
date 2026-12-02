@@ -525,6 +525,7 @@ public class Hero extends Char {
 		
 		float accuracy = 1;
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
+		accuracy *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.accuracyMultiplier(this); //seshpd
 		
 		//precise assault and liquid agility
 		if (!(wep instanceof MissileWeapon)) {
@@ -713,6 +714,7 @@ public class Hero extends Char {
 			dmg = Math.round(dmg * (1.025f + .025f*pointsInTalent(Talent.WEAPON_RECHARGING)));
 		}
 
+		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.damageMultiplier(this)); //seshpd
 		if (dmg < 0) dmg = 0;
 		return dmg;
 	}
@@ -1614,6 +1616,8 @@ public class Hero extends Char {
 	
 	@Override
 	public int defenseProc( Char enemy, int damage ) {
+
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.PavorEffects.onHeroHit(this, enemy, damage); //seshpd
 		
 		if (damage > 0 && subClass == HeroSubClass.BERSERKER){
 			Berserk berserk = Buff.affect(this, Berserk.class);

@@ -218,13 +218,48 @@ public class Armor extends EquipableItem {
 	public ArrayList<String> actions(Hero hero) {
 		ArrayList<String> actions = super.actions(hero);
 		if (seal != null) actions.add(AC_DETACH);
+		//seshpd: Pavor e Inanição - light armour can be torn into cloth for wounds
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && weight == Weight.LIGHT
+				&& !isEquipped(hero) && !(this instanceof ClassArmor)) {
+			actions.add(AC_TEAR);
+		}
 		return actions;
+	}
+
+	public static final String AC_TEAR = "TEAR"; //seshpd
+
+	@Override
+	public String actionName(String action, Hero hero) {
+		if (action.equals(AC_TEAR)) return "RASGAR"; //seshpd
+		return super.actionName(action, hero);
 	}
 
 	@Override
 	public void execute(Hero hero, String action) {
 
 		super.execute(hero, action);
+
+		if (action.equals(AC_TEAR)) { //seshpd
+			final Armor self = this;
+			final Hero h = hero;
+			com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+					new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(this), title(),
+					"Rasgar esta armadura em panos? Ela será destruída.", "Rasgar", "Cancelar") {
+				@Override
+				protected void onSelect(int index) {
+					if (index != 0) return;
+					self.detach(h.belongings.backpack);
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.TornCloth cloth = new com.shatteredpixel.shatteredpixeldungeon.seshpd.TornCloth();
+					cloth.quantity(1 + self.tier);
+					if (!cloth.collect()) com.shatteredpixel.shatteredpixeldungeon.Dungeon.level.drop(cloth, h.pos).sprite.drop();
+					GLog.i("Você rasga a armadura e consegue " + cloth.quantity() + " panos.");
+					h.sprite.operate(h.pos);
+					h.spendAndNext(1f);
+					updateQuickslot();
+				}
+			});
+			return;
+		}
 
 		if (action.equals(AC_DETACH) && seal != null){
 			BrokenSeal detaching = detachSeal();

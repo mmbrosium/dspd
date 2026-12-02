@@ -201,6 +201,24 @@ public class WndEditor extends Window {
 				add(fountain);
 				fountain.setRect(0, pos, width, BTN_H);
 				pos = fountain.bottom() + GAP;
+
+				RedButton wounds = new RedButton("[teste] ferimentos", 7) {
+					@Override
+					protected void onClick() {
+						Hero h = Dungeon.hero;
+						com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(h, Wounds.Laceration.class);
+						com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(h, Wounds.Infection.class);
+						com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(h, Wounds.Hurt.class, Wounds.Hurt.DURATION);
+						com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(h, Wounds.Nausea.class, Wounds.Nausea.DURATION);
+						com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple.class, 10f);
+						h.HTBoost += 30; h.updateHT(true); h.HP = h.HT;
+						for (Item i : new Item[]{new Bandage().quantity(3), new Alcohol().quantity(2), new SewingKit(), new Splint(), new TornCloth().quantity(3)}) i.collect();
+						hide();
+					}
+				};
+				add(wounds);
+				wounds.setRect(0, pos, width, BTN_H);
+				pos = wounds.bottom() + GAP;
 			}
 
 			pos = backButton(this, pos, width);

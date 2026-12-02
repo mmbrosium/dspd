@@ -22,3 +22,4 @@ local.properties
 # seshpd: signing key stays out of the public repo
 *.keystore
 *.jks
+tools/__pycache__/

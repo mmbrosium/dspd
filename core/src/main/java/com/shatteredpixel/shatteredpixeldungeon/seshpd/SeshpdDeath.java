@@ -151,13 +151,13 @@ public class SeshpdDeath {
 			Pixmap pm = tx.bitmap;
 			pm.setBlending(Pixmap.Blending.None);
 			float c = VIG_SIZE / 2f;
-			float clear = 13f / VIG_SCALE, dark = 70f / VIG_SCALE;   // lit floor radius / full dark radius, world px
+			float clear = 10f / VIG_SCALE, dark = 44f / VIG_SCALE;   // lit floor radius / full dark radius, world px
 			for (int x = 0; x < VIG_SIZE; x++) {
 				for (int y = 0; y < VIG_SIZE; y++) {
 					float d = (float) Math.hypot(x + 0.5f - c, (y + 0.5f - c) * 1.15f);
 					float t = GameMath.gate(0f, (d - clear) / (dark - clear), 1f);
 					t = t * t * (3 - 2 * t);
-					pm.drawPixel(x, y, Math.round(t * 0.9f * 255)); // RGBA8888: black with alpha
+					pm.drawPixel(x, y, Math.round(t * 0.97f * 255)); // RGBA8888: black with alpha
 				}
 			}
 			tx.bitmap(pm);
@@ -807,22 +807,14 @@ public class SeshpdDeath {
 			if (crossed(last, now, 1.3f)) {
 				if (snow != null) snow.on = false;
 				Sample.INSTANCE.play(Assets.Sounds.SHATTER, 0.5f);
-				float w = body.width + 4, h = body.height + 3;
-				ColorBlock block = new ColorBlock(w, h, 0xFF9AD6FF);
-				block.x = body.x - 2;
-				block.y = body.y - 2;
-				block.alpha(0.35f);
-				ice.add(block);
-				ColorBlock top = new ColorBlock(w, 1, 0xFFE8F8FF);
-				top.x = block.x;
-				top.y = block.y;
-				top.alpha(0.8f);
-				ice.add(top);
-				ColorBlock shine = new ColorBlock(1, 4, 0xFFFFFFFF);
-				shine.x = block.x + 2;
-				shine.y = block.y + 2;
-				shine.alpha(0.7f);
-				ice.add(shine);
+				//no ice block: the body itself freezes (tint in pose), with a few glints
+				for (int i = 0; i < 6; i++) {
+					ColorBlock glint = new ColorBlock(1, 1, 0xFFFFFFFF);
+					glint.x = body.x + Random.Int((int) body.width);
+					glint.y = body.y + Random.Int((int) body.height);
+					glint.alpha(0.8f);
+					ice.add(glint);
+				}
 			}
 		}
 

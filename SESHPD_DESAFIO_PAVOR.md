@@ -127,7 +127,7 @@ PPPPPPPP
 - Antes de começar, opções: **Pular introdução** (itens iniciais aleatórios entre as escolhas) e
   **Começar ao lado da escada** (desce direto).
 
-## 11. História e escolha de itens (estilo Fear and Hunger)
+## 11. História e escolha de itens (estilo Fear and Hunger) — VERSÃO ANTIGA (substituída pela seção 12, a confirmar)
 Cada herói tem sua história e **3 perguntas** direcionadas; cada resposta dá um bônus ou item. Histórias diferentes por classe.
 
 ### Guerreiro
@@ -147,3 +147,87 @@ Cada herói tem sua história e **3 perguntas** direcionadas; cada resposta dá 
 
 ### Mago, Ladino, Caçadora, Duelista, Clérigo
 O jogador vai mandar as perguntas e respostas de cada um.
+
+## 12. Perguntas iniciais (versão de 02/12)
+
+Três perguntas antes de começar. Cada pergunta é sorteada de um banco de **5 variações** de texto (para não ficar
+repetitivo), com perguntas "retóricas" sobre a vida/intenções do herói. A tela de escolha lembra a seleção de herói;
+cada opção tem ícone e um botão de **informação** com a descrição e o efeito.
+
+### 12.1 Alinhamento
+| Opção | Bônus (escala com o nível do herói) | Mundo |
+|---|---|---|
+| Bom | esquiva **ou** regeneração de vida | inimigos mais agressivos; lojista dá desconto 5% → 10% → 15% → 20% → 25% (não acumula, máx. 25%) |
+| Neutro | defesa **ou** vida bruta | padrão do jogo |
+| Mau | dano base **ou** efeitos de dano (ex.: ataque surpresa) | inimigos com receio de atacar; lojista cobra +2% → 4% → 6% → 8% → 10% |
+
+### 12.2 Intenção
+| Opção | Efeito |
+|---|---|
+| Grana | chance de achar itens/ouro em estantes, barris, estátuas e objetos do cenário ("0,25 de tempo" — a confirmar) |
+| Glória | +dano e +defesa/esquiva (depende da classe) |
+| Conhecimento | identifica todos os tipos de item mais rápido |
+
+Escala (vale para a Intenção): cada chefe derrotado soma **1% / 2% / 4% / 8%** (soma simples: 15% nos 4 chefes) e
+cada andar soma **0,6%** (andares 1 a 25 = 15%; não contam o 0 e o 26). Total máximo **30%**.
+
+### 12.3 Lembrança antiga (4 opções; o item depende da classe)
+Itens **permanentes**, desgastados (nada "novo em folha"), ficam visíveis no status do herói.
+Ordem das classes: Guerreiro, Mago, Ladino, Caçadora, Duelista, Clérigo.
+
+**Família**
+- Guerreiro — Braçadeiras reforçadas: +defesa (~5%). Ícone: braçadeira de couro com espinhos de ferro.
+- Mago — Cristal de safira: recarga de varinhas = anel de energia +0. Ícone: cristal azul facetado.
+- Ladino — Botas reforçadas: +esquiva (~5%). Ícone: inspirado nas grevas, com nuvenzinhas (botas de Hermes), sem reaproveitar.
+- Caçadora — Aljava de couro: +precisão com arco (~5%). Ícone: aljava de couro simples.
+- Duelista — Luvas finas de couro: +precisão dos golpes (~5%). Ícone: faixas brancas de mão (Muay Thai).
+- Clérigo — Vela abençoada: recarga do tomo (= anel de energia +0 para o tomo). Ícone: vela baixa com alça de dedo e chama.
+
+**Amigos**
+- Guerreiro — Carne seca: fome dura o dobro. Ícone: fatias de bacon.
+- Mago — Punhado de runas: recarga de artefatos = anel de energia +0. Ícone: 3 pedrinhas de runa roxas.
+- Caçadora (?) — Flechas de aço: arremessáveis duram mais (= anel de pontaria +0). Ícone: flecha prateada.
+- Duelista — Pano reforçado: efeitos negativos duram 2 turnos a menos (mínimo meio turno, para o moodle aparecer).
+  Ícone: bandagem/pano de treinador reforçado.
+- Clérigo — Folhas de chá: poções mais fortes (ex.: força dá +5 de vida permanente; pureza e limpeza duram mais).
+  Ícone: folhas de chá (estilo Stardew).
+- **Falta 1 item** (provavelmente do Ladino).
+
+**Tesouro**
+- Bainha sem alça — armas podem ter um 2º encantamento (ou maldição). Ícone: bainha estilo Master Sword, roxo escuro com ponta roxo claro.
+- Página arrancada — armaduras podem ter um 2º glifo (ou maldição). Ícone: página com runas azuis.
+- Rubi rachado — armas e arremessáveis envenenam (se o alvo for imune, corrosão laranja). Ícone: gema vermelha com rachadura preta.
+- Linha de costura — toda água do odre fica limpa (útil se o desafio "sem orvalho" estiver ativo). Ícone: carretel de linha.
+- Terço partido — efeitos de magia duram +5 turnos (acumula com a subclasse do Clérigo). Ícone: terço/crucifixo quebrado.
+- **Falta 1 item** e a classe de cada um.
+
+**Infância**
+- Guerreiro — Espada de madeira: imune a Pânico; no lugar dá Agitação / Anseio / Frenesi (+5% / 10% / 15% velocidade de
+  ataque). Ícone: espada de 14 de força em madeira, com faixas cruzadas ligando lâmina, guarda e cabo.
+- Mago — Folha rabiscada: 5% de chance de não gastar pergaminho (2% em aprimoramento/transmutação). Ícone: folha com runas vermelhas.
+- Ladino — Arame torto: armadilhas têm leve chance de não disparar. Ícone: carretel de arame.
+- Caçadora — Pena de rapina desgastada: arcos (e besta) atacam mais rápido (0,5 turno). Ícone: pena grande de asa, preta (estilo harpia do Terraria).
+- Duelista — Moeda antiga: +5% de chance de ouro ou +5% de energia (um ou outro). Ícone: moeda de latão ocre.
+- Clérigo — Flor seca: no caldeirão, cada semente tem 15% de não ser gasta (depois 7%, depois 3%). Ícone: trevo de 5 folhas laranja, mordido.
+
+## 13. Cenário pesquisável
+Com o desafio ativo, objetos do cenário podem ser vasculhados (tocar no quadrado). Sem nada: "Não encontrou nada"
+(texto branco). Com item: avisa. Objetos ocupam 1 quadrado, bloqueiam tiro mas não visão (como estátuas).
+- Esgoto, prisão, cavernas: barris (1, 2, conjunto) e caixas (única, dupla, com comida, armas, espadas, varinhas).
+- Cidade dos anões: estantes (vazia, poucos livros, muitos livros), mesas, cadeiras quebradas, prateleiras.
+- Salões (21–24): pilhas de pedra, escombros, ruínas.
+
+## 14. Bolsos extras
+Item novo **Bolso**: até 2 por andar, uso permanente, +1 espaço na mochila cada (máximo +10).
+
+## 15. Pesca (ideia, baixa prioridade)
+Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a sede (como uma ração pequena).
+
+## 16. Efeitos e ataques dos inimigos (planilhas revisadas)
+- `SESHPD_INIMIGOS.xlsx`: efeitos aprovados. Nova cura: item **Tala** (3 turnos) para Aleijado (caranguejos, estátua
+  encouraçada). Os efeitos **não podem acontecer em todo golpe** — chance moderada.
+- `SESHPD_ATAQUES.xlsx`: até 3 animações por inimigo; 1/4 dos ataques continua sendo o ataque padrão do jogo. "-" = ataque
+  padrão. Rei dos Anões segue sempre 1 → 2 → 3 e depois um ataque padrão de recarga. Tipos ganharam "Raro" e "Semi-Chefe".
+
+## 17. Ideias para depois
+- Rei de Amarelo (Fear & Hunger 2) como chefe bônus.

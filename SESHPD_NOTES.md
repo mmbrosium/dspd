@@ -122,3 +122,43 @@ O pacote tem ~85 MB (o GitHub aceita até 100 MB por arquivo).
 4. **Seed na partida:** com trapaças → ver e mexer na seed + informações; sem trapaças → só informações da seed.
    Vale para partidas com seed escolhida ou aleatória.
 5. **Modo celular no PC** com as laterais mostrando o mapa borrado.
+
+## Direção de arte (combinada com o jogador em 02/12) — LER ANTES DE FAZER QUALQUER ARTE
+- O jogador é o diretor de arte. Ele aprova "batendo o olho"; a conversa é troca: eu pergunto, ele responde e vice-versa.
+- **Regra:** partir da arte ORIGINAL do jogo (recortar, recolorir, recombinar, "remodelar" como um Tripo AI faria).
+  Desenhar do zero só quando não houver base, e sempre checando se o resultado "casa com o universo" do Shattered
+  (ex.: o kit de armadura do jogo é tesoura/martelo — não é literal, mas combina com o estilo).
+- Acertos que ele gostou: a capa verde da Caçadora, o uso de itens antigos/não usados (ex.: capa de espinhos).
+- Não gostou: ícones e objetos desenhados do zero pelo `tools/iconkit.py` (ficam "básicos", não parecem do jogo).
+- Amostra aprovada como CAMINHO ("estamos chegando lá"): `decor_samples` = pilha de espadas/escudos com sprites reais,
+  caixa de pedra com o tijolo da cidade, estante/estátua originais, prateleira com poções reais. Falta polir.
+  Duas peças saíram com o sprite errado (caixa com comida e velas): conferir índices no `ItemSpriteSheet` (comida em
+  FOOD = xy(1,28), vela em QUEST = xy(1,30)).
+- **Lado A / lado B (camadas, como o editor de mapas do Stardew: Back / Buildings / Front / AlwaysFront):** objetos mais
+  altos que 16 px usam duas partes: a de baixo no chão (camada normal) e a de cima numa camada desenhada POR CIMA dos
+  personagens (o jogo já faz isso com paredes: `DungeonWallsTilemap` / parte "wall" de `CustomTilemap`). Usar isso para
+  estantes, armários, camas com cabeceira, crucifixo etc., dando relevo/perspectiva.
+- Fontes de arte úteis: `environment/tiles_<região>.png` (estantes, estátuas, pedestais, portas por região),
+  `environment/custom_tiles/*.png` (braseiros, pilhas de ouro, pilares com estandarte, círculo ritual da cidade),
+  `sprites/items.png` (armas, escudos, poções, comida, velas), sprites de inimigos (ocultistas = necromante/anão bruxo
+  recolorido, encapuzado).
+
+## Próximo passo combinado: salas com história (só com Pavor)
+Parte das salas comuns vira cômodo de quem vivia ali: móveis montados com a arte original, frase ao entrar
+(ex.: "Uma mesa comprida, pratos quebrados. Alguém jantava aqui."), móveis vasculháveis com itens do tema.
+Proposta por região (aguardando confirmação final do jogador):
+- Esgoto: depósito, cozinha velha, latrina, toca dos ratos.
+- Prisão: cela com prisioneiro morto, refeitório, arsenal (pilhas de armas/escudos), sala dos guardas, **capela dos
+  ocultistas** (crucificado + ocultistas guardando um item, estilo Fear & Hunger; lutar é opcional).
+- Cavernas: acampamento gnoll, mina abandonada, depósito de minério.
+- Cidade: sala de estar, sala de jantar, biblioteca, forja, banho de pedra, quarto.
+- Salões: altar profanado, sala de tortura, ossário, ruínas.
+Perguntas ainda em aberto: (2) quantas salas viram cômodo (sugestão: metade); (3) prêmio da capela e se os ocultistas
+são inimigos novos ou recoloridos; (4) por onde começar (sugestão: prisão e esgoto).
+Enquanto isso: produzir os sprites base no estilo novo (caixas/baús de pedra e madeira, pilhas de armas, mesa, cadeira,
+cama, prateleira, velas) e mostrar uma folha de amostras para aprovação ANTES de colocar no jogo.
+
+## Estado atual
+- Versão publicada: **944** (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.
+- Fila depois das salas: armadilha de tábua com prego, quartos seguros (cama, baú), andar 0, bolsos, menu de missões,
+  Seed Finder em janela, seed na partida, modo celular no PC, visual das armaduras nas outras 5 classes.

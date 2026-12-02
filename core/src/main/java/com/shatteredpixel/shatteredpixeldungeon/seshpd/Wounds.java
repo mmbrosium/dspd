@@ -297,6 +297,7 @@ public class Wounds {
 		float m = 1f;
 		if (h.buff(Nausea.class) != null) m *= 0.8f;
 		if (h.buff(Dread.class) != null) m *= 0.85f;
+		m *= Moodles.accuracyMult(h);
 		return m;
 	}
 
@@ -304,6 +305,7 @@ public class Wounds {
 		float m = 1f;
 		if (h.buff(Hurt.class) != null) m *= 0.85f;
 		if (h.buff(Dread.class) != null) m *= 0.85f;
+		m *= Moodles.damageMult(h);
 		return m;
 	}
 }

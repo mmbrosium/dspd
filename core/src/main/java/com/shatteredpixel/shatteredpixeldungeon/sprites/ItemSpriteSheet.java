@@ -857,11 +857,11 @@ public class ItemSpriteSheet {
 		assignItemRect(DRAGON_SCALE,   14, 13);
 		assignItemRect(GOO_JELLY,      10, 9);
 		assignItemRect(BIG_SHARD,      8, 10);
-		assignItemRect(SESHPD_BANDAGE,    12, 11);
-		assignItemRect(SESHPD_ALCOHOL,     8, 14);
-		assignItemRect(SESHPD_SEWING_KIT, 13, 10);
-		assignItemRect(SESHPD_TORN_CLOTH, 13, 11);
-		assignItemRect(SESHPD_SPLINT,     14, 7);
+		assignItemRect(SESHPD_BANDAGE,    16, 16);
+		assignItemRect(SESHPD_ALCOHOL,    16, 16);
+		assignItemRect(SESHPD_SEWING_KIT, 16, 16);
+		assignItemRect(SESHPD_TORN_CLOTH, 16, 16);
+		assignItemRect(SESHPD_SPLINT,     16, 16);
 	}
 
 	public static class Icons {

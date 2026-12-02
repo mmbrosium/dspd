@@ -87,6 +87,7 @@ public class Keepsakes {
 	// ------------------------------------------------------------ damage on hit
 
 	public static int onAttack(Hero h, Char enemy, int damage) {
+		Moodles.onHeroAttack(h);
 		if (!(enemy instanceof Mob)) return damage;
 		Mob mob = (Mob) enemy;
 		if (mob.surprisedBy(h)) damage = Math.round(damage * SeshpdStory.surpriseMult());

@@ -274,6 +274,42 @@ public class WndEditor extends Window {
 				add(wounds);
 				wounds.setRect(0, pos, width, BTN_H);
 				pos = wounds.bottom() + GAP;
+
+				RedButton mob = new RedButton("[teste] inimigo ao lado", 7) {
+					@Override
+					protected void onClick() {
+						hide();
+						final Class<?>[] types = {com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon.class};
+						String[] names = new String[types.length];
+						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
+						GameScene.show(new WndOptions("Teste", "Criar inimigo ao lado:", names) {
+							@Override
+							protected void onSelect(int index) {
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m =
+										(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob) com.watabou.utils.Reflection.newInstance(types[index]);
+								for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+									int c = Dungeon.hero.pos + n;
+									if (Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) {
+										m.pos = c;
+										m.state = m.HUNTING;
+										GameScene.add(m);
+										break;
+									}
+								}
+							}
+						});
+					}
+				};
+				add(mob);
+				mob.setRect(0, pos, width, BTN_H);
+				pos = mob.bottom() + GAP;
 			}
 
 			pos = backButton(this, pos, width);

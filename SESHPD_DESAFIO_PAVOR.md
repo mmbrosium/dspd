@@ -275,3 +275,14 @@ Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a s
 - Efeitos: ver `seshpd/SeshpdStory.java` e `seshpd/Keepsakes.java` (valores ajustáveis ali).
 - Pendente: Grana nos objetos do cenário (quando existir), imunidade a Pânico da espada de madeira (quando existir o Pânico),
   texto do 2º encantamento/glifo na descrição do item.
+
+### Implementado (versão 943)
+- **Cansado** (`seshpd/Moodles.java`): +1 por turno (+0,5 com fome/sede, +1 faminto/sedento), +0,2 por ataque;
+  Com sono / Cansado / Exausto a cada 1000: dano −40/60/80%, esquiva −15/30/60%. Provisório até as camas existirem:
+  _descansar_ recupera 4 por turno.
+- **Pânico**: 2/3/4+ inimigos colados → −20/40/60% precisão e dano; só passa ao entrar numa sala nova; parado numa porta
+  não conta; 5 mortes do mesmo tipo = perde o medo dele; espada de madeira = imune. Nenhuma poção remove.
+- **Animações de ataque** dos inimigos (`seshpd/SeshpdAttackFx.java`, da planilha SESHPD_ATAQUES.xlsx): 1 em 4 é o
+  ataque padrão; Rei dos Anões sempre 1→2→3→padrão (só o visual; empurrão/atordoar/área ainda não).
+- Efeito visual ao pegar um efeito de inimigo (texto + partículas).
+- Ícones novos: 5 versões de cada (planilha `icones-seshpd.xlsx` enviada); no jogo está a versão 1 até a escolha.

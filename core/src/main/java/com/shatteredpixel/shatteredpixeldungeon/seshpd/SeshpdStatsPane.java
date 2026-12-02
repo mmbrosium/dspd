@@ -151,6 +151,7 @@ public class SeshpdStatsPane extends Component {
 		Armor arm = h.belongings.armor();
 		if (arm != null) eva = arm.evasionFactor(h, eva);
 		eva *= SeshpdStory.evasionMult(h);
+		eva *= Moodles.evasionMult(h);
 
 		// defense (blocking)
 		int bmin = 0, bmax = 0;

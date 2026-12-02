@@ -49,7 +49,11 @@ public class Pavor {
 
 	/** gives the hero the challenge's buffs; called with Hunger in Hero.live() */
 	public static void live(Hero hero) {
-		if (active()) Buff.affect(hero, Thirst.class);
+		if (active()) {
+			Buff.affect(hero, Thirst.class);
+			Buff.affect(hero, Moodles.Tiredness.class);
+			Buff.affect(hero, Moodles.Panic.class);
+		}
 	}
 
 	/** fountain rooms: every regular floor except boss floors and floor 0 */

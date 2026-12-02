@@ -106,7 +106,30 @@ public class PavorEffects {
 		apply(hero, e);
 	}
 
+	private static final String[] LABEL = {"Sangrando!", "Corte fundo!", "Infecção!", "Infecção grave!", "Veneno!",
+			"Aleijado!", "Machucado!", "Enjoo!", "Pavor!", "Cego!", "Choque!", "Preso!", "Corrosão!"};
+
+	/** a short label over the hero and a little burst, so the player sees what the hit did */
+	private static void show(Hero hero, E e) {
+		if (hero.sprite == null || !hero.sprite.visible) return;
+		hero.sprite.showStatus(com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.NEGATIVE, LABEL[e.ordinal()]);
+		com.watabou.noosa.particles.Emitter em = hero.sprite.emitter();
+		switch (e) {
+			case BLEED: case LACERATION:
+				em.burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.BloodParticle.BURST, e == E.LACERATION ? 12 : 6); break;
+			case INFECTION: case INFECTION_GRAVE: case POISON:
+				em.burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.PoisonParticle.SPLASH, 6); break;
+			case DREAD: case NAUSEA:
+				em.burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.ShadowParticle.UP, 6); break;
+			case SHOCK:
+				em.burst(com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle.FACTORY, 6); break;
+			default:
+				em.burst(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.factory(com.shatteredpixel.shatteredpixeldungeon.effects.Speck.DUST), 4);
+		}
+	}
+
 	private static void apply(Hero hero, E e) {
+		show(hero, e);
 		float depthScale = 1 + Dungeon.scalingDepth() / 5f;
 		switch (e) {
 			case BLEED:

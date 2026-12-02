@@ -623,6 +623,7 @@ public class Hero extends Char {
 		}
 
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.evasionMult(this); //seshpd
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Moodles.evasionMult(this); //seshpd: cansado
 		if (enemy != null) evasion /= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.enemyAccuracyMult(); //seshpd
 		return Math.max(1, Math.round(evasion));
 	}

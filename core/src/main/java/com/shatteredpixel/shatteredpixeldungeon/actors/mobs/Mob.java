@@ -1022,6 +1022,7 @@ public abstract class Mob extends Char {
 	@Override
 	public void die( Object cause ) {
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.onMobDeath(this); //seshpd: moeda antiga
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Moodles.onMobKilled(this); //seshpd: perder o medo
 
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down

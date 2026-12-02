@@ -233,6 +233,7 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( AVAILABLE_USES, availableUsesToID );
 		bundle.put( ENCHANTMENT, enchantment );
 		bundle.put( "seshpd_ench2", seshpdEnchant2 ); //seshpd
+		bundle.put( "seshpd_wear", seshpdWear ); //seshpd
 		bundle.put( ENCHANT_HARDENED, enchantHardened );
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
@@ -246,6 +247,7 @@ abstract public class Weapon extends KindOfWeapon {
 		availableUsesToID = bundle.getFloat( AVAILABLE_USES );
 		enchantment = (Enchantment)bundle.get( ENCHANTMENT );
 		seshpdEnchant2 = bundle.contains("seshpd_ench2") ? (Enchantment)bundle.get( "seshpd_ench2" ) : null; //seshpd
+		seshpdWear = bundle.contains("seshpd_wear") ? bundle.getInt("seshpd_wear") : 0; //seshpd
 		enchantHardened = bundle.getBoolean( ENCHANT_HARDENED );
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
@@ -305,6 +307,7 @@ abstract public class Weapon extends KindOfWeapon {
 			ACC /= 5;
 		}
 
+		ACC *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.mult(seshpdWear); //seshpd: danificado
 		return encumbrance > 0 ? (float)(ACC / Math.pow( 1.5, encumbrance )) : ACC;
 	}
 	
@@ -418,7 +421,8 @@ abstract public class Weapon extends KindOfWeapon {
 			&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || enchantment == null)){
 				return Messages.get(HolyWeapon.class, "ench_name", super.name());
 			} else {
-				return enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(super.name()) : super.name();
+				String n = enchantment != null && (cursedKnown || !enchantment.curse()) ? enchantment.name(super.name()) : super.name();
+				return com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.name(n, seshpdWear); //seshpd: danificado
 
 		}
 	}
@@ -458,6 +462,8 @@ abstract public class Weapon extends KindOfWeapon {
 	
 	//seshpd: bainha sem alça - the previous enchantment stays as a second one
 	public Enchantment seshpdEnchant2 = null;
+	//seshpd: danificado (0 = fine, 1..3 = scratched, rusty, broken)
+	public int seshpdWear = 0;
 
 	public Weapon enchant( Enchantment ench ) {
 		if (ench == null || !ench.curse()) curseInfusionBonus = false;

@@ -138,7 +138,7 @@ public class WndSpawnCategory extends Window {
 						TelekineticGrab.class, UnstableSpell.class, WildEnergy.class,
 						ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)},
 				{"Pavor", list(Bandage.class, Alcohol.class, SewingKit.class, TornCloth.class, Splint.class)},
-				{"Outros", list(GooJelly.class, BigShard.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
+				{"Outros", list(GooJelly.class, BigShard.class, WearFixer.Whetstone.class, WearFixer.PolishCream.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
 						TengusMask.class, VelvetPouch.class, ScrollHolder.class, PotionBandolier.class,
 						MagicalHolster.class)},
 		};

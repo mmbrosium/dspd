@@ -300,6 +300,7 @@ public class MeleeWeapon extends Weapon {
 				damage += Hero.heroDamageIntRange( 0, exStr );
 			}
 		}
+		if (seshpdWear > 0) damage = Math.round(damage * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.mult(seshpdWear)); //seshpd: danificado
 		return damage;
 	}
 	
@@ -309,7 +310,8 @@ public class MeleeWeapon extends Weapon {
 		String info = super.info();
 
 		if (levelKnown) {
-			info += "\n\n" + Messages.get(MeleeWeapon.class, "stats_known", tier, augment.damageFactor(min()), augment.damageFactor(max()), STRReq());
+			float wm = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.mult(seshpdWear); //seshpd: danificado
+			info += "\n\n" + Messages.get(MeleeWeapon.class, "stats_known", tier, Math.round(augment.damageFactor(min())*wm), Math.round(augment.damageFactor(max())*wm), STRReq());
 			if (Dungeon.hero != null) {
 				if (STRReq() > Dungeon.hero.STR()) {
 					info += " " + Messages.get(Weapon.class, "too_heavy");
@@ -326,6 +328,7 @@ public class MeleeWeapon extends Weapon {
 
 		String statsInfo = statsInfo();
 		if (!statsInfo.equals("")) info += "\n\n" + statsInfo;
+		info += com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.info(this); //seshpd: danificado
 
 		switch (augment) {
 			case SPEED:

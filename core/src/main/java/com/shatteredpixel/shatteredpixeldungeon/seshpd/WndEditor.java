@@ -272,6 +272,26 @@ public class WndEditor extends Window {
 				themed.setRect(0, pos, width, BTN_H);
 				pos = themed.bottom() + GAP;
 
+				RedButton worn = new RedButton("[teste] equipamento danificado", 7) {
+					@Override
+					protected void onClick() {
+						for (int w = 1; w <= 3; w++) {
+							Item wep = Wear.damage(com.shatteredpixel.shatteredpixeldungeon.items.Generator.random(com.shatteredpixel.shatteredpixeldungeon.items.Generator.Category.WEAPON));
+							Wear.set(wep, w); wep.identify(); wep.collect();
+						}
+						Item arm = com.shatteredpixel.shatteredpixeldungeon.items.Generator.random(com.shatteredpixel.shatteredpixeldungeon.items.Generator.Category.ARMOR);
+						Wear.set(arm, 2); arm.identify(); arm.collect();
+						new WearFixer.Whetstone().quantity(2).collect();
+						new WearFixer.PolishCream().collect();
+						Dungeon.gold += 300;
+						GLog.p("3 armas (arranhada, enferrujada, quebrada), 1 armadura enferrujada, 2 pedras, 1 creme e 300 de ouro.");
+						hide();
+					}
+				};
+				add(worn);
+				worn.setRect(0, pos, width, BTN_H);
+				pos = worn.bottom() + GAP;
+
 				RedButton wounds = new RedButton("[teste] ferimentos", 7) {
 					@Override
 					protected void onClick() {

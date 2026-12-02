@@ -271,8 +271,11 @@ public class Scenery extends Blob {
 	private static Item loot(int table, float luck) {
 		// a real weapon or armor is a lottery ticket: about 1 in 100 (any tier, any level)
 		if (Random.Float() < 0.01f * luck) {
-			return Generator.random(Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR);
+			return Wear.damage(Generator.random(Random.Int(2) == 0 ? Generator.Category.WEAPON : Generator.Category.ARMOR));
 		}
+		// things to fix worn gear: whetstones among weapons and stones, polishing cream among crates and shelves
+		if ((table == SceneryDefs.L_WEAPON || table == SceneryDefs.L_STONE) && Random.Float() < 0.05f * luck) return new WearFixer.Whetstone();
+		if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_SHELF) && Random.Float() < 0.04f * luck) return new WearFixer.PolishCream();
 		float r = Random.Float();
 		switch (table) {
 			case SceneryDefs.L_FOOD:        if (r < 0.25f * luck) return Generator.random(Generator.Category.FOOD); break;

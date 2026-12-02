@@ -227,3 +227,14 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - Versão publicada: **946** (946: sem contorno preto, escala 80-90%, pilhas deitadas, musgo no esgoto, decoração some fora da visão, transparência 55%) | antes **945** (salas com história no esgoto/prisão, camadas lado A/B, brilho, descrições) (APK e PC). Pendências do jogador: escolher ícones na planilha `SESHPD_ICONES.xlsx`.
 - Fila depois das salas: armadilha de tábua com prego, quartos seguros (cama, baú), andar 0, bolsos, menu de missões,
   Seed Finder em janela, seed na partida, modo celular no PC, visual das armaduras nas outras 5 classes.
+
+## Feedback 02/12 (noite 2) — luz e corredores
+- **Luz: só visual.** Longe da luz o mapa fica escuro e enevoado, mas os inimigos aparecem normalmente. A versão "mais difícil"
+  fica para o desafio "Na Escuridão".
+- **Luz ajuda a achar coisas:** perto de uma fonte de luz, armadilhas e itens escondidos são descobertos com mais facilidade;
+  quanto mais longe da luz, menor a chance.
+- **Corredores largos:** os corredores passam a ser 3xY (Y = distância de uma porta até a outra; mínimo 3x3).
+  Corredores de 1xY continuam existindo, mas ficam raros.
+- **947 feito:** Danificado (com arranhões −20%, com ferrugem −40%, com rachaduras −60%), pedra de amolar, creme de polir,
+  ferreiro limpa por ouro (30 por nível de desgaste). Pedra/creme em caixas, estantes e na loja (com Pavor).
+- Estado: versão 947.

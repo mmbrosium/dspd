@@ -120,6 +120,9 @@ public class Armor extends EquipableItem {
 	public enum Weight { NEUTRAL, LIGHT, HEAVY }
 	public Weight weight = Weight.NEUTRAL;
 
+	//seshpd: danificado (0 = fine, 1..3 = scratched, rusty, broken)
+	public int seshpdWear = 0;
+
 	public boolean seshpdAffinity(){
 		if (Dungeon.hero == null || weight == Weight.NEUTRAL) return false;
 		return (weight == Weight.HEAVY) == SeshpdArmors.heavyClass(Dungeon.hero.heroClass);
@@ -185,6 +188,7 @@ public class Armor extends EquipableItem {
 		bundle.put( AVAILABLE_USES, availableUsesToID );
 		bundle.put( GLYPH, glyph );
 		bundle.put( "seshpd_glyph2", seshpdGlyph2 ); //seshpd
+		bundle.put( "seshpd_wear", seshpdWear ); //seshpd
 		bundle.put( GLYPH_HARDENED, glyphHardened );
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
@@ -199,6 +203,7 @@ public class Armor extends EquipableItem {
 		availableUsesToID = bundle.getInt( AVAILABLE_USES );
 		inscribe((Glyph) bundle.get(GLYPH));
 		seshpdGlyph2 = bundle.contains("seshpd_glyph2") ? (Glyph) bundle.get("seshpd_glyph2") : null; //seshpd
+		seshpdWear = bundle.contains("seshpd_wear") ? bundle.getInt("seshpd_wear") : 0; //seshpd
 		glyphHardened = bundle.getBoolean(GLYPH_HARDENED);
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
@@ -457,7 +462,7 @@ public class Armor extends EquipableItem {
 			return 1 + tier + lvl + augment.defenseFactor(lvl);
 		}
 
-		int max = Math.round(tier * (2 + lvl) * seshpdDefenseMult()) + augment.defenseFactor(lvl);
+		int max = Math.round(tier * (2 + lvl) * seshpdDefenseMult() * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.mult(seshpdWear)) + augment.defenseFactor(lvl); //seshpd: danificado
 		if (lvl > max){
 			return ((lvl - max)+1)/2;
 		} else {
@@ -657,7 +662,8 @@ public class Armor extends EquipableItem {
 			&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
 				return Messages.get(HolyWard.class, "glyph_name", super.name());
 			} else {
-				return glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name( super.name() ) : super.name();
+				String n = glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name( super.name() ) : super.name();
+				return com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.name(n, seshpdWear); //seshpd: danificado
 
 		}
 	}
@@ -691,6 +697,7 @@ public class Armor extends EquipableItem {
 			case NONE:
 		}
 
+		info += com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.info(this); //seshpd: danificado
 		//seshpd: explain the armour weight
 		if (weight == Weight.LIGHT){
 			info += "\n\nArmadura _leve_: protege menos, mas aumenta sua esquiva.";

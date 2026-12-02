@@ -52,6 +52,12 @@ public class SeshpdChanges {
 				+ "Tudo tem descrição própria ao examinar. O que pode ser vasculhado _brilha_ até você vasculhar. "
 				+ "Raramente (1 em 100) você acha uma arma ou armadura de verdade.\n\n"
 				+ "No esgoto tudo tem musgo e limo. Decoração só aparece enquanto está à vista; o que dá para vasculhar fica no mapa."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_WHETSTONE), "Equipamento danificado",
+				"Armas e armaduras achadas no cenário vêm estragadas: _com arranhões_ (-20%), _com ferrugem_ (-40%) ou "
+				+ "_com rachaduras_ (-60%). Armas perdem dano e precisão; armaduras perdem defesa. Sempre dá para usar e "
+				+ "nada quebra de vez.\n\n"
+				+ "Para deixar como era: a _pedra de amolar_ (armas), o _creme de polir_ (armaduras) ou o _ferreiro_, "
+				+ "que limpa tudo por um punhado de ouro. Pedras e cremes aparecem em caixas, estantes e na loja."));
 
 		changes = new ChangeInfo("Ferramentas", false, null);
 		changes.hardlight(Window.TITLE_COLOR);

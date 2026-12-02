@@ -842,6 +842,8 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_SPLINT     = SESHPD+19;
 	public static final int KEEPSAKE          = SESHPD+20; //24 icons: category*6 + class
 	public static final int SESHPD_CRATE_ICON = SESHPD+44;
+	public static final int SESHPD_WHETSTONE    = SESHPD+45;
+	public static final int SESHPD_POLISH_CREAM = SESHPD+46;
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -863,6 +865,8 @@ public class ItemSpriteSheet {
 		assignItemRect(SESHPD_SEWING_KIT, 16, 16);
 		assignItemRect(SESHPD_TORN_CLOTH, 16, 16);
 		assignItemRect(SESHPD_SPLINT,     16, 16);
+		assignItemRect(SESHPD_WHETSTONE,    14, 12);
+		assignItemRect(SESHPD_POLISH_CREAM, 12, 12);
 	}
 
 	public static class Icons {

@@ -75,8 +75,47 @@ public class Blacksmith extends NPC {
 		return super.act();
 	}
 	
+	//seshpd: danificado - the blacksmith cleans worn weapons and armour for gold, whatever the state of his quest
 	@Override
 	public boolean interact(Char c) {
+		if (c == Dungeon.hero && !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty()) {
+			sprite.turnTo( pos, c.pos );
+			final int cost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanCost(Dungeon.hero);
+			final Char ch = c;
+			Game.runOnRenderThread(new Callback() {
+				@Override
+				public void call() {
+					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+							new BlacksmithSprite(), "Ferreiro",
+							"\"Hm. Esse equipamento já viu dias melhores. Arranhão, ferrugem, rachadura... eu limpo tudo. "
+									+ "Fica igual era antes, nem melhor nem pior.\"\n\nLimpar tudo custa _" + cost + " de ouro_.",
+							"Limpar (" + cost + " ouro)", "Outro assunto") {
+						@Override
+						protected void onSelect(int index) {
+							if (index == 0) {
+								if (Dungeon.gold < cost) {
+									GLog.w("Você não tem ouro suficiente.");
+									return;
+								}
+								Dungeon.gold -= cost;
+								for (Item it : com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero)) {
+									com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.set(it, 0);
+								}
+								Item.updateQuickslot();
+								GLog.p("O ferreiro raspa, lixa e afia. Seu equipamento volta a ser como era.");
+							} else {
+								seshpdInteract(ch);
+							}
+						}
+					});
+				}
+			});
+			return true;
+		}
+		return seshpdInteract(c);
+	}
+
+	private boolean seshpdInteract(Char c) {
 		
 		sprite.turnTo( pos, c.pos );
 

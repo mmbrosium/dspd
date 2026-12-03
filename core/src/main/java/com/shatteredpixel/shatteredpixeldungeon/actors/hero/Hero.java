@@ -2652,6 +2652,9 @@ public class Hero extends Char {
 							chance = 0.2f - (Dungeon.depth / 100f);
 						}
 
+						//seshpd: things are easier to notice in the light
+						if (!intentional && !foresight) chance *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.searchMult(curr);
+
 						//don't want to let the player search though hidden doors in tutorial
 						if (SPDSettings.intro()){
 							chance = 0;

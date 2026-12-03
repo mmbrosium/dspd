@@ -301,6 +301,8 @@ public class GameScene extends PixelScene {
 		emoicons = new Group();
 		overFogEffects = new Group();
 		
+		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.makeFloor()); //seshpd: light and dark over the floor, under characters
+
 		mobs = new Group();
 		add( mobs );
 
@@ -326,6 +328,7 @@ public class GameScene extends PixelScene {
 		add( levelWallVisuals );
 
 		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryView.makeUpper()); //seshpd: scenery over characters (lado B)
+		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.makeWalls()); //seshpd: light and dark over the walls
 
 		wallBlocking = new WallBlockingTilemap();
 		add (wallBlocking);

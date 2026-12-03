@@ -257,6 +257,7 @@ public class Scenery extends Blob {
 		Sample.INSTANCE.play(Assets.Sounds.OPEN, 0.5f, 1.3f);
 
 		float luck = SeshpdStory.intent == SeshpdStory.GREED ? 1.5f + SeshpdStory.progress() : 1f;
+		luck *= Lighting.lootMult(cell);   // you find more where you can see
 		Item found = loot(d.loot, luck);
 		if (found == null) {
 			GLog.i("Você vasculha " + d.name + ". Não encontrou nada.");

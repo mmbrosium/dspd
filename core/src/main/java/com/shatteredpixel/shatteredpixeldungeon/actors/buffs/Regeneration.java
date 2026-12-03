@@ -83,6 +83,7 @@ public class Regeneration extends Buff {
 				if (target.buff(LockedFloor.class) == null) {
 					delay /= SaltCube.healthRegenMultiplier();
 					delay /= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.regenMult(); //seshpd
+					delay /= com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.regenMult(target); //seshpd: armour traits
 				}
 
 				partialRegen += 1f / delay;

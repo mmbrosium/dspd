@@ -61,7 +61,7 @@ public class Moodles {
 					if (hu != null) add += hu.isStarving() ? 1f : hu.hunger() >= Hunger.HUNGRY ? 0.5f : 0f;
 					Thirst th = h.buff(Thirst.class);
 					if (th != null) add += th.isParched() ? 1f : th.isThirsty() ? 0.5f : 0f;
-					points += add;
+					points += add * com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.tirednessMult(h); //seshpd: armour traits
 				}
 				int lv = level();
 				if (lv > lastLevel) {

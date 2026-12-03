@@ -596,6 +596,7 @@ public abstract class Char extends Actor {
 					enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
 				}
 			}
+			com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.onDodge(enemy); //seshpd: armour traits
 			if (visibleFight) {
 				//TODO enemy.defenseSound? currently miss plays for monks/crab even when they parry
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
@@ -1284,6 +1285,7 @@ public abstract class Char extends Actor {
 		float stealth = 0;
 
 		stealth += Obfuscation.stealthBoost(this, glyphLevel(Obfuscation.class));
+		stealth += com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.stealth(this); //seshpd: armour traits
 
 		//seshpd: a good-hearted hero is noticed sooner
 		if (this == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.good()) stealth -= 0.4f;
@@ -1371,6 +1373,7 @@ public abstract class Char extends Actor {
 				result *= 0.5f;
 			}
 		}
+		result *= com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.resist(this, effect); //seshpd: armour traits
 		return result * RingOfElements.resist(this, effect);
 	}
 	

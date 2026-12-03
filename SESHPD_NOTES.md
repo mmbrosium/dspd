@@ -238,3 +238,12 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - **947 feito:** Danificado (com arranhões −20%, com ferrugem −40%, com rachaduras −60%), pedra de amolar, creme de polir,
   ferreiro limpa por ouro (30 por nível de desgaste). Pedra/creme em caixas, estantes e na loja (com Pavor).
 - Estado: versão 947.
+
+## 948 feito
+- Atributo único por armadura (SeshpdArmorPerks): couro furtivo, corino -1 força, pele animal frio/cansaço, couro com malha
+  sangramento/laceração, escamas de couro aleijar/raízes, malha -1 dano, peitoral +50% com pouca vida, escamas de lagarto
+  veneno/ácido, placas de couro regeneração, brunea pressa ao esquivar, placas paralisia/tontura/lentidão, dragão fogo.
+- Transmutação de armadura (mesma força; iniciais recusam; heroica "Você não pode fugir do destino de ser o/a <classe>!").
+- Luz e escuridão (Lighting): só visual + bônus de achar armadilhas/portas e de vasculhar perto da luz.
+- Pendente: corredores largos 3xY.
+- Estado: versão 948.

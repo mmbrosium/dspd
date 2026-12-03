@@ -463,6 +463,7 @@ public class Armor extends EquipableItem {
 		}
 
 		int max = Math.round(tier * (2 + lvl) * seshpdDefenseMult() * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.mult(seshpdWear)) + augment.defenseFactor(lvl); //seshpd: danificado
+		max = SeshpdArmorPerks.drMax(this, max); //seshpd: armour traits
 		if (lvl > max){
 			return ((lvl - max)+1)/2;
 		} else {
@@ -644,7 +645,7 @@ public class Armor extends EquipableItem {
 			}
 		}
 		
-		return damage;
+		return SeshpdArmorPerks.afterProc(this, defender, damage); //seshpd: armour traits
 	}
 	
 	@Override
@@ -712,6 +713,9 @@ public class Armor extends EquipableItem {
 		}
 		if (SeshpdArmors.isKeepsake(this)){
 			info += "\n\n" + SeshpdArmors.keepsakeDesc(this);
+		}
+		if (SeshpdArmorPerks.desc(this) != null){ //seshpd: armour traits
+			info += "\n\n" + SeshpdArmorPerks.desc(this);
 		}
 
 		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
@@ -793,7 +797,7 @@ public class Armor extends EquipableItem {
 	}
 
 	public int STRReq(int lvl){
-		int req = STRReq(tier, lvl);
+		int req = STRReq(tier, lvl) - SeshpdArmorPerks.strBonus(this); //seshpd: armour traits
 		if (masteryPotionBonus){
 			req -= 2;
 		}

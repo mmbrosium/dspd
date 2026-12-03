@@ -1,4 +1,4 @@
-# seshpd — Lista de testes (versão 947)
+# seshpd — Lista de testes (versão 948)
 
 Missões curtas para caçar bugs. Marque com [x] o que passou. Se algo der errado, anote **o andar**, **o que você
 fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo dev** na seleção de herói
@@ -51,6 +51,19 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] K3. Pedra de amolar só deixa escolher armas danificadas; o creme só armaduras. Depois o item volta ao normal.
 - [ ] K4. Ferreiro (andares 11-14): oferece "Limpar" por ouro; sem ouro avisa; "Outro assunto" segue a conversa normal.
 - [ ] K5. Vasculhar bastante: às vezes aparece pedra de amolar ou creme. Loja (com Pavor) vende os dois.
+
+## L. Armaduras com atributo (novo, 948)
+- [ ] L1. Examinar cada armadura (fora as iniciais e heroicas): aparece "Atributo único" com o efeito dela.
+- [ ] L2. Pergaminho de transmutação numa armadura: vira outra da MESMA força, mantendo nível, glifo, desgaste e selo.
+- [ ] L3. Transmutar armadura inicial: recusa com mensagem e o pergaminho volta. Heroica: "Você não pode fugir do destino de ser o/a <classe>!".
+- [ ] L4. Corino pede 1 de força a menos; malha tira 1 de dano por golpe; brunea dá pressa ao esquivar.
+
+## M. Luz e escuridão (novo, 948, com Pavor)
+- [ ] M1. Longe do herói o chão e as paredes escurecem, com névoa se mexendo devagar.
+- [ ] M2. Inimigos continuam bem visíveis no escuro.
+- [ ] M3. Prisão: tochas na parede iluminam em volta e tremulam. Velas das salas com tema também.
+- [ ] M4. Sem o Pavor, nada muda.
+- [ ] M5. Celular: o jogo não fica lento.
 
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.

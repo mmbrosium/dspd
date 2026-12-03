@@ -69,6 +69,10 @@ public class ScrollOfTransmutation extends InventoryScroll {
 
 	@Override
 	protected boolean usableOnItem(Item item) {
+		//seshpd: armour can be transmuted too (starting and class armour refuse, with a message)
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor){
+			return true;
+		}
 		//all melee weapons, except pickaxe when in a mining level
 		if (item instanceof MeleeWeapon){
 			return !(item instanceof Pickaxe && Dungeon.level instanceof MiningLevel);
@@ -98,6 +102,16 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	
 	@Override
 	protected void onItemSelected(Item item) {
+
+		//seshpd: armour that won't change gives the scroll back
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) {
+			String no = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.refusal((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) item);
+			if (no != null) {
+				GLog.w(no);
+				if (!curItem.collect(curUser.belongings.backpack)) Dungeon.level.drop(curItem, curUser.pos);
+				return;
+			}
+		}
 		
 		Item result = changeItem(item);
 		
@@ -155,7 +169,9 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	}
 
 	public static Item changeItem( Item item ){
-		if (item instanceof MagesStaff) {
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) { //seshpd
+			return com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.transmute((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) item);
+		} else if (item instanceof MagesStaff) {
 			return changeStaff((MagesStaff) item);
 		}else if (item instanceof TippedDart){
 			return changeTippedDart( (TippedDart)item );
@@ -258,6 +274,8 @@ public class ScrollOfTransmutation extends InventoryScroll {
 		n.cursed = w.cursed;
 		n.augment = w.augment;
 		n.enchantHardened = w.enchantHardened;
+		n.seshpdWear = w.seshpdWear; //seshpd
+		n.seshpdEnchant2 = w.seshpdEnchant2; //seshpd
 
 		//technically a new set, ensure old one is destroyed (except for darts)
 		if (w instanceof MissileWeapon && w.isUpgradable()){

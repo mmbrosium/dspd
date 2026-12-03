@@ -36,6 +36,11 @@ import com.watabou.utils.Random;
 
 public class FrozenCarpaccio extends Food {
 
+	//seshpd 952: goes off
+	@Override public float freshRate() { return 600; }
+	@Override public boolean freshMeat() { return true; }
+	@Override public boolean freshFem() { return false; }
+
 	{
 		image = ItemSpriteSheet.CARPACCIO;
 		energy = Hunger.HUNGRY/2f;

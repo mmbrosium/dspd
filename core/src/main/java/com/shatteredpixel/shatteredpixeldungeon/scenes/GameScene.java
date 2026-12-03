@@ -302,6 +302,7 @@ public class GameScene extends PixelScene {
 		overFogEffects = new Group();
 		
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.reset(); //950
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.levelEntered(); //952
 		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.makeFloor()); //seshpd: light and dark over the floor, under characters
 
 		mobs = new Group();

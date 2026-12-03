@@ -300,3 +300,15 @@ Decidido pelo jogador:
 - Óleo (seshpd/Oil): Drop (2 por andar, RegularLevel), Flask (loja, ferreiro 1x via Blacksmith.Quest.seshpdOilGiven), Empty.
 - Ícones itens 559-563 (tools/lamp_items.py). Variantes: tools/mob_variants.py -> seshpd_rat_vars.png, seshpd_gnoll_vars.png;
   RatSprite/GnollSprite.link escolhem por MobLooks.variant (id do mob, só Pavor, só a classe exata).
+
+## 952 feito
+- Comida que estraga (seshpd/Fresh): campos fresh* em Food (freshRate() > 0 = perecível; MysteryMeat 200, Chargrilled/Stewed/MeatPie 400,
+  FrozenCarpaccio 600, Produce 200). Fresh.step no passo (Shadows.heroTurn), Fresh.floorCheck por turno (gás nas pilhas),
+  Fresh.levelEntered no GameScene.create (contador de trocas de andar salvo pelo SeshpdRun). Fresh.carry mantém a fase ao
+  grelhar/congelar (Burning, Frost, Heap). Ícones de fase: SESHPD_ROT + i*2 (+0 arriscada, +1 podre).
+- Salvar carne: ação SALVAR em Food -> Fresh.saveMeat (erva simples + água: Drinks.hasWater/useWater; Waterskin.seshpdUse).
+- Ervas (seshpd/Herb, MedItem): Red/Blue/Yellow, MixRR/MixRB/MixRBY; Herb.mixOf. Mind.restore é stub (953 faz a Sanidade).
+- Produce: Apple/Carrot/Potato (perecíveis), Cookie/Bolacha (conforto). Drinks: Beer, Mead, Water, Molotov, Tipsy (Wounds lê).
+- Frasco vazio (Oil.Empty) ganhou ÁGUA e MOLOTOV. items.png agora 256x624 (tools/food_items.py, SESHPD+52..82).
+- Spawn: RegularLevel (erva, 60% fruta, 20% doce), ShopRoom (erva vermelha, bebida, doce), Scenery L_FOOD -> pavorFood, randomMedical com ervas.
+- WndSpawnList/WndSpawnItem agora usam name() (antes mostravam "NO TEXT FOUND" nos itens seshpd).

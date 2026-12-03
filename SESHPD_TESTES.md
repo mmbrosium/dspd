@@ -110,6 +110,19 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] P8. Ratos e gnolls batedores com visuais diferentes.
 - [ ] P9. Muitos castigos juntos: dano/precisão/esquiva não caem abaixo de 66% (painel de atributos).
 
+## Q. Comida que estraga, ervas e bebidas (novo, 952, com Pavor)
+- [ ] Q1. Carne/frutas na mochila: a cada 200 passos perde 1 carga (veja na descrição); com 0 vira arriscada, depois podre. O ícone muda.
+- [ ] Q2. Carpaccio congelado dura 600 passos por carga; carne grelhada/cozida e torta de carne, 400.
+- [ ] Q3. Comida no chão que você nunca pegou não estraga. Gás tóxico/corrosivo/fedorento em cima: apodrece na hora.
+- [ ] Q4. Largar comida, trocar de andar e voltar: ela avançou uma fase.
+- [ ] Q5. Carne arriscada: botão SALVAR (precisa de 1 erva e água: frasco de água ou 2 gotas no cantil) -> carne cozida limpa.
+- [ ] Q6. Comer arriscada às vezes dá enjoo/veneno; podre sempre faz mal. Jogar comida podre atrai inimigos próximos.
+- [ ] Q7. Ervas: vermelha cura, azul tira veneno/infecção/enjoo, amarela tira pânico/pavor. MISTURAR: V+V, V+A, (V+A)+Am.
+- [ ] Q8. Cerveja/hidromel: ícone "Alegre", +dano e -esquiva no painel; hidromel deixa um frasco vazio.
+- [ ] Q9. Frasco vazio: ÁGUA (2 gotas do cantil) e MOLOTOV (álcool + pano rasgado). Molotov arremessado pega fogo em volta.
+- [ ] Q10. Cookie e bolacha: matam pouca fome e acalmam o pânico. Rações e pastel nunca estragam.
+- [ ] Q11. 1 erva por andar, frutas/legumes às vezes; loja vende erva vermelha, uma bebida e um doce.
+
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.
 - [ ] F2. Ataques animados diferentes (mordida, pulo, corte de vento...). 1 em 4 é o ataque normal.

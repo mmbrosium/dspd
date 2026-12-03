@@ -38,7 +38,7 @@ public class WndSpawnItem extends Window {
 		preview = (Item) Reflection.newInstance(cls);
 		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
 
-		IconTitle title = new IconTitle(SafeIcon.of(preview), preview.trueName());
+		IconTitle title = new IconTitle(SafeIcon.of(preview), preview.name());
 		title.setRect(0, 0, width, 0);
 		add(title);
 		float pos = title.bottom() + 4;
@@ -98,7 +98,7 @@ public class WndSpawnItem extends Window {
 			GLog.w("Mochila cheia: o item caiu no chão.");
 		}
 		Item.updateQuickslot();
-		GLog.p("Criado: " + item.trueName() + (level > 0 ? " +" + level : "")
+		GLog.p("Criado: " + item.name() + (level > 0 ? " +" + level : "")
 				+ (item.stackable && qty > 1 ? " x" + qty : ""));
 	}
 }

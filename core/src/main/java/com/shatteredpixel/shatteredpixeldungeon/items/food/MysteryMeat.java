@@ -36,6 +36,10 @@ import com.watabou.utils.Random;
 
 public class MysteryMeat extends Food {
 
+	//seshpd 952: goes off
+	@Override public float freshRate() { return 200; }
+	@Override public boolean freshMeat() { return true; }
+
 	{
 		image = ItemSpriteSheet.MEAT;
 		energy = Hunger.HUNGRY/2f;

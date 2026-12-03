@@ -26,6 +26,10 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 public class ChargrilledMeat extends Food {
 
+	//seshpd 952: goes off
+	@Override public float freshRate() { return 400; }
+	@Override public boolean freshMeat() { return true; }
+
 	{
 		image = ItemSpriteSheet.STEAK;
 		energy = Hunger.HUNGRY/2f;

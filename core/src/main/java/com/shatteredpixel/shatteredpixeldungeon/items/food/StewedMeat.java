@@ -26,6 +26,10 @@ import com.shatteredpixel.shatteredpixeldungeon.items.Recipe;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 
 public class StewedMeat extends Food {
+
+	//seshpd 952: goes off
+	@Override public float freshRate() { return 400; }
+	@Override public boolean freshMeat() { return true; }
 	
 	{
 		image = ItemSpriteSheet.STEWED;

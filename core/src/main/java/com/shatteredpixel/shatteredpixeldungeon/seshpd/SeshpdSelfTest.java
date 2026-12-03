@@ -172,6 +172,39 @@ public class SeshpdSelfTest {
 			check("150 passos: acaba e apaga", lp.charges == 0 && !lp.lit, lp.charges + " aceso=" + lp.lit);
 			Lighting.dirty();
 
+			// 952: food that goes off, herbs, drinks
+			if (Pavor.active()) {
+				com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat meat = new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat();
+				meat.collect(h.belongings.backpack);
+				for (int i = 0; i < 199; i++) Fresh.step(h);
+				check("carne: 199 passos ainda 3 cargas", meat.freshCharges == 3 && meat.freshStage == 0, meat.freshCharges + " fase " + meat.freshStage);
+				Fresh.step(h);
+				check("carne: 200 passos -> 2 cargas", meat.freshCharges == 2, "" + meat.freshCharges);
+				for (int i = 0; i < 400; i++) Fresh.step(h);
+				check("carne: 600 passos -> arriscada 3/3", meat.freshStage == Fresh.ARRISCADA && meat.freshCharges == 3, meat.freshCharges + " fase " + meat.freshStage);
+				check("carne arriscada pode ser salva", Fresh.savable(meat), "");
+				check("ícone arriscada", meat.image() == com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.SESHPD_ROT, "" + meat.image());
+				for (int i = 0; i < 600; i++) Fresh.step(h);
+				check("carne: 1200 passos -> podre", meat.freshStage == Fresh.PODRE && !Fresh.savable(meat), "fase " + meat.freshStage);
+				check("podre: metade da comida", near(Fresh.energyMult(meat), 0.5f), "" + Fresh.energyMult(meat));
+				meat.detachAll(h.belongings.backpack);
+				check("carpaccio: 600 passos/carga", new com.shatteredpixel.shatteredpixeldungeon.items.food.FrozenCarpaccio().freshRate() == 600, "");
+				check("grelhada: 400 passos/carga", new com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat().freshRate() == 400, "");
+				check("ração nunca estraga", new com.shatteredpixel.shatteredpixeldungeon.items.food.Food().freshRate() == 0, "");
+				com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat st = new com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat();
+				Fresh.carry(meat, st);
+				check("cozinhar mantém a fase", st.freshStage == Fresh.PODRE, "" + st.freshStage);
+				check("ervas V+V", Herb.mixOf(new Herb.Red(), new Herb.Red()) instanceof Herb.MixRR, "");
+				check("ervas V+A", Herb.mixOf(new Herb.Blue(), new Herb.Red()) instanceof Herb.MixRB, "");
+				check("ervas VA+Am", Herb.mixOf(new Herb.MixRB(), new Herb.Yellow()) instanceof Herb.MixRBY, "");
+				check("ervas A+A não mistura", Herb.mixOf(new Herb.Blue(), new Herb.Blue()) == null, "");
+				float d0 = Wounds.damageMultiplier(h), e0 = Wounds.evasionMultiplier(h);
+				Buff.prolong(h, Drinks.Tipsy.class, 5f);
+				check("alegre: +10% dano", near(Wounds.damageMultiplier(h) / d0, 1.1f), "" + Wounds.damageMultiplier(h) / d0);
+				check("alegre: -15% esquiva", near(Wounds.evasionMultiplier(h) / e0, 0.85f), "" + Wounds.evasionMultiplier(h) / e0);
+				Buff.detach(h, Drinks.Tipsy.class);
+			} else log("952: Pavor desligado, comida não testada");
+
 			// loot under Pavor: random floor items 3/4/5 -> 1/2/3
 			int[] want = {1, 2, 3};
 			for (int n = 3; n <= 5; n++) {

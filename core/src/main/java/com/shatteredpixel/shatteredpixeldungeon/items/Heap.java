@@ -230,7 +230,7 @@ public class Heap implements Bundlable {
 				items.remove( item );
 				evaporated = true;
 			} else if (item instanceof MysteryMeat || item instanceof FrozenCarpaccio) {
-				replace( item, ChargrilledMeat.cook( item.quantity ) );
+				replace( item, com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.carry(item, ChargrilledMeat.cook( item.quantity )) );
 				burnt = true;
 			} else if (item instanceof Bomb) {
 				items.remove( item );
@@ -327,7 +327,7 @@ public class Heap implements Bundlable {
 		boolean frozen = false;
 		for (Item item : items.toArray( new Item[0] )) {
 			if (item instanceof MysteryMeat) {
-				replace( item, FrozenCarpaccio.cook( (MysteryMeat)item ) );
+				replace( item, com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.carry(item, FrozenCarpaccio.cook( (MysteryMeat)item )) );
 				frozen = true;
 			} else if (item instanceof Potion && !item.unique) {
 				items.remove(item);

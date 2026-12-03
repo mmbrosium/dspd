@@ -49,6 +49,18 @@ public class Food extends Item {
 	public static final String AC_EAT	= "EAT";
 	
 	public float energy = Hunger.HUNGRY;
+
+	//seshpd 952: food that goes off (see seshpd.Fresh). Only meat, its dishes and fruits/vegetables.
+	public int freshStage = 0, freshCharges = com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.CHARGES, freshSteps = 0;
+	public boolean freshTouched = false;
+	public int freshLeftAt = -1;
+
+	/** steps per charge, 0 = never goes off */
+	public float freshRate() { return 0; }
+	/** feminine name? (for "arriscada"/"arriscado") */
+	public boolean freshFem() { return true; }
+	/** meat: can be saved with water + a herb */
+	public boolean freshMeat() { return false; }
 	
 	{
 		stackable = true;
@@ -63,6 +75,7 @@ public class Food extends Item {
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
 		actions.add( AC_EAT );
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.savable(this)) actions.add( com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.AC_SAVE );
 		return actions;
 	}
 	
@@ -71,13 +84,18 @@ public class Food extends Item {
 
 		super.execute( hero, action );
 
+		if (action.equals( com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.AC_SAVE )) {
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.saveMeat(hero, this);
+		}
+
 		if (action.equals( AC_EAT )) {
 			
-			detach( hero.belongings.backpack );
+			Food eaten = (Food) detach( hero.belongings.backpack );
 			Catalog.countUse(getClass());
 			
 			satisfy(hero);
 			GLog.i( Messages.get(this, "eat_msg") );
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.onEaten(hero, eaten == null ? this : eaten);
 			
 			hero.sprite.operate( hero.pos );
 			hero.busy();
@@ -112,7 +130,7 @@ public class Food extends Item {
 	}
 	
 	protected void satisfy( Hero hero ){
-		float foodVal = energy;
+		float foodVal = energy * com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.energyMult(this);
 		if (Dungeon.isChallenged(Challenges.NO_FOOD)){
 			foodVal /= 3f;
 		}
@@ -126,6 +144,88 @@ public class Food extends Item {
 		Buff.affect(hero, Hunger.class).satisfy(foodVal);
 	}
 	
+	// ---- seshpd 952: freshness
+	@Override
+	public String actionName(String action, Hero hero) {
+		if (action.equals(com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.AC_SAVE)) return "SALVAR";
+		return super.actionName(action, hero);
+	}
+
+	@Override
+	public String name() {
+		String n = super.name();
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.active(this) && freshStage > 0) {
+			n += " " + com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.stageName(this);
+		}
+		return n;
+	}
+
+	@Override
+	public int image() {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.active(this)) {
+			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.icon(image, freshStage);
+		}
+		return image;
+	}
+
+	@Override
+	public String desc() {
+		return super.desc() + com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.descLine(this);
+	}
+
+	@Override
+	public boolean isSimilar(Item item) {
+		if (!super.isSimilar(item)) return false;
+		return !(item instanceof Food) || ((Food) item).freshStage == freshStage;
+	}
+
+	@Override
+	public Item merge(Item other) {
+		if (other instanceof Food && isSimilar(other)) {
+			Food o = (Food) other;
+			freshCharges = Math.min(freshCharges, o.freshCharges);
+			freshSteps = Math.max(freshSteps, o.freshSteps);
+			freshTouched |= o.freshTouched;
+		}
+		return super.merge(other);
+	}
+
+	@Override
+	public boolean collect(com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag container) {
+		freshTouched = true;   // in our hero's bag: it starts going off
+		return super.collect(container);
+	}
+
+	@Override
+	protected void onThrow(int cell) {
+		super.onThrow(cell);
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.bait(this, cell);
+	}
+
+	@Override
+	public void storeInBundle(com.watabou.utils.Bundle bundle) {
+		super.storeInBundle(bundle);
+		if (freshRate() > 0) {
+			bundle.put("fresh_stage", freshStage);
+			bundle.put("fresh_charges", freshCharges);
+			bundle.put("fresh_steps", freshSteps);
+			bundle.put("fresh_touched", freshTouched);
+			bundle.put("fresh_left", freshLeftAt);
+		}
+	}
+
+	@Override
+	public void restoreFromBundle(com.watabou.utils.Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		if (bundle.contains("fresh_stage")) {
+			freshStage = bundle.getInt("fresh_stage");
+			freshCharges = bundle.getInt("fresh_charges");
+			freshSteps = bundle.getInt("fresh_steps");
+			freshTouched = bundle.getBoolean("fresh_touched");
+			freshLeftAt = bundle.getInt("fresh_left");
+		}
+	}
+
 	@Override
 	public boolean isUpgradable() {
 		return false;

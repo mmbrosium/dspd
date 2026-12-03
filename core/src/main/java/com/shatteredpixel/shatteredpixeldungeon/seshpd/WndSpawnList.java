@@ -101,7 +101,7 @@ public class WndSpawnList extends Window {
 				mark.hardlight(0xFFFF44);
 				add(mark);
 			} else mark = null;
-			text = PixelScene.renderTextBlock(item.trueName(), 7);
+			text = PixelScene.renderTextBlock(item.name(), 7);
 			add(text);
 		}
 

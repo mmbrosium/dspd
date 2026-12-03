@@ -19,7 +19,8 @@ public class Pavor {
 
 	/** a random treatment item for floor drops */
 	public static com.shatteredpixel.shatteredpixeldungeon.items.Item randomMedical() {
-		switch (com.watabou.utils.Random.chances(new float[]{4, 3, 3, 2, 1})) {
+		switch (com.watabou.utils.Random.chances(new float[]{4, 3, 3, 2, 1, 4})) {
+			case 5: return Herb.randomHerb();   //952
 			case 0: default: return new Bandage();
 			case 1: return new Alcohol();
 			case 2: return new TornCloth().quantity(2);

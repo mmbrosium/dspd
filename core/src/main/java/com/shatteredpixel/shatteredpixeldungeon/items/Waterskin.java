@@ -100,6 +100,10 @@ public class Waterskin extends Item {
 
 	private int volume = 0;
 
+	//seshpd 952: water for the flask and for saving meat
+	public int seshpdVolume() { return volume; }
+	public void seshpdUse(int n) { volume = Math.max(0, volume - n); updateQuickslot(); }
+
 	private static final String VOLUME	= "volume";
 
 	@Override

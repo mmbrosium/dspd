@@ -31,6 +31,9 @@ import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import java.util.ArrayList;
 
 public class MeatPie extends Food {
+
+	//seshpd 952: goes off
+	@Override public float freshRate() { return 400; }
 	
 	{
 		image = ItemSpriteSheet.MEAT_PIE;

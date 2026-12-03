@@ -355,11 +355,12 @@ public class Wounds {
 		if (h.buff(Dread.class) != null) m *= 0.85f;
 		m *= Moodles.damageMult(h);
 		m *= Limbs.damageMult(h);
+		m *= Drinks.damageMult(h);   //952: tipsy
 		return floored(m, wearMult(h));
 	}
 
 	/** Moodles.evasionMult and the like: evasion penalties, floored */
 	public static float evasionMultiplier(Hero h) {
-		return Math.max(FLOOR, Moodles.evasionMult(h) * Limbs.evasionMult(h));
+		return Math.max(FLOOR, Moodles.evasionMult(h) * Limbs.evasionMult(h) * Drinks.evasionMult(h));
 	}
 }

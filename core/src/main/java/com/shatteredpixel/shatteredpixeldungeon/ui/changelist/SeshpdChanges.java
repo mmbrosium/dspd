@@ -84,6 +84,24 @@ public class SeshpdChanges {
 				+ "Os inimigos ficam com a mesma escuridão e névoa do chão onde estão. No escuro eles _piscam em vermelho_ de vez em quando, "
 				+ "para você ainda conseguir achá-los.\n\n"
 				+ "Na luz é mais fácil notar armadilhas e portas escondidas, e vasculhar rende mais. No escuro, menos."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_ROT), "Comida que estraga",
+				"Com o Pavor, a _carne_ (e o que se faz com ela) e as novas _frutas e legumes_ (maçã, cenoura, batata) estragam. "
+				+ "Têm _3 cargas_: a cada _200 passos_ na mochila perde uma; sem cargas, passa de fase: _limpa, arriscada, podre_. "
+				+ "Congelada dura 600 passos por carga, cozida/assada 400. Só começa a estragar depois que você pega.\n\n"
+				+ "No chão: gás tóxico, corrosivo ou fedorento apodrece na hora; comida que você largou avança uma fase quando você troca de andar.\n\n"
+				+ "Arriscada pode dar enjoo ou veneno, mas a carne dá para _salvar_ com água e uma erva (vira carne cozida). "
+				+ "Podre faz mal e não tem salvação, mas jogada no chão o cheiro _atrai inimigos_.\n\n"
+				+ "Rações e o pastel nunca estragam."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_HERB_RBY), "Ervas",
+				"Três ervas novas: _vermelha_ cura 30% da vida, _azul_ cura veneno, infecção e enjoo, _amarela_ acalma a cabeça "
+				+ "(tira pânico e pavor).\n\nMisture: vermelha+vermelha cura 70%; vermelha+azul cura 45% e desintoxica; "
+				+ "com mais uma amarela vira a _mistura completa_ (tudo, mais forte). Aparece uma por andar, e na loja."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_BEER), "Bebidas e comida de conforto",
+				"_Cerveja_ (na caneca) e _hidromel_ (na garrafa) deixam você _alegre_: +10% de dano, -15% de esquiva. "
+				+ "A garrafa de hidromel vira um frasco vazio.\n\n"
+				+ "_Cookie com gotas de chocolate_ e _bolacha_ quase não matam a fome, mas acalmam a cabeça.\n\n"
+				+ "O _frasco vazio_ agora serve: encha com água do cantil (2 gotas) para ter um frasco de água, "
+				+ "ou com álcool e um pano rasgado para fazer um _molotov_, que pega fogo onde cair."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_LAMP_LIT), "Lampião",
 				"Com o Pavor você começa com um _lampião_ na barra rápida. Acender ou apagar gasta 1 turno.\n\n"
 				+ "Aceso, gasta _1 gota de óleo a cada 150 passos_ (passos, não tempo). Começa com 3/3 e pode chegar a 10/10.\n"

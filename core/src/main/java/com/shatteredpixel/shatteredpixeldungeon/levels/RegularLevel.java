@@ -720,6 +720,10 @@ public abstract class RegularLevel extends Level {
 		//951: two drops of lamp oil on every floor
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) {
 			for (int i = 0; i < 2; i++) drop(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Drop(), randomDropCell());
+			//952: a herb on every floor, often some fresh food, now and then a treat
+			drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.randomHerb(), randomDropCell());
+			if (Random.Float() < 0.6f) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.random(), randomDropCell());
+			if (Random.Float() < 0.2f) drop(Random.Int(2) == 0 ? new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Cookie() : new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Bolacha(), randomDropCell());
 		}
 
 		//seshpd: Pavor e Inanição searchable scenery

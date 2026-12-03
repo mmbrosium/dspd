@@ -132,7 +132,27 @@ public class Oil {
 
 		@Override public String name() { return "frasco vazio"; }
 		@Override public String desc() {
-			return "Um frasco de vidro vazio, ainda cheirando a óleo. Dá para encher com outra coisa.";
+			return "Um frasco de vidro vazio. Dá para encher com _água_ do cantil (" + Drinks.FLASK_DEW + " gotas), "
+					+ "ou com _álcool_ e um _pano rasgado_ para fazer um molotov.";
+		}
+
+		@Override
+		public ArrayList<String> actions(Hero hero) {
+			ArrayList<String> actions = super.actions(hero);
+			Drinks.flaskActions(hero, actions);
+			return actions;
+		}
+
+		@Override
+		public String actionName(String action, Hero hero) {
+			String n = Drinks.flaskActionName(action);
+			return n != null ? n : super.actionName(action, hero);
+		}
+
+		@Override
+		public void execute(Hero hero, String action) {
+			super.execute(hero, action);
+			Drinks.flaskExecute(hero, this, action);
 		}
 
 		@Override public boolean isUpgradable() { return false; }

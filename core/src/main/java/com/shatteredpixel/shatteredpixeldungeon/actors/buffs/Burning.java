@@ -137,6 +137,7 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 						GLog.w( Messages.capitalize(Messages.get(this, "burnsup", toBurn.title())) );
 						if (toBurn instanceof MysteryMeat || toBurn instanceof FrozenCarpaccio){
 							ChargrilledMeat steak = new ChargrilledMeat();
+							com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.carry(toBurn, steak);
 							if (!steak.collect( hero.belongings.backpack )) {
 								Dungeon.level.drop( steak, hero.pos ).sprite.drop();
 							}

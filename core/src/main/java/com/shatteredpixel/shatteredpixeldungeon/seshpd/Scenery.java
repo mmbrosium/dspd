@@ -269,6 +269,16 @@ public class Scenery extends Blob {
 		return SeshpdStory.intent == SeshpdStory.GREED ? 0.25f : 1f;
 	}
 
+	/** 952: Pavor larders - fresh food, a drink now and then, a treat */
+	private static Item pavorFood() {
+		switch (Random.chances(new float[]{4, 3, 1, 1})) {
+			case 0: default: return Produce.random();
+			case 1: return Generator.random(Generator.Category.FOOD);
+			case 2: return Random.Int(2) == 0 ? new Drinks.Beer() : new Drinks.Mead();
+			case 3: return Random.Int(2) == 0 ? new Produce.Cookie() : new Produce.Bolacha();
+		}
+	}
+
 	private static Item loot(int table, float luck) {
 		// a real weapon or armor is a lottery ticket: about 1 in 100 (any tier, any level)
 		if (Random.Float() < 0.01f * luck) {
@@ -279,7 +289,7 @@ public class Scenery extends Blob {
 		if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_SHELF) && Random.Float() < 0.04f * luck) return new WearFixer.PolishCream();
 		float r = Random.Float();
 		switch (table) {
-			case SceneryDefs.L_FOOD:        if (r < 0.25f * luck) return Generator.random(Generator.Category.FOOD); break;
+			case SceneryDefs.L_FOOD:        if (r < 0.25f * luck) return Pavor.active() ? pavorFood() : Generator.random(Generator.Category.FOOD); break;
 			case SceneryDefs.L_ANY:         if (r < 0.15f * luck) return Generator.random(); break;
 			case SceneryDefs.L_WEAPON:      if (r < 0.20f * luck) return Generator.random(Generator.Category.MISSILE); break;
 			case SceneryDefs.L_STONE:       if (r < 0.05f * luck) return Generator.random(Generator.Category.WAND);

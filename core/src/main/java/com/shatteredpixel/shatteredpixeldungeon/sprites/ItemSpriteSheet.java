@@ -29,7 +29,7 @@ public class ItemSpriteSheet {
 	public static final int SIZE = 16;
 
 	private static final int TX_WIDTH = 256;
-	private static final int TX_HEIGHT = 576; //seshpd: 4 extra rows
+	private static final int TX_HEIGHT = 624; //seshpd: 7 extra rows
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
 
@@ -849,6 +849,23 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_OIL_DROP     = SESHPD+49;
 	public static final int SESHPD_OIL_FLASK    = SESHPD+50;
 	public static final int SESHPD_EMPTY_FLASK  = SESHPD+51;
+	//952: herbs, comfort food, drinks, produce, food stages
+	public static final int SESHPD_HERB_RED     = SESHPD+52;
+	public static final int SESHPD_HERB_BLUE    = SESHPD+53;
+	public static final int SESHPD_HERB_YELLOW  = SESHPD+54;
+	public static final int SESHPD_HERB_RR      = SESHPD+55;
+	public static final int SESHPD_HERB_RB      = SESHPD+56;
+	public static final int SESHPD_HERB_RBY     = SESHPD+57;
+	public static final int SESHPD_COOKIE       = SESHPD+58;
+	public static final int SESHPD_BOLACHA      = SESHPD+59;
+	public static final int SESHPD_BEER         = SESHPD+60;
+	public static final int SESHPD_MEAD         = SESHPD+61;
+	public static final int SESHPD_MOLOTOV      = SESHPD+62;
+	public static final int SESHPD_WATER_FLASK  = SESHPD+63;
+	public static final int SESHPD_APPLE        = SESHPD+64;
+	public static final int SESHPD_CARROT       = SESHPD+65;
+	public static final int SESHPD_POTATO       = SESHPD+66;
+	public static final int SESHPD_ROT          = SESHPD+67; //16: 8 foods x (arriscada, podre)
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -877,6 +894,14 @@ public class ItemSpriteSheet {
 		assignItemRect(SESHPD_OIL_DROP,    10, 12);
 		assignItemRect(SESHPD_OIL_FLASK,   12, 14);
 		assignItemRect(SESHPD_EMPTY_FLASK, 12, 14);
+		for (int i = SESHPD_HERB_RED; i <= SESHPD_POTATO; i++) assignItemRect(i, 16, 16);
+		assignItemRect(SESHPD_WATER_FLASK, 12, 14);
+		assignItemRect(SESHPD_MOLOTOV, 12, 14);
+		int[][] rot = {{15, 11}, {15, 11}, {15, 11}, {15, 11}, {16, 12}, {16, 16}, {16, 16}, {16, 16}};
+		for (int i = 0; i < rot.length; i++) {
+			assignItemRect(SESHPD_ROT + i * 2, rot[i][0], rot[i][1]);
+			assignItemRect(SESHPD_ROT + i * 2 + 1, rot[i][0], rot[i][1]);
+		}
 	}
 
 	public static class Icons {

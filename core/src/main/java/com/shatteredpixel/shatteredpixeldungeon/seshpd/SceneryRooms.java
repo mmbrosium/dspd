@@ -72,6 +72,16 @@ public class SceneryRooms {
 			}
 		}
 		for (Room r : other) new Ctx(level, r).scatter();
+
+		//950: the prison has lanterns on the floor and lamp posts (decorative, they only give light)
+		if (Dungeon.depth >= 6 && Dungeon.depth <= 10) {
+			for (Room r : level.rooms()) {
+				if (!(r instanceof StandardRoom) || r instanceof SecretRoom) continue;
+				if (r.width() < 5 || r.height() < 5) continue;
+				int n = (r.width() >= 8 && r.height() >= 8) ? 2 : (Random.Int(10) < 7 ? 1 : 0);
+				new Ctx(level, r).lights(n);
+			}
+		}
 	}
 
 	/** room with enough ordinary floor to furnish (pillars, deco lines, cells etc. are fine: every piece checks
@@ -113,6 +123,40 @@ public class SceneryRooms {
 				int t = level.map[c + n];
 				if (t == Terrain.DOOR || t == Terrain.OPEN_DOOR || t == Terrain.LOCKED_DOOR || t == Terrain.SECRET_DOOR
 						|| t == Terrain.ENTRANCE || t == Terrain.EXIT || t == Terrain.WELL || t == Terrain.ALCHEMY) return true;
+			}
+			return false;
+		}
+
+		/** 950: n light sources along the walls (a post) or loose on the floor (a lantern) */
+		void lights(int n) {
+			ArrayList<Integer> wallSide = new ArrayList<>(), open = new ArrayList<>();
+			for (int y = r.top + 1; y < r.bottom; y++) {
+				for (int x = r.left + 1; x < r.right; x++) {
+					int c = cell(x, y);
+					if (!floorFree(c) || nearDoor(c)) continue;
+					if (nearWall(c)) wallSide.add(c); else open.add(c);
+				}
+			}
+			Random.shuffle(wallSide);
+			Random.shuffle(open);
+			int placed = 0;
+			for (int c : wallSide) {
+				if (placed >= n) break;
+				if (tooClose(c)) continue;
+				boolean post = level.map[c - w] == Terrain.WALL || level.map[c - w] == Terrain.WALL_DECO;   // posts lean on the back wall
+				if (solid(c, post ? SceneryDefs.LAMP_POST_ : SceneryDefs.LAMP_)) placed++;
+			}
+			for (int c : open) {
+				if (placed >= n) break;
+				if (tooClose(c)) continue;
+				if (solid(c, SceneryDefs.LAMP_)) placed++;
+			}
+		}
+
+		private boolean tooClose(int c) {
+			for (int o : used) {
+				int t = Scenery.typeAt0(level, o);
+				if ((t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_) && level.distance(o, c) < 4) return true;
 			}
 			return false;
 		}

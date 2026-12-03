@@ -41,9 +41,9 @@ public class SeshpdStatsPane extends Component {
 		SPDSettings.put(KEY, value);
 	}
 
-	//icons: damage, accuracy, evasion, defense, speed, hunger, thirst
+	//icons: damage, accuracy, evasion, defense, speed, hunger, thirst, visibility
 	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK,
-			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.HUNGER, BuffIndicator.HUNGER};
+			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.HUNGER, BuffIndicator.HUNGER, BuffIndicator.SHADOWS};
 	private static final int ROWS = ICONS.length;
 
 	private ColorBlock bg;
@@ -186,6 +186,10 @@ public class SeshpdStatsPane extends Component {
 		if (thirst != null) {
 			if (hunger == null) out.add("");
 			out.add("Sede _" + Math.round(100f * thirst.level() / Thirst.PARCHED) + "%_");
+		}
+		if (Lighting.active()) {    //950: how easy our hero is to spot
+			while (out.size() < 7) out.add("");
+			out.add("Visibilidade _" + Shadows.visibility() + "%_" + (Shadows.hidden() ? " (nas sombras)" : ""));
 		}
 		return out.toArray(new String[0]);
 	}

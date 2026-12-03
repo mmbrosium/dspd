@@ -1286,6 +1286,7 @@ public abstract class Mob extends Char {
 
 		//chance is 1 in (distance + stealth)
 		protected float detectionChance( Char enemy ){
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy) && distance(enemy) > 1) return 0; //950: hidden in the shadows
 			return 1 / (distance( enemy ) + enemy.stealth());
 		}
 
@@ -1326,6 +1327,7 @@ public abstract class Mob extends Char {
 
 		//chance is 1 in (distance/2 + stealth)
 		protected float detectionChance( Char enemy ){
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy) && distance(enemy) > 1) return 0; //950: hidden in the shadows
 			return 1 / (distance( enemy ) / 2f + enemy.stealth());
 		}
 
@@ -1377,6 +1379,11 @@ public abstract class Mob extends Char {
 
 		@Override
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
+			//950: our hero went still in the shadows - from afar the hunter is only guessing again
+			if (enemyInFOV && seshpdInvestigates() && com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy) && distance(enemy) > 1) {
+				seshpdStartInvestigating();
+				return INVESTIGATING.act(enemyInFOV, false);
+			}
 			enemySeen = enemyInFOV;
 			if (enemyInFOV && !isCharmedBy( enemy ) && canAttack( enemy )) {
 
@@ -1482,8 +1489,10 @@ public abstract class Mob extends Char {
 
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
-			if (seshpdInvestigates()) investigatingTurns = enemyInFOV ? investigatingTurns + 1 : 0; //seshpd
-			if (enemyInFOV){
+			//950: a hero hidden in the shadows is only seen from right next to them
+			boolean seesHero = enemyInFOV && !(com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy) && distance(enemy) > 1);
+			if (seshpdInvestigates()) investigatingTurns = seesHero ? investigatingTurns + 1 : 0; //seshpd
+			if (seesHero){
 				target = enemy.pos;
 			} else {
 				//we lose our target BEFORE reaching their last known position
@@ -1506,6 +1515,7 @@ public abstract class Mob extends Char {
 			//the first turn is only a hunch ("?"): it can't be confirmed unless the hero is right next to it
 			if (seshpdInvestigates() && investigatingTurns <= 1 && distance(enemy) > 1) chance = 0;
 			else if (seshpdInvestigates() && investigatingTurns == 2 && chance <= 1) chance -= 0.33f;
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy)) chance *= 0.5f; //950: "is there something here?"
 			return chance;
 		}
 
@@ -1519,6 +1529,14 @@ public abstract class Mob extends Char {
 	protected boolean seshpdInvestigates(){
 		return com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && !usingStealthGamePlay
 				&& alignment == Alignment.ENEMY && enemy == Dungeon.hero;
+	}
+
+	/** 950: scripted boss entrances (Tengu): with Pavor they also start by wondering ("?") */
+	public void seshpdWonder(){
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() || usingStealthGamePlay || alignment != Alignment.ENEMY) return;
+		enemy = Dungeon.hero;
+		target = Dungeon.hero.pos;
+		seshpdStartInvestigating();
 	}
 
 	protected void seshpdStartInvestigating(){

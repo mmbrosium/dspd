@@ -451,6 +451,7 @@ public class PrisonBossLevel extends Level {
 				tengu.pos = tenguPos;
 				GameScene.add( tengu, 1 );
 				tengu.notice();
+				tengu.seshpdWonder(); //950: with Pavor, even Tengu first wonders
 
 				CellEmitter.get( tengu.pos ).burst( Speck.factory( Speck.WOOL ), 6 );
 				Sample.INSTANCE.play( Assets.Sounds.PUFF );

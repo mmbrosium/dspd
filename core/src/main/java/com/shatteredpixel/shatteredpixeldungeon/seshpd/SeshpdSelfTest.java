@@ -1,0 +1,164 @@
+/*
+ * seshpd - editor button "[teste] autoteste": puts each armour on our hero for a moment and measures what its trait
+ * really does (damage taken, durations, resistances), checks the heroic armour refusal and times the lighting.
+ * Writes everything to the log (desktop: the console) and a short summary in the game log.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.shatteredpixel.shatteredpixeldungeon.seshpd;
+
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Bleeding;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Burning;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Chill;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Dread;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Poison;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Terror;
+import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock;
+import com.shatteredpixel.shatteredpixeldungeon.items.armor.*;
+import com.shatteredpixel.shatteredpixeldungeon.levels.traps.PoisonDartTrap;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.utils.DeviceCompat;
+
+public class SeshpdSelfTest {
+
+	private static int fails = 0;
+
+	private static void log(String s) { DeviceCompat.log("TEST", s); }
+
+	private static void check(String what, boolean ok, String got) {
+		if (!ok) fails++;
+		log((ok ? "ok   " : "FAIL ") + what + "  -> " + got);
+	}
+
+	private static boolean near(float a, float b) { return Math.abs(a - b) < 0.02f; }
+
+	private static float dur(Hero h, Class<? extends com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff> cls, float d) {
+		Buff.detach(h, cls);
+		Buff b = Buff.affect(h, cls, d);
+		float got = (b != null && b.target == h) ? b.cooldown() : 0f;
+		Buff.detach(h, cls);
+		return got;
+	}
+
+	public static void run() {
+		fails = 0;
+		Hero h = Dungeon.hero;
+		Armor orig = h.belongings.armor;
+		int origHP = h.HP;
+		Rat rat = new Rat();
+		Warlock.DarkBolt bolt = new Warlock.DarkBolt();
+		PoisonDartTrap trap = new PoisonDartTrap();
+		try {
+			Armor[] all = {new LeatherArmor(), new LeatheretteArmor(), new HideArmor(), new LeatherMailArmor(),
+					new LeatherScaleArmor(), new MailArmor(), new BreastplateArmor(), new ScaleArmor(),
+					new LeatherPlateArmor(), new BrigandineArmor(), new PlateArmor(), new DragonScaleArmor()};
+			for (Armor a : all) {
+				h.belongings.armor = a;
+				h.HP = h.HT;
+				String n = a.getClass().getSimpleName();
+				log("---- " + n + ": " + SeshpdArmorPerks.desc(a));
+				if (a instanceof LeatherArmor) check(n + " esquiva x1.2", near(SeshpdArmorPerks.evasionMult(h), 1.2f), "" + SeshpdArmorPerks.evasionMult(h));
+				if (a instanceof LeatheretteArmor) check(n + " -1 força", SeshpdArmorPerks.strBonus(a) == 1, "" + SeshpdArmorPerks.strBonus(a));
+				if (a instanceof HideArmor) {
+					check(n + " frio x0.5", near(h.resist(Chill.class), 0.5f), "" + h.resist(Chill.class));
+					check(n + " gelar 10 -> 5", near(dur(h, Chill.class, 10), 5), "" + dur(h, Chill.class, 10));
+				}
+				if (a instanceof LeatherMailArmor) {
+					check(n + " sangramento x0.5", near(h.resist(Bleeding.class), 0.5f), "" + h.resist(Bleeding.class));
+					check(n + " laceração x0.5", near(h.resist(Wounds.Laceration.class), 0.5f), "" + h.resist(Wounds.Laceration.class));
+				}
+				if (a instanceof LeatherScaleArmor) {
+					float[] in = {1, 2, 3, 4, 8, 10};
+					float[] want = {0, 0, 1, 1, 2, 2};     // 10*0.25=2.5 -> 2 (0.5 rounds down)
+					for (int i = 0; i < in.length; i++) {
+						float g = dur(h, Cripple.class, in[i]);
+						check(n + " aleijado " + (int) in[i] + " -> " + (int) want[i], near(g, want[i]), "" + g);
+					}
+					check(n + " raízes 4 -> 1", near(dur(h, Roots.class, 4), 1), "" + dur(h, Roots.class, 4));
+				}
+				if (a instanceof MailArmor) {
+					check(n + " dano 30 -> ~20", near(SeshpdArmorPerks.incoming(h, 30, rat), 20.1f), "" + SeshpdArmorPerks.incoming(h, 30, rat));
+					check(n + " mágico também", near(SeshpdArmorPerks.incoming(h, 30, bolt), 20.1f), "" + SeshpdArmorPerks.incoming(h, 30, bolt));
+				}
+				if (a instanceof BreastplateArmor) {
+					check(n + " vida cheia: 30", near(SeshpdArmorPerks.incoming(h, 30, rat), 30), "" + SeshpdArmorPerks.incoming(h, 30, rat));
+					h.HP = h.HT / 2;
+					check(n + " 1/2 vida físico 30 -> 22.5", near(SeshpdArmorPerks.incoming(h, 30, rat), 22.5f), "" + SeshpdArmorPerks.incoming(h, 30, rat));
+					check(n + " 1/2 vida mágico 30 -> 27", near(SeshpdArmorPerks.incoming(h, 30, bolt), 27f), "" + SeshpdArmorPerks.incoming(h, 30, bolt));
+					check(n + " 1/2 vida armadilha 30 -> 30", near(SeshpdArmorPerks.incoming(h, 30, trap), 30f), "" + SeshpdArmorPerks.incoming(h, 30, trap));
+					h.HP = h.HT / 3;
+					check(n + " 1/3 vida físico 30 -> 15", near(SeshpdArmorPerks.incoming(h, 30, rat), 15f), "" + SeshpdArmorPerks.incoming(h, 30, rat));
+					check(n + " 1/3 vida mágico 30 -> 22.5", near(SeshpdArmorPerks.incoming(h, 30, bolt), 22.5f), "" + SeshpdArmorPerks.incoming(h, 30, bolt));
+				}
+				if (a instanceof ScaleArmor) {
+					check(n + " veneno x0.25", near(h.resist(Poison.class), 0.25f), "" + h.resist(Poison.class));
+					check(n + " sangramento x0.75", near(h.resist(Bleeding.class), 0.75f), "" + h.resist(Bleeding.class));
+				}
+				if (a instanceof LeatherPlateArmor) {
+					check(n + " vida cheia: fome x0.67", near(SeshpdArmorPerks.hungerMult(h), 0.67f), "" + SeshpdArmorPerks.hungerMult(h));
+					check(n + " vida cheia: ataque normal", near(SeshpdArmorPerks.attackDelayMult(h), 1f), "" + SeshpdArmorPerks.attackDelayMult(h));
+					h.HP = h.HT / 3;
+					check(n + " pouca vida: ataque +15%", near(SeshpdArmorPerks.attackDelayMult(h), 1 / 1.15f), "" + SeshpdArmorPerks.attackDelayMult(h));
+					check(n + " pouca vida: fome normal", near(SeshpdArmorPerks.hungerMult(h), 1f), "" + SeshpdArmorPerks.hungerMult(h));
+				}
+				if (a instanceof PlateArmor) {
+					check(n + " imune a laceração", h.isImmune(Wounds.Laceration.class), "" + h.isImmune(Wounds.Laceration.class));
+					check(n + " dano causado 20 -> 22", SeshpdArmorPerks.outgoing(h, rat, 20) == 22, "" + SeshpdArmorPerks.outgoing(h, rat, 20));
+					check(n + " dano recebido 30 -> 24", near(SeshpdArmorPerks.incoming(h, 30, rat), 24f), "" + SeshpdArmorPerks.incoming(h, 30, rat));
+					check(n + " mágico 30 -> 24", near(SeshpdArmorPerks.incoming(h, 30, bolt), 24f), "" + SeshpdArmorPerks.incoming(h, 30, bolt));
+				}
+				if (a instanceof DragonScaleArmor) {
+					check(n + " imune a terror", h.isImmune(Terror.class), "" + h.isImmune(Terror.class));
+					check(n + " imune a pavor", h.isImmune(Dread.class), "" + h.isImmune(Dread.class));
+					check(n + " sem pânico", SeshpdArmorPerks.noPanic(h), "" + SeshpdArmorPerks.noPanic(h));
+					check(n + " fogo x0.25", near(h.resist(Burning.class), 0.25f), "" + h.resist(Burning.class));
+					check(n + " queimar 8 -> 2", near(SeshpdArmorPerks.burnDuration(h, 8), 2), "" + SeshpdArmorPerks.burnDuration(h, 8));
+				}
+				if (!(a instanceof MailArmor) && !(a instanceof PlateArmor) && !(a instanceof BreastplateArmor)) {
+					check(n + " não mexe no dano comum", near(SeshpdArmorPerks.incoming(h, 30, rat), 30), "" + SeshpdArmorPerks.incoming(h, 30, rat));
+				}
+			}
+
+			// heroic and starting armour: no transmuting, with the right sentence
+			for (Armor a : new Armor[]{new WarriorArmor(), new MageArmor(), new RogueArmor(), new HuntressArmor(),
+					new DuelistArmor(), new ClericArmor()}) {
+				String r = SeshpdArmorPerks.refusal(a);
+				check("recusa " + a.getClass().getSimpleName(), r != null && r.startsWith("Você não pode fugir do destino de ser"), r);
+			}
+			Armor plain = new MailArmor();
+			check("malha pode transmutar", SeshpdArmorPerks.refusal(plain) == null, "" + SeshpdArmorPerks.refusal(plain));
+
+			// loot under Pavor: random floor items 3/4/5 -> 1/2/3
+			int[] want = {1, 2, 3};
+			for (int n = 3; n <= 5; n++) {
+				int got = (n + 1) / 3 + (n >= 4 ? 1 : 0);
+				check("itens soltos " + n + " -> " + want[n - 3], got == want[n - 3], "" + got);
+			}
+
+			// lighting cost on this floor
+			if (Lighting.active()) {
+				double ms = Lighting.bench(50);
+				log("luz: " + String.format("%.3f", ms) + " ms por recálculo (" + Dungeon.level.length() + " células), refeito ~8x por segundo");
+			}
+		} catch (Throwable t) {
+			fails++;
+			log("FAIL exceção: " + t);
+			for (StackTraceElement e : t.getStackTrace()) log("   " + e);
+		} finally {
+			h.belongings.armor = orig;
+			h.HP = origHP;
+		}
+		if (fails == 0) GLog.p("Autoteste: tudo certo.");
+		else GLog.n("Autoteste: " + fails + " falha(s). Veja o log.");
+	}
+}

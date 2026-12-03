@@ -12,6 +12,8 @@ package com.shatteredpixel.shatteredpixeldungeon.ui.changelist;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Icons;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIcon;
 import com.shatteredpixel.shatteredpixeldungeon.ui.Window;
 
 import java.util.ArrayList;
@@ -71,14 +73,23 @@ public class SeshpdChanges {
 				+ "O _pergaminho de transmutação_ agora transforma armaduras em outra da mesma força, mantendo nível, "
 				+ "glifos e o selo. As iniciais e as heroicas não mudam."));
 		changes.addButton(new ChangeButton(Icons.get(Icons.INVESTIGATE), "Inimigos desconfiados",
-				"Com o Pavor, todo inimigo (chefes também) primeiro desconfia: aparece um _?_ em cima dele. "
+				"Com o Pavor, todo inimigo (chefes também, até o Tengu) primeiro desconfia: aparece um _?_ em cima dele. "
 				+ "Ele vem olhar, mas ainda não sabe onde você está. Só no turno seguinte ele pode te achar de vez (_!_). "
 				+ "Dá tempo de sair da vista ou se esconder.\n\n"
 				+ "Itens também ficaram raros: menos itens soltos pelo andar e os inimigos deixam cair metade do que deixavam."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CRATE_ICON), "Luz e escuridão",
 				"Com o Pavor, longe da luz o mapa fica escuro e com névoa. O herói, as tochas da prisão, velas, fogo, "
-				+ "brasas e a escada de entrada iluminam. Os inimigos continuam visíveis.\n\n"
+				+ "brasas e a escada de entrada iluminam.\n\n"
+				+ "Na prisão agora há _lampiões no chão_ e _postes de luz_. São só decoração: dá para examinar, e eles iluminam a sala.\n\n"
+				+ "Os inimigos ficam com a mesma escuridão e névoa do chão onde estão. No escuro eles _piscam em vermelho_ de vez em quando, "
+				+ "para você ainda conseguir achá-los.\n\n"
 				+ "Na luz é mais fácil notar armadilhas e portas escondidas, e vasculhar rende mais. No escuro, menos."));
+		changes.addButton(new ChangeButton(new BuffIcon(BuffIndicator.SHADOWS, true), "Visibilidade e sombras",
+				"Novo atributo no painel: _Visibilidade_, o quanto é fácil te ver.\n\n"
+				+ "Fique parado um turno num lugar onde nenhuma luz chega (a sua própria luz não conta) e você fica _nas sombras_: "
+				+ "o herói fica mais escuro e os inimigos só te notam se estiverem colados em você. Mesmo assim eles primeiro desconfiam (_?_) "
+				+ "e têm metade da chance de ter certeza. Quem já te caçava de longe volta a só desconfiar.\n\n"
+				+ "Andar ou atacar te tira das sombras."));
 
 		changes = new ChangeInfo("Ferramentas", false, null);
 		changes.hardlight(Window.TITLE_COLOR);

@@ -10,7 +10,7 @@ public class SceneryArt {
 	public static final String TEXTURE = "sprites/seshpd_props.png";
 	public static final int COLS = 16;
 	/** frame + MOSS = the sewer (grimy, mossy) version of the same piece */
-	public static final int MOSS = 64;
+	public static final int MOSS = 67;
 
 	public static final int BARREL = 0;
 	public static final int CRATE = 1;
@@ -76,4 +76,7 @@ public class SceneryArt {
 	public static final int TORTURE_BOTTOM = 61;
 	public static final int GLINT = 62;
 	public static final int GLINT_SMALL = 63;
+	public static final int LAMP = 64;
+	public static final int LAMP_POST = 65;
+	public static final int LAMP_POST_UP = 66;
 }

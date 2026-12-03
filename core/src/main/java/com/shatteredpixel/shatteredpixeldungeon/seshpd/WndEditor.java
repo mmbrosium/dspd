@@ -322,12 +322,28 @@ public class WndEditor extends Window {
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon.class};
-						String[] names = new String[types.length + 1];
+						String[] names = new String[types.length + 3];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
 						names[types.length] = "Rato vagando, longe (testa o \"?\")";
+						names[types.length + 1] = "Ferreiro ao lado (testa a limpeza)";
+						names[types.length + 2] = "Autoteste (armaduras, luz)";
 						GameScene.show(new WndOptions("Teste", "Criar inimigo ao lado:", names) {
 							@Override
 							protected void onSelect(int index) {
+								if (index == types.length + 2) { SeshpdSelfTest.run(); return; }
+								if (index == types.length + 1) {
+									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith b = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith();
+									for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+										int c = Dungeon.hero.pos + n;
+										if (Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) {
+											b.pos = c;
+											GameScene.add(b);
+											return;
+										}
+									}
+									GLog.w("Sem espaço ao lado.");
+									return;
+								}
 								if (index == types.length) {
 									//a wandering rat 4-6 cells away, in view, to see the investigating "?"
 									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob r = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();

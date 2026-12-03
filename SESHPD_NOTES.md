@@ -257,3 +257,15 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - Escolhas: malha não reduz dano de fome/sede; couro com malha só reduz (não evita); pele animal sem bônus de cansaço;
   escamas de couro com 0 turnos = efeito não pega.
 - Pendente: corredores largos 3xY; pote de alquimia (jogador vai detalhar).
+
+## 950 feito
+- Prisão: lampião (LAMP_) e poste de luz (LAMP_POST_, 2 tiles) em SceneryDefs; arte em tools/lamps.py -> props_export.
+  SceneryRooms.lights(): 0-1 por sala (2 em salas 8x8+), poste encostado na parede de trás. Lighting usa como fonte.
+- Inimigos: CharSprite.draw aplica a mesma sombra/névoa do chão (Lighting.shadeFor); inimigo no escuro pisca vermelho.
+- Visibilidade (seshpd/Shadows): parado 1 turno com luz ambiente < 0.25 (sem a luz do herói) = nas sombras.
+  Sleeping/Wandering: chance 0 se distância > 1; Investigating: x0.5 e não atualiza alvo; Hunting de longe volta a investigar.
+  Atacar (Hero.attackProc) tira das sombras. Painel mostra "Visibilidade".
+- Tengu: PrisonBossLevel chama tengu.seshpdWonder() ao aparecer.
+- Autoteste no editor (SeshpdSelfTest): 55 checagens das armaduras, recusa da heroica, loot, tempo da luz.
+- Testado no PC: postes/lampiões, sombras, rato desconfiado só colado, piscar vermelho, ferreiro (240 ouro), autoteste.
+  Não testado: chefes ao vivo, celular de verdade (sem emulador).

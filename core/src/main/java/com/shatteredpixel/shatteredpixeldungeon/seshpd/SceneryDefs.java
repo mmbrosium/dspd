@@ -47,7 +47,8 @@ public class SceneryDefs {
 			TABLE_NEAR_M_ = 24, TABLE_NEAR_R_ = 25, BENCH_L_ = 26, BENCH_M_ = 27, BENCH_R_ = 28,
 			WALL_SHELF_L_ = 29, WALL_SHELF_R_ = 30, WALL_CRACK_ = 31, WALL_HOLE_ = 32, WALL_EYES_ = 33,
 			WALL_HOOKS_ = 34, WALL_TAP_ = 35, PAPERS_ = 36, OPEN_BOOK_ = 37, BURNED_BOOKS_ = 38, FOOD_SCRAPS_ = 39,
-			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45;
+			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45,
+			LAMP_ = 46, LAMP_POST_ = 47;
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -170,6 +171,14 @@ public class SceneryDefs {
 			new Def("a maca do torturador", TORTURE_BOTTOM, -1, SOLID, L_BONES,
 					"Correias de couro e argolas de ferro. Alguém deixou coisas embaixo da maca.",
 					"As correias foram cortadas. Alguém saiu daqui com ajuda."),
+			new Def("o lampião", LAMP, -1, SOLID, L_NONE,
+					"Um lampião de ferro no chão, com a chama baixa atrás do vidro sujo. Alguém ainda cuida dele.",
+					"O vidro está quente. A luz treme e as sombras da sala se mexem junto.",
+					"Um lampião dos guardas. O óleo cheira forte. Ele só serve para iluminar."),
+			new Def("o poste de luz", LAMP_POST, LAMP_POST_UP, SOLID, L_NONE,
+					"Um poste de ferro preso numa base de pedra, com uma lanterna no alto. A prisão nunca fica totalmente escura.",
+					"A lanterna range de leve no gancho. A luz alcança bem longe daqui.",
+					"Os guardas acendiam esses postes a cada troca de turno. Alguém continua acendendo."),
 	};
 
 	static {
@@ -180,6 +189,7 @@ public class SceneryDefs {
 		}
 		DEFS[BUCKET_].scale = 0.78f;
 		DEFS[CANDLES_].scale = 0.85f;
+		DEFS[LAMP_].scale = 0.9f;
 		DEFS[TABLE_SET_].scale = 0.92f;
 		DEFS[TABLE_].scale = 0.92f;
 		DEFS[POTION_SHELF_].scale = 0.9f;

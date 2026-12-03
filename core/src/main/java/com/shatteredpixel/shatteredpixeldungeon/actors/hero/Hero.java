@@ -869,6 +869,7 @@ public class Hero extends Char {
 		
 		//calls to dungeon.observe will also update hero's local FOV.
 		fieldOfView = Dungeon.level.heroFOV;
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.heroTurn(this); //950: visibility
 
 		if (buff(Endure.EndureTracker.class) != null){
 			buff(Endure.EndureTracker.class).endEnduring();
@@ -1578,6 +1579,7 @@ public class Hero extends Char {
 	
 	@Override
 	public int attackProc( final Char enemy, int damage ) {
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.acted(); //950: fighting gives the hero away
 		damage = super.attackProc( enemy, damage );
 		com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.bruneaCheck(this, enemy); //seshpd: armour traits
 		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.outgoing(this, enemy, damage);

@@ -39,6 +39,8 @@ public class Lighting {
 	// ---------------------------------------------------------------- the light map (shared by logic and view)
 
 	private static float[] light;
+	/** 950: light without our hero's own glow (what reaches the hero from the room) */
+	private static float[] ambient;
 	private static Level lightLevel;
 	private static float lightTime = -1;
 	private static int lightHeroPos = -1;
@@ -53,6 +55,13 @@ public class Lighting {
 		if (!active()) return 1f;
 		ensure(false);
 		return cell >= 0 && cell < light.length ? light[cell] : 0f;
+	}
+
+	/** 950: light at a cell not counting our hero's own glow. Always 1 when Pavor is off. */
+	public static float ambientAt(int cell) {
+		if (!active()) return 1f;
+		ensure(false);
+		return cell >= 0 && cell < ambient.length ? ambient[cell] : 0f;
 	}
 
 	/** hidden traps and doors: chance multiplier, 0.5x in the dark .. 1.5x in full light */
@@ -76,6 +85,20 @@ public class Lighting {
 		compute(lv);
 	}
 
+	/** 950 self test: milliseconds for one light map plus one shade pass over the whole floor */
+	public static double bench(int n) {
+		if (!active()) return -1;
+		long t0 = System.nanoTime();
+		int sink = 0, w = Dungeon.level.width();
+		for (int i = 0; i < n; i++) {
+			compute(Dungeon.level);
+			for (int c = 0; c < light.length; c++) sink += shadeColor(light[c], c % w, c / w);
+		}
+		if (sink == 42) GLog0();
+		return (System.nanoTime() - t0) / 1e6 / n;
+	}
+	private static void GLog0() {}
+
 	private static void source(ArrayList<float[]> list, int cell, float radius, float strength) {
 		list.add(new float[]{cell, radius, strength});
 	}
@@ -83,6 +106,7 @@ public class Lighting {
 	private static void compute(Level lv) {
 		int w = lv.width(), len = lv.length();
 		if (light == null || light.length != len) light = new float[len];
+		if (ambient == null || ambient.length != len) ambient = new float[len];
 		java.util.Arrays.fill(light, 0f);
 
 		ArrayList<float[]> src = new ArrayList<>();
@@ -98,11 +122,20 @@ public class Lighting {
 			else if (t == Terrain.EMBERS)                         source(src, c, 1.6f, 0.45f);
 			else if (t == Terrain.ENTRANCE || t == Terrain.ENTRANCE_SP) source(src, c, 3f, 0.7f);    // light from above
 			else if (t == Terrain.ALCHEMY)                        source(src, c, 2.2f, 0.6f);
-			if (sc != null && Scenery.typeAt(c) == SceneryDefs.CANDLES_) source(src, c, 3.4f + flicker * 0.25f, 0.95f);
+			if (sc != null) {
+				int st = Scenery.typeAt(c);
+				if (st == SceneryDefs.CANDLES_)          source(src, c, 3.4f + flicker * 0.25f, 0.95f);
+				else if (st == SceneryDefs.LAMP_)        source(src, c, 3.8f + flicker * 0.25f, 0.95f);   // floor lantern
+				else if (st == SceneryDefs.LAMP_POST_)   source(src, c, 5.0f + flicker * 0.3f, 1f);      // lamp post
+			}
 			if (fire != null && fire.volume > 0 && fire.cur[c] > 0) source(src, c, 3.5f, 1f);
 		}
 
-		for (float[] s : src) {
+		//the hero's glow (first source) is added last, so the light without it can be kept apart
+		src.add(src.remove(0));
+		for (int i = 0; i < src.size(); i++) {
+			float[] s = src.get(i);
+			if (i == src.size() - 1) System.arraycopy(light, 0, ambient, 0, len);
 			int sc0 = (int) s[0];
 			float r = s[1], str = s[2];
 			int sx = sc0 % w, sy = sc0 / w, ir = (int) Math.ceil(r);
@@ -120,6 +153,32 @@ public class Lighting {
 	}
 
 	// ---------------------------------------------------------------- the view
+
+	/** time of the drifting mist (the floor shade drives it) */
+	private static float mistTime = 0;
+
+	/** shade over a cell with light l: RGBA8888, the same for the floor, the walls and the characters */
+	static int shadeColor(float l, int x, int y) {
+		float dark = 1f - l;
+		// a slow mist drifting over the dark parts
+		float mist = 0.10f * (float) Math.sin(mistTime * 0.6f + x * 0.55f + y * 0.35f)
+				+ 0.07f * (float) Math.sin(mistTime * 0.37f - x * 0.3f + y * 0.8f);
+		float a = Math.max(0f, Math.min(1f, dark * (MAX_DARK + mist * dark)));
+		// near light the shade is a grey-blue mist, far away it becomes almost black
+		float m = dark * dark;
+		int r = Math.round(46 + (6 - 46) * m), g = Math.round(52 + (8 - 52) * m), b = Math.round(66 + (14 - 66) * m);
+		return (r << 24) | (g << 16) | (b << 8) | Math.round(a * 255);
+	}
+
+	/** 950: the shade over a character standing on a cell (same mist as the floor), or 0 when Pavor is off */
+	public static int shadeFor(int cell) {
+		if (!active() || Dungeon.level == null) return 0;
+		int w = Dungeon.level.width();
+		return shadeColor(at(cell), cell % w, cell / w);
+	}
+
+	/** 950: time for the red twinkle of enemies in the dark */
+	public static float time() { return mistTime; }
 
 	private static Shade floor, walls;
 
@@ -167,6 +226,7 @@ public class Lighting {
 			visible = active();
 			if (!visible) return;
 			time += Game.elapsed;
+			if (!wallsOnly) mistTime = time;
 			timer -= Game.elapsed;
 			if (timer <= 0) {
 				timer = 0.12f;
@@ -185,18 +245,7 @@ public class Lighting {
 			for (int c = 0; c < lv.length(); c++) {
 				int col = 0;
 				boolean draw = !wallsOnly || isWallish(lv, c);
-				if (draw) {
-					float dark = 1f - light[c];
-					int x = c % w, y = c / w;
-					// a slow mist drifting over the dark parts
-					float mist = 0.10f * (float) Math.sin(time * 0.6f + x * 0.55f + y * 0.35f)
-							+ 0.07f * (float) Math.sin(time * 0.37f - x * 0.3f + y * 0.8f);
-					float a = Math.max(0f, Math.min(1f, dark * (MAX_DARK + mist * dark)));
-					// near light the shade is a grey-blue mist, far away it becomes almost black
-					float m = dark * dark;
-					int r = Math.round(46 + (6 - 46) * m), g = Math.round(52 + (8 - 52) * m), b = Math.round(66 + (14 - 66) * m);
-					col = (r << 24) | (g << 16) | (b << 8) | Math.round(a * 255);
-				}
+				if (draw) col = shadeColor(light[c], c % w, c / w);
 				p.drawPixel(c % w, c / w, col);
 			}
 			texture.bitmap(p);

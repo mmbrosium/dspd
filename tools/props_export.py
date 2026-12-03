@@ -7,6 +7,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import props as P
 import props3 as Q
+import lamps as L
 from PIL import Image
 
 frames = []          # (CONST_NAME, image)
@@ -90,6 +91,12 @@ add('TORTURE_BOTTOM', lo)
 add('GLINT', Q.glint(0))
 add('GLINT_SMALL', Q.glint(1))
 
+# --- light sources (950): decorative, they only light the way
+add('LAMP', L.floor_lamp())
+_g, _u = L.lamp_post()
+add('LAMP_POST', _g)
+add('LAMP_POST_UP', _u)
+
 # --- sewer copies: grime, moss and slime (visual only). Frame + MOSS = the same piece in the sewers.
 import random as _r
 
@@ -122,7 +129,7 @@ def mossy(img, seed):
 
 base = list(frames)
 for k, (n, im) in enumerate(base):
-    keep = n.startswith('GLINT') or n.startswith('WALL_EYES') or n == 'WALL_HOLE'
+    keep = n.startswith('GLINT') or n.startswith('LAMP') or n.startswith('WALL_EYES') or n == 'WALL_HOLE'
     frames.append(('MOSS_' + n, im if keep else mossy(im, 500 + k)))
 MOSS = len(base)
 

@@ -776,8 +776,46 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		Matrix.scale(shadowMatrix, shadowWidth, shadowHeight);
 	}
 
+	//950 (Pavor): characters other than our hero get the same light and mist as the floor under them;
+	//enemies deep in the dark twinkle red now and then, so they can still be found (like the glint on things to search)
 	@Override
 	public void draw() {
+		if (ch != null && ch == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hidden()) {
+			//our hero hidden in the shadows: drawn dimmer so the player can tell
+			float orm = rm, ogm = gm, obm = bm;
+			rm *= 0.5f; gm *= 0.55f; bm *= 0.7f;
+			seshpdDraw();
+			rm = orm; gm = ogm; bm = obm;
+			return;
+		}
+		if (ch == null || ch == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero
+				|| !com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.active()) {
+			seshpdDraw();
+			return;
+		}
+		int cell = com.shatteredpixel.shatteredpixeldungeon.Dungeon.level.pointToCell(new com.watabou.utils.Point(
+				(int) ((x + width() / 2f) / com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE),
+				(int) ((y + height() * 0.8f) / com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTilemap.SIZE)));
+		int col = com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.shadeFor(cell);
+		float a = (col & 0xff) / 255f;
+		if (a <= 0.01f) { seshpdDraw(); return; }
+		float sr = ((col >>> 24) & 0xff) / 255f, sg = ((col >>> 16) & 0xff) / 255f, sb = ((col >>> 8) & 0xff) / 255f;
+		float orm = rm, ogm = gm, obm = bm, ora = ra, oga = ga, oba = ba;
+		rm *= 1 - a; gm *= 1 - a; bm *= 1 - a;
+		ra = ra * (1 - a) + sr * a; ga = ga * (1 - a) + sg * a; ba = ba * (1 - a) + sb * a;
+		if (ch instanceof com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob
+				&& ch.alignment == com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY && a > 0.2f) {
+			float ph = (com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.time() * 1.4f + ch.id() * 0.37f) % 2.5f;
+			float tw = ph < 0.8f ? (float) Math.sin(ph / 0.8f * Math.PI) : 0f;
+			float k = tw * Math.min(1f, (a - 0.2f) * 2.5f);
+			ra += 0.75f * k; ga -= 0.05f * k; ba -= 0.05f * k;
+			rm += 0.6f * k;
+		}
+		seshpdDraw();
+		rm = orm; gm = ogm; bm = obm; ra = ora; ga = oga; ba = oba;
+	}
+
+	private void seshpdDraw() {
 		if (texture == null || (!dirty && buffer == null))
 			return;
 

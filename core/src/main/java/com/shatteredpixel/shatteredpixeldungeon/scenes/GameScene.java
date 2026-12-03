@@ -301,6 +301,7 @@ public class GameScene extends PixelScene {
 		emoicons = new Group();
 		overFogEffects = new Group();
 		
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.reset(); //950
 		add(com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.makeFloor()); //seshpd: light and dark over the floor, under characters
 
 		mobs = new Group();

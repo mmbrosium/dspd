@@ -269,3 +269,26 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - Autoteste no editor (SeshpdSelfTest): 55 checagens das armaduras, recusa da heroica, loot, tempo da luz.
 - Testado no PC: postes/lampiões, sombras, rato desconfiado só colado, piscar vermelho, ferreiro (240 ouro), autoteste.
   Não testado: chefes ao vivo, celular de verdade (sem emulador).
+
+## Plano combinado 03/12 (depois da 950) — sistemas "Fear & Hunger"
+Decidido pelo jogador:
+- PISO de castigos: somando tudo, dano/precisão/esquiva nunca abaixo de 66%. Todo castigo tem conserto visível.
+- LAMPIÃO do herói (não é artefato): ligar/desligar gasta 1 turno, sem recurso. Gasta 1 gota a cada 150 passos
+  (conta passos, não tempo: com velocidade gasta igual por casa). Começa 3/3, máximo 10/10. 2 gotas de óleo por andar.
+  Pegar gota enche; o que passar vira frasco extra. Aceso: visível ~50% no escuro, 100% no breu; não dá pra se esconder.
+- MEMBROS: braço machucado = menos dano e precisão, mas NÃO afeta ataque surpresa/furtivo. Perna machucada = mais lento (proposta).
+- SEM cara ou coroa.
+- COMIDA PERECÍVEL: começa a estragar só quando pega. 3 estágios: limpa -> arriscada -> podre (dá pra ver no item).
+  Arriscada pode purificar. Rações (pequena e grande) sempre puras. No chão: contato com veneno/gás apodrece;
+  se ficar no andar, cada troca de andar avança 1 estágio.
+  Purificar: água + erva + carne = carne cozida.
+- ERVAS vermelha, azul, amarela, misturáveis (estilo Resident Evil).
+- SANIDADE (mente): sem drogas. Comidas de conforto (lembram infância/amigos): biscoito com gotas de chocolate, bolacha.
+  Cerveja (caneco/jarra, não vidro) e hidromel (garrafa de vidro): menos defesa, mais dano (tipo "alegrinho" do Terraria).
+- MEDO: o herói tem um medo (garras, dentes, longe, perto, quem causa laceração...).
+- FERREIRO: oferece lista com as 3 missões (cristal, gnoll, fungos), recomenda uma, dá pra fazer as 3; cada uma 3000 de favor.
+  Seed Finder mostra a missão. Novo serviço AFIAR: efeito por tipo de arma (inspirado na Duelista).
+  Ex.: espada afiada = sangramento ou "desestabilizar" (-15% precisão do inimigo).
+- FUNGOS: gás tóxico, tóxico, corrosivo (ciclo). 2 máscaras no andar da mina, 300 turnos, protegem só do gás daquela área.
+- Estilhaço Grande continua drop do Rei Anão. Capa de Espinhos: função ainda aberta (não focar em dano; talvez refletir).
+- Variações visuais de inimigos (rato: rabo/focinho; gnoll: sangue, olhos brancos). Depois: inimigos mofados/apodrecidos.

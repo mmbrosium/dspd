@@ -53,6 +53,7 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] K5. Vasculhar bastante: às vezes aparece pedra de amolar ou creme. Loja (com Pavor) vende os dois.
 
 ## L. Armaduras com atributo (refeito, 949)
+- [ ] L0. Editor → Status → "[teste] inimigo ao lado" → "Autoteste": deve dizer "tudo certo" (55 checagens).
 - [ ] L1. Examinar cada armadura (fora as iniciais e heroicas): aparece "Atributo único" com o efeito novo.
 - [ ] L2. Pergaminho de transmutação numa armadura: vira outra da MESMA força, mantendo nível, glifo, desgaste e selo.
 - [ ] L3. Transmutar armadura inicial: recusa com mensagem e o pergaminho volta. Heroica: "Você não pode fugir do destino de ser o/a <classe>!".
@@ -66,7 +67,28 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 ## N. Inimigos desconfiados e loot raro (novo, 949, com Pavor)
 - [ ] N1. Editor → Status → "[teste] inimigo ao lado" → "Rato vagando, longe": o rato mostra "?" quando te vê de longe.
 - [ ] N2. Com "?", ele vem olhar mas só depois pode virar "!" (caçando). Dá pra fugir da vista e ele se perde.
-- [ ] N3. Chefes também começam desconfiados.
+- [ ] N3. Chefes também começam desconfiados (Goo, Tengu, DM-300, Rei Anão; o Yog não se mexe).
+- [ ] N4. Andares com bem menos itens soltos; inimigos deixam cair menos coisa.
+- [ ] N5. Sem o Pavor, inimigos se comportam como antes.
+
+## M. Luz e escuridão (atualizado, 950, com Pavor)
+- [ ] M1. Longe do herói o chão e as paredes escurecem, com névoa se mexendo devagar.
+- [ ] M2. Inimigos ficam escuros como o chão onde estão; no escuro eles piscam em vermelho de vez em quando.
+- [ ] M3. Prisão: tochas na parede, lampiões no chão e postes de luz iluminam em volta e tremulam. Examinar mostra a descrição.
+- [ ] M4. Sem o Pavor, nada muda.
+- [ ] M5. Celular: o jogo não fica lento (no PC a luz custa ~0,15 ms por recálculo).
+
+## O. Visibilidade e sombras (novo, 950, com Pavor)
+- [ ] O1. Painel mostra "Visibilidade NN%".
+- [ ] O2. Parar 1 turno num canto escuro: "nas sombras", herói mais escuro, mensagem no registro.
+- [ ] O3. Nas sombras: inimigo de longe não te acha; colado em você ele mostra "?" e demora para ter certeza.
+- [ ] O4. Andar ou atacar: sai das sombras.
+- [ ] O5. Perto de luz (poste, tocha, entrada) não dá para se esconder.
+
+## N. Inimigos desconfiados e loot raro (novo, 949, com Pavor)
+- [ ] N1. Editor → Status → "[teste] inimigo ao lado" → "Rato vagando, longe": o rato mostra "?" quando te vê de longe.
+- [ ] N2. Com "?", ele vem olhar mas só depois pode virar "!" (caçando). Dá pra fugir da vista e ele se perde.
+- [ ] N3. Chefes também começam desconfiados (Goo, Tengu, DM-300, Rei Anão; o Yog não se mexe).
 - [ ] N4. Andares com bem menos itens soltos; inimigos deixam cair menos coisa.
 - [ ] N5. Sem o Pavor, inimigos se comportam como antes.
 

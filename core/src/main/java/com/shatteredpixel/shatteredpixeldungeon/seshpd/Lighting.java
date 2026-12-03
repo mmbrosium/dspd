@@ -57,6 +57,19 @@ public class Lighting {
 		return cell >= 0 && cell < light.length ? light[cell] : 0f;
 	}
 
+	/** 951: forget the light map (the lamp was lit or put out) */
+	public static void dirty() { lightTime = -1; }
+
+	/** 951: lamp out - dark cells further than 2 steps can't be seen (Level.updateFieldOfView, our hero only) */
+	public static void limitSight(boolean[] fov) {
+		if (!active() || Lamp.heroLit()) return;
+		ensure(true);
+		int hp = Dungeon.hero.pos;
+		for (int c = 0; c < fov.length && c < ambient.length; c++) {
+			if (fov[c] && ambient[c] < Shadows.DARK && Dungeon.level.distance(c, hp) > 2) fov[c] = false;
+		}
+	}
+
 	/** 950: light at a cell not counting our hero's own glow. Always 1 when Pavor is off. */
 	public static float ambientAt(int cell) {
 		if (!active()) return 1f;
@@ -110,7 +123,8 @@ public class Lighting {
 		java.util.Arrays.fill(light, 0f);
 
 		ArrayList<float[]> src = new ArrayList<>();
-		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : 3.4f;
+		//951: our hero's lamp - lit 3.4, out only a faint glow around them
+		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : (Lamp.heroLit() ? 3.4f : 1.3f);
 		source(src, Dungeon.hero.pos, heroR + flicker * 0.15f, 1f);
 
 		boolean prison = lv instanceof PrisonLevel;

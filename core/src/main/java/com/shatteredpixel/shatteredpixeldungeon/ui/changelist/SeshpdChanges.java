@@ -84,6 +84,18 @@ public class SeshpdChanges {
 				+ "Os inimigos ficam com a mesma escuridão e névoa do chão onde estão. No escuro eles _piscam em vermelho_ de vez em quando, "
 				+ "para você ainda conseguir achá-los.\n\n"
 				+ "Na luz é mais fácil notar armadilhas e portas escondidas, e vasculhar rende mais. No escuro, menos."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_LAMP_LIT), "Lampião",
+				"Com o Pavor você começa com um _lampião_ na barra rápida. Acender ou apagar gasta 1 turno.\n\n"
+				+ "Aceso, gasta _1 gota de óleo a cada 150 passos_ (passos, não tempo). Começa com 3/3 e pode chegar a 10/10.\n"
+				+ "- _Aceso:_ você enxerga no escuro, mas chama atenção e não consegue se esconder.\n"
+				+ "- _Apagado:_ no escuro você só enxerga 2 passos à frente, mas pode ficar nas sombras.\n\n"
+				+ "Óleo: _2 gotas_ em cada andar (com o lampião cheio, ele passa a guardar uma a mais), um _frasco de óleo_ "
+				+ "na loja e um com o ferreiro. O frasco enche até 3 gotas e sobra um _frasco vazio_ para outras receitas."));
+		changes.addButton(new ChangeButton(Icons.BUFFS.get(), "Castigos com limite",
+				"Somando tudo (cansaço, pânico, ferimentos, arma danificada...), dano, precisão e esquiva _nunca caem abaixo de 66%_."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CRATE_ICON), "Ratos e gnolls diferentes",
+				"Com o Pavor, ratos e gnolls batedores aparecem com visuais diferentes: rato cinza de esgoto, rato do campo "
+				+ "de rabo listrado, gnoll ensanguentado de olhos brancos, gnoll sarnento. Mesmos status, só o visual."));
 		changes.addButton(new ChangeButton(new BuffIcon(BuffIndicator.SHADOWS, true), "Visibilidade e sombras",
 				"Novo atributo no painel: _Visibilidade_, o quanto é fácil te ver.\n\n"
 				+ "Fique parado um turno num lugar onde nenhuma luz chega (a sua própria luz não conta) e você fica _nas sombras_: "

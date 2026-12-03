@@ -844,6 +844,11 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_CRATE_ICON = SESHPD+44;
 	public static final int SESHPD_WHETSTONE    = SESHPD+45;
 	public static final int SESHPD_POLISH_CREAM = SESHPD+46;
+	public static final int SESHPD_LAMP_LIT     = SESHPD+47;
+	public static final int SESHPD_LAMP_OFF     = SESHPD+48;
+	public static final int SESHPD_OIL_DROP     = SESHPD+49;
+	public static final int SESHPD_OIL_FLASK    = SESHPD+50;
+	public static final int SESHPD_EMPTY_FLASK  = SESHPD+51;
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -867,6 +872,11 @@ public class ItemSpriteSheet {
 		assignItemRect(SESHPD_SPLINT,     16, 16);
 		assignItemRect(SESHPD_WHETSTONE,    14, 12);
 		assignItemRect(SESHPD_POLISH_CREAM, 12, 12);
+		assignItemRect(SESHPD_LAMP_LIT,    10, 14);
+		assignItemRect(SESHPD_LAMP_OFF,    10, 14);
+		assignItemRect(SESHPD_OIL_DROP,    10, 12);
+		assignItemRect(SESHPD_OIL_FLASK,   12, 14);
+		assignItemRect(SESHPD_EMPTY_FLASK, 12, 14);
 	}
 
 	public static class Icons {

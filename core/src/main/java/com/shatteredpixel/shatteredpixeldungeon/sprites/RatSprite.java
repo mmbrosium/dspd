@@ -28,23 +28,36 @@ public class RatSprite extends MobSprite {
 	
 	public RatSprite() {
 		super();
-		
-		texture( Assets.Sprites.RAT );
+		build( Assets.Sprites.RAT, 0 );
+		play( idle );
+	}
+
+	private void build( Object tex, int o ) {
+		texture( tex );
 		
 		TextureFilm frames = new TextureFilm( texture, 16, 15 );
 		
 		idle = new Animation( 2, true );
-		idle.frames( frames, 0, 0, 0, 1 );
+		idle.frames( frames, o+0, o+0, o+0, o+1 );
 		
 		run = new Animation( 10, true );
-		run.frames( frames, 6, 7, 8, 9, 10 );
+		run.frames( frames, o+6, o+7, o+8, o+9, o+10 );
 		
 		attack = new Animation( 15, false );
-		attack.frames( frames, 2, 3, 4, 5, 0 );
+		attack.frames( frames, o+2, o+3, o+4, o+5, o+0 );
 		
 		die = new Animation( 10, false );
-		die.frames( frames, 11, 12, 13, 14 );
-		
-		play( idle );
+		die.frames( frames, o+11, o+12, o+13, o+14 );
+	}
+
+	//951 (Pavor): ordinary rats come in a few looks (same rat, other colours)
+	@Override
+	public void link( com.shatteredpixel.shatteredpixeldungeon.actors.Char ch ) {
+		super.link( ch );
+		int v = com.shatteredpixel.shatteredpixeldungeon.seshpd.MobLooks.variant( ch, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat.class );
+		if (v > 0) {
+			build( com.shatteredpixel.shatteredpixeldungeon.seshpd.MobLooks.RATS, (v - 1) * 16 );
+			play( idle );
+		}
 	}
 }

@@ -138,6 +138,40 @@ public class SeshpdSelfTest {
 			Armor plain = new MailArmor();
 			check("malha pode transmutar", SeshpdArmorPerks.refusal(plain) == null, "" + SeshpdArmorPerks.refusal(plain));
 
+			// 951: penalties never below 66% (a broken weapon + nausea + dread)
+			com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon kw = h.belongings.attackingWeapon();
+			if (kw instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) {
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon w = (com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) kw;
+				int ow = w.seshpdWear;
+				w.seshpdWear = 3;
+				Buff.affect(h, Wounds.Nausea.class, 5f);
+				Buff.affect(h, Dread.class);
+				float acc = Wounds.accuracyMultiplier(h) * Wear.mult(3);
+				float dmg = Wounds.damageMultiplier(h) * Wear.mult(3);
+				check("piso: precisão >= 66%", acc >= 0.659f && acc <= 0.661f, "" + acc);
+				check("piso: dano >= 66%", dmg >= 0.659f && dmg <= 0.661f, "" + dmg);
+				Buff.detach(h, Wounds.Nausea.class);
+				Buff.detach(h, Dread.class);
+				w.seshpdWear = ow;
+			} else log("piso: sem arma para testar");
+
+			// 951: the lamp
+			Lamp lp = new Lamp();
+			check("lampião começa 3/3", lp.charges == 3 && lp.max == 3, lp.charges + "/" + lp.max);
+			lp.addDrop();
+			check("gota com lampião cheio: 4/4", lp.charges == 4 && lp.max == 4, lp.charges + "/" + lp.max);
+			lp.charges = 1;
+			int poured = lp.addFlask();
+			check("frasco põe até 3: 1 -> 4", poured == 3 && lp.charges == 4, poured + " -> " + lp.charges);
+			lp.charges = 10; lp.max = 10;
+			check("gota com 10/10 fica na mochila", !lp.addDrop(), lp.charges + "/" + lp.max);
+			lp.charges = 1; lp.max = 3; lp.lit = true; lp.steps = 0;
+			for (int i = 0; i < Lamp.STEPS - 1; i++) lp.step();
+			check("149 passos: ainda 1 gota", lp.charges == 1 && lp.lit, lp.charges + " aceso=" + lp.lit);
+			lp.step();
+			check("150 passos: acaba e apaga", lp.charges == 0 && !lp.lit, lp.charges + " aceso=" + lp.lit);
+			Lighting.dirty();
+
 			// loot under Pavor: random floor items 3/4/5 -> 1/2/3
 			int[] want = {1, 2, 3};
 			for (int n = 3; n <= 5; n++) {

@@ -324,12 +324,29 @@ public class Wounds {
 
 	// ------------------------------------------------------------ hooks used by Hero
 
+	/** 951: all the penalties together never take damage, accuracy or evasion below this */
+	public static final float FLOOR = 0.66f;
+
+	/** the damaged weapon's own penalty (applied in Weapon/MeleeWeapon), so the floor can count it too */
+	private static float wearMult(Hero h) {
+		com.shatteredpixel.shatteredpixeldungeon.items.KindOfWeapon w = h.belongings.attackingWeapon();
+		return w instanceof com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon
+				? Wear.mult(((com.shatteredpixel.shatteredpixeldungeon.items.weapon.Weapon) w).seshpdWear) : 1f;
+	}
+
+	/** penalties m (with the weapon wear wm applied elsewhere): keeps m * wm >= FLOOR */
+	private static float floored(float m, float wm) {
+		if (wm <= 0) return m;
+		return Math.max(FLOOR, m * wm) / wm;
+	}
+
 	public static float accuracyMultiplier(Hero h) {
 		float m = 1f;
 		if (h.buff(Nausea.class) != null) m *= 0.8f;
 		if (h.buff(Dread.class) != null) m *= 0.85f;
 		m *= Moodles.accuracyMult(h);
-		return m;
+		m *= Limbs.accuracyMult(h);
+		return floored(m, wearMult(h));
 	}
 
 	public static float damageMultiplier(Hero h) {
@@ -337,6 +354,12 @@ public class Wounds {
 		if (h.buff(Hurt.class) != null) m *= 0.85f;
 		if (h.buff(Dread.class) != null) m *= 0.85f;
 		m *= Moodles.damageMult(h);
-		return m;
+		m *= Limbs.damageMult(h);
+		return floored(m, wearMult(h));
+	}
+
+	/** Moodles.evasionMult and the like: evasion penalties, floored */
+	public static float evasionMultiplier(Hero h) {
+		return Math.max(FLOOR, Moodles.evasionMult(h) * Limbs.evasionMult(h));
 	}
 }

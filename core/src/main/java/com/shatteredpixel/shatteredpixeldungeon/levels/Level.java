@@ -1382,6 +1382,7 @@ public abstract class Level implements Bundlable {
 			}
 			
 			ShadowCaster.castShadow( cx, cy, width(), fieldOfView, blocking, Math.round(viewDist) );
+			if (c == Dungeon.hero) com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.limitSight(fieldOfView); //951: lamp out
 		} else {
 			BArray.setFalse(fieldOfView);
 		}

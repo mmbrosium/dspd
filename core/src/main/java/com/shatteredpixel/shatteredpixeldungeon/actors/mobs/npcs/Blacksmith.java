@@ -78,6 +78,13 @@ public class Blacksmith extends NPC {
 	//seshpd: danificado - the blacksmith cleans worn weapons and armour for gold, whatever the state of his quest
 	@Override
 	public boolean interact(Char c) {
+		//951: the blacksmith has a flask of lamp oil to spare, once
+		if (c == Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && !Quest.seshpdOilGiven) {
+			Quest.seshpdOilGiven = true;
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Flask f = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Flask();
+			if (!f.collect()) Dungeon.level.drop(f, Dungeon.hero.pos).sprite.drop();
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p("\"Toma, sobrou um frasco de óleo da forja. Aqui embaixo, sem luz, você não dura.\"");
+		}
 		if (c == Dungeon.hero && !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty()) {
 			sprite.turnTo( pos, c.pos );
 			final int cost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanCost(Dungeon.hero);
@@ -265,6 +272,7 @@ public class Blacksmith extends NPC {
 		public static Armor.Glyph smithGlyph;
 		
 		public static void reset() {
+			seshpdOilGiven = false;
 			type        = 0;
 
 			spawned		= false;
@@ -298,6 +306,9 @@ public class Blacksmith extends NPC {
 		private static final String COMPLETED	= "completed";
 
 		private static final String FAVOR	    = "favor";
+		private static final String SESHPD_OIL  = "seshpd_oil";
+		/** 951: the spare oil flask was given */
+		public static boolean seshpdOilGiven = false;
 		private static final String PICKAXE	    = "pickaxe";
 		private static final String FREE_PICKAXE= "free_pickaxe";
 		private static final String REFORGES	= "reforges";
@@ -313,6 +324,7 @@ public class Blacksmith extends NPC {
 			Bundle node = new Bundle();
 			
 			node.put( SPAWNED, spawned );
+			node.put( SESHPD_OIL, seshpdOilGiven );
 			
 			if (spawned) {
 				node.put( TYPE, type );
@@ -345,6 +357,7 @@ public class Blacksmith extends NPC {
 		public static void restoreFromBundle( Bundle bundle ) {
 
 			Bundle node = bundle.getBundle( NODE );
+			seshpdOilGiven = !node.isNull() && node.getBoolean( SESHPD_OIL );
 			
 			if (!node.isNull() && (spawned = node.getBoolean( SPAWNED ))) {
 				type = node.getInt(TYPE);

@@ -1287,7 +1287,7 @@ public abstract class Mob extends Char {
 		//chance is 1 in (distance + stealth)
 		protected float detectionChance( Char enemy ){
 			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy) && distance(enemy) > 1) return 0; //950: hidden in the shadows
-			return 1 / (distance( enemy ) + enemy.stealth());
+			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.detectMult(enemy) / (distance( enemy ) + enemy.stealth());
 		}
 
 		protected void awaken( boolean enemyInFOV ){
@@ -1328,7 +1328,7 @@ public abstract class Mob extends Char {
 		//chance is 1 in (distance/2 + stealth)
 		protected float detectionChance( Char enemy ){
 			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.hides(enemy) && distance(enemy) > 1) return 0; //950: hidden in the shadows
-			return 1 / (distance( enemy ) / 2f + enemy.stealth());
+			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Shadows.detectMult(enemy) / (distance( enemy ) / 2f + enemy.stealth());
 		}
 
 		protected boolean noticeEnemy(){

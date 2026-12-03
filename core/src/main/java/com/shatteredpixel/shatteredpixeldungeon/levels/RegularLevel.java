@@ -717,6 +717,11 @@ public abstract class RegularLevel extends Level {
 		Random.popGenerator();
 
 
+		//951: two drops of lamp oil on every floor
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) {
+			for (int i = 0; i < 2; i++) drop(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Drop(), randomDropCell());
+		}
+
 		//seshpd: Pavor e Inanição searchable scenery
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.place(this);
 	}

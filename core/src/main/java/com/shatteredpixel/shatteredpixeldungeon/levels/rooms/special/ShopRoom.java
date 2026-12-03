@@ -302,6 +302,7 @@ public class ShopRoom extends SpecialRoom {
 			itemsToSpawn.addAll(com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.shopMedical());
 			itemsToSpawn.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.WearFixer.Whetstone());
 			itemsToSpawn.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.WearFixer.PolishCream());
+			itemsToSpawn.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Flask()); //951
 		}
 		
 		switch (Random.Int(4)){

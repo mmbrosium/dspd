@@ -292,3 +292,11 @@ Decidido pelo jogador:
 - FUNGOS: gás tóxico, tóxico, corrosivo (ciclo). 2 máscaras no andar da mina, 300 turnos, protegem só do gás daquela área.
 - Estilhaço Grande continua drop do Rei Anão. Capa de Espinhos: função ainda aberta (não focar em dano; talvez refletir).
 - Variações visuais de inimigos (rato: rabo/focinho; gnoll: sangue, olhos brancos). Depois: inimigos mofados/apodrecidos.
+
+## 951 feito
+- Piso 66%: Wounds.FLOOR; accuracy/damage contam o desgaste da arma (Wear) e evasionMultiplier. Limbs.java é stub (953).
+- Lampião (seshpd/Lamp): item único na barra rápida; Lighting usa raio 3.4 aceso / 1.3 apagado; Level.updateFieldOfView
+  chama Lighting.limitSight (apagado: células escuras > 2 passos somem). Shadows: aceso = não esconde, detectMult 1.25/1.5.
+- Óleo (seshpd/Oil): Drop (2 por andar, RegularLevel), Flask (loja, ferreiro 1x via Blacksmith.Quest.seshpdOilGiven), Empty.
+- Ícones itens 559-563 (tools/lamp_items.py). Variantes: tools/mob_variants.py -> seshpd_rat_vars.png, seshpd_gnoll_vars.png;
+  RatSprite/GnollSprite.link escolhem por MobLooks.variant (id do mob, só Pavor, só a classe exata).

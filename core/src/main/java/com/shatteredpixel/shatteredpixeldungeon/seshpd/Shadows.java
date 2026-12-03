@@ -36,6 +36,12 @@ public class Shadows {
 		lastTurn = now;
 		if (h.pos == lastPos && !acted) still++;
 		else still = 0;
+		//951: the lamp burns per step
+		if (lastPos >= 0 && h.pos != lastPos && Dungeon.level.adjacent(h.pos, lastPos)) {
+			Lamp l = Lamp.get();
+			if (l != null) l.step();
+		}
+		if (lastPos < 0) Lamp.ensure(h);
 		lastPos = h.pos;
 		acted = false;
 		boolean hid = hidden();
@@ -59,13 +65,20 @@ public class Shadows {
 	public static boolean hidden() {
 		Hero h = Dungeon.hero;
 		if (h == null || !Lighting.active() || still < 1) return false;
-		if (h.buff(Light.class) != null) return false;
+		if (h.buff(Light.class) != null || Lamp.heroLit()) return false;   //951: a lit lamp gives you away
 		return Lighting.ambientAt(h.pos) < DARK;
 	}
 
 	/** is this character our hero, hidden in the shadows? */
 	public static boolean hides(Char c) {
 		return c == Dungeon.hero && hidden();
+	}
+
+	/** 951: enemies notice a lit lamp in the dark more easily (x1.25 in the dark, x1.5 in pitch black) */
+	public static float detectMult(Char c) {
+		if (c != Dungeon.hero || !Lighting.active() || !Lamp.heroLit()) return 1f;
+		float amb = Lighting.ambientAt(c.pos);
+		return amb < 0.08f ? 1.5f : amb < DARK ? 1.25f : 1f;
 	}
 
 	/** 0..100: how easy our hero is to spot right now */
@@ -76,6 +89,10 @@ public class Shadows {
 		if (h.buff(Light.class) != null) amb = 1f;
 		float v = 0.15f + 0.85f * amb;
 		if (still < 1) v = Math.max(v, 0.45f);      // moving or fighting draws the eye
+		if (Lamp.heroLit() && Lighting.active()) {   //951: a lit lamp in the dark stands out
+			if (amb < 0.08f) v = 1f;
+			else if (amb < DARK + 0.1f) v = Math.max(v, 0.5f);
+		}
 		if (hidden()) v = Math.min(v, 0.15f);
 		return Math.round(Math.min(1f, v) * 100);
 	}

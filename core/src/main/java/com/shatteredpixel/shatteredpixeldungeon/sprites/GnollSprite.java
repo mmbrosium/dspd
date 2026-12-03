@@ -28,23 +28,36 @@ public class GnollSprite extends MobSprite {
 	
 	public GnollSprite() {
 		super();
-		
-		texture( Assets.Sprites.GNOLL );
+		build( Assets.Sprites.GNOLL, 0 );
+		play( idle );
+	}
+
+	private void build( Object tex, int o ) {
+		texture( tex );
 		
 		TextureFilm frames = new TextureFilm( texture, 12, 15 );
 		
 		idle = new Animation( 2, true );
-		idle.frames( frames, 0, 0, 0, 1, 0, 0, 1, 1 );
+		idle.frames( frames, o+0, o+0, o+0, o+1, o+0, o+0, o+1, o+1 );
 		
 		run = new Animation( 12, true );
-		run.frames( frames, 4, 5, 6, 7 );
+		run.frames( frames, o+4, o+5, o+6, o+7 );
 		
 		attack = new Animation( 12, false );
-		attack.frames( frames, 2, 3, 0 );
+		attack.frames( frames, o+2, o+3, o+0 );
 		
 		die = new Animation( 12, false );
-		die.frames( frames, 8, 9, 10 );
-		
-		play( idle );
+		die.frames( frames, o+8, o+9, o+10 );
+	}
+
+	//951 (Pavor): gnoll scouts come in a few looks (bloodied, mangy)
+	@Override
+	public void link( com.shatteredpixel.shatteredpixeldungeon.actors.Char ch ) {
+		super.link( ch );
+		int v = com.shatteredpixel.shatteredpixeldungeon.seshpd.MobLooks.variant( ch, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll.class );
+		if (v > 0) {
+			build( com.shatteredpixel.shatteredpixeldungeon.seshpd.MobLooks.GNOLLS, (v - 1) * 21 );
+			play( idle );
+		}
 	}
 }

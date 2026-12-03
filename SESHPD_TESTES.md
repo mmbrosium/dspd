@@ -52,11 +52,23 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] K4. Ferreiro (andares 11-14): oferece "Limpar" por ouro; sem ouro avisa; "Outro assunto" segue a conversa normal.
 - [ ] K5. Vasculhar bastante: às vezes aparece pedra de amolar ou creme. Loja (com Pavor) vende os dois.
 
-## L. Armaduras com atributo (novo, 948)
-- [ ] L1. Examinar cada armadura (fora as iniciais e heroicas): aparece "Atributo único" com o efeito dela.
+## L. Armaduras com atributo (refeito, 949)
+- [ ] L1. Examinar cada armadura (fora as iniciais e heroicas): aparece "Atributo único" com o efeito novo.
 - [ ] L2. Pergaminho de transmutação numa armadura: vira outra da MESMA força, mantendo nível, glifo, desgaste e selo.
 - [ ] L3. Transmutar armadura inicial: recusa com mensagem e o pergaminho volta. Heroica: "Você não pode fugir do destino de ser o/a <classe>!".
-- [ ] L4. Corino pede 1 de força a menos; malha tira 1 de dano por golpe; brunea dá pressa ao esquivar.
+- [ ] L4. Couro: esquiva maior no painel. Malha: dano recebido cai 1/3. Placas: bate 10% mais forte e recebe 20% menos.
+- [ ] L5. Brunea: no primeiro golpe num inimigo aparece um segundo número (metade do dano) com "!" branco, sem gastar turno.
+- [ ] L6. Peitoral: com metade da vida o dano cai; com 1/3 cai mais. Armadilha NÃO conta como magia.
+- [ ] L7. Placas de couro: com pouca vida ataca mais rápido; com muita, fome e sede sobem mais devagar.
+- [ ] L8. Escamas de couro: aleijado/raízes curtos (até 2 turnos = nem pega). Placas: laceração "raspa nas placas".
+- [ ] L9. Escamas de dragão: sem pânico/terror; fogo dura pouco e machuca menos.
+
+## N. Inimigos desconfiados e loot raro (novo, 949, com Pavor)
+- [ ] N1. Editor → Status → "[teste] inimigo ao lado" → "Rato vagando, longe": o rato mostra "?" quando te vê de longe.
+- [ ] N2. Com "?", ele vem olhar mas só depois pode virar "!" (caçando). Dá pra fugir da vista e ele se perde.
+- [ ] N3. Chefes também começam desconfiados.
+- [ ] N4. Andares com bem menos itens soltos; inimigos deixam cair menos coisa.
+- [ ] N5. Sem o Pavor, inimigos se comportam como antes.
 
 ## M. Luz e escuridão (novo, 948, com Pavor)
 - [ ] M1. Longe do herói o chão e as paredes escurecem, com névoa se mexendo devagar.

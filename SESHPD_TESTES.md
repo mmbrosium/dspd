@@ -53,7 +53,7 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] K5. Vasculhar bastante: às vezes aparece pedra de amolar ou creme. Loja (com Pavor) vende os dois.
 
 ## L. Armaduras com atributo (refeito, 949)
-- [ ] L0. Editor → Status → "[teste] inimigo ao lado" → "Autoteste": deve dizer "tudo certo" (55 checagens).
+- [ ] L0. Editor → Status → "[teste] inimigo ao lado" → "Autoteste": deve dizer "tudo certo" (63 checagens).
 - [ ] L1. Examinar cada armadura (fora as iniciais e heroicas): aparece "Atributo único" com o efeito novo.
 - [ ] L2. Pergaminho de transmutação numa armadura: vira outra da MESMA força, mantendo nível, glifo, desgaste e selo.
 - [ ] L3. Transmutar armadura inicial: recusa com mensagem e o pergaminho volta. Heroica: "Você não pode fugir do destino de ser o/a <classe>!".
@@ -98,6 +98,17 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] M3. Prisão: tochas na parede iluminam em volta e tremulam. Velas das salas com tema também.
 - [ ] M4. Sem o Pavor, nada muda.
 - [ ] M5. Celular: o jogo não fica lento.
+
+## P. Lampião, óleo e piso (novo, 951, com Pavor)
+- [ ] P1. Partida nova: lampião na barra rápida (3/3). Partida antiga: aparece no primeiro turno.
+- [ ] P2. Tocar no lampião: apaga/acende, gasta 1 turno, o ícone muda.
+- [ ] P3. Apagado no escuro: só enxerga 2 passos; inimigos mais longe somem. Dá para ficar "nas sombras".
+- [ ] P4. Aceso no escuro: Visibilidade sobe (50% a 100%), não dá para se esconder.
+- [ ] P5. Andar 150 passos aceso gasta 1 gota; sem óleo ele apaga sozinho.
+- [ ] P6. 2 gotas de óleo por andar; pegar enche o lampião (cheio: vira 4/4, 5/5...). Loja vende frasco; o ferreiro dá um.
+- [ ] P7. Frasco de óleo: enche até 3 gotas e vira frasco vazio.
+- [ ] P8. Ratos e gnolls batedores com visuais diferentes.
+- [ ] P9. Muitos castigos juntos: dano/precisão/esquiva não caem abaixo de 66% (painel de atributos).
 
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.

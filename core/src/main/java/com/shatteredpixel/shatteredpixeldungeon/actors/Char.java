@@ -510,6 +510,7 @@ public abstract class Char extends Actor {
 			}
 
 			enemy.damage( effectiveDamage, this );
+			com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.bruneaBonus(this, enemy, effectiveDamage); //seshpd: brigandine extra blow
 
 			if (buff(FireImbue.class) != null)  buff(FireImbue.class).proc(enemy);
 			if (buff(FrostImbue.class) != null) buff(FrostImbue.class).proc(enemy);
@@ -596,7 +597,6 @@ public abstract class Char extends Actor {
 					enemy.sprite.showStatus(CharSprite.NEUTRAL, enemy.defenseVerb());
 				}
 			}
-			com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.onDodge(enemy); //seshpd: armour traits
 			if (visibleFight) {
 				//TODO enemy.defenseSound? currently miss plays for monks/crab even when they parry
 				Sample.INSTANCE.play(Assets.Sounds.MISS);
@@ -686,6 +686,8 @@ public abstract class Char extends Actor {
 	}
 
 	private static int hitMissIcon = -1;
+	//seshpd: lets a bonus blow show its own icon
+	public static void seshpdHitIcon(int icon){ hitMissIcon = icon; }
 
 	public int attackSkill( Char target ) {
 		return 0;
@@ -1285,7 +1287,6 @@ public abstract class Char extends Actor {
 		float stealth = 0;
 
 		stealth += Obfuscation.stealthBoost(this, glyphLevel(Obfuscation.class));
-		stealth += com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.stealth(this); //seshpd: armour traits
 
 		//seshpd: a good-hearted hero is noticed sooner
 		if (this == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.good()) stealth -= 0.4f;
@@ -1380,6 +1381,7 @@ public abstract class Char extends Actor {
 	protected final HashSet<Class> immunities = new HashSet<>();
 	
 	public boolean isImmune(Class effect ){
+		if (com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.immune(this, effect)) return true; //seshpd: armour traits
 		HashSet<Class> immunes = new HashSet<>(immunities);
 		for (Property p : properties()){
 			immunes.addAll(p.immunities());

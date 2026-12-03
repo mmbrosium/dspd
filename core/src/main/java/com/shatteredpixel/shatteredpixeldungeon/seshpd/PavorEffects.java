@@ -137,7 +137,7 @@ public class PavorEffects {
 				GLog.w("Você está sangrando.");
 				break;
 			case LACERATION:
-				if (!com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.lacerationLands(hero)) { GLog.i("Os anéis do couro seguram a lâmina. Só um arranhão."); break; }
+				if (hero.isImmune(Wounds.Laceration.class)) { GLog.i("A lâmina raspa nas placas e não entra."); break; }
 				Buff.affect(hero, Wounds.Laceration.class);
 				GLog.n("Um corte fundo! Você precisa costurar isso.");
 				break;

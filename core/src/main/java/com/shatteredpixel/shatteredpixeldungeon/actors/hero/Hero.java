@@ -596,6 +596,7 @@ public class Hero extends Char {
 		float evasion = defenseSkill;
 		
 		evasion *= RingOfEvasion.evasionMultiplier( this );
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.evasionMult(this); //seshpd: armour traits
 
 		if (buff(Talent.LiquidAgilEVATracker.class) != null){
 			if (pointsInTalent(Talent.LIQUID_AGILITY) == 1){
@@ -819,7 +820,7 @@ public class Hero extends Char {
 
 		if (!RingOfForce.fightingUnarmed(this)) {
 			
-			return delay * belongings.attackingWeapon().delayFactor( this ) * com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.attackDelayMult(this); //seshpd
+			return delay * belongings.attackingWeapon().delayFactor( this ) * com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.attackDelayMult(this) * com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.attackDelayMult(this); //seshpd
 			
 		} else {
 			//Normally putting furor speed on unarmed attacks would be unnecessary
@@ -1578,6 +1579,8 @@ public class Hero extends Char {
 	@Override
 	public int attackProc( final Char enemy, int damage ) {
 		damage = super.attackProc( enemy, damage );
+		com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.bruneaCheck(this, enemy); //seshpd: armour traits
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.outgoing(this, enemy, damage);
 
 		//seshpd: the duelist's cloth armour adds a little to surprise attacks
 		if (enemy instanceof Mob && ((Mob) enemy).surprisedBy(this)
@@ -1711,6 +1714,7 @@ public class Hero extends Char {
 
 		//temporarily assign to a float to avoid rounding a bunch
 		float damage = dmg;
+		damage = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.incoming(this, damage, src); //seshpd: armour traits
 
 		Endure.EndureTracker endure = buff(Endure.EndureTracker.class);
 		if (!(src instanceof Char)){

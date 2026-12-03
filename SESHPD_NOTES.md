@@ -247,3 +247,13 @@ ferreiro reforja — nova missão do ferreiro; esconderijos/furtividade (ver aci
 - Luz e escuridão (Lighting): só visual + bônus de achar armadilhas/portas e de vasculhar perto da luz.
 - Pendente: corredores largos 3xY.
 - Estado: versão 948.
+
+## 949 feito
+- Atributos das armaduras refeitos (sem imitar glifos): ver SeshpdArmorPerks (resist/immune/incoming/outgoing/brunea).
+- Pavor: todo inimigo inimigo do herói passa por INVESTIGATING ("?") antes de caçar (Mob.seshpdInvestigates).
+  1º turno não confirma (exceto adjacente), 2º turno -0.33 de chance.
+- EmoIcon agora segue o dono mesmo sem câmera própria (antes o "?" ficava fora do lugar).
+- Pavor loot: itens soltos 3/4/5 -> 1/2/3; drop de inimigos x0.5. Itens garantidos não mudam.
+- Escolhas: malha não reduz dano de fome/sede; couro com malha só reduz (não evita); pele animal sem bônus de cansaço;
+  escamas de couro com 0 turnos = efeito não pega.
+- Pendente: corredores largos 3xY; pote de alquimia (jogador vai detalhar).

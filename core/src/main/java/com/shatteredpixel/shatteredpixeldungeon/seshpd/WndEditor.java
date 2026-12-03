@@ -322,11 +322,27 @@ public class WndEditor extends Window {
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon.class};
-						String[] names = new String[types.length];
+						String[] names = new String[types.length + 1];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
+						names[types.length] = "Rato vagando, longe (testa o \"?\")";
 						GameScene.show(new WndOptions("Teste", "Criar inimigo ao lado:", names) {
 							@Override
 							protected void onSelect(int index) {
+								if (index == types.length) {
+									//a wandering rat 4-6 cells away, in view, to see the investigating "?"
+									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob r = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+									int best = -1;
+									for (int c = 0; c < Dungeon.level.length(); c++) {
+										int d = Dungeon.level.distance(c, Dungeon.hero.pos);
+										if (d >= 4 && d <= 6 && Dungeon.level.heroFOV[c] && Dungeon.level.passable[c]
+												&& com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) { best = c; break; }
+									}
+									if (best < 0) { GLog.w("Sem espaço livre à vista, a 4-6 passos."); return; }
+									r.pos = best;
+									r.state = r.WANDERING;
+									GameScene.add(r);
+									return;
+								}
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m =
 										(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob) com.watabou.utils.Reflection.newInstance(types[index]);
 								for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {

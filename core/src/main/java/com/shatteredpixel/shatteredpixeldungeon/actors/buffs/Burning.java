@@ -196,6 +196,7 @@ public class Burning extends Buff implements Hero.Doom, Buff.DOTbuff {
 	}
 	
 	public void reignite( Char ch, float duration ) {
+		duration = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.burnDuration(ch, duration); //seshpd: escamas de dragão
 		if (ch.isImmune(Burning.class)){
 			if (ch.glyphLevel(Brimstone.class) >= 0){
 				//generate avg of 1 shield per turn per 50% boost, to a max of 4x boost

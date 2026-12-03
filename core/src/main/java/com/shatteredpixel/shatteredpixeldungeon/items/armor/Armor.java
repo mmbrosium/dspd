@@ -463,7 +463,6 @@ public class Armor extends EquipableItem {
 		}
 
 		int max = Math.round(tier * (2 + lvl) * seshpdDefenseMult() * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.mult(seshpdWear)) + augment.defenseFactor(lvl); //seshpd: danificado
-		max = SeshpdArmorPerks.drMax(this, max); //seshpd: armour traits
 		if (lvl > max){
 			return ((lvl - max)+1)/2;
 		} else {
@@ -645,7 +644,7 @@ public class Armor extends EquipableItem {
 			}
 		}
 		
-		return SeshpdArmorPerks.afterProc(this, defender, damage); //seshpd: armour traits
+		return damage;
 	}
 	
 	@Override

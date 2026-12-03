@@ -170,6 +170,7 @@ public abstract class Mob extends Char {
 	public void storeInBundle( Bundle bundle ) {
 		
 		super.storeInBundle( bundle );
+		bundle.put( "seshpd_herohit", seshpdHeroHit ); //seshpd
 
 		if (state == SLEEPING) {
 			bundle.put( STATE, Sleeping.TAG );
@@ -208,6 +209,7 @@ public abstract class Mob extends Char {
 	public void restoreFromBundle( Bundle bundle ) {
 		
 		super.restoreFromBundle( bundle );
+		seshpdHeroHit = bundle.getBoolean( "seshpd_herohit" ); //seshpd
 
 		if (bundle.getBoolean(USING_STEALTH)) {
 			activateSteathGameplayBehaviour();
@@ -272,7 +274,7 @@ public abstract class Mob extends Char {
 		} else {
 			sprite.hideAlert();
 			sprite.hideLost();
-			sprite.hideInvestigate();
+			if (state != INVESTIGATING) sprite.hideInvestigate(); //seshpd: the "?" stays while investigating
 		}
 		
 		if (paralysed > 0) {
@@ -1093,6 +1095,8 @@ public abstract class Mob extends Char {
 
 		dropBonus += ShardOfOblivion.lootChanceMultiplier()-1f;
 
+		//seshpd: Pavor e Inanição - enemies drop half as often
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) dropBonus *= 0.5f;
 		return lootChance * dropBonus;
 	}
 	
@@ -1291,6 +1295,7 @@ public abstract class Mob extends Char {
 				notice();
 				state = HUNTING;
 				target = enemy.pos;
+				if (seshpdInvestigates()) seshpdStartInvestigating(); //seshpd: wakes up wondering, not hunting
 			} else {
 				notice();
 				state = WANDERING;
@@ -1309,6 +1314,7 @@ public abstract class Mob extends Char {
 		public boolean act( boolean enemyInFOV, boolean justAlerted ) {
 			if (enemyInFOV && (justAlerted || Random.Float() < detectionChance(enemy))) {
 
+				seshpdJustAlerted = justAlerted; //seshpd
 				return noticeEnemy();
 
 			} else {
@@ -1324,12 +1330,19 @@ public abstract class Mob extends Char {
 		}
 
 		protected boolean noticeEnemy(){
+			AiState before = state; //seshpd
 			enemySeen = true;
 			
 			notice();
 			alerted = true;
 			state = HUNTING;
 			target = enemy.pos;
+
+			//seshpd: Pavor e Inanição - enemies first investigate ("?") before they really hunt
+			if (before != INVESTIGATING && !seshpdJustAlerted && seshpdInvestigates()) {
+				seshpdStartInvestigating();
+			}
+			seshpdJustAlerted = false;
 			
 			return true;
 		}
@@ -1469,6 +1482,7 @@ public abstract class Mob extends Char {
 
 		@Override
 		public boolean act(boolean enemyInFOV, boolean justAlerted) {
+			if (seshpdInvestigates()) investigatingTurns = enemyInFOV ? investigatingTurns + 1 : 0; //seshpd
 			if (enemyInFOV){
 				target = enemy.pos;
 			} else {
@@ -1485,7 +1499,37 @@ public abstract class Mob extends Char {
 		}
 
 		//same detection chance as wandering
+		//seshpd: with Pavor, lower on the first turn of investigating (as in the dwarven vault)
+		@Override
+		protected float detectionChance( Char enemy ){
+			float chance = super.detectionChance(enemy);
+			//the first turn is only a hunch ("?"): it can't be confirmed unless the hero is right next to it
+			if (seshpdInvestigates() && investigatingTurns <= 1 && distance(enemy) > 1) chance = 0;
+			else if (seshpdInvestigates() && investigatingTurns == 2 && chance <= 1) chance -= 0.33f;
+			return chance;
+		}
 
+	}
+
+	//seshpd: Pavor e Inanição - every enemy, bosses included, uses the "investigating" step
+	private boolean seshpdJustAlerted = false;
+	/** seshpd: brigandine - the hero already struck this enemy once */
+	public boolean seshpdHeroHit = false;
+
+	protected boolean seshpdInvestigates(){
+		return com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && !usingStealthGamePlay
+				&& alignment == Alignment.ENEMY && enemy == Dungeon.hero;
+	}
+
+	protected void seshpdStartInvestigating(){
+		alerted = false;
+		state = INVESTIGATING;
+		investigatingTurns = 0;
+		if (sprite != null) sprite.showInvestigate();
+		//hero must know if they are noticed
+		if (!Dungeon.level.heroFOV[pos]){
+			Buff.affect(Dungeon.hero, TalismanOfForesight.CharAwareness.class, 1f).charID = id();
+		}
 	}
 
 	protected class Fleeing implements AiState {

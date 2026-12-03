@@ -63,10 +63,15 @@ public class EmoIcon extends Image {
 				}
 			}
 
-			if (camera != null) {
-				PointF center = centerPoint();
-				x = PixelScene.align(camera, owner.x + owner.width() - center.x);
-				y = PixelScene.align(camera, owner.y - center.y);
+			//seshpd: follow the owner even before this icon has its own camera (it used to stay where it was made)
+			com.watabou.noosa.Camera cam = camera != null ? camera : camera();
+			PointF center = centerPoint();
+			if (cam != null) {
+				x = PixelScene.align(cam, owner.x + owner.width() - center.x);
+				y = PixelScene.align(cam, owner.y - center.y);
+			} else {
+				x = owner.x + owner.width() - center.x;
+				y = owner.y - center.y;
 			}
 		}
 	}

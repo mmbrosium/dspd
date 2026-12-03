@@ -61,7 +61,7 @@ public class Moodles {
 					if (hu != null) add += hu.isStarving() ? 1f : hu.hunger() >= Hunger.HUNGRY ? 0.5f : 0f;
 					Thirst th = h.buff(Thirst.class);
 					if (th != null) add += th.isParched() ? 1f : th.isThirsty() ? 0.5f : 0f;
-					points += add * com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.tirednessMult(h); //seshpd: armour traits
+					points += add;
 				}
 				int lv = level();
 				if (lv > lastLevel) {
@@ -170,6 +170,7 @@ public class Moodles {
 
 		void update(Hero h) {
 			if (SeshpdStory.has(SeshpdStory.CHILDHOOD, HeroClass.WARRIOR)) { level = 0; return; }   // espada de madeira
+			if (com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.noPanic(h)) { level = 0; return; }   // escamas de dragão
 			int n = 0;
 			// an ambush while standing in a doorway does not count
 			if (Dungeon.level.map[h.pos] != Terrain.OPEN_DOOR && Dungeon.level.map[h.pos] != Terrain.DOOR) {

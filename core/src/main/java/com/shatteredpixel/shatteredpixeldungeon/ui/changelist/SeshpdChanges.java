@@ -59,14 +59,22 @@ public class SeshpdChanges {
 				+ "Para deixar como era: a _pedra de amolar_ (armas), o _creme de polir_ (armaduras) ou o _ferreiro_, "
 				+ "que limpa tudo por um punhado de ouro. Pedras e cremes aparecem em caixas, estantes e na loja."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.ARMOR_MAIL), "Cada armadura com seu atributo",
-				"Couro: passos macios. Corino: pede 1 de força a menos. Pele animal: resiste ao frio e cansa menos. "
-				+ "Couro com malha: resiste a sangramento e laceração. Escamas de couro: resiste a aleijar e raízes. "
-				+ "Malha: 1 de dano a menos por golpe. Peitoral: protege 50% mais com pouca vida. "
-				+ "Escamas de lagarto: resiste a veneno e ácido. Placas de couro: a vida volta mais rápido. "
-				+ "Brunea: fica rápido depois de esquivar. Placas: resiste a paralisia, tontura e lentidão. "
-				+ "Escamas de dragão: resiste ao fogo.\n\n"
+				"Couro: +20% de esquiva. Pele animal: frio pela metade (congelar, gelar e dano). "
+				+ "Couro com malha: sangramento e laceração pela metade. Escamas de couro: aleijar e raízes/teias duram 75% menos. "
+				+ "Malha: todo dano 33% menor. Peitoral: com metade da vida ou menos, -25% de dano físico e -10% mágico; "
+				+ "com 1/3 da vida, -50% e -25% (armadilhas não contam como magia). "
+				+ "Escamas de lagarto: veneno, gás, ácido e corrosão 75% menores; sangramento 25% menor. "
+				+ "Placas de couro: abaixo de metade da vida, ataca 15% mais rápido; acima, fome e sede 33% menores. "
+				+ "Brunea: o primeiro golpe num inimigo (ou um ataque surpresa) dá um golpe extra de metade do dano, sem gastar turno. "
+				+ "Placas: imune a laceração, +10% de dano causado e -20% de dano recebido. "
+				+ "Escamas de dragão: imune a medo (terror, pavor, pânico) e fogo 75% menor.\n\n"
 				+ "O _pergaminho de transmutação_ agora transforma armaduras em outra da mesma força, mantendo nível, "
 				+ "glifos e o selo. As iniciais e as heroicas não mudam."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.INVESTIGATE), "Inimigos desconfiados",
+				"Com o Pavor, todo inimigo (chefes também) primeiro desconfia: aparece um _?_ em cima dele. "
+				+ "Ele vem olhar, mas ainda não sabe onde você está. Só no turno seguinte ele pode te achar de vez (_!_). "
+				+ "Dá tempo de sair da vista ou se esconder.\n\n"
+				+ "Itens também ficaram raros: menos itens soltos pelo andar e os inimigos deixam cair metade do que deixavam."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CRATE_ICON), "Luz e escuridão",
 				"Com o Pavor, longe da luz o mapa fica escuro e com névoa. O herói, as tochas da prisão, velas, fogo, "
 				+ "brasas e a escada de entrada iluminam. Os inimigos continuam visíveis.\n\n"

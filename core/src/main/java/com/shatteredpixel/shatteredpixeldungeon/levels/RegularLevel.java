@@ -391,6 +391,11 @@ public abstract class RegularLevel extends Level {
 		if (feeling == Feeling.LARGE){
 			nItems += 2;
 		}
+
+		//seshpd: Pavor e Inanição - far fewer items lying around (1-2, 2-3 on large floors)
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()){
+			nItems = (nItems + 1) / 3 + (nItems >= 4 ? 1 : 0);
+		}
 		
 		for (int i=0; i < nItems; i++) {
 

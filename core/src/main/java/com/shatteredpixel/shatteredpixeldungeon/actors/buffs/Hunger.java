@@ -92,6 +92,7 @@ public class Hunger extends Buff implements Hero.Doom {
 				}
 				hungerDelay /= SaltCube.hungerGainMultiplier();
 				hungerDelay *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.hungerDelay(); //seshpd: carne seca
+				hungerDelay /= com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.hungerMult(target); //seshpd: placas de couro
 
 				float newLevel = level + (1f/hungerDelay);
 				if (newLevel >= STARVING) {

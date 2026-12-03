@@ -182,16 +182,22 @@ public class Buff extends Actor {
 	}
 	
 	public static<T extends FlavourBuff> T affect( Char target, Class<T> buffClass, float duration ) {
+		boolean had = target.buff( buffClass ) != null; //seshpd
 		T buff = affect( target, buffClass );
 		duration = com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.buffDuration(target, buff, duration); //seshpd
+		duration = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.buffDuration(target, buffClass, duration); //seshpd: escamas de couro
+		if (duration <= 0 && !had && com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.shrugs(target, buffClass)) { buff.detach(); return buff; }
 		buff.spend( duration * target.resist(buffClass) );
 		return buff;
 	}
 
 	//postpones an already active buff, or creates & attaches a new buff and delays that.
 	public static<T extends FlavourBuff> T prolong( Char target, Class<T> buffClass, float duration ) {
+		boolean had = target.buff( buffClass ) != null; //seshpd
 		T buff = affect( target, buffClass );
 		duration = com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.buffDuration(target, buff, duration); //seshpd
+		duration = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.buffDuration(target, buffClass, duration); //seshpd: escamas de couro
+		if (duration <= 0 && !had && com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.shrugs(target, buffClass)) { buff.detach(); return buff; }
 		buff.postpone( duration * target.resist(buffClass) );
 		return buff;
 	}

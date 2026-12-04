@@ -330,6 +330,7 @@ Decidido pelo jogador:
 ## 957 feito
 - Itens novos padronizados (tools/style_check.py --tol=36 --apply): contorno preto sólido virou sombra translúcida alfa 102 (8 vizinhos, como o SPD), pixels soltos fora (menos estilhaços), cores trocadas só por cores do SPD quase iguais.
 - ATENÇÃO: os geradores antigos (keepsakes.py, food_items.py, etc.) reescrevem os slots; depois de rodar algum, rode style_check --apply de novo.
+- tools/ai_roundtrip.py: out DIR (ícones 512x512 para IA) / in NUM ARQ.png [--preview] (lê a imagem da IA, reduz para 16x16, tira fundo verde/rosa/branco, refaz sombra, grava). Fundo branco estraga item claro/vidro: peça fundo rosa #FF00FF.
 - tools/sprite_xlsx.py: export (planilha pixel a pixel, base SPD sugerida ao lado, bloco de texto para IA), import (lê de volta, refaz a sombra), bases (folha com 3 bases sugeridas por forma+cor).
 
 ## 956 feito

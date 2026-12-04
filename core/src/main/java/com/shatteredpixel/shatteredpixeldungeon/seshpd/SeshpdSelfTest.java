@@ -246,6 +246,31 @@ public class SeshpdSelfTest {
 				check("xamã raro troca o xamã comum", RareMobs.alt(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman.RedShaman.class) != null, "");
 			}
 
+			// 954: sharpening, spore mask, blacksmith jobs
+			{
+				com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.MeleeWeapon sw = new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sword();
+				check("afiar: espada é lâmina (sangrar/desestabilizar)", Sharpen.kind(sw) == Sharpen.BLADE, "" + Sharpen.kind(sw));
+				check("afiar: machado de guerra é machado", Sharpen.kind(new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.BattleAxe()) == Sharpen.AXE, "");
+				check("afiar: maça é impacto", Sharpen.kind(new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Mace()) == Sharpen.BLUNT, "");
+				check("afiar: lança é perfurante", Sharpen.kind(new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Spear()) == Sharpen.PIERCE, "");
+				sw.seshpdSharp = Sharpen.BLEED; sw.seshpdSharpHits = 100;
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat dummy = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+				int procs = 0;
+				for (int i = 0; i < 100; i++) {
+					Sharpen.proc(sw, h, dummy, 5);
+					if (dummy.buff(Bleeding.class) != null) { procs++; Buff.detach(dummy, Bleeding.class); }
+				}
+				check("afiar: ~20% de chance, acaba em 100 golpes", procs > 5 && procs < 40 && sw.seshpdSharp == -1, procs + " " + sw.seshpdSharp);
+				sw.seshpdSharp = Sharpen.CRIPPLE; sw.seshpdSharpHits = 50;
+				Wear.set(sw, 1);
+				check("afiar: arma danificada perde o fio", sw.seshpdSharp == -1 && !Sharpen.canSharpen(sw), "" + sw.seshpdSharp);
+				Buff.affect(h, SporeMask.Worn.class, SporeMask.DURATION);
+				boolean inMine = SporeMask.inMine();
+				check("máscara: só protege do gás dentro da mina", h.isImmune(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class) == inMine, "mina=" + inMine);
+				Buff.detach(h, SporeMask.Worn.class);
+				check("ferreiro: 3 missões com nome", "Fungos".equals(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.typeName(3)), "");
+			}
+
 			// loot under Pavor: random floor items 3/4/5 -> 1/2/3
 			int[] want = {1, 2, 3};
 			for (int n = 3; n <= 5; n++) {

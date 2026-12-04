@@ -26,6 +26,25 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Ferreiro e mina", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite(), "Ferreiro: 3 missões",
+				"O ferreiro agora oferece os três serviços da mina: _cristais_, _gnolls_ e _fungos_. Ele recomenda um (o que a seed sorteou), "
+				+ "mas você escolhe. Todos pagam igual: até _3000 de favor_.\n\n"
+				+ "O _Seed Finder_ mostra as recompensas do ferreiro e a missão recomendada."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_SPORE_MASK), "Missão dos fungos",
+				"A mina tomada pelo fungo agora pode ser jogada. O _cogumelo gigante_ solta esporos quando você chega perto, em ciclo: "
+				+ "_tóxico, tóxico, corrosivo_.\n\n"
+				+ "Há _2 máscaras de esporos_ por andar da mina. Cada uma protege por _300 turnos_, e só contra o gás de lá."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_WHETSTONE), "Afiar",
+				"Serviço novo do ferreiro. Cada tipo de arma tem dois fios para escolher:\n\n"
+				+ "- _Lâminas:_ sangramento ou desestabilizar (-15% de precisão do alvo).\n"
+				+ "- _Machados:_ sangramento ou aleijar.\n"
+				+ "- _Impacto:_ tontura ou enfraquecer.\n"
+				+ "- _Perfurantes:_ aleijar ou desestabilizar.\n\n"
+				+ "20% de chance por golpe. Dura _100 golpes_ ou até a arma ficar danificada."));
+
 		changes = new ChangeInfo("Pavor e Inanição", false, null);
 		changes.hardlight(Window.TITLE_COLOR);
 		changeInfos.add(changes);

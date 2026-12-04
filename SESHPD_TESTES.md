@@ -140,6 +140,18 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] R10. Xamã de máscara preta: raio de luz dourada, cega rápido e deixa "Exposto" (não consegue se esconder, é notado mais fácil).
 - [ ] R11. Raros (morcego, DM-100, carniçal, golem) aparecem em 3 visuais diferentes.
 
+## S. 954 — Ferreiro, mina dos fungos, afiar
+- [ ] S1. Falar com o ferreiro abre um menu: Conversar / Afiar arma / Limpar (se tiver algo danificado).
+- [ ] S2. Conversar pela 1ª vez: lista com Cristais, Gnolls e Fungos, uma marcada "(recomendo)". A escolhida vira a missão.
+- [ ] S3. Seed Finder mostra as recompensas do ferreiro com "missão recomendada: X".
+- [ ] S4. Missão dos fungos: a mina tem mato alto, sentinelas de cogumelo e um cogumelo gigante no meio.
+- [ ] S5. Perto do cogumelo gigante sai gás a cada 10 turnos: tóxico, tóxico, corrosivo (mensagem no registro).
+- [ ] S6. Há 2 máscaras de esporos no chão da mina. VESTIR protege 300 turnos do gás tóxico/corrosivo, só dentro da mina.
+- [ ] S7. Matar o cogumelo gigante conta como chefe (+1000 de favor). Ouro escuro nas paredes como nas outras missões.
+- [ ] S8. Afiar: escolher arma (não danificada), aparecem 2 fios conforme o tipo (lâmina, machado, impacto, perfurante) e o preço.
+- [ ] S9. Arma afiada: às vezes mostra "Sangramento!", "Aleijar!" etc. no inimigo. A descrição mostra golpes restantes (100).
+- [ ] S10. Se a arma ficar danificada, o fio some.
+
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.
 - [ ] F2. Ataques animados diferentes (mordida, pulo, corte de vento...). 1 em 4 é o ataque normal.

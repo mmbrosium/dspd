@@ -320,3 +320,9 @@ Decidido pelo jogador:
 - Mind (sanidade 0-100, faixas 70/40/15, alucinações, sussurros), Fear (4ª pergunta, SeshpdStory.fear), Limbs (Arm/Leg, surpresa ignora braço, Splint cura), Chasm machuca perna.
 - PavorEffects ARM/LEG nos inimigos pesados. RareMobs: WhiteShaman (sombra, snuff no lampião), BlackShaman (luz, Exposed); 3 looks por raro (looks()/look()).
 - Não testado no jogo: tela da 4ª pergunta, alucinação, apagar lampião, celular. Autoteste 95 ok.
+
+## 954 feito
+- Blacksmith: menu (Conversar/Afiar/Limpar); escolha da missão (Quest.seshpdChosenFlag, salvo); type sorteado 1-3 = recomendação; typeName(); SeedFinder lista smithRewards.
+- Fungos: FungalCore solta gás a cada 10 turnos se o herói está a ≤9 (tóxico, tóxico, corrosivo); fungos imunes ao gás; MiningLevel dropa 2 SporeMask (Worn 300 turnos, imune a Toxic/Corrosive só em MiningLevel). Nós de micélio NÃO feitos.
+- Sharpen: Weapon.seshpdSharp/seshpdSharpHits; proc em Weapon.proc; Wear.set>0 limpa; Unsteady (precisão x0.85 em Char.hit).
+- Ícone provisório da máscara: tools/spore_mask.py (SESHPD+83).

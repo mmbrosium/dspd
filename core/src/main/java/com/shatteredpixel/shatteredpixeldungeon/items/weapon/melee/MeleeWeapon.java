@@ -329,6 +329,7 @@ public class MeleeWeapon extends Weapon {
 		String statsInfo = statsInfo();
 		if (!statsInfo.equals("")) info += "\n\n" + statsInfo;
 		info += com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.info(this); //seshpd: danificado
+		info += com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.info(this); //seshpd 954: afiada
 
 		switch (augment) {
 			case SPEED:

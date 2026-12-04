@@ -212,6 +212,18 @@ public class MiningLevel extends CavesLevel {
 			drop( Generator.randomUsingDefaults(Generator.Category.FOOD), cell );
 		}
 
+		//seshpd 954: two spore masks lie somewhere in the fungus mine
+		if (Blacksmith.Quest.Type() == Blacksmith.Quest.FUNGI){
+			for (int m = 0; m < 2; m++) {
+				cell = randomDropCell();
+				if (map[cell] == Terrain.HIGH_GRASS || map[cell] == Terrain.FURROWED_GRASS) {
+					map[cell] = Terrain.GRASS;
+					losBlocking[cell] = false;
+				}
+				drop( new com.shatteredpixel.shatteredpixeldungeon.seshpd.SporeMask(), cell );
+			}
+		}
+
 		if (Dungeon.isChallenged(Challenges.DARKNESS)){
 			cell = randomDropCell();
 			if (map[cell] == Terrain.HIGH_GRASS || map[cell] == Terrain.FURROWED_GRASS) {

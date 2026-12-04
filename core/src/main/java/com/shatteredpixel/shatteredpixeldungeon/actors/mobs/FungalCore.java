@@ -21,7 +21,14 @@
 
 package com.shatteredpixel.shatteredpixeldungeon.actors.mobs;
 
+import com.shatteredpixel.shatteredpixeldungeon.Dungeon;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.CorrosiveGas;
+import com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith;
+import com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene;
+import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
+import com.watabou.utils.Bundle;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.FungalCoreSprite;
 
 public class FungalCore extends Mob {
@@ -36,6 +43,53 @@ public class FungalCore extends Mob {
 
 		properties.add(Property.IMMOVABLE);
 		properties.add(Property.BOSS);
+
+		immunities.add(ToxicGas.class);   //seshpd 954
+		immunities.add(CorrosiveGas.class);
+	}
+
+	//seshpd 954: the core breathes out spores while you are near it: toxic, toxic, corrosive, again and again
+	public static final int GAS_RANGE = 9;
+	public static final int GAS_EVERY = 10;
+	private int gasCycle = 0;
+	private int gasTimer = 4;
+
+	@Override
+	protected boolean act() {
+		if (Dungeon.hero != null && Dungeon.hero.isAlive()
+				&& Dungeon.level.distance(pos, Dungeon.hero.pos) <= GAS_RANGE && --gasTimer <= 0) {
+			gasTimer = GAS_EVERY;
+			boolean corrosive = gasCycle % 3 == 2;
+			gasCycle++;
+			if (corrosive) {
+				CorrosiveGas g = Blob.seed(pos, 220, CorrosiveGas.class);
+				g.setStrength(3 + Dungeon.depth / 4, getClass());
+				GameScene.add(g);
+			} else {
+				GameScene.add(Blob.seed(pos, 280, ToxicGas.class));
+			}
+			if (Dungeon.level.heroFOV[pos]) {
+				GLog.w(corrosive ? "O cogumelo gigante solta uma nuvem de esporos CORROSIVOS!"
+						: "O cogumelo gigante solta uma nuvem de esporos tóxicos.");
+			}
+		}
+		return super.act();
+	}
+
+	@Override
+	public void storeInBundle(Bundle bundle) {
+		super.storeInBundle(bundle);
+		bundle.put("seshpd_gas_cycle", gasCycle);
+		bundle.put("seshpd_gas_timer", gasTimer);
+	}
+
+	@Override
+	public void restoreFromBundle(Bundle bundle) {
+		super.restoreFromBundle(bundle);
+		if (bundle.contains("seshpd_gas_cycle")) {
+			gasCycle = bundle.getInt("seshpd_gas_cycle");
+			gasTimer = bundle.getInt("seshpd_gas_timer");
+		}
 	}
 
 	@Override

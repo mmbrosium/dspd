@@ -85,21 +85,29 @@ public class Blacksmith extends NPC {
 			if (!f.collect()) Dungeon.level.drop(f, Dungeon.hero.pos).sprite.drop();
 			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p("\"Toma, sobrou um frasco de óleo da forja. Aqui embaixo, sem luz, você não dura.\"");
 		}
-		if (c == Dungeon.hero && !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty()) {
+		//954: talk, clean, or sharpen
+		if (c == Dungeon.hero) {
 			sprite.turnTo( pos, c.pos );
+			final boolean dirty = !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty();
 			final int cost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanCost(Dungeon.hero);
 			final Char ch = c;
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
+					String text = "\"Fala. Que que vai ser?\"\n\n_Afiar_: deixo o fio da sua arma com um efeito, dura 100 golpes.";
+					if (dirty) text += "\n_Limpar_: tiro arranhão, ferrugem e rachadura de tudo por _" + cost + " de ouro_.";
+					String[] opts = dirty
+							? new String[]{"Conversar", "Afiar arma", "Limpar (" + cost + " ouro)"}
+							: new String[]{"Conversar", "Afiar arma"};
 					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
-							new BlacksmithSprite(), "Ferreiro",
-							"\"Hm. Esse equipamento já viu dias melhores. Arranhão, ferrugem, rachadura... eu limpo tudo. "
-									+ "Fica igual era antes, nem melhor nem pior.\"\n\nLimpar tudo custa _" + cost + " de ouro_.",
-							"Limpar (" + cost + " ouro)", "Outro assunto") {
+							new BlacksmithSprite(), "Ferreiro", text, opts) {
 						@Override
 						protected void onSelect(int index) {
 							if (index == 0) {
+								seshpdInteract(ch);
+							} else if (index == 1) {
+								com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.offer(Dungeon.hero);
+							} else if (index == 2) {
 								if (Dungeon.gold < cost) {
 									GLog.w("Você não tem ouro suficiente.");
 									return;
@@ -110,8 +118,6 @@ public class Blacksmith extends NPC {
 								}
 								Item.updateQuickslot();
 								GLog.p("O ferreiro raspa, lixa e afia. Seu equipamento volta a ser como era.");
-							} else {
-								seshpdInteract(ch);
 							}
 						}
 					});
@@ -130,6 +136,39 @@ public class Blacksmith extends NPC {
 			return true;
 		}
 		
+		if (!Quest.given && !Quest.seshpdChosenFlag) {
+			//954: three jobs to pick from, one recommended (the one the seed rolled)
+			Game.runOnRenderThread(new Callback() {
+				@Override
+				public void call() {
+					if (Quest.type < 1 || Quest.type > 3) Quest.type = Random.IntRange(1, 3);
+					String[] opts = new String[3];
+					for (int i = 0; i < 3; i++) {
+						opts[i] = Quest.typeName(i + 1) + (Quest.type == i + 1 ? " (recomendo)" : "");
+					}
+					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+							new BlacksmithSprite(), "Ferreiro",
+							"\"Tenho três serviços lá na mina. Qualquer um paga igual: ouro escuro e um extra se derrubar o bicho grande, até _3000 de favor_.\n\n"
+									+ "_Cristais_: minerar no meio de cristais, com um pináculo de cristal guardando o fundo.\n"
+									+ "_Gnolls_: túneis cheios de gnolls e um geomante.\n"
+									+ "_Fungos_: a mina tomou fungo, tem gás e sentinelas de cogumelo.\n\n"
+									+ "Eu recomendo o dos _" + Quest.typeName(Quest.type).toLowerCase() + "_. Escolhe.\"",
+							opts) {
+						@Override
+						protected void onSelect(int index) {
+							if (index < 0 || index > 2) return;
+							Quest.type = index + 1;
+							Quest.seshpdChosenFlag = true;
+							seshpdInteract(Dungeon.hero);
+						}
+						@Override
+						public void onBackPressed() { }
+					});
+				}
+			});
+			return true;
+		}
+
 		if (!Quest.given) {
 
 			String msg1 = "";
@@ -149,7 +188,10 @@ public class Blacksmith extends NPC {
 			switch (Quest.type){
 				case Quest.CRYSTAL: msg2 += Messages.get(Blacksmith.this, "intro_quest_crystal"); break;
 				case Quest.GNOLL:   msg2 += Messages.get(Blacksmith.this, "intro_quest_gnoll"); break;
-				case Quest.FUNGI:   msg2 += Messages.get(Blacksmith.this, "intro_quest_fungi"); break;
+				case Quest.FUNGI:   msg2 += "Cuidado: a mina tomou fungo. As _sentinelas de cogumelo_ atiram veneno em quem elas veem, mas não andam. Fique fora da vista delas.\n\n"
+						+ "No fundo tem um _cogumelo gigante_ que solta esporos quando você chega perto: tóxico, tóxico, corrosivo, sem parar. "
+						+ "Os mineiros deixaram _duas máscaras de esporos_ lá embaixo. Cada uma segura 300 turnos, e só funciona lá dentro.\n\n"
+						+ "Pago a mais se você derrubar o cogumelo gigante."; break;
 			}
 
 			final String msg1Final = msg1;
@@ -248,7 +290,7 @@ public class Blacksmith extends NPC {
 		private static int type = 0;
 		public static final int CRYSTAL = 1;
 		public static final int GNOLL = 2;
-		public static final int FUNGI = 3; //The fungi quest is not implemented, only exists partially in code
+		public static final int FUNGI = 3; //seshpd 954: playable (spore gas + masks)
 
 		//quest state information
 		private static boolean spawned;
@@ -259,6 +301,7 @@ public class Blacksmith extends NPC {
 
 		//reward tracking. Stores remaining favor, the pickaxe, and how many of each reward has been chosen
 		public static int favor;
+		public static boolean seshpdChosenFlag = false; //954
 		public static Item pickaxe;
 		public static boolean freePickaxe;
 		public static int reforges;
@@ -273,6 +316,7 @@ public class Blacksmith extends NPC {
 		
 		public static void reset() {
 			seshpdOilGiven = false;
+			seshpdChosenFlag = false;
 			type        = 0;
 
 			spawned		= false;
@@ -325,6 +369,7 @@ public class Blacksmith extends NPC {
 			
 			node.put( SPAWNED, spawned );
 			node.put( SESHPD_OIL, seshpdOilGiven );
+			node.put( "seshpd_chosen", seshpdChosenFlag );
 			
 			if (spawned) {
 				node.put( TYPE, type );
@@ -358,6 +403,7 @@ public class Blacksmith extends NPC {
 
 			Bundle node = bundle.getBundle( NODE );
 			seshpdOilGiven = !node.isNull() && node.getBoolean( SESHPD_OIL );
+			seshpdChosenFlag = !node.isNull() && node.getBoolean( "seshpd_chosen" );
 			
 			if (!node.isNull() && (spawned = node.getBoolean( SPAWNED ))) {
 				type = node.getInt(TYPE);
@@ -402,8 +448,8 @@ public class Blacksmith extends NPC {
 				rooms.add(new BlacksmithRoom());
 				spawned = true;
 
-				//Currently cannot roll the fungi quest, as it is not fully implemented
-				type = Random.IntRange(1, 2);
+				//seshpd 954: the fungi quest is playable; this is the blacksmith's recommendation
+				type = Random.IntRange(1, 3);
 				
 				given = false;
 				generateRewards( true );
@@ -462,6 +508,15 @@ public class Blacksmith extends NPC {
 				smithGlyph = null;
 			}
 
+		}
+
+		public static String typeName(int t){
+			switch (t){
+				case CRYSTAL: return "Cristais";
+				case GNOLL:   return "Gnolls";
+				case FUNGI:   return "Fungos";
+				default:      return "?";
+			}
 		}
 
 		public static int Type(){

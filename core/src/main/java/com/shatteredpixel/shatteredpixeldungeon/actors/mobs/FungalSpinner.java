@@ -40,6 +40,9 @@ public class FungalSpinner extends Spinner {
 
 		EXP = 7;
 		maxLvl = -2;
+
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class); //seshpd 954
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.CorrosiveGas.class);
 	}
 
 	@Override

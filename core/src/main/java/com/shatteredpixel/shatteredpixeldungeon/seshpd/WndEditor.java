@@ -321,7 +321,8 @@ public class WndEditor extends Window {
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat.class,
 								RareMobs.RunicGolem.class,
 								RareMobs.WhiteShaman.class,
-								RareMobs.BlackShaman.class};
+								RareMobs.BlackShaman.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.FungalCore.class};
 						String[] names = new String[types.length + 5];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
 						names[types.length] = "Rato vagando, longe (testa o \"?\")";

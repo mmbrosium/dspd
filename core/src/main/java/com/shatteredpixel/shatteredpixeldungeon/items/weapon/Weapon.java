@@ -136,6 +136,8 @@ abstract public class Weapon extends KindOfWeapon {
 	@Override
 	public int proc( Char attacker, Char defender, int damage ) {
 
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.proc(this, attacker, defender, damage); //seshpd 954
+
 		if (attacker.buff(MagicImmune.class) == null) {
 			Enchantment trinityEnchant = null;
 			//only when it's the hero or a char that uses the hero's weapon
@@ -234,6 +236,8 @@ abstract public class Weapon extends KindOfWeapon {
 		bundle.put( ENCHANTMENT, enchantment );
 		bundle.put( "seshpd_ench2", seshpdEnchant2 ); //seshpd
 		bundle.put( "seshpd_wear", seshpdWear ); //seshpd
+		bundle.put( "seshpd_sharp", seshpdSharp ); //seshpd 954
+		bundle.put( "seshpd_sharp_hits", seshpdSharpHits );
 		bundle.put( ENCHANT_HARDENED, enchantHardened );
 		bundle.put( CURSE_INFUSION_BONUS, curseInfusionBonus );
 		bundle.put( MASTERY_POTION_BONUS, masteryPotionBonus );
@@ -248,6 +252,8 @@ abstract public class Weapon extends KindOfWeapon {
 		enchantment = (Enchantment)bundle.get( ENCHANTMENT );
 		seshpdEnchant2 = bundle.contains("seshpd_ench2") ? (Enchantment)bundle.get( "seshpd_ench2" ) : null; //seshpd
 		seshpdWear = bundle.contains("seshpd_wear") ? bundle.getInt("seshpd_wear") : 0; //seshpd
+		seshpdSharp = bundle.contains("seshpd_sharp") ? bundle.getInt("seshpd_sharp") : -1; //seshpd 954
+		seshpdSharpHits = bundle.contains("seshpd_sharp_hits") ? bundle.getInt("seshpd_sharp_hits") : 0;
 		enchantHardened = bundle.getBoolean( ENCHANT_HARDENED );
 		curseInfusionBonus = bundle.getBoolean( CURSE_INFUSION_BONUS );
 		masteryPotionBonus = bundle.getBoolean( MASTERY_POTION_BONUS );
@@ -464,6 +470,8 @@ abstract public class Weapon extends KindOfWeapon {
 	public Enchantment seshpdEnchant2 = null;
 	//seshpd: danificado (0 = fine, 1..3 = scratched, rusty, broken)
 	public int seshpdWear = 0;
+	public int seshpdSharp = -1;     //seshpd 954: Sharpen effect, -1 = none
+	public int seshpdSharpHits = 0;
 
 	public Weapon enchant( Enchantment ench ) {
 		if (ench == null || !ench.curse()) curseInfusionBonus = false;

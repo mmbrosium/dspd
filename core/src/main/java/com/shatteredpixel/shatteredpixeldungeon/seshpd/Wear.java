@@ -40,7 +40,10 @@ public class Wear {
 
 	public static void set(Item it, int wear) {
 		wear = Math.max(0, Math.min(MAX, wear));
-		if (it instanceof Weapon) ((Weapon) it).seshpdWear = wear;
+		if (it instanceof Weapon) {
+			((Weapon) it).seshpdWear = wear;
+			if (wear > 0) Sharpen.clear((Weapon) it); //954: a worn weapon loses its edge
+		}
 		else if (it instanceof Armor) ((Armor) it).seshpdWear = wear;
 	}
 

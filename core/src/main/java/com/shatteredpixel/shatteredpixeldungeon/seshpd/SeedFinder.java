@@ -103,14 +103,14 @@ public class SeedFinder {
 
 	// ---- seed simulation ----
 
-	private static boolean ghostSeen, wandmakerSeen, impSeen;
+	private static boolean ghostSeen, wandmakerSeen, impSeen, smithSeen;
 
 	private static void initRun(long seed) {
 		Dungeon.seed = seed;
 		Dungeon.customSeedText = DungeonSeed.convertToCode(seed);
 		GamesInProgress.selectedClass = HeroClass.WARRIOR;
 		Dungeon.init();
-		ghostSeen = wandmakerSeen = impSeen = false;
+		ghostSeen = wandmakerSeen = impSeen = smithSeen = false;
 	}
 
 	/** Generates the next floor and returns everything worth listing on it. */
@@ -156,6 +156,17 @@ public class SeedFinder {
 			wandmakerSeen = true;
 			out.add(new Found(depth, Wandmaker.Quest.wand1, "recompensa do Wandmaker"));
 			out.add(new Found(depth, Wandmaker.Quest.wand2, "recompensa do Wandmaker"));
+		}
+		//954: the blacksmith's rewards and the job he recommends
+		if (!smithSeen && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.smithRewards != null
+				&& com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.Type() != 0) {
+			smithSeen = true;
+			String where = "Ferreiro (missão recomendada: "
+					+ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.typeName(
+							com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.Type()) + ")";
+			for (Item i : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.smithRewards) {
+				out.add(new Found(depth, i, where));
+			}
 		}
 		if (!impSeen && Imp.Quest.reward != null) {
 			impSeen = true;

@@ -44,6 +44,9 @@ public class FungalSentry extends Mob {
 
 		properties.add(Property.IMMOVABLE);
 		properties.add(Property.MINIBOSS);
+
+		immunities.add(ToxicGas.class); //seshpd 954
+		immunities.add(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.CorrosiveGas.class);
 	}
 
 	@Override

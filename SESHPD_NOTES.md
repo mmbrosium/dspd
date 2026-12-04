@@ -327,6 +327,11 @@ Decidido pelo jogador:
 - Sharpen: Weapon.seshpdSharp/seshpdSharpHits; proc em Weapon.proc; Wear.set>0 limpa; Unsteady (precisão x0.85 em Char.hit).
 - Ícone provisório da máscara: tools/spore_mask.py (SESHPD+83).
 
+## 957 feito
+- Itens novos padronizados (tools/style_check.py --tol=36 --apply): contorno preto sólido virou sombra translúcida alfa 102 (8 vizinhos, como o SPD), pixels soltos fora (menos estilhaços), cores trocadas só por cores do SPD quase iguais.
+- ATENÇÃO: os geradores antigos (keepsakes.py, food_items.py, etc.) reescrevem os slots; depois de rodar algum, rode style_check --apply de novo.
+- tools/sprite_xlsx.py: export (planilha pixel a pixel, base SPD sugerida ao lado, bloco de texto para IA), import (lê de volta, refaz a sombra), bases (folha com 3 bases sugeridas por forma+cor).
+
 ## 956 feito
 - Ferreiro com 4 menus (Blacksmith.interact): Conversar (seshpdTalk, dicas aleatórias), Missões (seshpdMissions: intro/ferramentas via seshpdInteract, depois Progresso/Entregar), Manutenção (seshpdMaintenance: Limpar/Afiar), Forja (seshpdForge: WndSmith/WndBlacksmith, ou recusa sem favor).
 - Ícones novos (tools/mine_tools.py): luva (base Gloves), bolsa (odre espelhado e escurecido), estilhaços (verde+azul+pó), nó de fungo. Contorno alfa 102 como os itens do jogo.

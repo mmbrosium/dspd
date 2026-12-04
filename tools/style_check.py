@@ -6,7 +6,7 @@ Aplica os filtros automáticos e gera uma folha antes/depois. Não altera items.
   3b no máximo 13 cores (90% dos itens do SPD ficam nisso) (junta a cor menos usada na mais parecida)
   3d contorno preto SÓLIDO (sprite sem sombra translúcida): o anel preto de fora sai e vira sombra
   3c refaz o contorno como o SPD: preto alfa 102 em volta de tudo (8 vizinhos)
-uso: python3 tools/style_check.py SAIDA_DIR"""
+uso: python3 tools/style_check.py SAIDA_DIR [--tol=36] [--apply]"""
 import sys, os
 from collections import Counter
 from PIL import Image, ImageDraw, ImageFont
@@ -14,6 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 SRC = os.path.join(os.path.dirname(__file__), '..', 'core/src/main/assets/sprites/items.png')
 SHADOW = (0, 0, 0, 102)
 MAXC = 13   # p90 dos itens originais
+PAL_TOL = 36   # diferença máxima (ao quadrado) para trocar uma cor pela do SPD
+KEEP_LOOSE = {86}  # estilhaços: o pó é de propósito
 im = Image.open(SRC).convert('RGBA')
 
 def cr(i):
@@ -52,7 +54,7 @@ def nearest(c):
     if c not in cache:
         L = lab(c); best = min(PAL, key=lambda p: sum((u - v) ** 2 for u, v in zip(L, LP[p])))
         #trava: só troca se a cor do SPD for parecida (diferença < 12); senão mantém a nossa
-        cache[c] = best if sum((u - v) ** 2 for u, v in zip(L, LP[best])) < 144 else c
+        cache[c] = best if sum((u - v) ** 2 for u, v in zip(L, LP[best])) < PAL_TOL else c
     return cache[c]
 
 def stats(s):
@@ -67,14 +69,15 @@ def stats(s):
 def has_shadow(s):
     return any(0 < s.getpixel((x, y))[3] < 255 for y in range(16) for x in range(16))
 
-def fix(s):
+def fix(s, k=-1):
     so = solids(s)
     if not has_shadow(s):                                                        # 3d
         edge = [q for q in so if any(p not in so for p in n8(*q))]
         dark = [q for q in edge if lab(so[q])[0] < 22]
         if len(dark) > len(edge) / 2 and len(dark) < 0.4 * len(so):   #trava: não apagar o item
             so = {q: c for q, c in so.items() if q not in set(dark)}
-    so = {q: c for q, c in so.items() if any(p in so for p in n8(*q))}          # 3a
+    if k not in KEEP_LOOSE:
+        so = {q: c for q, c in so.items() if any(p in so for p in n8(*q))}      # 3a
     so = {q: nearest(c) for q, c in so.items()}                                  # 1
     while len(set(so.values())) > MAXC:                                          # 3b
         cnt = Counter(so.values()); worst = min(cnt, key=cnt.get)
@@ -102,7 +105,10 @@ for k in range(8): NAMES += [f"comida {k+1} arriscada", f"comida {k+1} podre"]
 NAMES += ["máscara de esporos", "luva mágica", "bolsa purificadora", "estilhaços", "nó de fungo"]
 
 if __name__ == '__main__':
-    outdir = sys.argv[1] if len(sys.argv) > 1 else '.'
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    outdir = args[0] if args else '.'
+    if '--tol' in ' '.join(sys.argv):
+        PAL_TOL = int([a for a in sys.argv if a.startswith('--tol=')][0][6:])
     Z, COLS = 5, 6
     CW, CH = 16 * Z * 2 + 36, 16 * Z + 58
     items = [(k, cr(512 + k)) for k in range(88) if solids(cr(512 + k))]
@@ -117,7 +123,7 @@ if __name__ == '__main__':
     report = []
     for n, (k, s) in enumerate(items):
         x0, y0 = 10 + (n % COLS) * CW, 64 + (n // COLS) * CH
-        f = fix(s)
+        f = fix(s, k)
         fixed.paste(f, ((512 + k) % 16 * 16, (512 + k) // 16 * 16))
         for j, spr in enumerate((s, f)):
             bx = x0 + j * (16 * Z + 12)
@@ -139,3 +145,5 @@ if __name__ == '__main__':
     with open(os.path.join(outdir, 'fiscal.txt'), 'w') as fh:
         for k, name, st, sf in report: fh.write(f"{k:3} {name:24} antes {st}  depois {sf}\n")
     print(len(items), "sprites")
+    if '--apply' in sys.argv:
+        fixed.save(SRC); print("aplicado em items.png")

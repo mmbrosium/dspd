@@ -35,7 +35,8 @@ public class SeshpdChanges {
 				+ "- _Missões:_ o serviço da mina, o progresso e a entrega do minério.\n"
 				+ "- _Manutenção:_ limpar o equipamento e afiar armas.\n"
 				+ "- _Forja:_ reforjar, endurecer, aprimorar e o resto.\n\n"
-				+ "Ícones novos para a luva mágica, a bolsa purificadora, os estilhaços e o nó de fungo."));
+				+ "Ícones novos para a luva mágica, a bolsa purificadora, os estilhaços e o nó de fungo.\n\n"
+				+ "Todos os itens novos agora têm a sombra suave dos itens originais, sem contorno preto sólido."));
 		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite(), "Mina do ferreiro: elevador",
 				"Debaixo da forja tem um _elevador_ para _três andares de mina_, um serviço em cada. Vá e volte quando quiser:\n\n"
 				+ "- _1º andar, cristais:_ a _luva mágica_ arranca _estilhaços de cristal_ sem quebrar. Chefe: cristal gigante.\n"

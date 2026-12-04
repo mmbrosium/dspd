@@ -315,11 +315,11 @@ public class WndEditor extends Window {
 					protected void onClick() {
 						hide();
 						final Class<?>[] types = {com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime.class,
+								RareMobs.PaleBat.class,
+								RareMobs.OverloadedDM.class,
+								RareMobs.PutridGhoul.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk.class,
+								RareMobs.RunicGolem.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon.class};
 						String[] names = new String[types.length + 3];

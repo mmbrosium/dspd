@@ -83,7 +83,7 @@ public class Fresh {
 			s += " Comer assim pode dar enjoo ou envenenar."
 					+ (savable(f) ? " Com _água e uma erva_ dá para salvar: vira carne cozida." : "");
 		} else if (f.freshStage == PODRE) {
-			s += " Não tem mais salvação. Comer faz mal; jogada no chão, o cheiro _atrai inimigos_.";
+			s += " Não tem mais salvação. Comer faz mal; jogada no chão, o cheiro _atrai inimigos_. No pote de alquimia vira _1 de energia_.";
 		} else if (!f.freshTouched) {
 			s += " Só começa a estragar depois que você pegar.";
 		}

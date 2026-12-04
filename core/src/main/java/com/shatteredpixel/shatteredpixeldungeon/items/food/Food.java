@@ -226,6 +226,13 @@ public class Food extends Item {
 		}
 	}
 
+	//seshpd 952: rotten food is only good for bait, or 1 alchemy energy each
+	@Override
+	public int energyVal() {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.active(this) && freshStage >= com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.PODRE) return quantity;
+		return super.energyVal();
+	}
+
 	@Override
 	public boolean isUpgradable() {
 		return false;

@@ -312,3 +312,6 @@ Decidido pelo jogador:
 - Frasco vazio (Oil.Empty) ganhou ÁGUA e MOLOTOV. items.png agora 256x624 (tools/food_items.py, SESHPD+52..82).
 - Spawn: RegularLevel (erva, 60% fruta, 20% doce), ShopRoom (erva vermelha, bebida, doce), Scenery L_FOOD -> pavorFood, randomMedical com ervas.
 - WndSpawnList/WndSpawnItem agora usam name() (antes mostravam "NO TEXT FOUND" nos itens seshpd).
+- 952b: RareMobs (só Pavor, via MobSpawner.swapMobAlts): PaleBat, OverloadedDM, PutridGhoul, RunicGolem; folhas
+  recoloridas em tools/rare_mobs.py (sprites/seshpd_*_rare.png). Sprite troca a textura e chama frame(idle.frames[0])
+  (sem isso a janela de info quebrava). Food.energyVal(): podre = 1 por unidade. Estragar por troca de andar: só no chão.

@@ -249,6 +249,7 @@ public class MobSpawner extends Actor {
 			if (Random.Float() < altChance) {
 				Class<? extends Mob> cl = rotation.get(i);
 				Class<? extends Mob> alt = RARE_ALTS.get(cl);
+				if (alt == null) alt = com.shatteredpixel.shatteredpixeldungeon.seshpd.RareMobs.alt(cl);   //seshpd: rare bat, DM-100, ghoul, golem
 				if (alt != null) {
 					rotation.set(i, alt);
 				}

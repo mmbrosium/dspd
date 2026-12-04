@@ -84,6 +84,13 @@ public class SeshpdChanges {
 				+ "Os inimigos ficam com a mesma escuridão e névoa do chão onde estão. No escuro eles _piscam em vermelho_ de vez em quando, "
 				+ "para você ainda conseguir achá-los.\n\n"
 				+ "Na luz é mais fácil notar armadilhas e portas escondidas, e vasculhar rende mais. No escuro, menos."));
+		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.seshpd.RareMobs.PaleBatSprite(), "Inimigos raros novos",
+				"Com o Pavor, quatro inimigos ganharam uma versão rara (1 em 50, como o rato albino):\n\n"
+				+ "- _Morcego pálido:_ bebe todo o sangue que tira e abre feridas. Sempre carrega uma poção de cura.\n"
+				+ "- _DM-100 sobrecarregado:_ o raio pode paralisar por um instante e ele explode em faíscas ao ser destruído. Deixa um frasco de óleo.\n"
+				+ "- _Carniçal pútrido:_ mordidas envenenam e podem infeccionar. Às vezes deixa uma erva azul.\n"
+				+ "- _Golem rúnico:_ as runas absorvem 1/3 da magia e dos elementos, e os golpes aleijam. Sempre deixa um equipamento.\n\n"
+				+ "Comida podre agora vira _1 de energia_ no pote de alquimia."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_ROT), "Comida que estraga",
 				"Com o Pavor, a _carne_ (e o que se faz com ela) e as novas _frutas e legumes_ (maçã, cenoura, batata) estragam. "
 				+ "Têm _3 cargas_: a cada _200 passos_ na mochila perde uma; sem cargas, passa de fase: _limpa, arriscada, podre_. "

@@ -27,6 +27,13 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM100;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem;
 import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob;
+import com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Blindness;
+import com.shatteredpixel.shatteredpixeldungeon.actors.buffs.FlavourBuff;
+import com.shatteredpixel.shatteredpixeldungeon.effects.MagicMissile;
+import com.shatteredpixel.shatteredpixeldungeon.sprites.ShamanSprite;
+import com.shatteredpixel.shatteredpixeldungeon.ui.BuffIndicator;
+import com.watabou.noosa.Image;
 import com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText;
 import com.shatteredpixel.shatteredpixeldungeon.effects.particles.SparkParticle;
 import com.shatteredpixel.shatteredpixeldungeon.sprites.BatSprite;
@@ -52,7 +59,19 @@ public class RareMobs {
 	}
 
 	public static Class<? extends Mob> alt(Class<? extends Mob> cl) {
-		return Pavor.active() ? ALTS.get(cl) : null;
+		if (!Pavor.active()) return null;
+		if (Shaman.class.isAssignableFrom(cl)) return Random.Int(2) == 0 ? WhiteShaman.class : BlackShaman.class;
+		return ALTS.get(cl);
+	}
+
+	/** 3 looks for each rare (by the mob's id, like the rat/gnoll looks) */
+	static int looks(Char ch) {
+		return ch == null ? 0 : (int) (((ch.id() * 2654435761L) >>> 8) % 3);
+	}
+
+	static void look(CharSprite s, com.watabou.noosa.MovieClip.Animation idle, String name, int k) {
+		s.texture("sprites/seshpd_" + name + "_rare" + (k == 0 ? "" : "_" + (k + 1)) + ".png");
+		if (idle != null) { s.frame(idle.frames[0]); s.play(idle, true); }
 	}
 
 	// ================================================================ morcego pálido
@@ -83,7 +102,8 @@ public class RareMobs {
 	}
 
 	public static class PaleBatSprite extends BatSprite {
-		public PaleBatSprite() { super(); texture("sprites/seshpd_bat_rare.png"); frame(idle.frames[0]); }
+		public PaleBatSprite() { super(); look(this, idle, "bat", 0); }
+		@Override public void link(Char ch) { super.link(ch); look(this, idle, "bat", looks(ch)); }
 	}
 
 	// ================================================================ DM-100 sobrecarregado
@@ -128,7 +148,8 @@ public class RareMobs {
 	}
 
 	public static class OverloadedDMSprite extends DM100Sprite {
-		public OverloadedDMSprite() { super(); texture("sprites/seshpd_dm100_rare.png"); frame(idle.frames[0]); }
+		public OverloadedDMSprite() { super(); look(this, idle, "dm100", 0); }
+		@Override public void link(Char ch) { super.link(ch); look(this, idle, "dm100", looks(ch)); }
 	}
 
 	// ================================================================ carniçal pútrido
@@ -162,7 +183,8 @@ public class RareMobs {
 	}
 
 	public static class PutridGhoulSprite extends GhoulSprite {
-		public PutridGhoulSprite() { super(); texture("sprites/seshpd_ghoul_rare.png"); frame(idle.frames[0]); }
+		public PutridGhoulSprite() { super(); look(this, idle, "ghoul", 0); }
+		@Override public void link(Char ch) { super.link(ch); look(this, idle, "ghoul", looks(ch)); }
 	}
 
 	// ================================================================ golem rúnico
@@ -193,6 +215,80 @@ public class RareMobs {
 	}
 
 	public static class RunicGolemSprite extends GolemSprite {
-		public RunicGolemSprite() { super(); texture("sprites/seshpd_golem_rare.png"); frame(idle.frames[0]); }
+		public RunicGolemSprite() { super(); look(this, idle, "golem", 0); }
+		@Override public void link(Char ch) { super.link(ch); look(this, idle, "golem", looks(ch)); }
+	}
+
+	// ================================================================ xamãs raros (953)
+	// White mask = shadow magic, black mask = light magic: the opposite of what their masks suggest.
+
+	public static class WhiteShaman extends Shaman {
+		{
+			spriteClass = WhiteShamanSprite.class;
+			HP = HT = 45;
+			EXP = 11;
+		}
+		@Override public String name() { return "xamã da máscara branca"; }
+		@Override public String description() {
+			return "Um xamã gnoll de máscara toda branca. Parece coisa da luz, mas é o contrário: ele usa _magia das sombras_. "
+					+ "Os feitiços dele _cegam_ por um instante e _apagam o seu lampião_, e mexem com a sua cabeça. Raro.";
+		}
+		@Override
+		protected void debuff(Char enemy) {
+			Buff.prolong(enemy, Blindness.class, 3f);
+			if (enemy == Dungeon.hero) {
+				Lamp l = Lamp.get();
+				if (l != null && l.lit) { l.snuff(); GLog.n("As sombras sufocam a chama do seu lampião!"); }
+				Mind.lose(Dungeon.hero, 3);
+			}
+		}
+		@Override public float lootChance() { return 0.25f; }
+	}
+
+	public static class BlackShaman extends Shaman {
+		{
+			spriteClass = BlackShamanSprite.class;
+			HP = HT = 45;
+			EXP = 11;
+		}
+		@Override public String name() { return "xamã da máscara preta"; }
+		@Override public String description() {
+			return "Um xamã gnoll de máscara toda preta, com os olhos acesos. Parece coisa das sombras, mas é o contrário: ele usa "
+					+ "_magia da luz_. Os feitiços dele te _ofuscam_ e te deixam _exposto_: brilhando no escuro, sem conseguir "
+					+ "se esconder, e todo inimigo te nota mais fácil. Raro.";
+		}
+		@Override
+		protected void debuff(Char enemy) {
+			Buff.prolong(enemy, Blindness.class, 1f);
+			Buff.prolong(enemy, Exposed.class, Exposed.DURATION);
+			if (enemy == Dungeon.hero) GLog.w("Uma luz forte gruda em você: você está exposto!");
+		}
+		@Override public float lootChance() { return 0.25f; }
+	}
+
+	/** light magic: our hero shines, cannot hide, and is noticed more easily (Shadows reads it) */
+	public static class Exposed extends FlavourBuff {
+		public static final float DURATION = 20f;
+		{ type = buffType.NEGATIVE; announced = true; }
+		@Override public int icon() { return BuffIndicator.LIGHT; }
+		@Override public void tintIcon(Image icon) { icon.hardlight(1f, 0.9f, 0.4f); }
+		@Override public float iconFadePercent() { return Math.max(0, (DURATION - visualcooldown()) / DURATION); }
+		@Override public String name() { return "Exposto"; }
+		@Override public String desc() {
+			return "Uma luz mágica gruda em você. Você _não consegue se esconder_ nas sombras e os inimigos te notam _50% mais fácil_.\n\n"
+					+ "Passa em " + dispTurns() + ".";
+		}
+	}
+
+	public static class WhiteShamanSprite extends ShamanSprite {
+		{ boltType = MagicMissile.SHADOW; }
+		@Override protected int texOffset() { return 0; }
+		public WhiteShamanSprite() { super(); texture("sprites/seshpd_shaman_rare.png"); frame(idle.frames[0]); }
+	}
+
+	public static class BlackShamanSprite extends ShamanSprite {
+		{ boltType = MagicMissile.LIGHT_MISSILE; }
+		@Override protected int texOffset() { return 21; }
+		public BlackShamanSprite() { super(); texture("sprites/seshpd_shaman_rare.png"); frame(idle.frames[0]); }
 	}
 }

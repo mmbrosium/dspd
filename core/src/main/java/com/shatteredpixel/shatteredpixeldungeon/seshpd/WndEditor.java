@@ -320,17 +320,27 @@ public class WndEditor extends Window {
 								RareMobs.PutridGhoul.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat.class,
 								RareMobs.RunicGolem.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon.class};
-						String[] names = new String[types.length + 3];
+								RareMobs.WhiteShaman.class,
+								RareMobs.BlackShaman.class};
+						String[] names = new String[types.length + 5];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
 						names[types.length] = "Rato vagando, longe (testa o \"?\")";
 						names[types.length + 1] = "Ferreiro ao lado (testa a limpeza)";
 						names[types.length + 2] = "Autoteste (armaduras, luz)";
+						names[types.length + 3] = "Mente -30 (testa alucinações)";
+						names[types.length + 4] = "Braço e perna machucados";
 						GameScene.show(new WndOptions("Teste", "Criar inimigo ao lado:", names) {
 							@Override
 							protected void onSelect(int index) {
 								if (index == types.length + 2) { SeshpdSelfTest.run(); return; }
+								if (index == types.length + 3) {
+									Mind.ensure(Dungeon.hero);
+									Mind.lose(Dungeon.hero, 30);
+									GLog.i("Mente: " + Math.round(Mind.value(Dungeon.hero)) + "%");
+									if (Mind.value(Dungeon.hero) < Mind.DISTURBED) Mind.hallucinate(Dungeon.hero);
+									return;
+								}
+								if (index == types.length + 4) { Limbs.hurtArm(Dungeon.hero); Limbs.hurtLeg(Dungeon.hero); return; }
 								if (index == types.length + 1) {
 									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith b = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith();
 									for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {

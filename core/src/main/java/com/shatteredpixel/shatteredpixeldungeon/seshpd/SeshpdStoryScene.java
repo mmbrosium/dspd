@@ -53,11 +53,16 @@ public class SeshpdStoryScene extends PixelScene {
 			 "Tudo que você tem cabe numa mochila. Mas uma coisa ali não tem preço. Qual?",
 			 "Quando a escuridão apertar, em que você vai segurar?",
 			 "Que pedaço da sua vida antiga desce com você?"},
+			{"No escuro, o que você mais teme encontrar?",
+			 "Qual é o som que te faz gelar por dentro?",
+			 "Desde criança, um pesadelo volta sempre. O que tem nele?",
+			 "Se a tocha apagar agora, o que você imagina vindo na sua direção?",
+			 "Todo mundo tem um medo que não consegue explicar. Qual é o seu?"},
 	};
 
 	private int step = 0;
-	private final int[] chosen = {-1, -1, -1};
-	private final String[] questionText = new String[3];
+	private final int[] chosen = {-1, -1, -1, -1};
+	private final String[] questionText = new String[4];
 
 	private RenderedTextBlock stepLabel, question, optName, optDesc;
 	private IconButton info;
@@ -67,7 +72,7 @@ public class SeshpdStoryScene extends PixelScene {
 	@Override
 	public void create() {
 		super.create();
-		for (int i = 0; i < 3; i++) questionText[i] = Random.element(QUESTIONS[i]);
+		for (int i = 0; i < 4; i++) questionText[i] = Random.element(QUESTIONS[i]);
 
 		ColorBlock bg = new ColorBlock(Camera.main.width, Camera.main.height, 0xFF000000);
 		add(bg);
@@ -122,7 +127,7 @@ public class SeshpdStoryScene extends PixelScene {
 	}
 
 	private int optionCount(int s) {
-		return s == 0 ? 6 : s == 1 ? 3 : 4;
+		return s == 0 ? 6 : s == 1 ? 3 : s == 2 ? 4 : 5;
 	}
 
 	private HeroClass cls() {
@@ -132,12 +137,14 @@ public class SeshpdStoryScene extends PixelScene {
 	String optionName(int s, int i) {
 		if (s == 0) return SeshpdStory.ALIGN_NAMES[i];
 		if (s == 1) return SeshpdStory.INTENT_NAMES[i];
+		if (s == 3) return "Medo de " + Fear.NAMES[i].toLowerCase();
 		return SeshpdStory.KEEPSAKE_CATS[i] + ": " + SeshpdStory.KEEPSAKE_NAMES[i][cls().ordinal()];
 	}
 
 	String optionDesc(int s, int i) {
 		if (s == 0) return SeshpdStory.ALIGN_DESC[i];
 		if (s == 1) return SeshpdStory.INTENT_DESC[i];
+		if (s == 3) return Fear.DESC[i];
 		return SeshpdStory.KEEPSAKE_DESC[i][cls().ordinal()];
 	}
 
@@ -152,6 +159,17 @@ public class SeshpdStoryScene extends PixelScene {
 		if (s == 1) {
 			int[] items = {ItemSpriteSheet.GOLD, ItemSpriteSheet.CROWN, ItemSpriteSheet.GUIDE_PAGE};
 			return new ItemSprite(items[i]);
+		}
+		if (s == 3) {   // 953: a monster for each fear
+			com.shatteredpixel.shatteredpixeldungeon.sprites.MobSprite m;
+			switch (i) {
+				case 0: default: m = new com.shatteredpixel.shatteredpixeldungeon.sprites.CrabSprite(); break;
+				case 1: m = new com.shatteredpixel.shatteredpixeldungeon.sprites.RatSprite(); break;
+				case 2: m = new com.shatteredpixel.shatteredpixeldungeon.sprites.ShamanSprite.Red(); break;
+				case 3: m = new com.shatteredpixel.shatteredpixeldungeon.sprites.SkeletonSprite(); break;
+				case 4: m = new com.shatteredpixel.shatteredpixeldungeon.sprites.ThiefSprite(); break;
+			}
+			return m;
 		}
 		return new ItemSprite(ItemSpriteSheet.KEEPSAKE + i * 6 + cls().ordinal());
 	}
@@ -168,14 +186,14 @@ public class SeshpdStoryScene extends PixelScene {
 	}
 
 	private void refresh() {
-		stepLabel.text("Pergunta " + (step + 1) + " de 3   (" + new String[]{"alinhamento", "intenção", "lembrança antiga"}[step] + ")");
+		stepLabel.text("Pergunta " + (step + 1) + " de 4   (" + new String[]{"alinhamento", "intenção", "lembrança antiga", "medo"}[step] + ")");
 		question.text(questionText[step], Math.min(Camera.main.width - 20, 200));
 		int c = chosen[step];
 		optName.text(c < 0 ? "Escolha uma resposta" : optionName(step, c));
 		optName.hardlight(c < 0 ? 0x999999 : Window.TITLE_COLOR);
 		info.visible = info.active = c >= 0;
 		optDesc.text(c < 0 ? "" : optionDesc(step, c));
-		btnNext.text(step == 2 ? "Começar" : "Próximo");
+		btnNext.text(step == 3 ? "Começar" : "Próximo");
 		btnNext.enable(c >= 0);
 		for (OptionButton b : options) b.selected(b.index == c);
 		layout();
@@ -217,7 +235,7 @@ public class SeshpdStoryScene extends PixelScene {
 
 	private void next() {
 		if (chosen[step] < 0) return;
-		if (step < 2) {
+		if (step < 3) {
 			step++;
 			build();
 			return;
@@ -225,6 +243,7 @@ public class SeshpdStoryScene extends PixelScene {
 		SeshpdStory.pendingAlign = chosen[0];
 		SeshpdStory.pendingIntent = chosen[1];
 		SeshpdStory.pendingKeepsake = chosen[2];
+		SeshpdStory.pendingFear = chosen[3];
 		InterlevelScene.mode = InterlevelScene.Mode.DESCEND;
 		Game.switchScene(InterlevelScene.class);
 	}

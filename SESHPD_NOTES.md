@@ -315,3 +315,8 @@ Decidido pelo jogador:
 - 952b: RareMobs (só Pavor, via MobSpawner.swapMobAlts): PaleBat, OverloadedDM, PutridGhoul, RunicGolem; folhas
   recoloridas em tools/rare_mobs.py (sprites/seshpd_*_rare.png). Sprite troca a textura e chama frame(idle.frames[0])
   (sem isso a janela de info quebrava). Food.energyVal(): podre = 1 por unidade. Estragar por troca de andar: só no chão.
+
+## 953 feito
+- Mind (sanidade 0-100, faixas 70/40/15, alucinações, sussurros), Fear (4ª pergunta, SeshpdStory.fear), Limbs (Arm/Leg, surpresa ignora braço, Splint cura), Chasm machuca perna.
+- PavorEffects ARM/LEG nos inimigos pesados. RareMobs: WhiteShaman (sombra, snuff no lampião), BlackShaman (luz, Exposed); 3 looks por raro (looks()/look()).
+- Não testado no jogo: tela da 4ª pergunta, alucinação, apagar lampião, celular. Autoteste 95 ok.

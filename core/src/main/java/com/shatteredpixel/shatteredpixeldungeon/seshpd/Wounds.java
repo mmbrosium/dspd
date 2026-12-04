@@ -346,6 +346,7 @@ public class Wounds {
 		if (h.buff(Dread.class) != null) m *= 0.85f;
 		m *= Moodles.accuracyMult(h);
 		m *= Limbs.accuracyMult(h);
+		m *= Mind.accuracyMult(h);   //953: sanity
 		return floored(m, wearMult(h));
 	}
 

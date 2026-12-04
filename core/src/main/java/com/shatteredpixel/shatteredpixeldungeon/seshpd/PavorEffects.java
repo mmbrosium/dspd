@@ -29,7 +29,7 @@ import java.util.HashMap;
 
 public class PavorEffects {
 
-	enum E { BLEED, LACERATION, INFECTION, INFECTION_GRAVE, POISON, CRIPPLE, HURT, NAUSEA, DREAD, BLIND, SHOCK, ROOTS, CORROSION }
+	enum E { BLEED, LACERATION, INFECTION, INFECTION_GRAVE, POISON, CRIPPLE, HURT, NAUSEA, DREAD, BLIND, SHOCK, ROOTS, CORROSION, ARM, LEG }
 
 	private static final HashMap<String, E[]> TABLE = new HashMap<>();
 	private static void put(String cls, E... effects) { TABLE.put(cls, effects); }
@@ -42,40 +42,40 @@ public class PavorEffects {
 		put("Gnoll", E.BLEED);
 		put("GnollExile", E.HURT);
 		put("Swarm", E.INFECTION);
-		put("Crab", E.CRIPPLE);
-		put("HermitCrab", E.CRIPPLE, E.HURT);
+		put("Crab", E.CRIPPLE, E.LEG);
+		put("HermitCrab", E.CRIPPLE, E.HURT, E.LEG);
 		put("Slime", E.CORROSION);
 		put("FetidRat", E.NAUSEA, E.INFECTION);
 		put("GnollTrickster", E.POISON);
-		put("GreatCrab", E.CRIPPLE, E.HURT);
+		put("GreatCrab", E.CRIPPLE, E.HURT, E.LEG);
 		// prisão
-		put("Skeleton", E.HURT);
+		put("Skeleton", E.HURT, E.ARM);
 		put("NecroSkeleton", E.HURT);
 		put("Thief", E.BLEED);
 		put("Bandit", E.BLEED, E.BLIND);
 		put("DM100", E.SHOCK);
-		put("Guard", E.CRIPPLE);
+		put("Guard", E.CRIPPLE, E.LEG);
 		put("RotLasher", E.ROOTS, E.POISON);
 		// cavernas
 		put("Bat", E.BLEED, E.INFECTION);
-		put("Brute", E.BLEED, E.CRIPPLE);
-		put("ArmoredBrute", E.HURT, E.CRIPPLE);
+		put("Brute", E.BLEED, E.CRIPPLE, E.ARM);
+		put("ArmoredBrute", E.HURT, E.CRIPPLE, E.ARM, E.LEG);
 		put("Spinner", E.POISON);
-		put("DM200", E.HURT);
+		put("DM200", E.HURT, E.ARM);
 		put("CrystalWisp", E.BLIND);
-		put("CrystalGuardian", E.HURT);
+		put("CrystalGuardian", E.HURT, E.ARM);
 		put("GnollGuard", E.BLEED);
 		put("GnollSapper", E.HURT);
 		put("FungalSpinner", E.INFECTION);
 		put("FungalSentry", E.INFECTION);
 		// cidade
 		put("Ghoul", E.INFECTION_GRAVE);
-		put("Monk", E.HURT);
-		put("Senior", E.HURT);
-		put("Golem", E.HURT, E.CRIPPLE);
+		put("Monk", E.HURT, E.ARM);
+		put("Senior", E.HURT, E.ARM);
+		put("Golem", E.HURT, E.CRIPPLE, E.ARM, E.LEG);
 		// salões
 		put("Succubus", E.INFECTION);
-		put("Scorpio", E.CRIPPLE, E.POISON);
+		put("Scorpio", E.CRIPPLE, E.POISON, E.LEG);
 		put("RipperDemon", E.LACERATION);
 		// qualquer andar
 		put("Piranha", E.LACERATION);
@@ -85,19 +85,28 @@ public class PavorEffects {
 		put("GoldenMimic", E.HURT);
 		put("CrystalMimic", E.BLEED);
 		put("EbonyMimic", E.DREAD);
-		put("Statue", E.HURT);
-		put("ArmoredStatue", E.HURT, E.CRIPPLE);
+		put("Statue", E.HURT, E.ARM);
+		put("ArmoredStatue", E.HURT, E.CRIPPLE, E.ARM, E.LEG);
 		put("Wraith", E.DREAD);
 		put("TormentedSpirit", E.DREAD);
 	}
 
+	/** 953: does this enemy cause any of these effects? (fear of cuts) */
+	static boolean causes(Char enemy, E... effects) {
+		E[] list = TABLE.get(enemy.getClass().getSimpleName());
+		if (list == null) return false;
+		for (E a : list) for (E b : effects) if (a == b) return true;
+		return false;
+	}
+
 	private static boolean strong(E e) {
-		return e == E.LACERATION || e == E.DREAD || e == E.INFECTION_GRAVE;
+		return e == E.LACERATION || e == E.DREAD || e == E.INFECTION_GRAVE || e == E.ARM || e == E.LEG;
 	}
 
 	/** called from Hero.defenseProc when an enemy lands a hit */
 	public static void onHeroHit(Hero hero, Char enemy, int damage) {
 		if (!Pavor.active() || enemy == null || damage <= 0 || !hero.isAlive()) return;
+		Mind.onHeroHit(hero, enemy, damage);   //953: sanity
 		E[] list = TABLE.get(enemy.getClass().getSimpleName());
 		if (list == null) return;
 		E e = list[Random.Int(list.length)];
@@ -107,7 +116,7 @@ public class PavorEffects {
 	}
 
 	private static final String[] LABEL = {"Sangrando!", "Corte fundo!", "Infecção!", "Infecção grave!", "Veneno!",
-			"Aleijado!", "Machucado!", "Enjoo!", "Pavor!", "Cego!", "Choque!", "Preso!", "Corrosão!"};
+			"Aleijado!", "Machucado!", "Enjoo!", "Pavor!", "Cego!", "Choque!", "Preso!", "Corrosão!", "Braço!", "Perna!"};
 
 	/** a short label over the hero and a little burst, so the player sees what the hit did */
 	private static void show(Hero hero, E e) {
@@ -174,6 +183,12 @@ public class PavorEffects {
 				break;
 			case ROOTS:
 				Buff.prolong(hero, Roots.class, 2f);
+				break;
+			case ARM:
+				Limbs.hurtArm(hero);
+				break;
+			case LEG:
+				Limbs.hurtLeg(hero);
 				break;
 			case CORROSION:
 				Buff.affect(hero, Corrosion.class).set(2f, 1 + Dungeon.scalingDepth() / 4);

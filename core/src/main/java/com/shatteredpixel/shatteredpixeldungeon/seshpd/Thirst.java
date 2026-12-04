@@ -66,6 +66,7 @@ public class Thirst extends Buff {
 			//runs started before tiredness/panic existed get them now
 			if (hero.buff(Moodles.Tiredness.class) == null) Buff.affect(hero, Moodles.Tiredness.class);
 			if (hero.buff(Moodles.Panic.class) == null) Buff.affect(hero, Moodles.Panic.class);
+			Mind.ensure(hero);   //953
 			if (isParched()) {
 				partialDamage += target.HT / 1000f;
 				if (partialDamage > 1) {

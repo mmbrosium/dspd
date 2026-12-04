@@ -68,6 +68,7 @@ public class Shadows {
 		Hero h = Dungeon.hero;
 		if (h == null || !Lighting.active() || still < 1) return false;
 		if (h.buff(Light.class) != null || Lamp.heroLit()) return false;   //951: a lit lamp gives you away
+		if (h.buff(RareMobs.Exposed.class) != null) return false;          //953: black-mask light magic
 		return Lighting.ambientAt(h.pos) < DARK;
 	}
 
@@ -78,6 +79,7 @@ public class Shadows {
 
 	/** 951: enemies notice a lit lamp in the dark more easily (x1.25 in the dark, x1.5 in pitch black) */
 	public static float detectMult(Char c) {
+		if (c == Dungeon.hero && c.buff(RareMobs.Exposed.class) != null) return 1.5f;   //953
 		if (c != Dungeon.hero || !Lighting.active() || !Lamp.heroLit()) return 1f;
 		float amb = Lighting.ambientAt(c.pos);
 		return amb < 0.08f ? 1.5f : amb < DARK ? 1.25f : 1f;
@@ -95,6 +97,7 @@ public class Shadows {
 			if (amb < 0.08f) v = 1f;
 			else if (amb < DARK + 0.1f) v = Math.max(v, 0.5f);
 		}
+		if (h.buff(RareMobs.Exposed.class) != null) v = 1f;   //953
 		if (hidden()) v = Math.min(v, 0.15f);
 		return Math.round(Math.min(1f, v) * 100);
 	}

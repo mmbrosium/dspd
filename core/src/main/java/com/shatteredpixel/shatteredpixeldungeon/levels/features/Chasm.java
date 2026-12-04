@@ -144,6 +144,7 @@ public class Chasm implements Hero.Doom {
 
 		Dungeon.level.occupyCell(hero );
 		Buff.prolong( hero, Cripple.class, Cripple.DURATION );
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Random.Int(2) == 0) com.shatteredpixel.shatteredpixeldungeon.seshpd.Limbs.hurtLeg(hero); //953
 
 		//The lower the hero's HP, the more bleed and the less upfront damage.
 		//Hero has a 50% chance to bleed out at 66% HP, and begins to risk instant-death at 25%

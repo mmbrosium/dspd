@@ -26,6 +26,7 @@ public class Splint extends MedItem {
 
 	@Override
 	protected boolean treat(Hero hero) {
+		if (Limbs.splint(hero)) return true;   //953: hurt arm/leg
 		Cripple c = hero.buff(Cripple.class);
 		if (c != null) {
 			c.detach();

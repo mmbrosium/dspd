@@ -205,6 +205,47 @@ public class SeshpdSelfTest {
 				Buff.detach(h, Drinks.Tipsy.class);
 			} else log("952: Pavor desligado, comida não testada");
 
+			// 953: limbs, sanity, fear, rare shamans
+			if (Pavor.active()) {
+				float a0 = Wounds.accuracyMultiplier(h), s0 = h.speed();
+				Limbs.hurtArm(h); Limbs.hurtLeg(h);
+				Limbs.surprise = false;
+				check("braço: -20% precisão", near(Wounds.accuracyMultiplier(h) / a0, 0.8f), "" + Wounds.accuracyMultiplier(h) / a0);
+				Limbs.surprise = true;
+				check("braço: surpresa não perde nada", near(Wounds.accuracyMultiplier(h) / a0, 1f), "" + Wounds.accuracyMultiplier(h) / a0);
+				Limbs.surprise = false;
+				check("perna: -25% velocidade", near(h.speed() / s0, 0.75f), "" + h.speed() / s0);
+				check("tala trata o braço", Limbs.splint(h) && h.buff(Limbs.Arm.class) == null, "");
+				check("tala trata a perna", Limbs.splint(h) && h.buff(Limbs.Leg.class) == null, "");
+				Mind.ensure(h);
+				Mind.Sanity san = h.buff(Mind.Sanity.class);
+				float ov = san.value;
+				san.value = 100; Mind.lose(h, 50);
+				check("mente 50: inquieto", san.tier() == 1, "tier " + san.tier());
+				Mind.lose(h, 20);
+				check("mente 30: perturbado, -10% precisão", san.tier() == 2 && near(Mind.accuracyMult(h), 0.9f), san.tier() + " " + Mind.accuracyMult(h));
+				Mind.restore(h, 1);
+				check("conforto: +15 de mente", near(san.value, 45f), "" + san.value);
+				san.value = 5;
+				Buff.affect(h, Wounds.Nausea.class, 5f); Limbs.hurtArm(h);
+				check("enlouquecendo + enjoo + braço: piso 66%", Wounds.accuracyMultiplier(h) >= 0.659f, "" + Wounds.accuracyMultiplier(h));
+				Buff.detach(h, Wounds.Nausea.class); Buff.detach(h, Limbs.Arm.class);
+				san.value = ov;
+				int of = SeshpdStory.fear;
+				SeshpdStory.fear = Fear.TEETH;
+				check("medo de dentes: rato sim", Fear.feared(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat()), "");
+				check("medo de dentes: caranguejo não", !Fear.feared(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab()), "");
+				SeshpdStory.fear = Fear.RANGED;
+				check("medo de distância: xamã preto sim", Fear.feared(new RareMobs.BlackShaman()), "");
+				SeshpdStory.fear = Fear.CUTS;
+				check("medo de cortes: demônio estripador sim", Fear.feared(new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon()), "");
+				SeshpdStory.fear = of;
+				Buff.prolong(h, RareMobs.Exposed.class, 5f);
+				check("exposto: não se esconde, notado x1.5", !Shadows.hidden() && near(Shadows.detectMult(h), 1.5f), "" + Shadows.detectMult(h));
+				Buff.detach(h, RareMobs.Exposed.class);
+				check("xamã raro troca o xamã comum", RareMobs.alt(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman.RedShaman.class) != null, "");
+			}
+
 			// loot under Pavor: random floor items 3/4/5 -> 1/2/3
 			int[] want = {1, 2, 3};
 			for (int n = 3; n <= 5; n++) {

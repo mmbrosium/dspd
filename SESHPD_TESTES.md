@@ -126,6 +126,20 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] Q13. Raros novos (editor: "[teste] inimigo ao lado"): morcego pálido, DM-100 sobrecarregado, carniçal pútrido, golem rúnico.
       Visual certo, nome e descrição; DM explode em faíscas ao morrer; golem aleija; carniçal envenena/infecciona.
 
+## R. 953 — Mente, Medo, braço/perna, xamãs raros (Pavor e Inanição)
+- [ ] R1. Partida nova: aparece a 4ª pergunta (medo): garras, dentes, à distância, corpo a corpo, cortes.
+- [ ] R2. Painel de atributos mostra "Mente NN%". No escuro com o lampião apagado a mente cai devagar; em andar seguro/claro ela volta.
+- [ ] R3. Abaixo de 70%: sussurros/sons. Abaixo de 40%: vultos de inimigos que somem (alucinação) e −10% de precisão. Abaixo de 15%: −20%.
+      Atalho: editor → "Mente -30" duas vezes.
+- [ ] R4. Ver pela 1ª vez o inimigo do seu medo tira mente; ser acertado por ele tira mais; matá-lo devolve um pouco.
+- [ ] R5. Comida de conforto (biscoito/bolacha) e erva amarela devolvem mente.
+- [ ] R6. Caranguejos, esqueletos, guardas, brutos, golens etc. às vezes machucam o braço ("Braço!") ou a perna ("Perna!"). Cair num buraco pode machucar a perna.
+- [ ] R7. Braço machucado: menos dano e precisão, MAS ataque surpresa não perde nada. Perna machucada: mais lento.
+- [ ] R8. Tala cura braço e perna. Nada passa do piso de 66%.
+- [ ] R9. Xamã de máscara branca: raio de sombra, cega e APAGA o lampião, tira mente.
+- [ ] R10. Xamã de máscara preta: raio de luz dourada, cega rápido e deixa "Exposto" (não consegue se esconder, é notado mais fácil).
+- [ ] R11. Raros (morcego, DM-100, carniçal, golem) aparecem em 3 visuais diferentes.
+
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.
 - [ ] F2. Ataques animados diferentes (mordida, pulo, corte de vento...). 1 em 4 é o ataque normal.

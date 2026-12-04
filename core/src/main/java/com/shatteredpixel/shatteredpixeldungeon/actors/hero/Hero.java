@@ -526,6 +526,7 @@ public class Hero extends Char {
 		
 		float accuracy = 1;
 		accuracy *= RingOfAccuracy.accuracyMultiplier( this );
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Limbs.surprise = target instanceof Mob && ((Mob) target).surprisedBy(this, true); //953
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.accuracyMultiplier(this); //seshpd
 		accuracy *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.accuracyMult(this, wep); //seshpd
 		
@@ -722,6 +723,7 @@ public class Hero extends Char {
 		}
 
 		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.damageMultiplier(this)); //seshpd
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Limbs.surprise = false; //953
 		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.damageMult(this)); //seshpd
 		if (dmg < 0) dmg = 0;
 		return dmg;
@@ -742,6 +744,7 @@ public class Hero extends Char {
 		float speed = super.speed();
 
 		speed *= RingOfHaste.speedMultiplier(this);
+		speed *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Limbs.speedMult(this); //953: hurt leg
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);

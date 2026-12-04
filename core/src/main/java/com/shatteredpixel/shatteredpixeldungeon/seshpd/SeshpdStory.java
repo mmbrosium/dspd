@@ -30,35 +30,38 @@ public class SeshpdStory {
 	public static final int FAMILY = 0, FRIENDS = 1, TREASURE = 2, CHILDHOOD = 3;
 
 	/** choices of the run being played (-1 = none: challenge off or not chosen) */
-	public static int align = -1, intent = -1, keepsake = -1;
+	public static int align = -1, intent = -1, keepsake = -1, fear = -1;
 	/** choices made on the question screens, copied into the run when it starts */
-	public static int pendingAlign = -1, pendingIntent = -1, pendingKeepsake = -1;
+	public static int pendingAlign = -1, pendingIntent = -1, pendingKeepsake = -1, pendingFear = -1;
 
 	public static void init() {
 		if (Pavor.active()) {
-			align = pendingAlign; intent = pendingIntent; keepsake = pendingKeepsake;
+			align = pendingAlign; intent = pendingIntent; keepsake = pendingKeepsake; fear = pendingFear;
 		} else {
-			align = intent = keepsake = -1;
+			align = intent = keepsake = fear = -1;
 		}
-		pendingAlign = pendingIntent = pendingKeepsake = -1;
+		pendingAlign = pendingIntent = pendingKeepsake = pendingFear = -1;
 	}
 
 	public static void save(Bundle b) {
 		b.put("seshpd_align", align);
 		b.put("seshpd_intent", intent);
 		b.put("seshpd_keepsake", keepsake);
+		b.put("seshpd_fear", fear);
 	}
 
 	public static void load(Bundle b) {
 		align = b.contains("seshpd_align") ? b.getInt("seshpd_align") : -1;
 		intent = b.contains("seshpd_intent") ? b.getInt("seshpd_intent") : -1;
 		keepsake = b.contains("seshpd_keepsake") ? b.getInt("seshpd_keepsake") : -1;
+		fear = b.contains("seshpd_fear") ? b.getInt("seshpd_fear") : -1;
 	}
 
 	public static void randomize() {
 		pendingAlign = Random.Int(6);
 		pendingIntent = Random.Int(3);
 		pendingKeepsake = Random.Int(4);
+		pendingFear = Random.Int(5);
 	}
 
 	public static boolean good() { return align == GOOD_EVASION || align == GOOD_REGEN; }

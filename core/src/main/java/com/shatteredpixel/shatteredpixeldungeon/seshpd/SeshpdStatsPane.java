@@ -43,7 +43,7 @@ public class SeshpdStatsPane extends Component {
 
 	//icons: damage, accuracy, evasion, defense, speed, hunger, thirst, visibility
 	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK,
-			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.HUNGER, BuffIndicator.HUNGER, BuffIndicator.SHADOWS};
+			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.HUNGER, BuffIndicator.HUNGER, BuffIndicator.SHADOWS, BuffIndicator.VERTIGO};
 	private static final int ROWS = ICONS.length;
 
 	private ColorBlock bg;
@@ -190,6 +190,11 @@ public class SeshpdStatsPane extends Component {
 		if (Lighting.active()) {    //950: how easy our hero is to spot
 			while (out.size() < 7) out.add("");
 			out.add("Visibilidade _" + Shadows.visibility() + "%_" + (Shadows.hidden() ? " (nas sombras)" : ""));
+		}
+		Mind.Sanity san = h.buff(Mind.Sanity.class);
+		if (san != null) {   //953: sanity
+			while (out.size() < 8) out.add("");
+			out.add("Mente _" + Math.round(san.value) + "%_" + (san.tier() == 0 ? "" : " (" + san.name().toLowerCase() + ")"));
 		}
 		return out.toArray(new String[0]);
 	}

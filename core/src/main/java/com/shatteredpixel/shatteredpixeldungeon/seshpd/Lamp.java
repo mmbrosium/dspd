@@ -130,6 +130,14 @@ public class Lamp extends Item {
 		Dungeon.observe();
 	}
 
+	/** 953: put out by something else (shadow magic). Relighting costs a turn as usual. */
+	public void snuff() {
+		if (!lit) return;
+		lit = false;
+		Sample.INSTANCE.play(Assets.Sounds.PUFF, 0.6f);
+		changed();
+	}
+
 	/** Shadows.heroTurn: our hero moved one square */
 	public void step() {
 		if (!lit) return;

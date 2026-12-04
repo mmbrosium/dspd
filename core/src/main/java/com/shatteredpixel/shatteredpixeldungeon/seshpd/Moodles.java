@@ -276,5 +276,6 @@ public class Moodles {
 		if (Dungeon.hero == null) return;
 		Panic p = Dungeon.hero.buff(Panic.class);
 		if (p != null) p.onKill(mob);
+		Mind.onMobKilled(mob);   //953
 	}
 }

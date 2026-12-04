@@ -84,6 +84,28 @@ public class SeshpdChanges {
 				+ "Os inimigos ficam com a mesma escuridão e névoa do chão onde estão. No escuro eles _piscam em vermelho_ de vez em quando, "
 				+ "para você ainda conseguir achá-los.\n\n"
 				+ "Na luz é mais fácil notar armadilhas e portas escondidas, e vasculhar rende mais. No escuro, menos."));
+		changes.addButton(new ChangeButton(Icons.BUFFS.get(), "Mente (sanidade)",
+				"Com o Pavor, sua _mente_ vai de 100% a 0% (aparece no painel de atributos).\n\n"
+				+ "_Cai:_ no escuro com o lampião apagado, em pânico, com ferimentos feios e, principalmente, perto do que você tem medo.\n"
+				+ "_Volta:_ devagar na luz quando está tudo calmo (bem mais rápido em andar seguro), com cookie e bolacha, erva amarela, "
+				+ "a mistura completa, ou vencendo o que você teme.\n\n"
+				+ "Abaixo de 70% você fica _inquieto_ e ouve coisas. Abaixo de 40%, _perturbado_: vê vultos de monstros que não estão lá "
+				+ "e a precisão cai 10%. Abaixo de 15%, _enlouquecendo_: alucinações o tempo todo e -20% de precisão. "
+				+ "Nada de drogas ou bebida aqui: beber não mexe na mente."));
+		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.CrabSprite(), "Medo",
+				"A abertura do Pavor ganhou uma _4ª pergunta_: do que você tem medo? _Garras, dentes, ataques à distância, corpo a corpo_ "
+				+ "ou _cortes_.\n\nVer um inimigo desse tipo pela primeira vez, levar golpe dele ou ficar do lado dele abala bem mais a sua mente. "
+				+ "Vencer um deles acalma um pouco. Partidas antigas ficam sem medo."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_SPLINT), "Braço e perna machucados",
+				"Golpes fortes (golens, brutos, estátuas, caranguejos, monges...) e cair num buraco podem machucar um membro.\n\n"
+				+ "- _Braço:_ -20% de dano e de precisão, menos nos ataques surpresa.\n"
+				+ "- _Perna:_ anda 25% mais devagar.\n\n"
+				+ "A _tala_ resolve na hora; sozinho sara em 300 turnos. Tudo respeita o limite de 66%."));
+		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.seshpd.RareMobs.WhiteShamanSprite(), "Xamãs raros",
+				"Dois xamãs gnolls raros, ao contrário do que a máscara sugere:\n\n"
+				+ "- _Máscara branca:_ magia das _sombras_. Cega por um instante, _apaga o seu lampião_ e abala a mente.\n"
+				+ "- _Máscara preta:_ magia da _luz_. Ofusca e te deixa _exposto_: sem se esconder e mais fácil de notar por 20 turnos.\n\n"
+				+ "Os raros novos (morcego pálido, DM-100 sobrecarregado, carniçal pútrido, golem rúnico) agora têm _3 visuais_ cada."));
 		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.seshpd.RareMobs.PaleBatSprite(), "Inimigos raros novos",
 				"Com o Pavor, quatro inimigos ganharam uma versão rara (1 em 50, como o rato albino):\n\n"
 				+ "- _Morcego pálido:_ bebe todo o sangue que tira e abre feridas. Sempre carrega uma poção de cura.\n"

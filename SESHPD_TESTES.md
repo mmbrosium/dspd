@@ -122,6 +122,9 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] Q9. Frasco vazio: ÁGUA (2 gotas do cantil) e MOLOTOV (álcool + pano rasgado). Molotov arremessado pega fogo em volta.
 - [ ] Q10. Cookie e bolacha: matam pouca fome e acalmam o pânico. Rações e pastel nunca estragam.
 - [ ] Q11. 1 erva por andar, frutas/legumes às vezes; loja vende erva vermelha, uma bebida e um doce.
+- [ ] Q12. Comida podre no pote de alquimia (botão de energia): dá 1 de energia cada.
+- [ ] Q13. Raros novos (editor: "[teste] inimigo ao lado"): morcego pálido, DM-100 sobrecarregado, carniçal pútrido, golem rúnico.
+      Visual certo, nome e descrição; DM explode em faíscas ao morrer; golem aleija; carniçal envenena/infecciona.
 
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.

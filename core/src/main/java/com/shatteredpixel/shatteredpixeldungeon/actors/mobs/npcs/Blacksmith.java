@@ -85,39 +85,49 @@ public class Blacksmith extends NPC {
 			if (!f.collect()) Dungeon.level.drop(f, Dungeon.hero.pos).sprite.drop();
 			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p("\"Toma, sobrou um frasco de óleo da forja. Aqui embaixo, sem luz, você não dura.\"");
 		}
-		//954: talk, clean, or sharpen
+		//955: talk, hand over ore, services, sharpen, clean. Everything costs favor.
 		if (c == Dungeon.hero) {
 			sprite.turnTo( pos, c.pos );
 			final boolean dirty = !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty();
-			final int cost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanCost(Dungeon.hero);
+			final int cleanCost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanFavor(Dungeon.hero);
+			final int pending = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on() ? com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.pending(Dungeon.hero) : 0;
+			final boolean services = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on() && Quest.rewardsAvailable();
 			final Char ch = c;
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					String text = "\"Fala. Que que vai ser?\"\n\n_Afiar_: deixo o fio da sua arma com um efeito, dura 100 golpes.";
-					if (dirty) text += "\n_Limpar_: tiro arranhão, ferrugem e rachadura de tudo por _" + cost + " de ouro_.";
-					String[] opts = dirty
-							? new String[]{"Conversar", "Afiar arma", "Limpar (" + cost + " ouro)"}
-							: new String[]{"Conversar", "Afiar arma"};
+					final java.util.ArrayList<String> opts = new java.util.ArrayList<>();
+					final java.util.ArrayList<Integer> ids = new java.util.ArrayList<>();
+					opts.add("Conversar"); ids.add(0);
+					if (pending > 0) { opts.add("Entregar (+" + pending + " favor)"); ids.add(1); }
+					if (services) { opts.add("Serviços da forja"); ids.add(2); }
+					opts.add("Afiar arma (" + com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.SHARPEN_COST + " favor)"); ids.add(3);
+					if (dirty) { opts.add("Limpar tudo (" + cleanCost + " favor)"); ids.add(4); }
+					String text = "\"Fala. Que que vai ser?\"\n\nFavor guardado: _" + Quest.favor + "_. Tudo aqui custa favor.";
 					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
-							new BlacksmithSprite(), "Ferreiro", text, opts) {
+							new BlacksmithSprite(), "Ferreiro", text, opts.toArray(new String[0])) {
 						@Override
 						protected void onSelect(int index) {
-							if (index == 0) {
-								seshpdInteract(ch);
-							} else if (index == 1) {
-								com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.offer(Dungeon.hero);
-							} else if (index == 2) {
-								if (Dungeon.gold < cost) {
-									GLog.w("Você não tem ouro suficiente.");
-									return;
-								}
-								Dungeon.gold -= cost;
-								for (Item it : com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero)) {
-									com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.set(it, 0);
-								}
-								Item.updateQuickslot();
-								GLog.p("O ferreiro raspa, lixa e afia. Seu equipamento volta a ser como era.");
+							if (index < 0 || index >= ids.size()) return;
+							switch (ids.get(index)) {
+								case 0: seshpdInteract(ch); break;
+								case 1: com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.deliver(Dungeon.hero); break;
+								case 2:
+									if (Quest.smithRewards != null && Quest.smiths > 0){
+										GameScene.show( new WndBlacksmith.WndSmith( Blacksmith.this, Dungeon.hero ) );
+									} else {
+										GameScene.show(new WndBlacksmith(Blacksmith.this, Dungeon.hero));
+									}
+									break;
+								case 3: com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.offer(Dungeon.hero); break;
+								case 4:
+									if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.spend(cleanCost)) return;
+									for (Item it : com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero)) {
+										com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.set(it, 0);
+									}
+									Item.updateQuickslot();
+									GLog.p("O ferreiro raspa, lixa e afia. Seu equipamento volta a ser como era.");
+									break;
 							}
 						}
 					});
@@ -136,36 +146,28 @@ public class Blacksmith extends NPC {
 			return true;
 		}
 		
-		if (!Quest.given && !Quest.seshpdChosenFlag) {
-			//954: three jobs to pick from, one recommended (the one the seed rolled)
-			Game.runOnRenderThread(new Callback() {
-				@Override
-				public void call() {
-					if (Quest.type < 1 || Quest.type > 3) Quest.type = Random.IntRange(1, 3);
-					String[] opts = new String[3];
-					for (int i = 0; i < 3; i++) {
-						opts[i] = Quest.typeName(i + 1) + (Quest.type == i + 1 ? " (recomendo)" : "");
+		//955: elevator mode: intro hands over the three tools; later talks show progress
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on()) {
+			if (!Quest.given) {
+				Game.runOnRenderThread(new Callback() {
+					@Override
+					public void call() {
+						GameScene.show(new WndQuest(Blacksmith.this, com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.intro()) {
+							@Override
+							public void hide() {
+								super.hide();
+								if (Quest.given) return;
+								Quest.given = true;
+								Quest.started = true;
+								Quest.completed = false;
+								com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.giveTools(Dungeon.hero);
+							}
+						});
 					}
-					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
-							new BlacksmithSprite(), "Ferreiro",
-							"\"Tenho três serviços lá na mina. Qualquer um paga igual: ouro escuro e um extra se derrubar o bicho grande, até _3000 de favor_.\n\n"
-									+ "_Cristais_: minerar no meio de cristais, com um pináculo de cristal guardando o fundo.\n"
-									+ "_Gnolls_: túneis cheios de gnolls e um geomante.\n"
-									+ "_Fungos_: a mina tomou fungo, tem gás e sentinelas de cogumelo.\n\n"
-									+ "Eu recomendo o dos _" + Quest.typeName(Quest.type).toLowerCase() + "_. Escolhe.\"",
-							opts) {
-						@Override
-						protected void onSelect(int index) {
-							if (index < 0 || index > 2) return;
-							Quest.type = index + 1;
-							Quest.seshpdChosenFlag = true;
-							seshpdInteract(Dungeon.hero);
-						}
-						@Override
-						public void onBackPressed() { }
-					});
-				}
-			});
+				});
+			} else {
+				tell(com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.progress());
+			}
 			return true;
 		}
 
@@ -317,6 +319,7 @@ public class Blacksmith extends NPC {
 		public static void reset() {
 			seshpdOilGiven = false;
 			seshpdChosenFlag = false;
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.reset();
 			type        = 0;
 
 			spawned		= false;
@@ -370,6 +373,7 @@ public class Blacksmith extends NPC {
 			node.put( SPAWNED, spawned );
 			node.put( SESHPD_OIL, seshpdOilGiven );
 			node.put( "seshpd_chosen", seshpdChosenFlag );
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.store(node);
 			
 			if (spawned) {
 				node.put( TYPE, type );
@@ -404,6 +408,7 @@ public class Blacksmith extends NPC {
 			Bundle node = bundle.getBundle( NODE );
 			seshpdOilGiven = !node.isNull() && node.getBoolean( SESHPD_OIL );
 			seshpdChosenFlag = !node.isNull() && node.getBoolean( "seshpd_chosen" );
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.restore(node);
 			
 			if (!node.isNull() && (spawned = node.getBoolean( SPAWNED ))) {
 				type = node.getInt(TYPE);
@@ -440,6 +445,8 @@ public class Blacksmith extends NPC {
 			} else {
 				reset();
 			}
+			//seshpd 955: a quest not handed out yet switches to the elevator mine
+			if (spawned && !given) com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator = true;
 		}
 		
 		public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
@@ -448,8 +455,9 @@ public class Blacksmith extends NPC {
 				rooms.add(new BlacksmithRoom());
 				spawned = true;
 
-				//seshpd 954: the fungi quest is playable; this is the blacksmith's recommendation
+				//seshpd 955: elevator mine with all three jobs (type kept for old code paths)
 				type = Random.IntRange(1, 3);
+				com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator = true;
 				
 				given = false;
 				generateRewards( true );
@@ -510,6 +518,13 @@ public class Blacksmith extends NPC {
 
 		}
 
+		/** seshpd 955: editor test - start the elevator quest right here */
+		public static void seshpdTestGive(){
+			spawned = given = started = true;
+			completed = false;
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator = true;
+		}
+
 		public static String typeName(int t){
 			switch (t){
 				case CRYSTAL: return "Cristais";
@@ -520,6 +535,8 @@ public class Blacksmith extends NPC {
 		}
 
 		public static int Type(){
+			//seshpd 955: in the elevator mine, each floor is its own job
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on() && Dungeon.branch >= 1 && Dungeon.branch <= 3 && Dungeon.depth >= 11 && Dungeon.depth <= 14) return Dungeon.branch;
 			return type;
 		}
 
@@ -536,6 +553,7 @@ public class Blacksmith extends NPC {
 		}
 
 		public static boolean beatBoss(){
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.bossBeaten(); //seshpd 955
 			return bossBeaten = true;
 		}
 

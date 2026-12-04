@@ -115,6 +115,19 @@ public class CavesLevel extends RegularLevel {
 	
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
+		//seshpd 955: the hatch under the forge is an elevator to three mine floors
+		if (transition.type == LevelTransition.Type.BRANCH_EXIT && com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on()) {
+			if (!Blacksmith.Quest.given()) {
+				GLog.w(Messages.get(Blacksmith.class, "entrance_blocked"));
+			} else {
+				final LevelTransition t = transition;
+				Game.runOnRenderThread(new Callback() {
+					@Override
+					public void call() { com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator(hero, t, CavesLevel.this); }
+				});
+			}
+			return false;
+		}
 		if (transition.type == LevelTransition.Type.BRANCH_EXIT
 				&& (!Blacksmith.Quest.given() || Blacksmith.Quest.completed() || !Blacksmith.Quest.started())) {
 

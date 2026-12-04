@@ -140,17 +140,17 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] R10. Xamã de máscara preta: raio de luz dourada, cega rápido e deixa "Exposto" (não consegue se esconder, é notado mais fácil).
 - [ ] R11. Raros (morcego, DM-100, carniçal, golem) aparecem em 3 visuais diferentes.
 
-## S. 954 — Ferreiro, mina dos fungos, afiar
-- [ ] S1. Falar com o ferreiro abre um menu: Conversar / Afiar arma / Limpar (se tiver algo danificado).
-- [ ] S2. Conversar pela 1ª vez: lista com Cristais, Gnolls e Fungos, uma marcada "(recomendo)". A escolhida vira a missão.
-- [ ] S3. Seed Finder mostra as recompensas do ferreiro com "missão recomendada: X".
-- [ ] S4. Missão dos fungos: a mina tem mato alto, sentinelas de cogumelo e um cogumelo gigante no meio.
-- [ ] S5. Perto do cogumelo gigante sai gás a cada 10 turnos: tóxico, tóxico, corrosivo (mensagem no registro).
-- [ ] S6. Há 2 máscaras de esporos no chão da mina. VESTIR protege 300 turnos do gás tóxico/corrosivo, só dentro da mina.
-- [ ] S7. Matar o cogumelo gigante conta como chefe (+1000 de favor). Ouro escuro nas paredes como nas outras missões.
-- [ ] S8. Afiar: escolher arma (não danificada), aparecem 2 fios conforme o tipo (lâmina, machado, impacto, perfurante) e o preço.
-- [ ] S9. Arma afiada: às vezes mostra "Sangramento!", "Aleijar!" etc. no inimigo. A descrição mostra golpes restantes (100).
-- [ ] S10. Se a arma ficar danificada, o fio some.
+## S. 955 — Mina do ferreiro (elevador), afiar
+- [ ] S1. Falar com o ferreiro abre o menu: Conversar / Entregar (se tiver minério ou chefe) / Serviços da forja (se tiver favor) / Afiar (300 favor) / Limpar (favor).
+- [ ] S2. 1ª conversa: ele explica a mina de 3 andares e dá luva mágica, picareta e bolsa purificadora.
+- [ ] S3. A escada da mina vira um elevador: 1º cristais, 2º gnolls, 3º fungos (✓ quando o chefe morreu). Dá para ir e voltar.
+- [ ] S4. 1º andar: com a luva, os veios dão estilhaços de cristal. Sem a luva: "vira pó". A luva bate no cristal gigante.
+- [ ] S5. 2º andar: picareta + ouro escuro, gnoll gigante (como antes).
+- [ ] S6. 3º andar: a bolsa colhe nós de fungo dos veios. Cogumelo gigante solta gás (tóxico, tóxico, corrosivo); 2 máscaras no chão.
+- [ ] S7. Entregar: cada andar paga 50 por peça até 40 (2000) + 1000 pelo chefe; estilhaço além de 40 vale +25. "Conversar" mostra o progresso.
+- [ ] S8. Tudo custa favor: afiar 300, limpar 50 por nível de dano, serviços da forja (reforjar, endurecer, melhorar...). Sem favor, sem serviço.
+- [ ] S9. Afiar: dura 100 golpes; depois só some o fio, a arma continua igual.
+- [ ] S10. Seed Finder mostra as recompensas do ferreiro.
 
 ## F. Inimigos
 - [ ] F1. Inimigos às vezes causam efeitos (1 em 4 golpes; os fortes 1 em 8) e mostram o nome do efeito.

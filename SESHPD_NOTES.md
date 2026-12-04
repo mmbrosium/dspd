@@ -326,3 +326,11 @@ Decidido pelo jogador:
 - Fungos: FungalCore solta gás a cada 10 turnos se o herói está a ≤9 (tóxico, tóxico, corrosivo); fungos imunes ao gás; MiningLevel dropa 2 SporeMask (Worn 300 turnos, imune a Toxic/Corrosive só em MiningLevel). Nós de micélio NÃO feitos.
 - Sharpen: Weapon.seshpdSharp/seshpdSharpHits; proc em Weapon.proc; Wear.set>0 limpa; Unsteady (precisão x0.85 em Char.hit).
 - Ícone provisório da máscara: tools/spore_mask.py (SESHPD+83).
+
+## 955 feito (refaz o ferreiro da 954)
+- seshpd/Mine.java: elevador (CavesLevel BRANCH_EXIT -> janela -> Level.seshpdSuperTransition com destBranch 1/2/3), Dungeon.newLevel cria MiningLevel nos branches 2 e 3 (andares 11-14), Quest.Type() = Dungeon.branch dentro da mina.
+- Ferramentas/minérios em MineItems (luva, bolsa, estilhaço, nó). Hero.actMine usa Mine.oreFromVein; Mine.canMine decide quem cava. CrystalSpire aceita a luva (Mine.spireTool).
+- Favor: Mine.deliver (50/peça até 40, estilhaço extra +25, chefe +1000 uma vez por andar). Afiar 300 favor, limpar 50/nível. Serviços da forja = WndBlacksmith pelo menu.
+- Saves antigos com missão já entregue seguem o modo clássico; missão não entregue vira elevador.
+- Afiar não some mais com dano (só perde o fio após 100 golpes).
+- Ícones provisórios: tools/mine_tools.py (SESHPD+84..87).

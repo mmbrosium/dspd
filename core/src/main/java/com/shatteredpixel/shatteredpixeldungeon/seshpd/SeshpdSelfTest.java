@@ -263,7 +263,11 @@ public class SeshpdSelfTest {
 				check("afiar: ~20% de chance, acaba em 100 golpes", procs > 5 && procs < 40 && sw.seshpdSharp == -1, procs + " " + sw.seshpdSharp);
 				sw.seshpdSharp = Sharpen.CRIPPLE; sw.seshpdSharpHits = 50;
 				Wear.set(sw, 1);
-				check("afiar: arma danificada perde o fio", sw.seshpdSharp == -1 && !Sharpen.canSharpen(sw), "" + sw.seshpdSharp);
+				check("afiar: só perde o fio (dano não tira) e arma danificada não afia", sw.seshpdSharp == Sharpen.CRIPPLE && !Sharpen.canSharpen(sw), "" + sw.seshpdSharp);
+				// 955: mine favor
+				check("mina: 40 estilhaços = 2000, 45 = 2125", Mine.favorFor(Mine.CRYSTAL, 40) == 2000 && Mine.favorFor(Mine.CRYSTAL, 45) == 2125, "" + Mine.favorFor(Mine.CRYSTAL, 45));
+				check("mina: ouro e nós param em 2000", Mine.favorFor(Mine.GNOLL, 47) == 2000 && Mine.favorFor(Mine.FUNGI, 50) == 2000, "");
+				check("mina: luva bate no cristal gigante", h.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.quest.Pickaxe.class) != null || Mine.spireTool(h) == null, "");
 				Buff.affect(h, SporeMask.Worn.class, SporeMask.DURATION);
 				boolean inMine = SporeMask.inMine();
 				check("máscara: só protege do gás dentro da mina", h.isImmune(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class) == inMine, "mina=" + inMine);

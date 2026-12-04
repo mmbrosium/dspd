@@ -29,21 +29,25 @@ public class SeshpdChanges {
 		changes = new ChangeInfo("Ferreiro e mina", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);
-		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite(), "Ferreiro: 3 missões",
-				"O ferreiro agora oferece os três serviços da mina: _cristais_, _gnolls_ e _fungos_. Ele recomenda um (o que a seed sorteou), "
-				+ "mas você escolhe. Todos pagam igual: até _3000 de favor_.\n\n"
-				+ "O _Seed Finder_ mostra as recompensas do ferreiro e a missão recomendada."));
+		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite(), "Mina do ferreiro: elevador",
+				"Debaixo da forja tem um _elevador_ para _três andares de mina_, um serviço em cada. Vá e volte quando quiser:\n\n"
+				+ "- _1º andar, cristais:_ a _luva mágica_ arranca _estilhaços de cristal_ sem quebrar. Chefe: cristal gigante.\n"
+				+ "- _2º andar, gnolls:_ a _picareta_ cava o _ouro escuro_. Chefe: gnoll gigante.\n"
+				+ "- _3º andar, fungos:_ a _bolsa purificadora_ colhe os _nós de fungo_. Chefe: cogumelo gigante.\n\n"
+				+ "Sem a ferramenta certa o minério vira pó. Cada andar paga até 2000 de favor (40 peças) + 1000 pelo chefe; "
+				+ "estilhaço além de 40 vale +25. Entregue tudo ao ferreiro para virar favor.\n\n"
+				+ "_Tudo do ferreiro custa favor_ (afiar, limpar, serviços da forja). Acabou o favor, acabou."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_SPORE_MASK), "Missão dos fungos",
 				"A mina tomada pelo fungo agora pode ser jogada. O _cogumelo gigante_ solta esporos quando você chega perto, em ciclo: "
 				+ "_tóxico, tóxico, corrosivo_.\n\n"
-				+ "Há _2 máscaras de esporos_ por andar da mina. Cada uma protege por _300 turnos_, e só contra o gás de lá."));
+				+ "Há _2 máscaras de esporos_ no andar dos fungos. Cada uma protege por _300 turnos_, e só contra o gás de lá."));
 		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_WHETSTONE), "Afiar",
 				"Serviço novo do ferreiro. Cada tipo de arma tem dois fios para escolher:\n\n"
 				+ "- _Lâminas:_ sangramento ou desestabilizar (-15% de precisão do alvo).\n"
 				+ "- _Machados:_ sangramento ou aleijar.\n"
 				+ "- _Impacto:_ tontura ou enfraquecer.\n"
 				+ "- _Perfurantes:_ aleijar ou desestabilizar.\n\n"
-				+ "20% de chance por golpe. Dura _100 golpes_ ou até a arma ficar danificada."));
+				+ "20% de chance por golpe. Dura _100 golpes_; depois só o fio se vai, a arma não estraga. Custa 300 de favor."));
 
 		changes = new ChangeInfo("Pavor e Inanição", false, null);
 		changes.hardlight(Window.TITLE_COLOR);

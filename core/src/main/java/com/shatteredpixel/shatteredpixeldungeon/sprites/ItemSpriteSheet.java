@@ -867,6 +867,10 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_POTATO       = SESHPD+66;
 	public static final int SESHPD_ROT          = SESHPD+67; //16: 8 foods x (arriscada, podre)
 	public static final int SESHPD_SPORE_MASK   = SESHPD+83;
+	public static final int SESHPD_MINE_GLOVE   = SESHPD+84;
+	public static final int SESHPD_PURIFY_BAG   = SESHPD+85;
+	public static final int SESHPD_CRYSTAL_SHARD= SESHPD+86;
+	public static final int SESHPD_FUNGUS_NODE  = SESHPD+87;
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -899,6 +903,10 @@ public class ItemSpriteSheet {
 		assignItemRect(SESHPD_WATER_FLASK, 12, 14);
 		assignItemRect(SESHPD_MOLOTOV, 12, 14);
 		assignItemRect(SESHPD_SPORE_MASK, 14, 13);
+		assignItemRect(SESHPD_MINE_GLOVE, 14, 14);
+		assignItemRect(SESHPD_PURIFY_BAG, 14, 13);
+		assignItemRect(SESHPD_CRYSTAL_SHARD, 12, 12);
+		assignItemRect(SESHPD_FUNGUS_NODE, 13, 10);
 		int[][] rot = {{15, 11}, {15, 11}, {15, 11}, {15, 11}, {16, 12}, {16, 16}, {16, 16}, {16, 16}};
 		for (int i = 0; i < rot.length; i++) {
 			assignItemRect(SESHPD_ROT + i * 2, rot[i][0], rot[i][1]);

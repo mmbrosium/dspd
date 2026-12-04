@@ -42,7 +42,6 @@ public class Wear {
 		wear = Math.max(0, Math.min(MAX, wear));
 		if (it instanceof Weapon) {
 			((Weapon) it).seshpdWear = wear;
-			if (wear > 0) Sharpen.clear((Weapon) it); //954: a worn weapon loses its edge
 		}
 		else if (it instanceof Armor) ((Armor) it).seshpdWear = wear;
 	}
@@ -79,6 +78,13 @@ public class Wear {
 		ArrayList<Item> list = new ArrayList<>();
 		for (Item it : hero.belongings) if (of(it) > 0) list.add(it);
 		return list;
+	}
+
+	/** 955: what the blacksmith asks to clean everything, in favor */
+	public static int cleanFavor(Hero hero) {
+		int cost = 0;
+		for (Item it : damaged(hero)) cost += Mine.CLEAN_COST * of(it);
+		return cost;
 	}
 
 	/** what the blacksmith asks to clean everything */

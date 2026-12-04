@@ -323,13 +323,14 @@ public class WndEditor extends Window {
 								RareMobs.WhiteShaman.class,
 								RareMobs.BlackShaman.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.FungalCore.class};
-						String[] names = new String[types.length + 5];
+						String[] names = new String[types.length + 6];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
 						names[types.length] = "Rato vagando, longe (testa o \"?\")";
 						names[types.length + 1] = "Ferreiro ao lado (testa a limpeza)";
 						names[types.length + 2] = "Autoteste (armaduras, luz)";
 						names[types.length + 3] = "Mente -30 (testa alucinações)";
 						names[types.length + 4] = "Braço e perna machucados";
+						names[types.length + 5] = "Elevador da mina (andar 11-14)";
 						GameScene.show(new WndOptions("Teste", "Criar inimigo ao lado:", names) {
 							@Override
 							protected void onSelect(int index) {
@@ -339,6 +340,17 @@ public class WndEditor extends Window {
 									Mind.lose(Dungeon.hero, 30);
 									GLog.i("Mente: " + Math.round(Mind.value(Dungeon.hero)) + "%");
 									if (Mind.value(Dungeon.hero) < Mind.DISTURBED) Mind.hallucinate(Dungeon.hero);
+									return;
+								}
+								if (index == types.length + 5) {
+									if (Dungeon.depth < 11 || Dungeon.depth > 14 || Dungeon.branch != 0) { GLog.w("Vá para um andar de 11 a 14 primeiro."); return; }
+									if (!com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.given()) {
+										com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.seshpdTestGive();
+										Mine.giveTools(Dungeon.hero);
+									}
+									Mine.elevator(Dungeon.hero, new com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition(Dungeon.level, Dungeon.hero.pos,
+											com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.Type.BRANCH_EXIT, Dungeon.depth, 1,
+											com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition.Type.BRANCH_ENTRANCE), Dungeon.level);
 									return;
 								}
 								if (index == types.length + 4) { Limbs.hurtArm(Dungeon.hero); Limbs.hurtLeg(Dungeon.hero); return; }

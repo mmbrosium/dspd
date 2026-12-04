@@ -599,6 +599,17 @@ public abstract class Level implements Bundlable {
 		return null;
 	}
 
+	//seshpd 955: the plain transition, skipping subclass rules (used by the blacksmith's elevator)
+	public boolean seshpdSuperTransition(Hero hero, LevelTransition transition){
+		if (locked) return false;
+		beforeTransition();
+		InterlevelScene.curTransition = transition;
+		InterlevelScene.mode = (transition.type == LevelTransition.Type.REGULAR_EXIT
+				|| transition.type == LevelTransition.Type.BRANCH_EXIT) ? InterlevelScene.Mode.DESCEND : InterlevelScene.Mode.ASCEND;
+		Game.switchScene(InterlevelScene.class);
+		return true;
+	}
+
 	//returns true if we immediately transition, false otherwise
 	public boolean activateTransition(Hero hero, LevelTransition transition){
 		if (locked){

@@ -1391,14 +1391,18 @@ public class Hero extends Char {
 
 						//1 hunger spent total
 						if (Dungeon.level.map[action.dst] == Terrain.WALL_DECO){
-							DarkGold gold = new DarkGold();
-							if (gold.doPickUp( Dungeon.hero )) {
-								DarkGold existing = Dungeon.hero.belongings.getItem(DarkGold.class);
+							Item gold = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.oreFromVein(Dungeon.hero); //seshpd 955: shards / gold / nodes
+							if (gold == null) {
+								//wrong tool: the ore crumbles
+							} else if (gold.doPickUp( Dungeon.hero )) {
+								Item existing = Dungeon.hero.belongings.getItem(gold.getClass());
 								if (existing != null && existing.quantity()%5 == 0){
+									String msg = gold instanceof DarkGold ? Messages.get(DarkGold.class, "you_now_have", existing.quantity())
+											: "Você agora tem " + existing.quantity() + " " + existing.name() + ".";
 									if (existing.quantity() >= 40) {
-										GLog.p(Messages.get(DarkGold.class, "you_now_have", existing.quantity()));
+										GLog.p(msg);
 									} else {
-										GLog.i(Messages.get(DarkGold.class, "you_now_have", existing.quantity()));
+										GLog.i(msg);
 									}
 								}
 								spend(-Actor.TICK); //picking up the gold doesn't spend a turn here
@@ -2034,12 +2038,7 @@ public class Hero extends Char {
 			}
 
 		//TODO perhaps only trigger this if hero is already adjacent? reducing mistaps
-		} else if (Dungeon.level instanceof MiningLevel &&
-					belongings.getItem(Pickaxe.class) != null &&
-				(Dungeon.level.map[cell] == Terrain.WALL
-						|| Dungeon.level.map[cell] == Terrain.WALL_DECO
-						|| Dungeon.level.map[cell] == Terrain.MINE_CRYSTAL
-						|| Dungeon.level.map[cell] == Terrain.MINE_BOULDER)){
+		} else if (Dungeon.level instanceof MiningLevel && com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.canMine(this, cell)){ //seshpd 955: each floor's tool
 
 			curAction = new HeroAction.Mine( cell );
 

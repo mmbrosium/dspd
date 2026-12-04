@@ -21,7 +21,7 @@ import com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions;
 import com.watabou.utils.Random;
 
 /** 954: the blacksmith's "afiar" service. A sharpened melee weapon has a 20% chance per hit to cause
- *  an effect that depends on the kind of weapon. Lasts 100 hits, or until the weapon gets worn. */
+ *  an effect that depends on the kind of weapon. Lasts 100 hits; then only the edge is lost. */
 public class Sharpen {
 
 	public static final int HITS = 100;
@@ -55,9 +55,9 @@ public class Sharpen {
 		return it instanceof MeleeWeapon && Wear.of(it) == 0;
 	}
 
+	/** 955: paid in favor */
 	public static int cost(Item it) {
-		int tier = it instanceof MeleeWeapon ? ((MeleeWeapon) it).tier : 1;
-		return 40 + 30 * tier;
+		return Mine.SHARPEN_COST;
 	}
 
 	public static void clear(Weapon w) {
@@ -69,7 +69,6 @@ public class Sharpen {
 	public static void proc(Weapon w, Char attacker, Char defender, int damage) {
 		if (w.seshpdSharp < 0 || w.seshpdSharpHits <= 0) return;
 		if (!(attacker instanceof Hero)) return;
-		if (Wear.of(w) > 0) { clear(w); return; }
 		w.seshpdSharpHits--;
 		if (defender.isAlive() && Random.Float() < CHANCE) {
 			switch (w.seshpdSharp) {
@@ -92,7 +91,7 @@ public class Sharpen {
 	public static String info(Weapon w) {
 		if (w.seshpdSharp < 0 || w.seshpdSharpHits <= 0) return "";
 		return "\n\nAfiada: _" + NAMES[w.seshpdSharp] + "_ (" + DESC[w.seshpdSharp] + "), 20% de chance por golpe. "
-				+ "Restam _" + w.seshpdSharpHits + " golpes_. Some se a arma ficar danificada.";
+				+ "Restam _" + w.seshpdSharpHits + " golpes_. Depois só o fio se vai: a arma continua igual.";
 	}
 
 	/** target's accuracy x0.85 */
@@ -131,17 +130,13 @@ public class Sharpen {
 				"\"Arma de " + KINDS[k] + ". Posso deixar o fio de dois jeitos.\"\n\n"
 						+ "_" + NAMES[opt[0]] + "_: " + DESC[opt[0]] + ".\n"
 						+ "_" + NAMES[opt[1]] + "_: " + DESC[opt[1]] + ".\n\n"
-						+ "20% de chance por golpe, dura " + HITS + " golpes ou até a arma ficar danificada. "
-						+ "Custa _" + cost + " de ouro_.",
+						+ "20% de chance por golpe, dura " + HITS + " golpes. Depois só o fio se vai, a arma não estraga. "
+						+ "Custa _" + cost + " de favor_ (você tem " + com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.favor + ").",
 				NAMES[opt[0]] + " (" + cost + ")", NAMES[opt[1]] + " (" + cost + ")", "Deixa pra lá") {
 			@Override
 			protected void onSelect(int index) {
 				if (index > 1) return;
-				if (Dungeon.gold < cost) {
-					GLog.w("Você não tem ouro suficiente.");
-					return;
-				}
-				Dungeon.gold -= cost;
+				if (!Mine.spend(cost)) return;
 				w.seshpdSharp = opt[index];
 				w.seshpdSharpHits = HITS;
 				Item.updateQuickslot();

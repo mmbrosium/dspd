@@ -254,6 +254,7 @@ public class MiningLevel extends CavesLevel {
 
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on()) return super.activateTransition(hero, transition); //seshpd 955: elevator back up
 		if (transition.type == LevelTransition.Type.BRANCH_ENTRANCE
 				&& !Blacksmith.Quest.completed()) {
 

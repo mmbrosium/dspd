@@ -314,7 +314,7 @@ public class CrystalSpire extends Mob {
 	@Override
 	public boolean interact(Char c) {
 		if (c == Dungeon.hero){
-			final Pickaxe p = Dungeon.hero.belongings.getItem(Pickaxe.class);
+			final Pickaxe p = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.spireTool(Dungeon.hero); //seshpd 955: the magic glove works too
 
 			if (p == null){
 				return true;

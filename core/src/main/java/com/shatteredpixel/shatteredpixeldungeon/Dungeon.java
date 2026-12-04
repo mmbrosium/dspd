@@ -371,6 +371,8 @@ public class Dungeon {
 				default:
 					level = new DeadEndLevel();
 			}
+		} else if ((branch == 2 || branch == 3) && depth >= 11 && depth <= 14) {
+			level = new MiningLevel(); //seshpd 955: 2nd and 3rd mine floors
 		} else {
 			level = new DeadEndLevel();
 		}

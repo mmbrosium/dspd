@@ -161,9 +161,7 @@ public class SeedFinder {
 		if (!smithSeen && com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.smithRewards != null
 				&& com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.Type() != 0) {
 			smithSeen = true;
-			String where = "Ferreiro (missão recomendada: "
-					+ com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.typeName(
-							com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.Type()) + ")";
+			String where = "Ferreiro (mina de 3 andares)";
 			for (Item i : com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.smithRewards) {
 				out.add(new Found(depth, i, where));
 			}

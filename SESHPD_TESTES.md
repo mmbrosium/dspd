@@ -141,7 +141,8 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] R11. Raros (morcego, DM-100, carniçal, golem) aparecem em 3 visuais diferentes.
 
 ## S. 955 — Mina do ferreiro (elevador), afiar
-- [ ] S1. Falar com o ferreiro abre o menu: Conversar / Entregar (se tiver minério ou chefe) / Serviços da forja (se tiver favor) / Afiar (300 favor) / Limpar (favor).
+- [ ] S1. (956) Falar com o ferreiro abre 4 menus: Conversar (dica aleatória) / Missões (1ª vez: explicação + ferramentas; depois Progresso e Entregar) / Manutenção (Limpar, Afiar) / Forja (serviços; sem favor ele recusa). "Voltar" volta ao menu principal.
+- [ ] S1b. (956) Ícones novos de luva, bolsa, estilhaços e nó de fungo, sem contorno preto forte.
 - [ ] S2. 1ª conversa: ele explica a mina de 3 andares e dá luva mágica, picareta e bolsa purificadora.
 - [ ] S3. A escada da mina vira um elevador: 1º cristais, 2º gnolls, 3º fungos (✓ quando o chefe morreu). Dá para ir e voltar.
 - [ ] S4. 1º andar: com a luva, os veios dão estilhaços de cristal. Sem a luva: "vira pó". A luva bate no cristal gigante.

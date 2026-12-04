@@ -327,6 +327,10 @@ Decidido pelo jogador:
 - Sharpen: Weapon.seshpdSharp/seshpdSharpHits; proc em Weapon.proc; Wear.set>0 limpa; Unsteady (precisão x0.85 em Char.hit).
 - Ícone provisório da máscara: tools/spore_mask.py (SESHPD+83).
 
+## 956 feito
+- Ferreiro com 4 menus (Blacksmith.interact): Conversar (seshpdTalk, dicas aleatórias), Missões (seshpdMissions: intro/ferramentas via seshpdInteract, depois Progresso/Entregar), Manutenção (seshpdMaintenance: Limpar/Afiar), Forja (seshpdForge: WndSmith/WndBlacksmith, ou recusa sem favor).
+- Ícones novos (tools/mine_tools.py): luva (base Gloves), bolsa (odre espelhado e escurecido), estilhaços (verde+azul+pó), nó de fungo. Contorno alfa 102 como os itens do jogo.
+
 ## 955 feito (refaz o ferreiro da 954)
 - seshpd/Mine.java: elevador (CavesLevel BRANCH_EXIT -> janela -> Level.seshpdSuperTransition com destBranch 1/2/3), Dungeon.newLevel cria MiningLevel nos branches 2 e 3 (andares 11-14), Quest.Type() = Dungeon.branch dentro da mina.
 - Ferramentas/minérios em MineItems (luva, bolsa, estilhaço, nó). Hero.actMine usa Mine.oreFromVein; Mine.canMine decide quem cava. CrystalSpire aceita a luva (Mine.spireTool).

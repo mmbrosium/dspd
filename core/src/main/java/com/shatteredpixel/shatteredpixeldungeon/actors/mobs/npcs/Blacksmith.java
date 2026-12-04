@@ -85,49 +85,23 @@ public class Blacksmith extends NPC {
 			if (!f.collect()) Dungeon.level.drop(f, Dungeon.hero.pos).sprite.drop();
 			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.p("\"Toma, sobrou um frasco de óleo da forja. Aqui embaixo, sem luz, você não dura.\"");
 		}
-		//955: talk, hand over ore, services, sharpen, clean. Everything costs favor.
+		//956: four menus - Conversar, Missões, Manutenção, Forja. Everything costs favor.
 		if (c == Dungeon.hero) {
 			sprite.turnTo( pos, c.pos );
-			final boolean dirty = !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty();
-			final int cleanCost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanFavor(Dungeon.hero);
-			final int pending = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on() ? com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.pending(Dungeon.hero) : 0;
-			final boolean services = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on() && Quest.rewardsAvailable();
-			final Char ch = c;
 			Game.runOnRenderThread(new Callback() {
 				@Override
 				public void call() {
-					final java.util.ArrayList<String> opts = new java.util.ArrayList<>();
-					final java.util.ArrayList<Integer> ids = new java.util.ArrayList<>();
-					opts.add("Conversar"); ids.add(0);
-					if (pending > 0) { opts.add("Entregar (+" + pending + " favor)"); ids.add(1); }
-					if (services) { opts.add("Serviços da forja"); ids.add(2); }
-					opts.add("Afiar arma (" + com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.SHARPEN_COST + " favor)"); ids.add(3);
-					if (dirty) { opts.add("Limpar tudo (" + cleanCost + " favor)"); ids.add(4); }
-					String text = "\"Fala. Que que vai ser?\"\n\nFavor guardado: _" + Quest.favor + "_. Tudo aqui custa favor.";
 					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
-							new BlacksmithSprite(), "Ferreiro", text, opts.toArray(new String[0])) {
+							new BlacksmithSprite(), "Ferreiro",
+							"\"Fala. Que que vai ser?\"\n\nFavor guardado: _" + Quest.favor + "_. Tudo aqui custa favor.",
+							"Conversar", "Missões", "Manutenção", "Forja") {
 						@Override
 						protected void onSelect(int index) {
-							if (index < 0 || index >= ids.size()) return;
-							switch (ids.get(index)) {
-								case 0: seshpdInteract(ch); break;
-								case 1: com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.deliver(Dungeon.hero); break;
-								case 2:
-									if (Quest.smithRewards != null && Quest.smiths > 0){
-										GameScene.show( new WndBlacksmith.WndSmith( Blacksmith.this, Dungeon.hero ) );
-									} else {
-										GameScene.show(new WndBlacksmith(Blacksmith.this, Dungeon.hero));
-									}
-									break;
-								case 3: com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.offer(Dungeon.hero); break;
-								case 4:
-									if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.spend(cleanCost)) return;
-									for (Item it : com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero)) {
-										com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.set(it, 0);
-									}
-									Item.updateQuickslot();
-									GLog.p("O ferreiro raspa, lixa e afia. Seu equipamento volta a ser como era.");
-									break;
+							switch (index) {
+								case 0: seshpdTalk(); break;
+								case 1: seshpdMissions(); break;
+								case 2: seshpdMaintenance(); break;
+								case 3: seshpdForge(); break;
 							}
 						}
 					});
@@ -136,6 +110,89 @@ public class Blacksmith extends NPC {
 			return true;
 		}
 		return seshpdInteract(c);
+	}
+
+	//956: combat tips and small talk
+	private static final String[] SESHPD_TALK = {
+			"\"Arma de lâmina corta e faz sangrar. Machado também, e ainda aleija. Martelo deixa o bicho tonto.\"",
+			"\"Briga em corredor. Em sala aberta eles te cercam, num corredor vem um de cada vez.\"",
+			"\"Bicho que atira, você encosta nele. Bicho que bate forte, você mantém longe e joga coisa.\"",
+			"\"Arma suja perde o corte. Traz aqui que eu limpo, mas custa favor.\"",
+			"\"Armadura pesada protege, mas cansa. Se você vive correndo, vai de couro.\"",
+			"\"Descansa antes de abrir porta nova. Lutar meio morto é pedir pra morrer.\"",
+			"\"Sem luz aqui embaixo você não vê o que te morde. Cuida do óleo do lampião.\"",
+			"\"Os gnolls da mina são burros, mas vêm em bando. O gigante comanda as pedras: não fica parado embaixo do teto.\"",
+			"\"O cristal gigante não morre, ele quebra. Bate até rachar e corre dos cacos.\"",
+			"\"O cogumelo lá do fundo solta gás sem parar. Máscara antes de chegar perto, não depois.\"",
+			"\"Ataque surpresa dói o dobro. Bicho dormindo é bicho que você escolhe quando acordar.\"",
+			"\"Eu já fui aventureiro. Aí uma pedra caiu no meu joelho. Agora eu bato ferro.\""
+	};
+
+	private void seshpdTalk() {
+		tell(com.watabou.utils.Random.element(SESHPD_TALK));
+	}
+
+	private void seshpdMissions() {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.on() || !Quest.given) {
+			seshpdInteract(Dungeon.hero);
+			return;
+		}
+		final int pending = com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.pending(Dungeon.hero);
+		final java.util.ArrayList<String> opts = new java.util.ArrayList<>();
+		opts.add("Progresso");
+		if (pending > 0) opts.add("Entregar (+" + pending + " favor)");
+		opts.add("Voltar");
+		GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+				new BlacksmithSprite(), "Missões",
+				"\"Três andares lá embaixo, um serviço em cada. Trouxe alguma coisa?\"", opts.toArray(new String[0])) {
+			@Override
+			protected void onSelect(int index) {
+				if (index == 0) tell(com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.progress());
+				else if (index == 1 && pending > 0) com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.deliver(Dungeon.hero);
+				else interact(Dungeon.hero);
+			}
+		});
+	}
+
+	private void seshpdMaintenance() {
+		final boolean dirty = !com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero).isEmpty();
+		final int cleanCost = com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.cleanFavor(Dungeon.hero);
+		GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+				new BlacksmithSprite(), "Manutenção",
+				"\"Limpo o que tá sujo e afio o que tá limpo.\"\n\nFavor guardado: _" + Quest.favor + "_.",
+				dirty ? "Limpar tudo (" + cleanCost + " favor)" : "Limpar (nada sujo)",
+				"Afiar arma (" + com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.SHARPEN_COST + " favor)",
+				"Voltar") {
+			@Override
+			protected boolean enabled(int index) {
+				return index != 0 || dirty;
+			}
+			@Override
+			protected void onSelect(int index) {
+				if (index == 0) {
+					if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.spend(cleanCost)) return;
+					for (Item it : com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.damaged(Dungeon.hero)) {
+						com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.set(it, 0);
+					}
+					Item.updateQuickslot();
+					GLog.p("O ferreiro raspa, lixa e afia. Seu equipamento volta a ser como era.");
+				} else if (index == 1) {
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.Sharpen.offer(Dungeon.hero);
+				} else if (index == 2) {
+					interact(Dungeon.hero);
+				}
+			}
+		});
+	}
+
+	private void seshpdForge() {
+		if (Quest.smithRewards != null && Quest.smiths > 0){
+			GameScene.show( new WndBlacksmith.WndSmith( Blacksmith.this, Dungeon.hero ) );
+		} else if (Quest.rewardsAvailable()) {
+			GameScene.show(new WndBlacksmith(Blacksmith.this, Dungeon.hero));
+		} else {
+			tell("\"Forja não trabalha de graça. Desce na mina e me traz serviço, aí a gente conversa.\"");
+		}
 	}
 
 	private boolean seshpdInteract(Char c) {

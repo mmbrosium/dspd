@@ -29,6 +29,13 @@ public class SeshpdChanges {
 		changes = new ChangeInfo("Ferreiro e mina", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite(), "Menu do ferreiro",
+				"Falar com o ferreiro agora abre _quatro menus_:\n\n"
+				+ "- _Conversar:_ papo e dicas de combate.\n"
+				+ "- _Missões:_ o serviço da mina, o progresso e a entrega do minério.\n"
+				+ "- _Manutenção:_ limpar o equipamento e afiar armas.\n"
+				+ "- _Forja:_ reforjar, endurecer, aprimorar e o resto.\n\n"
+				+ "Ícones novos para a luva mágica, a bolsa purificadora, os estilhaços e o nó de fungo."));
 		changes.addButton(new ChangeButton(new com.shatteredpixel.shatteredpixeldungeon.sprites.BlacksmithSprite(), "Mina do ferreiro: elevador",
 				"Debaixo da forja tem um _elevador_ para _três andares de mina_, um serviço em cada. Vá e volte quando quiser:\n\n"
 				+ "- _1º andar, cristais:_ a _luva mágica_ arranca _estilhaços de cristal_ sem quebrar. Chefe: cristal gigante.\n"

@@ -63,7 +63,7 @@ public class Hunger extends Buff implements Hero.Doom {
 	@Override
 	public boolean act() {
 
-		if (Dungeon.level.locked
+		if (Dungeon.level.locked || com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.on()
 				|| target.buff(WellFed.class) != null
 				|| SPDSettings.intro()
 				|| target.buff(ScrollOfChallenge.ChallengeArena.class) != null){
@@ -136,6 +136,7 @@ public class Hunger extends Buff implements Hero.Doom {
 	}
 
 	public void affectHunger(float energy, boolean overrideLimits ) {
+		if (energy < 0 && com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.on()) return; //seshpd 958: no hunger on floor 0
 
 		if (energy < 0 && target.buff(WellFed.class) != null){
 			target.buff(WellFed.class).left += energy;

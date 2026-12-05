@@ -291,6 +291,8 @@ public abstract class Mob extends Char {
 		enemy = chooseEnemy();
 		
 		boolean enemyInFOV = enemy != null && enemy.isAlive() && fieldOfView[enemy.pos] && enemy.invisible <= 0;
+		//958: nothing hunts the hero inside a safe room
+		if (enemyInFOV && alignment == Alignment.ENEMY && com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom.safe(enemy)) enemyInFOV = false;
 
 		//prevents action, but still updates enemy seen status
 		if (buff(Feint.AfterImage.FeintConfusion.class) != null){
@@ -1025,6 +1027,7 @@ public abstract class Mob extends Char {
 	public void die( Object cause ) {
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.onMobDeath(this); //seshpd: moeda antiga
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Moodles.onMobKilled(this); //seshpd: perder o medo
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.onDeath(this); //seshpd 958: mouldy enemies burst in spores
 
 		if (cause == Chasm.class){
 			//50% chance to round up, 50% to round down

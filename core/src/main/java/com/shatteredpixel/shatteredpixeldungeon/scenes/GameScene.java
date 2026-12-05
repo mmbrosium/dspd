@@ -624,7 +624,7 @@ public class GameScene extends PixelScene {
 		if (InterlevelScene.mode != InterlevelScene.Mode.NONE) {
 			if (Dungeon.depth == Statistics.deepestFloor
 					&& (InterlevelScene.mode == InterlevelScene.Mode.DESCEND || InterlevelScene.mode == InterlevelScene.Mode.FALL)) {
-				GLog.h(Messages.get(this, "descend"), Dungeon.depth);
+				if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel) GLog.h("Andar 0: o jardim diante da fortaleza."); else GLog.h(Messages.get(this, "descend"), Dungeon.depth); //seshpd 958
 				Sample.INSTANCE.play(Assets.Sounds.DESCEND);
 				
 				for (Char ch : Actor.chars()){
@@ -656,7 +656,7 @@ public class GameScene extends PixelScene {
 			} else if (InterlevelScene.mode == InterlevelScene.Mode.RESURRECT) {
 				GLog.h(Messages.get(this, "resurrect"), Dungeon.depth);
 			} else {
-				GLog.h(Messages.get(this, "return"), Dungeon.depth);
+				if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel) GLog.h("Andar 0: o jardim diante da fortaleza."); else GLog.h(Messages.get(this, "return"), Dungeon.depth); //seshpd 958
 			}
 
 			if (Dungeon.hero.hasTalent(Talent.ROGUES_FORESIGHT)
@@ -720,8 +720,23 @@ public class GameScene extends PixelScene {
 					break;
 			}
 
+			//958 (Pavor): floor 0 welcome
+			if (Dungeon.level instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel
+					&& !((com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel) Dungeon.level).welcomed) {
+				((com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel) Dungeon.level).welcomed = true;
+				com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.welcome();
+			}
+
+			//958 (Pavor): warn about hidden nail planks
+			for (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t : Dungeon.level.traps.valueList()) {
+				if (t instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap && !t.visible) {
+					GLog.w("Cheiro de madeira podre... há tábuas com pregos escondidas neste andar.");
+					break;
+				}
+			}
+
 			for (Mob mob : Dungeon.level.mobs) {
-				if (!mob.buffs(ChampionEnemy.class).isEmpty()) {
+				if (!mob.buffs(ChampionEnemy.class).isEmpty() && mob.buff(com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.Base.class) == null) {
 					GLog.w(Messages.get(ChampionEnemy.class, "warn"));
 				}
 			}
@@ -775,6 +790,7 @@ public class GameScene extends PixelScene {
 
 		if (!invVisible) toggleInvPane();
 		fadeIn();
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.WndSeedGame.showPending(); //seshpd 958
 
 		//re-show WndResurrect if needed
 		if (!Dungeon.hero.isAlive()){

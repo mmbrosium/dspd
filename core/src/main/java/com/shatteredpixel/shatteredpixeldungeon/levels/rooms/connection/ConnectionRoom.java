@@ -79,6 +79,10 @@ public abstract class ConnectionRoom extends Room {
 	}
 	
 	public static ConnectionRoom createRoom(){
+		//958 (Pavor): corridors are usually 3 wide; the 1-wide ones become rare
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Random.Float() < 0.8f) {
+			return new WideTunnelRoom();
+		}
 		return Reflection.newInstance(rooms.get(Random.chances(chances[Dungeon.depth])));
 	}
 }

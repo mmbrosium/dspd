@@ -257,6 +257,28 @@ public class WndEditor extends Window {
 				fountain.setRect(0, pos, width, BTN_H);
 				pos = fountain.bottom() + GAP;
 
+				RedButton safe = new RedButton("[teste] ir para o quarto seguro", 7) {
+					@Override
+					protected void onClick() {
+						com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b =
+								Dungeon.level.blobs.get(SafeRoom.Zone.class);
+						if (b == null) { GLog.w("Sem quarto seguro neste andar (só no andar antes do chefe: 4, 9, 14, 19, 24)."); return; }
+						for (int i = 0; i < b.cur.length; i++) {
+							if (b.cur[i] > 0 && Dungeon.level.passable[i] && Dungeon.level.map[i] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR
+									&& com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(i) == null) {
+								com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(Dungeon.hero, i);
+								Dungeon.observe();
+								com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+								hide();
+								return;
+							}
+						}
+					}
+				};
+				add(safe);
+				safe.setRect(0, pos, width, BTN_H);
+				pos = safe.bottom() + GAP;
+
 				RedButton themed = new RedButton("[teste] ir para sala com tema", 7) {
 					@Override
 					protected void onClick() {
@@ -265,6 +287,24 @@ public class WndEditor extends Window {
 						com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(Dungeon.hero, dest);
 						Dungeon.observe();
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+						//958: also print the map to the log (# wall, . floor, + door, ^ trap, ~ water, " grass)
+						com.shatteredpixel.shatteredpixeldungeon.levels.Level l = Dungeon.level;
+						for (int y = 0; y < l.height(); y++) {
+							StringBuilder sb = new StringBuilder("[MAP] ");
+							for (int x = 0; x < l.width(); x++) {
+								int c = x + y * l.width(), t = l.map[c];
+								char ch;
+								if (c == Dungeon.hero.pos) ch = '@';
+								else if (l.traps.get(c) != null) ch = '^';
+								else if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR || t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR || t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_DOOR) ch = '+';
+								else if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.WATER) ch = '~';
+								else if (l.passable[c]) ch = '.';
+								else if (l.solid[c]) ch = '#';
+								else ch = ' ';
+								sb.append(ch);
+							}
+							System.out.println(sb);
+						}
 						hide();
 					}
 				};
@@ -323,7 +363,7 @@ public class WndEditor extends Window {
 								RareMobs.WhiteShaman.class,
 								RareMobs.BlackShaman.class,
 								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.FungalCore.class};
-						String[] names = new String[types.length + 6];
+						String[] names = new String[types.length + 8];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
 						names[types.length] = "Rato vagando, longe (testa o \"?\")";
 						names[types.length + 1] = "Ferreiro ao lado (testa a limpeza)";
@@ -331,10 +371,28 @@ public class WndEditor extends Window {
 						names[types.length + 3] = "Mente -30 (testa alucinações)";
 						names[types.length + 4] = "Braço e perna machucados";
 						names[types.length + 5] = "Elevador da mina (andar 11-14)";
+						names[types.length + 6] = "Gnoll mofado (esporos)";
+						names[types.length + 7] = "Rato podre (falta um membro)";
 						GameScene.show(new WndOptions("Teste", "Criar inimigo ao lado:", names) {
 							@Override
 							protected void onSelect(int index) {
 								if (index == types.length + 2) { SeshpdSelfTest.run(); return; }
+								if (index >= types.length + 6) {
+									com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob d = index == types.length + 6
+											? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll() : new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+									for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+										int c = Dungeon.hero.pos + n;
+										if (Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) {
+											d.pos = c;
+											d.state = d.HUNTING;
+											GameScene.add(d);
+											if (index == types.length + 6) com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(d, Decay.Mouldy.class); else com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(d, Decay.Rotten.class);
+											return;
+										}
+									}
+									GLog.w("Sem espaço ao lado.");
+									return;
+								}
 								if (index == types.length + 3) {
 									Mind.ensure(Dungeon.hero);
 									Mind.lose(Dungeon.hero, 30);
@@ -409,6 +467,24 @@ public class WndEditor extends Window {
 							Dungeon.level.visited[i] = true;
 						}
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+						//958: also print the map to the log (# wall, . floor, + door, ^ trap, ~ water, " grass)
+						com.shatteredpixel.shatteredpixeldungeon.levels.Level l = Dungeon.level;
+						for (int y = 0; y < l.height(); y++) {
+							StringBuilder sb = new StringBuilder("[MAP] ");
+							for (int x = 0; x < l.width(); x++) {
+								int c = x + y * l.width(), t = l.map[c];
+								char ch;
+								if (c == Dungeon.hero.pos) ch = '@';
+								else if (l.traps.get(c) != null) ch = '^';
+								else if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.DOOR || t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.OPEN_DOOR || t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.LOCKED_DOOR) ch = '+';
+								else if (t == com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.WATER) ch = '~';
+								else if (l.passable[c]) ch = '.';
+								else if (l.solid[c]) ch = '#';
+								else ch = ' ';
+								sb.append(ch);
+							}
+							System.out.println(sb);
+						}
 						hide();
 					}
 				};

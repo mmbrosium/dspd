@@ -226,7 +226,7 @@ public abstract class Char extends Actor {
 	}
 
 	public String name(){
-		return Messages.get(this, "name");
+		return com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.tag(this, Messages.get(this, "name"));
 	}
 
 	public boolean canInteract(Char c){
@@ -772,7 +772,7 @@ public abstract class Char extends Actor {
 	}
 	
 	public float speed() {
-		float speed = baseSpeed;
+		float speed = baseSpeed * com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.speed(this);
 		if ( buff( Cripple.class ) != null ) speed /= 2f;
 		if ( buff( Stamina.class ) != null) speed *= 1.5f;
 		if ( buff( Adrenaline.class ) != null) speed *= 2f;

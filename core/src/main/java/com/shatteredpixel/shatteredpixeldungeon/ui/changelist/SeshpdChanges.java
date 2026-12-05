@@ -26,6 +26,38 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Andar 0, quartos seguros e mais (958)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_LAMP_LIT), "Andar 0",
+				"No Pavor, a partida começa no _andar 0_: o jardim diante da fortaleza, o portão, um corredor com o caldeirão, "
+				+ "o quarto da escada e um _quarto seguro_. Lá nada acontece: sem fome, sem sede, sem cansaço, sem morte.\n\n"
+				+ "Na chegada dá para explorar, começar ao lado da escada ou pular direto para o andar 1."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.CHEST), "Quartos seguros",
+				"Nos andares 4, 9, 14, 19 e 24 há um _quarto seguro_ (os andares de chefe têm mapa fixo, por isso ficam um antes). "
+				+ "Nenhum inimigo entra nem ataca lá dentro.\n\n"
+				+ "- _Cama:_ dormir tira o Cansado e o Machucado e recupera vida (a fome e a sede continuam).\n"
+				+ "- _Baú:_ o mesmo baú em todos os quartos seguros, 12 itens.\n"
+				+ "- Na primeira visita aparece uma dica."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_POCKET), "Bolso",
+				"Bolsos aparecem pelos andares (0 a 2 por andar). _Costure_ um na roupa e a mochila ganha +1 espaço, até +10."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Tábuas com pregos e corredores largos",
+				"_Tábuas com pregos_ escondidas a partir do andar 2: ferem, fazem sangrar, aleijam e podem infeccionar. "
+				+ "Um aviso no log diz quando o andar tem tábuas.\n\n"
+				+ "Os corredores agora costumam ter _3 de largura_ (os de 1 ficaram raros)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.SKULL), "Inimigos mofados e podres",
+				"Qualquer inimigo comum pode vir _mofado_ ou _podre_:\n\n"
+				+ "- _Mofado:_ soltando esporos. Os golpes podem dar enjoo e, ao morrer, ele estoura numa nuvem de esporos. A máscara protege.\n"
+				+ "- _Podre (falta um membro):_ menos vida e mais lento, mas a mordida infecciona."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.ARTIFACT_CAPE), "Capa de espinhos (provisória)",
+				"A velha capa de espinhos voltou com outra função: não devolve dano (isso é o encantamento Espinhos). "
+				+ "Os golpes que você leva a deixam _eriçada_, e eriçada ela _prende e deixa lento_ quem te ataca corpo a corpo. "
+				+ "Uma por partida, a partir do andar 6."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.SEED), "Seed na partida e modo celular",
+				"- Menu → _Seed da partida_: código e itens dos andares que você já alcançou. Com trapaças: todos os andares, nova partida com a seed e o Seed Finder.\n"
+				+ "- PC: Ajustes → Tela → _Modo celular_ deixa a janela em pé, como um celular.\n"
+				+ "- Mago, Ladino, Caçadora, Duelista e Clériga agora também mudam de visual com cada armadura."));
+
 		changes = new ChangeInfo("Ferreiro e mina", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

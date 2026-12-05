@@ -1706,6 +1706,7 @@ public class Hero extends Char {
 				|| buff(TimeStasis.class) != null) {
 			return;
 		}
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.on()) return; //seshpd 958: nobody gets hurt on floor 0
 
 		//seshpd: the large dwarven shard turns part of magic damage into wand/artifact charge
 		dmg = BigShardBuff.absorb(this, dmg, src);
@@ -1741,7 +1742,7 @@ public class Hero extends Char {
 			}
 		}
 
-		//unused, could be removed
+		//seshpd 958: the Cape of Thorns is back (snags attackers instead of reflecting damage)
 		CapeOfThorns.Thorns thorns = buff( CapeOfThorns.Thorns.class );
 		if (thorns != null) {
 			damage = thorns.proc((int)damage, (src instanceof Char ? (Char)src : null),  this);

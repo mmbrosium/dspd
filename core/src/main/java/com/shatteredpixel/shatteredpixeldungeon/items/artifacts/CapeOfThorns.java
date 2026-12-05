@@ -62,17 +62,32 @@ public class CapeOfThorns extends Artifact {
 	}
 	
 	@Override
+	public String name() { return "Capa de espinhos"; }
+
+	@Override
 	public String desc() {
-		String desc = Messages.get(this, "desc");
+		//seshpd 958: placeholder text for the new function
+		String desc = "Uma capa trançada com galhos de espinheiro. Ela não devolve o golpe: os espinhos _agarram_ quem chega perto.\n\n"
+				+ "Os golpes que você recebe a deixam eriçada. Eriçada, ela prende por um instante e deixa lento quem te atacar corpo a corpo. "
+				+ "Quanto mais prende, mais forte fica.\n\n_(função provisória)_";
 		if (isEquipped( Dungeon.hero )) {
 			desc += "\n\n";
 			if (cooldown == 0)
-				desc += Messages.get(this, "desc_inactive");
+				desc += "A capa está quieta. Carga: " + charge + "%.";
 			else
-				desc += Messages.get(this, "desc_active");
+				desc += "A capa está eriçada por mais " + cooldown + " turnos.";
 		}
 
 		return desc;
+	}
+
+	//seshpd 958: one cape per Pavor run, somewhere from floor 6 on
+	public static boolean seshpdDropped = false;
+
+	public static boolean seshpdShouldDrop() {
+		if (seshpdDropped || !com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() || Dungeon.depth < 6 || Dungeon.branch != 0) return false;
+		if (Dungeon.depth >= 14 || Random.Int(5) == 0) { seshpdDropped = true; return true; }
+		return false;
 	}
 
 	public class Thorns extends ArtifactBuff{
@@ -82,7 +97,7 @@ public class CapeOfThorns extends Artifact {
 			if (cooldown > 0) {
 				cooldown--;
 				if (cooldown == 0) {
-					GLog.w( Messages.get(this, "inert") );
+					GLog.w("Os espinhos da capa voltam a assentar.");
 				}
 				updateQuickslot();
 			}
@@ -96,25 +111,25 @@ public class CapeOfThorns extends Artifact {
 				if (charge >= chargeCap){
 					charge = 0;
 					cooldown = 10+level();
-					GLog.p( Messages.get(this, "radiating") );
+					GLog.p("Os espinhos da capa se eriçam!");
 				}
 			}
 
-			if (cooldown != 0){
-				int deflected = Random.NormalIntRange(0, damage);
-				damage -= deflected;
+			//seshpd 958 (placeholder): the thorns no longer reflect damage (that is the Thorns glyph's job).
+			// While bristling, a melee attacker gets snagged: held in place and slowed. Each snag teaches the cape.
+			if (cooldown != 0 && attacker != null && attacker.isAlive() && Dungeon.level.adjacent(attacker.pos, defender.pos)
+					&& !attacker.properties().contains(Char.Property.IMMOVABLE)) {
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(attacker, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Roots.class, 1f + level() / 4f);
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.prolong(attacker, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Cripple.class, 3f + level() / 2f);
+				if (attacker.sprite != null) attacker.sprite.showStatus(com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.NEUTRAL, "preso!");
 
-				if (attacker != null && Dungeon.level.adjacent(attacker.pos, defender.pos)) {
-					attacker.damage(deflected, this);
-				}
+				exp++;
 
-				exp+= deflected;
-
-				if (exp >= (level()+1)*5 && level() < levelCap){
-					exp -= (level()+1)*5;
+				if (exp >= (level()+1)*3 && level() < levelCap){
+					exp -= (level()+1)*3;
 					upgrade();
 					Catalog.countUse(CapeOfThorns.class);
-					GLog.p( Messages.get(this, "levelup") );
+					GLog.p("Os espinhos da capa ficam mais fortes.");
 				}
 
 			}
@@ -123,8 +138,11 @@ public class CapeOfThorns extends Artifact {
 		}
 
 		@Override
+		public String name() { return "Espinhos eriçados"; }
+
+		@Override
 		public String desc() {
-			return Messages.get(this, "desc", dispTurns(cooldown));
+			return "Os espinhos da capa estão eriçados. Quem te atacar corpo a corpo fica preso e lento.\n\nTurnos restantes: " + dispTurns(cooldown) + ".";
 		}
 
 		@Override

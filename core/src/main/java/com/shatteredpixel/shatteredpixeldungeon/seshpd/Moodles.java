@@ -151,7 +151,7 @@ public class Moodles {
 		public boolean act() {
 			if (!Pavor.active()) { detach(); return true; }
 			if (target instanceof Hero && target.isAlive()) update((Hero) target);
-			if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) Scenery.checkRoom((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) target);
+			if (target instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) { Scenery.checkRoom((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) target); SafeRoom.check((com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero) target); }
 			spend(TICK);
 			return true;
 		}

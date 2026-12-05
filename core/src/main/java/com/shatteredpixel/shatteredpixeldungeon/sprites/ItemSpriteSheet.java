@@ -871,6 +871,7 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_PURIFY_BAG   = SESHPD+85;
 	public static final int SESHPD_CRYSTAL_SHARD= SESHPD+86;
 	public static final int SESHPD_FUNGUS_NODE  = SESHPD+87;
+	public static final int SESHPD_POCKET       = SESHPD+88;
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -907,6 +908,7 @@ public class ItemSpriteSheet {
 		assignItemRect(SESHPD_PURIFY_BAG, 14, 13);
 		assignItemRect(SESHPD_CRYSTAL_SHARD, 12, 12);
 		assignItemRect(SESHPD_FUNGUS_NODE, 13, 10);
+		assignItemRect(SESHPD_POCKET, 14, 15);
 		int[][] rot = {{15, 11}, {15, 11}, {15, 11}, {15, 11}, {16, 12}, {16, 16}, {16, 16}, {16, 16}};
 		for (int i = 0; i < rot.length; i++) {
 			assignItemRect(SESHPD_ROT + i * 2, rot[i][0], rot[i][1]);

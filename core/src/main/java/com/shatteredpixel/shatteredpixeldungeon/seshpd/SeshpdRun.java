@@ -30,7 +30,7 @@ public class SeshpdRun {
 	public static void dev(boolean v) { SPDSettings.put(KEY_DEV, v); }
 
 	// ---- hooks from Dungeon
-	public static void init() { cheats = cheatsSetting(); SeshpdStory.init(); Fresh.reset(); }
-	public static void save(Bundle b) { b.put(KEY_CHEATS, cheats); SeshpdStory.save(b); Fresh.save(b); }
-	public static void load(Bundle b) { cheats = !b.contains(KEY_CHEATS) || b.getBoolean(KEY_CHEATS); SeshpdStory.load(b); Fresh.load(b); }
+	public static void init() { cheats = cheatsSetting(); SeshpdStory.init(); Fresh.reset(); Pocket.resetRun(); Stash.reset(); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.seshpdDropped = false; }
+	public static void save(Bundle b) { b.put(KEY_CHEATS, cheats); SeshpdStory.save(b); Fresh.save(b); Pocket.save(b); Stash.save(b); b.put("seshpd_cape", com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.seshpdDropped); }
+	public static void load(Bundle b) { cheats = !b.contains(KEY_CHEATS) || b.getBoolean(KEY_CHEATS); SeshpdStory.load(b); Fresh.load(b); Pocket.load(b); Stash.load(b); com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.seshpdDropped = b.getBoolean("seshpd_cape"); }
 }

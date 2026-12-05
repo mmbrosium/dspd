@@ -179,3 +179,19 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 
 ## J. Atualização do app (celular)
 - [ ] J1. O APK novo instala POR CIMA do antigo e as partidas continuam lá.
+
+## K. Novidades da 958
+- [ ] K1. Partida nova no Pavor começa no **andar 0**: janela com 3 opções (explorar / começar ao lado da escada / pular). Testar as três.
+- [ ] K2. No andar 0: fome, sede e cansaço não sobem; nada te machuca. A barra de cima e a lista de partidas mostram andar 0.
+- [ ] K3. Andar 0: jardim, portão, corredor com caldeirão, quarto da escada (esquerda) e quarto seguro (direita). A escada leva ao andar 1.
+- [ ] K4. Quarto seguro (andares 4, 9, 14, 19, 24, ou "[teste] ir para o quarto seguro"): na 1ª visita aparece a dica; inimigos não entram nem atacam lá dentro.
+- [ ] K5. Tocar na **cama**: dorme 30 turnos, tira Cansado e Machucado, recupera vida.
+- [ ] K6. Tocar no **baú**: guardar e pegar itens. O que você guardou num quarto seguro aparece no quarto seguro de outro andar.
+- [ ] K7. **Bolso** (aparece no chão ou pelo editor, Outros): COSTURAR dá +1 espaço na mochila, até +10.
+- [ ] K8. **Tábuas com pregos** a partir do andar 2: aviso no log; pisar fere, faz sangrar, aleija e pode infeccionar.
+- [ ] K9. Corredores costumam ter 3 de largura.
+- [ ] K10. Inimigos **mofados** (esporos verdes, "(mofado)" no nome): golpes dão enjoo às vezes; ao morrer soltam esporos. **Podres** ("(podre)"): mais lentos, menos vida, mordida infecciona. Editor → inimigo ao lado → últimas duas opções.
+- [ ] K11. **Capa de espinhos** (Editor → Itens → Outros, ou uma por partida a partir do andar 6): leve golpes até ela eriçar; quem bater corpo a corpo fica "preso!" e lento. Ela NÃO devolve dano.
+- [ ] K12. Menu → **Seed da partida**: copiar código; "itens até o andar atual" mostra a lista e volta para a partida no mesmo lugar. Sem trapaças só aparecem essas duas opções.
+- [ ] K13. PC: Ajustes → Tela → **Modo celular**: a janela fica em pé; desligar volta ao tamanho anterior.
+- [ ] K14. Mago, Ladino, Caçadora, Duelista e Clériga: cada armadura muda o visual do herói (como o Guerreiro).

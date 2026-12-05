@@ -68,7 +68,7 @@ public class SeedFinder {
 
 	// ---- simulation session: saves and restores the global state we touch ----
 
-	private static boolean active = false;
+	public static boolean active = false; //958: Dungeon.init skips floor 0 while simulating
 	private static long savedSeed;
 	private static String savedSeedText;
 	private static boolean savedDaily, savedDailyReplay;

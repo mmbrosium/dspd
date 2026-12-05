@@ -263,6 +263,7 @@ public class Dungeon {
 		
 		depth = 1;
 		branch = 0;
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && !com.shatteredpixel.shatteredpixeldungeon.seshpd.SeedFinder.active) branch = com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.BRANCH; //seshpd 958: floor 0
 		generatedLevels.clear();
 
 		gold = 0;
@@ -371,6 +372,8 @@ public class Dungeon {
 				default:
 					level = new DeadEndLevel();
 			}
+		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.BRANCH) {
+			level = new com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel(); //seshpd 958: floor 0
 		} else if ((branch == 2 || branch == 3) && depth >= 11 && depth <= 14) {
 			level = new MiningLevel(); //seshpd 955: 2nd and 3rd mine floors
 		} else {
@@ -1054,6 +1057,7 @@ public class Dungeon {
 		}
 
 		ch.modifyPassable(passable);
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom.blockMobs(ch, passable); //958
 
 		if (chars) {
 			for (Char c : Actor.chars()) {

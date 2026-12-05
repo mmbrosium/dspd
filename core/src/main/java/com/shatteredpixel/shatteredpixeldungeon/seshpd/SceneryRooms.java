@@ -35,7 +35,7 @@ public class SceneryRooms {
 
 		ArrayList<Room> plain = new ArrayList<>(), other = new ArrayList<>();
 		for (Room r : level.rooms()) {
-			if (!(r instanceof StandardRoom) || r instanceof FountainRoom || r.isEntrance() || r.isExit()) continue;
+			if (!(r instanceof StandardRoom) || r instanceof FountainRoom || r instanceof SafeRoom || r.isEntrance() || r.isExit()) continue;
 			if (r instanceof SpecialRoom || r instanceof SecretRoom) continue;
 			if (r.width() < 5 || r.height() < 5) continue;
 			if (isPlain(level, r) && Dungeon.depth <= 10) plain.add(r);
@@ -76,7 +76,7 @@ public class SceneryRooms {
 		//950: the prison has lanterns on the floor and lamp posts (decorative, they only give light)
 		if (Dungeon.depth >= 6 && Dungeon.depth <= 10) {
 			for (Room r : level.rooms()) {
-				if (!(r instanceof StandardRoom) || r instanceof SecretRoom) continue;
+				if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
 				if (r.width() < 5 || r.height() < 5) continue;
 				int n = (r.width() >= 8 && r.height() >= 8) ? 2 : (Random.Int(10) < 7 ? 1 : 0);
 				new Ctx(level, r).lights(n);

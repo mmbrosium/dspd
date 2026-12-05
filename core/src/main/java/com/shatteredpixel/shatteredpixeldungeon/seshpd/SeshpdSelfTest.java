@@ -273,6 +273,19 @@ public class SeshpdSelfTest {
 				check("máscara: só protege do gás dentro da mina", h.isImmune(com.shatteredpixel.shatteredpixeldungeon.actors.blobs.ToxicGas.class) == inMine, "mina=" + inMine);
 				Buff.detach(h, SporeMask.Worn.class);
 				check("ferreiro: 3 missões com nome", "Fungos".equals(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Blacksmith.Quest.typeName(3)), "");
+				// 958
+				int cap0 = h.belongings.backpack.capacity(), sewn0 = Pocket.sewn;
+				Pocket.sewn = sewn0 + 1;
+				check("bolso: +1 espaço na mochila", h.belongings.backpack.capacity() == cap0 + 1, cap0 + " -> " + h.belongings.backpack.capacity());
+				Pocket.sewn = sewn0;
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat rr = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+				int ht = rr.HT;
+				Buff.affect(rr, Decay.Rotten.class);
+				check("podre: 3/4 da vida, mais lento, nome", rr.HT == Math.round(ht * 0.75f) && rr.speed() < 1f && rr.name().endsWith("(podre)"), rr.HT + "/" + ht + " " + rr.speed() + " " + rr.name());
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat rm = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
+				Buff.affect(rm, Decay.Mouldy.class);
+				check("mofado: nome", rm.name().endsWith("(mofado)"), rm.name());
+				check("andar 0: fora dele, fome e dano normais", !IntroLevel.on(), "");
 			}
 
 			// loot under Pavor: random floor items 3/4/5 -> 1/2/3

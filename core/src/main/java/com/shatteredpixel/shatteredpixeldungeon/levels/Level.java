@@ -550,6 +550,7 @@ public abstract class Level implements Bundlable {
 
 	public void rollForChampion(Mob m){
 		ChampionEnemy.rollForChampion(m);
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.roll(m); //seshpd 958
 	}
 
 	abstract protected void createMobs();

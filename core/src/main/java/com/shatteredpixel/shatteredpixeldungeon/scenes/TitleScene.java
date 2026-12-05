@@ -318,6 +318,10 @@ public class TitleScene extends PixelScene {
 		}
 
 		fadeIn();
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.WndSeedGame.openFinder) { //seshpd 958
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.WndSeedGame.openFinder = false;
+			addToFront(new WndSeedFinder());
+		}
 	}
 
 	private float uiAlpha;

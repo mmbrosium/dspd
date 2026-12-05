@@ -45,7 +45,7 @@ public class Pavor {
 
 	/** floors where nothing happens (the floor 0 intro, later) */
 	public static boolean isSafeFloor() {
-		return Dungeon.depth == 0;
+		return Dungeon.depth == 0 || Dungeon.branch == IntroLevel.BRANCH;
 	}
 
 	/** gives the hero the challenge's buffs; called with Hunger in Hero.live() */

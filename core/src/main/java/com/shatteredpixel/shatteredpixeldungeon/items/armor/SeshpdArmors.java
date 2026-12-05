@@ -79,7 +79,7 @@ public class SeshpdArmors {
 			DragonScaleArmor.class
 	};
 
-	public static final java.util.EnumSet<HeroClass> LOOK_CLASSES = java.util.EnumSet.of(HeroClass.WARRIOR);
+	public static final java.util.EnumSet<HeroClass> LOOK_CLASSES = java.util.EnumSet.allOf(HeroClass.class); //958: every hero (tools/armorlooks_all.py)
 
 	/** Sprite row for the hero's current armour, or -1 to use the normal tier row. */
 	public static int lookRow(Hero hero) {

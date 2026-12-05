@@ -503,6 +503,19 @@ public abstract class RegularPainter extends Painter {
 			//some traps will not be hidden
 			l.map[trapPos] = trap.visible ? Terrain.TRAP : Terrain.SECRET_TRAP;
 		}
+
+		//958 (Pavor): 1-3 rotten planks with nails, always hidden
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.depth > 1) {
+			int planks = 1 + Random.Int(3);
+			for (int i = 0; i < planks && !validCells.isEmpty(); i++) {
+				Integer pos = Random.element(validCells);
+				validCells.remove(pos);
+				Trap trap = new com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap();
+				trap.hide();
+				l.setTrap(trap, pos);
+				l.map[pos] = Terrain.SECRET_TRAP;
+			}
+		}
 	}
 	
 }

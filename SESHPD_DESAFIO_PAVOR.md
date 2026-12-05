@@ -299,3 +299,13 @@ Vara de pesca com durabilidade; pode pescar peixe que mata um pouco a fome e a s
   (¼ com Grana, que também aumenta a sorte). Prêmio: item conforme o objeto, ouro, às vezes item de cura.
 - **Registro de mudanças**: seção "seshpd" no topo da aba v4.X da tela Mudanças, antes do registro original.
 - Ideia anotada: corredores com 2 de largura (para caber objetos) — ainda não feito.
+
+### Implementado (versão 958)
+- Andar 0 (jardim, portão, corredor com caldeirão, quarto da escada, quarto seguro). Sem fome, sede, cansaço ou morte. Explorar / começar na escada / pular.
+- Quartos seguros nos andares 4, 9, 14, 19 e 24 (os andares de chefe têm mapa fixo). Cama (dorme 30 turnos: tira Cansado e Machucado, +1/4 da vida) e baú compartilhado de 12 itens. Dica na 1ª visita.
+- Bolso: 0–2 por andar, COSTURAR = +1 espaço (máx. +10).
+- Tábuas com pregos (andar 2+), corredores de 3 de largura (80%).
+- Inimigos mofados (enjoo, nuvem de esporos ao morrer) e podres (falta um membro: 3/4 da vida, 75% da velocidade, mordida infecciona). 12% cada, andar 2+.
+- Capa de espinhos provisória: prende e deixa lento quem ataca corpo a corpo enquanto eriçada. Não reflete dano.
+- Seed da partida no menu; modo celular no PC; visuais de armadura para as 6 classes.
+- Pendente: caldeirão de alquimia (o que ele deve fazer?), teste no celular, balanceamento.

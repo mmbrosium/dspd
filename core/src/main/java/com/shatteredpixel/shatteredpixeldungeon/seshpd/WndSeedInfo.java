@@ -32,10 +32,11 @@ public class WndSeedInfo extends Window {
 	private static final int BTN_H = 16;
 
 	public WndSeedInfo(final long seed, int floors) {
-		super();
-		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
-		final String code = DungeonSeed.convertToCode(seed);
+		this(DungeonSeed.convertToCode(seed), simulate(seed, floors), true);
+	}
 
+	/** runs the seed simulation. It wipes the game in memory: in a run, save first and reload after. */
+	public static String simulate(long seed, int floors) {
 		String text;
 		SeedFinder.begin();
 		try {
@@ -46,6 +47,13 @@ public class WndSeedInfo extends Window {
 		} finally {
 			SeedFinder.end();
 		}
+		return text;
+	}
+
+	/** 958: already simulated text; play = show "Jogar esta seed" */
+	public WndSeedInfo(final String code, String text, boolean play) {
+		super();
+		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
 
 		IconTitle title = new IconTitle(Icons.SEED.get(), "Seed " + code);
 		title.setRect(0, 0, width, 0);
@@ -77,7 +85,7 @@ public class WndSeedInfo extends Window {
 			}
 		};
 		btnPlay.icon(Icons.ENTER.get());
-		add(btnPlay);
+		if (play) add(btnPlay);
 
 		RedButton btnCopy = new RedButton("Copiar código") {
 			@Override
@@ -94,13 +102,15 @@ public class WndSeedInfo extends Window {
 
 		// size the window first: the scroll pane's camera depends on the final window position
 		float paneTop = title.bottom() + 4;
-		float total = paneTop + paneH + 4 + BTN_H + 2 + BTN_H;
+		float total = paneTop + paneH + 4 + (play ? BTN_H + 2 : 0) + BTN_H;
 		resize(width, (int) total);
 
 		pane.setRect(2, paneTop, width - 2, paneH);
 		float pos = paneTop + paneH + 4;
-		btnPlay.setRect(0, pos, width, BTN_H);
-		pos = btnPlay.bottom() + 2;
+		if (play) {
+			btnPlay.setRect(0, pos, width, BTN_H);
+			pos = btnPlay.bottom() + 2;
+		}
 		btnCopy.setRect(0, pos, width, BTN_H);
 	}
 }

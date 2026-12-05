@@ -224,6 +224,7 @@ public class WndSettings extends WndTabbed {
 		ColorBlock sep1;
 		CheckBox chkFullscreen;
 		CheckBox chkLandscape;
+		CheckBox chkPhone; //seshpd 958
 		ColorBlock sep2;
 		OptionSlider optBrightness;
 		OptionSlider optVisGrid;
@@ -259,6 +260,19 @@ public class WndSettings extends WndTabbed {
 				chkFullscreen.enable(false);
 			}
 			add(chkFullscreen);
+
+			//seshpd 958: phone mode on PC, a standing window shaped like a phone screen
+			if (DeviceCompat.isDesktop()) {
+				chkPhone = new CheckBox("Modo celular (janela em pé)") {
+					@Override
+					protected void onClick() {
+						super.onClick();
+						com.shatteredpixel.shatteredpixeldungeon.seshpd.PhoneMode.set(checked());
+					}
+				};
+				chkPhone.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.PhoneMode.on());
+				add(chkPhone);
+			}
 
 			if (DeviceCompat.isAndroid()) {
 				chkLandscape = new CheckBox(Messages.get(this, "landscape")) {
@@ -333,6 +347,11 @@ public class WndSettings extends WndTabbed {
 
 			chkFullscreen.setRect(0, bottom + GAP, width, BTN_HEIGHT);
 			bottom = chkFullscreen.bottom();
+
+			if (chkPhone != null) {
+				chkPhone.setRect(0, bottom + GAP, width, BTN_HEIGHT);
+				bottom = chkPhone.bottom();
+			}
 
 			if (chkLandscape != null) {
 				chkLandscape.setRect(0, bottom + GAP, width, BTN_HEIGHT);

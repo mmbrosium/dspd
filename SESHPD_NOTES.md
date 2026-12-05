@@ -344,3 +344,14 @@ Decidido pelo jogador:
 - Saves antigos com missão já entregue seguem o modo clássico; missão não entregue vira elevador.
 - Afiar não some mais com dano (só perde o fio após 100 golpes).
 - Ícones provisórios: tools/mine_tools.py (SESHPD+84..87).
+
+## 958 feito
+- Andar 0 = seshpd/IntroLevel (depth 1, branch 9 = IntroLevel.BRANCH; Dungeon.init põe branch 9 no Pavor, menos durante a simulação do SeedFinder). Mapa fixo 21x21 em texto. IntroLevel.on() desliga fome (Hunger.act/affectHunger), dano no herói (Hero.damage), sede e moodles (Pavor.isSafeFloor). Janela de chegada em GameScene (flag welcomed no bundle). Barra e lista de partidas mostram 0.
+- Quarto seguro = seshpd/SafeRoom (7x7 fixo, RegularLevel.initRooms em depth%5==4 no ramo 0; noFlip()/paintRoom para o andar 0). Zona = blob SafeRoom.Zone; Mob.act ignora herói na zona, Dungeon.findPassable bloqueia. Cama/baú via Scenery.search → SafeRoom.use. Baú compartilhado = seshpd/Stash (salvo em SeshpdRun). Janelas abertas via Game.runOnRenderThread (o ator não pode criar janela).
+- Bolso = seshpd/Pocket (Backpack.capacity += sewn). Tábua = levels/traps/NailPlankTrap. Corredor largo = levels/rooms/connection/WideTunnelRoom (80% no Pavor).
+- Mofado/podre = seshpd/Decay (buffs sobre ChampionEnemy, sem aviso de campeão; Level.rollForChampion → Decay.roll, 12% cada a partir do andar 2). Tinta via CharSprite.resetColor → Decay.retint. Nome via Char.name → Decay.tag, velocidade via Char.speed.
+- Capa de espinhos: items/artifacts/CapeOfThorns reaproveitada (prende com Roots + Cripple em vez de refletir). Uma por partida (seshpdDropped no SeshpdRun) do andar 6 em diante, num baú.
+- Seed na partida = seshpd/WndSeedGame: salva, troca para SimScene (cena vazia: gerar andar com GameScene aberta quebra em Trap.hide → updateMap), simula, volta com InterlevelScene CONTINUE e mostra WndSeedInfo(code, text, false).
+- Modo celular = seshpd/PhoneMode (só PC; janela 9:19.5, 85% da altura do monitor).
+- Visuais de armadura das outras 5 classes: tools/armorlooks_all.py (grupos de cor do Guerreiro + cores extras de cada herói; só pinta pixel que é roupa). LOOK_CLASSES = todas.
+- Testes no PC: na seleção de herói, tocar na arte antes do botão de começar (senão o clique não pega no xdotool).

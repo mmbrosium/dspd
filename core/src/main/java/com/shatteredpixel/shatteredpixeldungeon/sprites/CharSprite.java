@@ -650,6 +650,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 	@Override
 	public void resetColor() {
 		super.resetColor();
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.retint(this); //seshpd 958
 		if (invisible != null){
 			alpha(0.4f);
 		}

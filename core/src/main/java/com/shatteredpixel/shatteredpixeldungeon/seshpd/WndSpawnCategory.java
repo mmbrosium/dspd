@@ -138,7 +138,7 @@ public class WndSpawnCategory extends Window {
 						TelekineticGrab.class, UnstableSpell.class, WildEnergy.class,
 						ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)},
 				{"Pavor", list(Bandage.class, Alcohol.class, SewingKit.class, TornCloth.class, Splint.class)},
-				{"Outros", list(GooJelly.class, BigShard.class, WearFixer.Whetstone.class, WearFixer.PolishCream.class, Oil.Drop.class, Oil.Flask.class, Oil.Empty.class, Herb.Red.class, Herb.Blue.class, Herb.Yellow.class, Herb.MixRR.class, Herb.MixRB.class, Herb.MixRBY.class, Produce.Apple.class, Produce.Carrot.class, Produce.Potato.class, Produce.Cookie.class, Produce.Bolacha.class, Drinks.Beer.class, Drinks.Mead.class, Drinks.Water.class, Drinks.Molotov.class, SporeMask.class, MineItems.Glove.class, MineItems.Bag.class, MineItems.Shard.class, MineItems.Node.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
+				{"Outros", list(GooJelly.class, BigShard.class, WearFixer.Whetstone.class, WearFixer.PolishCream.class, Oil.Drop.class, Oil.Flask.class, Oil.Empty.class, Herb.Red.class, Herb.Blue.class, Herb.Yellow.class, Herb.MixRR.class, Herb.MixRB.class, Herb.MixRBY.class, Produce.Apple.class, Produce.Carrot.class, Produce.Potato.class, Produce.Cookie.class, Produce.Bolacha.class, Drinks.Beer.class, Drinks.Mead.class, Drinks.Water.class, Drinks.Molotov.class, SporeMask.class, Pocket.class, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.class, MineItems.Glove.class, MineItems.Bag.class, MineItems.Shard.class, MineItems.Node.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
 						TengusMask.class, VelvetPouch.class, ScrollHolder.class, PotionBandolier.class,
 						MagicalHolster.class)},
 		};

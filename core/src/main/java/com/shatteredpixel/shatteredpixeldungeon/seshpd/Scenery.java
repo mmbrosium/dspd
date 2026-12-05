@@ -115,6 +115,8 @@ public class Scenery extends Blob {
 	/** tapping it walks next to it and searches (only things that can hold loot) */
 	public static boolean searchableAt(int cell) {
 		SceneryDefs.Def d = defAt(cell);
+		int t = typeAt(cell);
+		if (t == SceneryDefs.SAFE_BED_ || t == SceneryDefs.STASH_) return true; //958: used, not searched
 		return d != null && d.searchable();
 	}
 
@@ -241,6 +243,8 @@ public class Scenery extends Blob {
 		int type = typeAt(cell);
 		SceneryDefs.Def d = SceneryDefs.get(type);
 		if (blob == null || d == null) return 0;
+		float used = SafeRoom.use(hero, cell); //958: bed and stash
+		if (used >= 0) return used;
 		if (!d.searchable()) {
 			GLog.i(SceneryTexts.pick(d.desc, cell));
 			return 0;

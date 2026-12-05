@@ -148,6 +148,10 @@ public abstract class RegularLevel extends Level {
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.wantsFountain())
 			initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.FountainRoom());
 
+		//958: Pavor - a safe room on the floor before each boss
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.depth % 5 == 4 && Dungeon.branch == 0)
+			initRooms.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom());
+
 		//force max special rooms and add one more for large levels
 		int specials = specialRooms(feeling == Feeling.LARGE);
 		if (feeling == Feeling.LARGE){
@@ -723,6 +727,8 @@ public abstract class RegularLevel extends Level {
 			//952: a herb on every floor, often some fresh food, now and then a treat
 			drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.randomHerb(), randomDropCell());
 			if (Random.Float() < 0.6f) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.random(), randomDropCell());
+			for (int i = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket.toPlace(); i > 0; i--) drop(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket(), randomDropCell()); //958
+			if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.seshpdShouldDrop()) drop(new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns(), randomDropCell()).type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST; //958
 			if (Random.Float() < 0.2f) drop(Random.Int(2) == 0 ? new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Cookie() : new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Bolacha(), randomDropCell());
 		}
 

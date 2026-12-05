@@ -48,7 +48,7 @@ public class SceneryDefs {
 			WALL_SHELF_L_ = 29, WALL_SHELF_R_ = 30, WALL_CRACK_ = 31, WALL_HOLE_ = 32, WALL_EYES_ = 33,
 			WALL_HOOKS_ = 34, WALL_TAP_ = 35, PAPERS_ = 36, OPEN_BOOK_ = 37, BURNED_BOOKS_ = 38, FOOD_SCRAPS_ = 39,
 			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45,
-			LAMP_ = 46, LAMP_POST_ = 47;
+			LAMP_ = 46, LAMP_POST_ = 47, SAFE_BED_ = 48, STASH_ = 49, DESK_ = 50, SAFE_SHELF_ = 51;
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -179,6 +179,17 @@ public class SceneryDefs {
 					"Um poste de ferro preso numa base de pedra, com uma lanterna no alto. A prisão nunca fica totalmente escura.",
 					"A lanterna range de leve no gancho. A luz alcança bem longe daqui.",
 					"Os guardas acendiam esses postes a cada troca de turno. Alguém continua acendendo."),
+			//958: safe room furniture (the bed and the stash are used, not searched)
+			new Def("a cama", BED, BED_UP, SOLID, L_NONE,
+					"Uma cama de verdade, com cobertor limpo. Aqui dá para dormir sem medo."),
+			new Def("o baú", CRATE_STONE, -1, SOLID, L_NONE,
+					"Um baú pesado. O que você guarda nele aparece no baú de todos os quartos seguros."),
+			new Def("a escrivaninha", TABLE, -1, SOLID, L_NONE,
+					"Uma escrivaninha com papel, tinta e uma lamparina. Alguém escreveu um diário aqui.",
+					"Na escrivaninha, um bilhete: \"Durma. Coma. Guarde o que não precisa. Desça só quando estiver pronto.\""),
+			new Def("a estante", BOOKCASE, BOOKCASE_UP, SOLID, L_NONE,
+					"Livros velhos, mas secos. Um deles ensina a fazer curativos.",
+					"Um mapa rabiscado da masmorra, cheio de Xs vermelhos."),
 	};
 
 	static {
@@ -192,6 +203,8 @@ public class SceneryDefs {
 		DEFS[LAMP_].scale = 0.9f;
 		DEFS[TABLE_SET_].scale = 0.92f;
 		DEFS[TABLE_].scale = 0.92f;
+		DEFS[DESK_].scale = 0.92f;
+		DEFS[STASH_].scale = 0.9f;
 		DEFS[POTION_SHELF_].scale = 0.9f;
 	}
 

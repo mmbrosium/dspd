@@ -66,6 +66,7 @@ public class Belongings implements Iterable<Item> {
 				//secondary weapons still occupy an inv. slot
 				cap--;
 			}
+			cap += com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket.sewn; //958: sewn pockets
 			return cap;
 		}
 	}

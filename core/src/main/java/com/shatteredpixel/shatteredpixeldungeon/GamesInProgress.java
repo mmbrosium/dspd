@@ -141,7 +141,7 @@ public class GamesInProgress {
 
 		info.lastPlayed = Dungeon.lastPlayed;
 		
-		info.depth = Dungeon.depth;
+		info.depth = Dungeon.branch == com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.BRANCH ? 0 : Dungeon.depth; //seshpd 958: floor 0
 		info.challenges = Dungeon.challenges;
 
 		info.seed = Dungeon.seed;

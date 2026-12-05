@@ -40,6 +40,7 @@ public class WndInfoCell extends Window {
 	private static final int WIDTH = 120;
 
 	public static Image cellImage( int cell ){
+		cell = com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.owner(cell); //seshpd 959
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd
 			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.image(com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.frameAt(cell));
 		}
@@ -87,6 +88,7 @@ public class WndInfoCell extends Window {
 	}
 
 	public static String cellName( int cell ){
+		cell = com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.owner(cell); //seshpd 959
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.typeAt(cell) >= 0) { //seshpd
 			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.name(cell);
 		}
@@ -127,6 +129,7 @@ public class WndInfoCell extends Window {
 	public WndInfoCell( int cell ) {
 		
 		super();
+		cell = com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.owner(cell); //seshpd 959
 
 		CustomTilemap customTile = null;
 		int x = cell % Dungeon.level.width();

@@ -115,6 +115,38 @@ public class SeshpdStatsPane extends Component {
 		}
 	}
 
+	/** 959: the same rows inside the hero window's buff tab (always shown there, even with the pane off) */
+	public static float addRows(Component content, float pos, float width) {
+		String[] rows;
+		try { rows = describe(Dungeon.hero); } catch (Throwable t) { return pos; }
+		for (int i = 0; i < rows.length && i < ROWS; i++) {
+			if (rows[i] == null || rows[i].isEmpty()) continue;
+			BuffIcon ic = new BuffIcon(ICONS[i], true);
+			if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);
+			if (i == 6) ic.hardlight(0.35f, 0.65f, 1f);
+			ic.x = 0; ic.y = pos;
+			content.add(ic);
+			RenderedTextBlock t = PixelScene.renderTextBlock(rows[i], 8);
+			t.maxWidth((int) (width - ic.width() - 2));
+			t.setPos(ic.width() + 2, pos + (ic.height() - t.height()) / 2f);
+			PixelScene.align(t);
+			content.add(t);
+			pos += Math.max(ic.height(), t.height()) + 2;
+		}
+		if (Lamp.get() != null) {
+			BuffIcon ic = new BuffIcon(BuffIndicator.LIGHT, true);
+			if (!Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
+			ic.x = 0; ic.y = pos;
+			content.add(ic);
+			RenderedTextBlock t = PixelScene.renderTextBlock(Lamp.heroLit() ? "Lampião _aceso_" : "Lampião apagado", 8);
+			t.setPos(ic.width() + 2, pos + (ic.height() - t.height()) / 2f);
+			PixelScene.align(t);
+			content.add(t);
+			pos += Math.max(ic.height(), t.height()) + 2;
+		}
+		return pos + 4;
+	}
+
 	static String[] describe(Hero h) {
 		KindOfWeapon wep = h.belongings.attackingWeapon();
 		boolean unarmed = RingOfForce.fightingUnarmed(h);

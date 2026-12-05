@@ -98,6 +98,20 @@ public class Scenery extends Blob {
 		return v > 100 ? v - 101 : v - 1;
 	}
 
+	/** 959: the cell that owns this spot - the top half of a tall piece (bed, shelf, lamp post) belongs to the piece below */
+	public static int owner(int cell) {
+		if (typeAt(cell) >= 0 || Dungeon.level == null) return cell;
+		int below = cell + Dungeon.level.width();
+		if (Dungeon.level.map[cell] != com.shatteredpixel.shatteredpixeldungeon.levels.Terrain.CUSTOM_DECO) return cell;
+		SceneryDefs.Def d = SceneryDefs.get(typeAt(below));
+		return d != null && d.up >= 0 ? below : cell;
+	}
+
+	/** 959: safe room furniture is clean, never mossy */
+	public static boolean clean(int type) {
+		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.SAFE_SHELF_;
+	}
+
 	public static SceneryDefs.Def defAt(int cell) {
 		return SceneryDefs.get(typeAt(cell));
 	}
@@ -127,7 +141,7 @@ public class Scenery extends Blob {
 		if (d == null) return -1;
 		int f = d.frame;
 		if (t == SceneryDefs.WALL_SHELF_L_ || t == SceneryDefs.WALL_SHELF_R_) f += 2 * (extraAt(cell) % 4);
-		return regional(f);
+		return clean(t) ? f : regional(f);
 	}
 
 	/** in the sewers every piece uses its grimy, mossy copy (visual only) */
@@ -239,6 +253,7 @@ public class Scenery extends Blob {
 
 	/** searches the object at cell; returns the time it took */
 	public static float search(Hero hero, int cell) {
+		if (FountainRoom.isFountain(cell)) { FountainRoom.menu(hero, cell); return 0; } //959
 		Scenery blob = get();
 		int type = typeAt(cell);
 		SceneryDefs.Def d = SceneryDefs.get(type);

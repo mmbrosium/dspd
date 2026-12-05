@@ -26,6 +26,28 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Correções do teste no celular (959)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Andar 0 e escadas",
+				"O andar 0 não tem mais escada para cima: você começa no cascalho do jardim. A escada para cima do andar 1 "
+				+ "volta para o andar 0 (antes levava a salas vazias \"-1\", \"-2\"...).\n\n"
+				+ "A lista de jogos salvos mostra \"0\" para quem está no andar 0."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.ALERT), "Inimigos",
+				"O \"!\" fica em cima do inimigo enquanto ele estiver te caçando. A ficha do inimigo mostra o que ele está fazendo "
+				+ "(dormindo, vagando, procurando, te caçando) e os números dele: dano, precisão, esquiva, defesa, velocidade e vida."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.WATERSKIN), "Fonte",
+				"Pisar na fonte não faz mais nada sozinho. Toque nela: _Encher o odre_, _Lavar as feridas_ ou _Sair_."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_POCKET), "Mochila e bolsas",
+				"Os bolsos costurados agora aparecem de verdade na mochila (a janela cresce). Bolsa de sementes, de pergaminhos, "
+				+ "de poções e aljava têm o _dobro_ de espaço."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_LAMP_LIT), "Luz, visibilidade e mente",
+				"Masmorra mais clara e lampião iluminando mais longe. Visibilidade: só a luz do lugar = até 75%, só o lampião = 75%, "
+				+ "os dois juntos = 100%. Ficar na luz ou com o lampião aceso recupera a _mente_ (mais rápido com os dois).\n\n"
+				+ "A aba de efeitos do herói agora mostra os atributos (dano, fome, sede, visibilidade, mente, lampião)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.PREFS), "Outros",
+				"Botões da tela de perguntas não se sobrepõem mais. A cama do quarto seguro tem nome ao tocar e não fica coberta de musgo."));
+
 		changes = new ChangeInfo("Andar 0, quartos seguros e mais (958)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

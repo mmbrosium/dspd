@@ -195,3 +195,15 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] K12. Menu → **Seed da partida**: copiar código; "itens até o andar atual" mostra a lista e volta para a partida no mesmo lugar. Sem trapaças só aparecem essas duas opções.
 - [ ] K13. PC: Ajustes → Tela → **Modo celular**: a janela fica em pé; desligar volta ao tamanho anterior.
 - [ ] K14. Mago, Ladino, Caçadora, Duelista e Clériga: cada armadura muda o visual do herói (como o Guerreiro).
+
+## L. Correções da 959
+- [ ] L1. Tela de perguntas do Pavor: Voltar, Ao acaso e Próximo lado a lado, sem se sobrepor.
+- [ ] L2. Andar 0: você começa no cascalho, sem escada para cima. Descer ao andar 1 e subir pela escada de lá volta ao andar 0.
+- [ ] L3. Quarto seguro: tocar na parte de cima da cama mostra "Cama"; a cama não tem musgo.
+- [ ] L4. Inimigo te caçando tem um "!" em cima o tempo todo. Lupa no inimigo: estado (dormindo/vagando/procurando/te caçando) e números (dano, precisão, esquiva, defesa, velocidade, vida).
+- [ ] L5. Toque no retrato do herói → aba das setas: aparecem os atributos (dano... mente) e o lampião, depois os efeitos.
+- [ ] L6. Costure um bolso: a mochila mostra os espaços extras (5 por linha). Bolsas de sementes/pergaminhos/poções/aljava com o dobro de espaço, cabendo na tela.
+- [ ] L7. Fonte: pisar nela só dá uma dica. Tocar nela abre o menu Encher o odre / Lavar as feridas / Sair (opções indisponíveis ficam apagadas).
+- [ ] L8. Visibilidade: lampião aceso no escuro = 75%; lugar iluminado sem lampião = até 75%; os dois = 100%.
+- [ ] L9. A masmorra está mais clara? (dizer se ainda está escura demais no celular)
+- [ ] L10. Mente: perto de luz ou com o lampião aceso ela volta a subir.

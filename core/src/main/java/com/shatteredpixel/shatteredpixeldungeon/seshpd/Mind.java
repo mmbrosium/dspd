@@ -166,7 +166,11 @@ public class Mind {
 					if (Dungeon.level.adjacent(m.pos, h.pos)) d -= 0.1f * Fear.weight();
 				}
 			}
-			if (calm && !dark) d += (Pavor.isSafeFloor() ? 1 / 10f : lit ? 1 / 40f : 1 / 80f);
+			//959: light soothes. Room light and a lit lamp both help, together most; even with enemies in sight a little
+			boolean lamp = Lamp.heroLit();
+			float soothe = Pavor.isSafeFloor() ? 1 / 10f : lit && lamp ? 1 / 12f : lit ? 1 / 18f : lamp ? 1 / 25f : 1 / 80f;
+			if (calm && !dark) d += soothe;
+			else if (!dark && panic == 0) d += soothe / 4f;
 			if (d != 0) change(d);
 
 			// low sanity: whispers, then things that are not there

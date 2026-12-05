@@ -269,7 +269,10 @@ public abstract class Mob extends Char {
 		boolean justAlerted = alerted;
 		alerted = false;
 		
-		if (justAlerted){
+		//seshpd 959: the "!" stays over an enemy for as long as it is hunting our hero
+		boolean seshpdChasing = state == HUNTING && enemy == Dungeon.hero && Dungeon.hero != null && Dungeon.hero.isAlive()
+				&& alignment == Alignment.ENEMY;
+		if (justAlerted || seshpdChasing){
 			sprite.showAlert();
 		} else {
 			sprite.hideAlert();
@@ -1197,8 +1200,45 @@ public abstract class Mob extends Char {
 		return Messages.get(this, "desc");
 	}
 
+	/** seshpd 959: what this enemy is doing about our hero, for its info window */
+	public String seshpdStateText(){
+		if (alignment != Alignment.ENEMY) return null;
+		if (state == SLEEPING) return "Dormindo. Não sabe que você está aqui.";
+		if (state == HUNTING) return (enemy == null || enemy == Dungeon.hero) ? "_Te caçando!_ Sabe onde você está e vem atrás de você." : "Caçando outra coisa.";
+		if (state == INVESTIGATING) return "Procurando. Ouviu ou viu algo e está tentando te achar.";
+		if (state == WANDERING) return "Vagando. Ainda não te notou.";
+		if (state == FLEEING) return "Fugindo.";
+		if (state == PASSIVE) return "Parado.";
+		return null;
+	}
+
+	/** seshpd 959: the enemy's numbers, like our hero's panel (damage and armour are sampled, so they are estimates) */
+	public String seshpdStatsText(){
+		if (alignment != Alignment.ENEMY || Dungeon.hero == null) return null;
+		int dmin = Integer.MAX_VALUE, dmax = 0, rmin = Integer.MAX_VALUE, rmax = 0;
+		com.watabou.utils.Random.pushGenerator(12345);
+		try {
+			for (int i = 0; i < 60; i++) {
+				int d = damageRoll(); dmin = Math.min(dmin, d); dmax = Math.max(dmax, d);
+				int r = drRoll(); rmin = Math.min(rmin, r); rmax = Math.max(rmax, r);
+			}
+		} catch (Throwable t) {
+			return null;
+		} finally {
+			com.watabou.utils.Random.popGenerator();
+		}
+		int acc = attackSkill(Dungeon.hero), eva = defenseSkill(Dungeon.hero);
+		int spd = Math.round(speed() * 100);
+		return "Dano _" + dmin + "-" + dmax + "_   Precisão _" + acc + "_\n"
+				+ "Esquiva _" + eva + "_   Defesa _" + rmin + "-" + rmax + "_\n"
+				+ "Velocidade _" + spd + "%_   Vida _" + HP + "/" + HT + "_";
+	}
+
 	public String info(){
 		String desc = description();
+		String seshpdState = seshpdStateText(), seshpdStats = seshpdStatsText(); //seshpd 959
+		if (seshpdStats != null) desc += "\n\n" + seshpdStats;
+		if (seshpdState != null) desc += "\n\n" + seshpdState;
 
 		for (Buff b : buffs(ChampionEnemy.class)){
 			desc += "\n\n_" + Messages.titleCase(b.name()) + "_\n" + b.desc();

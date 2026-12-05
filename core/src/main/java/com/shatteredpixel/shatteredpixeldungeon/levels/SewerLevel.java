@@ -145,6 +145,13 @@ public class SewerLevel extends RegularLevel {
 	@Override
 	public boolean activateTransition(Hero hero, LevelTransition transition) {
 		if (transition.type == LevelTransition.Type.SURFACE){
+			//seshpd 959 (Pavor): the stairs up on floor 1 lead back to floor 0, the garden
+			if (hero.belongings.getItem( Amulet.class ) == null
+					&& com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.depth == 1 && Dungeon.branch == 0) {
+				return super.activateTransition(hero, new LevelTransition(this, transition.cell(),
+						LevelTransition.Type.REGULAR_ENTRANCE, 1, com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.BRANCH,
+						LevelTransition.Type.REGULAR_EXIT));
+			}
 			if (hero.belongings.getItem( Amulet.class ) == null) {
 				Game.runOnRenderThread(new Callback() {
 					@Override

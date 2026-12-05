@@ -85,19 +85,18 @@ public class Shadows {
 		return amb < 0.08f ? 1.5f : amb < DARK ? 1.25f : 1f;
 	}
 
-	/** 0..100: how easy our hero is to spot right now */
+	/** 0..100: how easy our hero is to spot right now.
+	 *  959: the dungeon's own lights alone give at most 75%, the lit lamp alone 75%, both together 100%. */
 	public static int visibility() {
 		Hero h = Dungeon.hero;
 		if (h == null) return 100;
+		if (!Lighting.active()) return 100;
+		if (h.buff(Light.class) != null || h.buff(RareMobs.Exposed.class) != null) return 100;
 		float amb = Lighting.ambientAt(h.pos);
-		if (h.buff(Light.class) != null) amb = 1f;
-		float v = 0.15f + 0.85f * amb;
-		if (still < 1) v = Math.max(v, 0.45f);      // moving or fighting draws the eye
-		if (Lamp.heroLit() && Lighting.active()) {   //951: a lit lamp in the dark stands out
-			if (amb < 0.08f) v = 1f;
-			else if (amb < DARK + 0.1f) v = Math.max(v, 0.5f);
-		}
-		if (h.buff(RareMobs.Exposed.class) != null) v = 1f;   //953
+		boolean litRoom = amb >= DARK;
+		float v = 0.15f + 0.60f * Math.min(1f, amb);     // room light only: 15% .. 75%
+		if (still < 1) v = Math.max(v, 0.45f);           // moving or fighting draws the eye
+		if (Lamp.heroLit()) v = litRoom ? 1f : Math.max(v, 0.75f);
 		if (hidden()) v = Math.min(v, 0.15f);
 		return Math.round(Math.min(1f, v) * 100);
 	}

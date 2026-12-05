@@ -355,3 +355,14 @@ Decidido pelo jogador:
 - Modo celular = seshpd/PhoneMode (só PC; janela 9:19.5, 85% da altura do monitor).
 - Visuais de armadura das outras 5 classes: tools/armorlooks_all.py (grupos de cor do Guerreiro + cores extras de cada herói; só pinta pixel que é roupa). LOOK_CLASSES = todas.
 - Testes no PC: na seleção de herói, tocar na arte antes do botão de começar (senão o clique não pega no xdotool).
+
+## 959 feito (correções do teste no celular)
+- Andar 0 sem escada para cima (IntroLevel.entrance() = cascalho; Dungeon.switchLevel usa level.entrance()); saves antigos: a escada de cima só avisa. Andar 1 (Pavor) sobe para o andar 0 (SewerLevel.activateTransition).
+- Tela de perguntas: 3 botões de largura igual.
+- Scenery.owner(): a metade de cima de peças altas (cama, estante, poste) pertence à peça de baixo (toque e lupa). Móveis do quarto seguro sem musgo (Scenery.clean).
+- Mob: "!" fica enquanto HUNTING o herói; info() com estado e números (dano/defesa amostrados com gerador próprio).
+- WndHero aba de efeitos: SeshpdStatsPane.addRows (atributos + lampião).
+- WndBag: linhas conforme a capacidade (bolsos), encolhe slots se não couber; bolsas 19 → 38.
+- Fonte: menu (FountainRoom.menu) ao tocar; pisar só dá dica.
+- Visibilidade: luz do lugar até 75%, lampião 75%, os dois 100%. Lighting MAX_DARK 0.76 → 0.6, lampião raio 3.4 → 4.2, sombra azul-escura. Mente: luz recupera (lugar+lampião 1/12, lugar 1/18, lampião 1/25 por turno; 1/4 disso com inimigos à vista).
+- Pendente: paredes "sem os pixels de ligação" (não reproduzido, pedir print de perto).

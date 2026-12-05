@@ -478,7 +478,7 @@ public class Dungeon {
 		//Place hero at the entrance if they are out of the map (often used for pos = -1)
 		// or if they are in invalid terrain terrain (except in the mining level, where that happens normally)
 		if (pos < 0 || pos >= level.length() || level.invalidHeroPos(pos)){
-			pos = level.getTransition(null).cell();
+			pos = level.entrance(); //seshpd 959: floor 0 has no stairs up, it overrides entrance()
 		}
 		
 		PathFinder.setMapSize(level.width(), level.height());
@@ -864,7 +864,7 @@ public class Dungeon {
 	}
 	
 	public static void preview( GamesInProgress.Info info, Bundle bundle ) {
-		info.depth = bundle.getInt( DEPTH );
+		info.depth = bundle.getInt( BRANCH ) == com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.BRANCH ? 0 : bundle.getInt( DEPTH ); //seshpd 959: floor 0
 		info.version = bundle.getInt( VERSION );
 		info.challenges = bundle.getInt( CHALLENGES );
 		info.seed = bundle.getLong( SEED );

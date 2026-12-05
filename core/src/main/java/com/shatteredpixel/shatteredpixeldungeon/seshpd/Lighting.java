@@ -34,7 +34,7 @@ import java.util.ArrayList;
 public class Lighting {
 
 	/** how dark the darkest spot gets (0..1) */
-	public static final float MAX_DARK = 0.76f;
+	public static final float MAX_DARK = 0.6f;   //959: was 0.76, too dark on phones
 
 	// ---------------------------------------------------------------- the light map (shared by logic and view)
 
@@ -124,7 +124,7 @@ public class Lighting {
 
 		ArrayList<float[]> src = new ArrayList<>();
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
-		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : (Lamp.heroLit() ? 3.4f : 1.3f);
+		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : (Lamp.heroLit() ? 4.2f : 1.8f);   //959: brighter
 		source(src, Dungeon.hero.pos, heroR + flicker * 0.15f, 1f);
 
 		boolean prison = lv instanceof PrisonLevel;
@@ -180,7 +180,7 @@ public class Lighting {
 		float a = Math.max(0f, Math.min(1f, dark * (MAX_DARK + mist * dark)));
 		// near light the shade is a grey-blue mist, far away it becomes almost black
 		float m = dark * dark;
-		int r = Math.round(46 + (6 - 46) * m), g = Math.round(52 + (8 - 52) * m), b = Math.round(66 + (14 - 66) * m);
+		int r = Math.round(46 + (14 - 46) * m), g = Math.round(52 + (17 - 52) * m), b = Math.round(66 + (26 - 66) * m);   //959: dark blue, not black
 		return (r << 24) | (g << 16) | (b << 8) | Math.round(a * 255);
 	}
 

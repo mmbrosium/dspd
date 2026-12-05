@@ -81,19 +81,58 @@ public class FountainRoom extends StandardRoom {
 		Blob.seed(center, 1, Fountain.class, level);
 	}
 
-	/** called when something steps into a well tile */
-	public static void pressCell(int cell) {
+	/** 959: is there a running fountain on this cell? */
+	public static boolean isFountain(int cell) {
+		if (Dungeon.level == null || cell < 0 || cell >= Dungeon.level.length()) return false;
 		Blob b = Dungeon.level.blobs.get(Fountain.class);
-		if (b == null || b.cur[cell] <= 0) return;
-		if (Dungeon.hero == null || Dungeon.hero.pos != cell) return;
-		Waterskin skin = Dungeon.hero.belongings.getItem(Waterskin.class);
-		if (skin == null) {
-			Wounds.wash(Dungeon.hero, !Keepsakes.cleanWater());
-			GLog.i("A água da fonte corre fria. Você não tem onde guardá-la.");
-			return;
-		}
-		skin.fillFromFountain();
-		Wounds.wash(Dungeon.hero, !Keepsakes.cleanWater());
+		return b != null && b.cur[cell] > 0;
+	}
+
+	/** stepping into the fountain only reminds how to use it (959: it no longer fills by itself) */
+	public static void pressCell(int cell) {
+		if (!isFountain(cell) || Dungeon.hero == null || Dungeon.hero.pos != cell) return;
+		GLog.i("Toque na fonte para usá-la.");
+	}
+
+	/** 959: tapping the fountain (standing next to it or in it): fill the waterskin, wash wounds, or leave */
+	public static void menu(final com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero, int cell) {
+		final Waterskin skin = hero.belongings.getItem(Waterskin.class);
+		final boolean canFill = skin != null && skin.seshpdVolume() < skin.maxVolume();
+		final boolean canWash = hero.buff(Wounds.Infection.class) != null || hero.buff(Wounds.Parasites.class) != null;
+		String txt = "Água corrente, fria e um pouco turva.";
+		if (skin == null) txt += "\n\nVocê não tem onde guardar a água.";
+		else if (!canFill) txt += "\n\nO odre já está cheio.";
+		if (!canWash) txt += "\n\nVocê não tem feridas infeccionadas para lavar.";
+		final String text = txt;
+		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {
+			@Override
+			public void call() {
+				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+						new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(skin != null ? skin : new Waterskin()),
+						"A fonte", text, "Encher o odre", "Lavar as feridas", "Sair") {
+					@Override
+					protected boolean enabled(int index) {
+						if (index == 0) return canFill;
+						if (index == 1) return canWash;
+						return true;
+					}
+					@Override
+					protected void onSelect(int index) {
+						if (index == 0 && canFill) {
+							skin.fillFromFountain();
+							com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.DRINK);
+							hero.sprite.operate(hero.pos);
+							hero.spendAndNext(1f);
+						} else if (index == 1 && canWash) {
+							Wounds.wash(hero, !Keepsakes.cleanWater());
+							com.watabou.noosa.audio.Sample.INSTANCE.play(com.shatteredpixel.shatteredpixeldungeon.Assets.Sounds.DRINK);
+							hero.sprite.operate(hero.pos);
+							hero.spendAndNext(1f);
+						}
+					}
+				});
+			}
+		});
 	}
 
 	/** marks the fountain cell and makes it bubble; never runs out */
@@ -121,7 +160,7 @@ public class FountainRoom extends StandardRoom {
 
 		@Override
 		public String tileDesc() {
-			return "Uma fonte de água corrente. Pise nela para encher o odre (a água não é pura).";
+			return "Uma fonte de água corrente. Toque nela para encher o odre ou lavar feridas (a água não é pura).";
 		}
 	}
 }

@@ -314,6 +314,7 @@ public class WndHero extends WndTabbed {
 		
 		private void setupList() {
 			Component content = buffList.content();
+			pos = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.addRows(content, pos, WIDTH); //seshpd 959: moodles
 			for (Buff buff : Dungeon.hero.buffs()) {
 				if (buff.icon() != BuffIndicator.NONE) {
 					BuffSlot slot = new BuffSlot(buff);

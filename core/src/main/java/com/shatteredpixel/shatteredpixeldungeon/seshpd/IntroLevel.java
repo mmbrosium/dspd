@@ -97,14 +97,25 @@ public class IntroLevel extends Level {
 		new SafeRoom().noFlip().paintRoom(this, 12, 2);
 		map[12 + 6 * w] = Terrain.DOOR;
 		entrance = 10 + 19 * w;
-		map[entrance] = Terrain.ENTRANCE;
-
-		transitions.add(new LevelTransition(this, entrance, LevelTransition.Type.SURFACE));
+		map[entrance] = Terrain.EMPTY_DECO;   //959: no stairs up here - you walked in through the garden
 		transitions.add(new LevelTransition(this, exit, LevelTransition.Type.REGULAR_EXIT, 1, 0, LevelTransition.Type.REGULAR_ENTRANCE));
 
 		Blob.seed(fountain, 1, com.shatteredpixel.shatteredpixeldungeon.actors.blobs.WaterOfHealth.class, this);
 		Blob.seed(cauldron, 1, Alchemy.class, this);
 		return true;
+	}
+
+	/** 959: where our hero starts (gravel at the bottom of the garden, no stairs) */
+	@Override public int entrance() { return 10 + 19 * width(); }
+
+	/** 959: older saves still have stairs up here; they lead nowhere */
+	@Override
+	public boolean activateTransition(com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero hero, LevelTransition transition) {
+		if (transition.type == LevelTransition.Type.SURFACE) {
+			com.shatteredpixel.shatteredpixeldungeon.utils.GLog.w("O caminho de volta ficou para trás. Só o Amuleto te deixa sair.");
+			return false;
+		}
+		return super.activateTransition(hero, transition);
 	}
 
 	@Override public Mob createMob() { return null; }

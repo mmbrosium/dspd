@@ -104,10 +104,19 @@ public class WndBag extends WndTabbed {
 		slotHeight = PixelScene.landscape() ? SLOT_HEIGHT_L : SLOT_HEIGHT_P;
 
 		nCols = PixelScene.landscape() ? COLS_L : COLS_P;
-		nRows = (int)Math.ceil(25/(float)nCols); //we expect to lay out 25 slots in all cases
+		//seshpd 959: as many rows as the bag needs (sewn pockets, bigger pouches), not a fixed 25 slots
+		int slots = 5 + bag.capacity() + (bag != Dungeon.hero.belongings.backpack ? 1 : 0);
+		if (bag == Dungeon.hero.belongings.backpack && Dungeon.hero.belongings.secondWep != null) slots++;
+		nRows = Math.max(5, (int)Math.ceil(slots/(float)nCols));
 
 		int windowWidth = slotWidth * nCols + SLOT_MARGIN * (nCols - 1);
 		int windowHeight = TITLE_HEIGHT + slotHeight * nRows + SLOT_MARGIN * (nRows - 1);
+
+		//seshpd 959: a tall bag shrinks its slots to fit the screen (leaving room for the bag tabs)
+		while (slotHeight > 18 && (windowHeight + 24 + chrome.marginVer()) > PixelScene.uiCamera.height){
+			slotHeight--;
+			windowHeight -= nRows;
+		}
 
 		if (PixelScene.landscape()){
 			while (slotHeight >= 24 && (windowHeight + 20 + chrome.marginTop()) > PixelScene.uiCamera.height){

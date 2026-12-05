@@ -228,9 +228,11 @@ public class SeshpdStoryScene extends PixelScene {
 		align(optDesc);
 
 		float by = h - 30;
-		btnBack.setRect(8, by, 50, 21);
-		btnRandom.setRect(cx - 30, by, 60, 21);
-		btnNext.setRect(w - 8 - 64, by, 64, 21);
+		//959: three equal buttons that never overlap, whatever the screen width
+		float bw = (w - 16 - 4) / 3f;
+		btnBack.setRect(8, by, bw, 21);
+		btnRandom.setRect(8 + bw + 2, by, bw, 21);
+		btnNext.setRect(8 + 2 * (bw + 2), by, bw, 21);
 	}
 
 	private void next() {

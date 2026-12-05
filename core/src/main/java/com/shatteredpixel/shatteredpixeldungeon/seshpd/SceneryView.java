@@ -127,7 +127,7 @@ public class SceneryView {
 		}
 
 		if (d.up >= 0) {
-			Image top = Scenery.image(Scenery.regional(d.up));
+			Image top = Scenery.image(Scenery.clean(t) ? d.up : Scenery.regional(d.up));
 			top.point(DungeonTilemap.tileToWorld(cell - w));
 			upper.add(top);
 			tops.put(cell, top);

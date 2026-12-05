@@ -45,7 +45,7 @@ public class VelvetPouch extends Bag {
 	}
 
 	public int capacity(){
-		return 19;
+		return 38; //seshpd 959: twice the room
 	}
 	
 	@Override

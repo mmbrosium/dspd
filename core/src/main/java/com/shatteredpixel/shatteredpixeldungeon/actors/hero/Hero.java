@@ -2019,10 +2019,15 @@ public class Hero extends Char {
 			walkingToVisibleTrapInFog = false;
 		}
 		
+		if (Actor.findChar( cell ) == null) cell = com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.owner( cell ); //seshpd 959
 		Char ch = Actor.findChar( cell );
 		Heap heap = Dungeon.level.heaps.get( cell );
 
-		if (cell != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.searchableAt(cell)) { //seshpd
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.FountainRoom.isFountain(cell)) { //seshpd 959: the fountain menu
+
+			curAction = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction( cell );
+
+		} else if (cell != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.searchableAt(cell)) { //seshpd
 
 			curAction = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction( cell );
 

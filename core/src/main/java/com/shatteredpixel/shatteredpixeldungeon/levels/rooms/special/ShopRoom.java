@@ -279,6 +279,11 @@ public class ShopRoom extends SpecialRoom {
 		if (bag != null) {
 			itemsToSpawn.add(bag);
 		}
+		//seshpd 960: a food sack while our hero has none
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()
+				&& Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.seshpd.FoodBag.class) == null) {
+			itemsToSpawn.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.FoodBag());
+		}
 
 		itemsToSpawn.add( new PotionOfHealing() );
 		itemsToSpawn.add( Generator.randomUsingDefaults( Generator.Category.POTION ) );

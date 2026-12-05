@@ -66,7 +66,7 @@ public class Lighting {
 		ensure(true);
 		int hp = Dungeon.hero.pos;
 		for (int c = 0; c < fov.length && c < ambient.length; c++) {
-			if (fov[c] && ambient[c] < Shadows.DARK && Dungeon.level.distance(c, hp) > 2) fov[c] = false;
+			if (fov[c] && ambient[c] < Shadows.DARK && Dungeon.level.distance(c, hp) > 1) fov[c] = false;   //960: 3x3 without the lamp
 		}
 	}
 
@@ -124,7 +124,7 @@ public class Lighting {
 
 		ArrayList<float[]> src = new ArrayList<>();
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
-		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : (Lamp.heroLit() ? 4.2f : 1.8f);   //959: brighter
+		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : (Lamp.heroLit() ? 6.5f : 1.5f);   //960: lit lamp = normal sight, out = only around you
 		source(src, Dungeon.hero.pos, heroR + flicker * 0.15f, 1f);
 
 		boolean prison = lv instanceof PrisonLevel;
@@ -141,6 +141,9 @@ public class Lighting {
 				if (st == SceneryDefs.CANDLES_)          source(src, c, 3.4f + flicker * 0.25f, 0.95f);
 				else if (st == SceneryDefs.LAMP_)        source(src, c, 3.8f + flicker * 0.25f, 0.95f);   // floor lantern
 				else if (st == SceneryDefs.LAMP_POST_)   source(src, c, 5.0f + flicker * 0.3f, 1f);      // lamp post
+				else if (st == SceneryDefs.TORCH_)       source(src, c, 4.2f + flicker * 0.35f, 1f);     //960: wall torch
+				else if (st == SceneryDefs.CAMPFIRE_)    source(src, c, 4.6f + flicker * 0.4f, 1f);
+				else if (st == SceneryDefs.FIRE_BARREL_) source(src, c, 5.2f + flicker * 0.4f, 1f);
 			}
 			if (fire != null && fire.volume > 0 && fire.cur[c] > 0) source(src, c, 3.5f, 1f);
 		}

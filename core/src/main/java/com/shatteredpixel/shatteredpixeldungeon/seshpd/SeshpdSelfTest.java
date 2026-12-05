@@ -172,6 +172,59 @@ public class SeshpdSelfTest {
 			check("150 passos: acaba e apaga", lp.charges == 0 && !lp.lit, lp.charges + " aceso=" + lp.lit);
 			Lighting.dirty();
 
+			// 960: healing rework recipes
+			{
+				java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new java.util.ArrayList<>();
+				in.add(new Herb.Red()); in.add(new Oil.Empty());
+				java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Recipe> rs = com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in);
+				check("receita: vermelha + frasco", !rs.isEmpty() && rs.get(0).sampleOutput(in) instanceof Healing960.RedPotion, "" + rs.size());
+				in.clear(); in.add(new Herb.Red().quantity(2)); in.add(new Oil.Empty());
+				rs = com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in);
+				boolean strong = false;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : rs) if (r.sampleOutput(in) instanceof Healing960.StrongRedPotion && r.cost(in) == 3) strong = true;
+				check("receita: 2 vermelhas + frasco = poção de cura (3)", strong, "" + rs.size());
+				in.clear(); in.add(new Herb.Red()); in.add(new Herb.Blue()); in.add(new Oil.Empty());
+				rs = com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in);
+				check("receita: vermelha + azul + frasco", !rs.isEmpty() && rs.get(0).sampleOutput(in) instanceof Healing960.RedBluePotion, "" + rs.size());
+				in.clear(); in.add(new Herb.Yellow()); in.add(new Oil.Empty());
+				rs = com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in);
+				check("receita: amarela + frasco", !rs.isEmpty() && rs.get(0).sampleOutput(in) instanceof Healing960.YellowTonic, "" + rs.size());
+				com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing poh = new com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing();
+				poh.identify();
+				in.clear(); in.add(poh);
+				rs = com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in);
+				com.shatteredpixel.shatteredpixeldungeon.items.Item split = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : rs) if (r instanceof Healing960.SplitRecipe) split = r.sampleOutput(in);
+				check("receita: poção de cura = 2 menores", split instanceof Healing960.LesserHealing && split.quantity() == 2, "" + split);
+				com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat meat = new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat();
+				meat.quantity(2);
+				Herb.Blue hb = new Herb.Blue();
+				in.clear(); in.add(meat); in.add(hb);
+				rs = com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in);
+				com.shatteredpixel.shatteredpixeldungeon.items.Item made = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : rs) if (r instanceof Healing960.FoodHerbRecipe) made = r.brew(in);
+				boolean fh = made instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat
+						&& ((com.shatteredpixel.shatteredpixeldungeon.items.food.Food) made).freshBonus == Healing960.HERB_STEPS
+						&& ((com.shatteredpixel.shatteredpixeldungeon.items.food.Food) made).freshHerb == 2 && made.quantity() == 1;
+				check("receita: erva + carne = +150 passos, 1 por vez", fh && meat.quantity() == 1 && hb.quantity() == 0, "" + made);
+				if (made instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.Food) {
+					com.shatteredpixel.shatteredpixeldungeon.items.food.Food mf = (com.shatteredpixel.shatteredpixeldungeon.items.food.Food) made;
+					int left = Fresh.stepsLeft(mf);
+					check("carne com erva: 150 + 3x200 passos", left == 150 + 3 * 200, "" + left);
+					in.clear(); in.add(mf); in.add(new Herb.Red());
+					boolean again = false;
+					for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in))
+						if (r instanceof Healing960.FoodHerbRecipe) again = true;
+					check("só uma erva por comida", !again, "");
+				}
+				check("bolsa de sementes guarda ervas e argila", new com.shatteredpixel.shatteredpixeldungeon.items.bags.VelvetPouch().canHold(new Herb.Red())
+						&& new com.shatteredpixel.shatteredpixeldungeon.items.bags.VelvetPouch().canHold(new Healing960.Clay()), "");
+				check("bolsa de poções guarda óleo e creme", new com.shatteredpixel.shatteredpixeldungeon.items.bags.PotionBandolier().canHold(new Oil.Drop())
+						&& new com.shatteredpixel.shatteredpixeldungeon.items.bags.PotionBandolier().canHold(new WearFixer.PolishCream())
+						&& new com.shatteredpixel.shatteredpixeldungeon.items.bags.PotionBandolier().canHold(new Healing960.RedPotion()), "");
+				check("sacola de comida guarda carne", new FoodBag().canHold(new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat()), "");
+			}
+
 			// 952: food that goes off, herbs, drinks
 			if (Pavor.active()) {
 				com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat meat = new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat();

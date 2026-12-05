@@ -2027,7 +2027,7 @@ public class Hero extends Char {
 
 			curAction = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction( cell );
 
-		} else if (cell != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.searchableAt(cell)) { //seshpd
+		} else if ((cell != pos || com.shatteredpixel.shatteredpixeldungeon.seshpd.Forage.at(cell)) && com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.searchableAt(cell)) { //seshpd (960: grass under you too)
 
 			curAction = new com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.SearchAction( cell );
 

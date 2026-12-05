@@ -103,6 +103,8 @@ public class PavorEffects {
 		return e == E.LACERATION || e == E.DREAD || e == E.INFECTION_GRAVE || e == E.ARM || e == E.LEG;
 	}
 
+	private static float lastEffect = -100f;
+
 	/** called from Hero.defenseProc when an enemy lands a hit */
 	public static void onHeroHit(Hero hero, Char enemy, int damage) {
 		if (!Pavor.active() || enemy == null || damage <= 0 || !hero.isAlive()) return;
@@ -110,8 +112,14 @@ public class PavorEffects {
 		E[] list = TABLE.get(enemy.getClass().getSimpleName());
 		if (list == null) return;
 		E e = list[Random.Int(list.length)];
-		float chance = strong(e) ? 1 / 8f : 1 / 4f;
+		//960: much rarer (the user felt it happened all the time): 1 in 10 (strong 1 in 20), only for a real hit
+		//     (at least 10% of max HP, or half chance), and never twice within 15 turns
+		float chance = strong(e) ? 1 / 20f : 1 / 10f;
+		if (damage < hero.HT / 10) chance /= 2f;
+		float now = com.shatteredpixel.shatteredpixeldungeon.actors.Actor.now();
+		if (now - lastEffect < 15f && now >= lastEffect) return;
 		if (Random.Float() >= chance) return;
+		lastEffect = now;
 		apply(hero, e);
 	}
 

@@ -79,4 +79,9 @@ public class SceneryArt {
 	public static final int LAMP = 64;
 	public static final int LAMP_POST = 65;
 	public static final int LAMP_POST_UP = 66;
+	//960 (tools/light_planks.py, after the moss copies; never mossy)
+	public static final int TORCH = 134;
+	public static final int CAMPFIRE = 135;
+	public static final int FIRE_BARREL = 136;
+	public static final int PLANK = 137;   //5 looks
 }

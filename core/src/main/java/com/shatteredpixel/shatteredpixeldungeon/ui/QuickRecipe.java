@@ -335,6 +335,28 @@ public class QuickRecipe extends Component {
 								return "";
 							}
 						}));
+				//seshpd 960: flasks, herb potions and herb + food, on the same page as the meat recipes
+				if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) {
+					com.shatteredpixel.shatteredpixeldungeon.items.Waterskin skin = new com.shatteredpixel.shatteredpixeldungeon.items.Waterskin();
+					result.add(null);
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FlaskRecipe(),
+							new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.Clay(), skin)), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Empty()));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.BarroRecipe(),
+							new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.DryEarth(), skin)), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.Barro()));
+					result.add(null);
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.StrongRedRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedBlueRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.YellowRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.SplitRecipe() ));
+					result.add(null);
+					Item meat = new MysteryMeat();
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FoodHerbRecipe(),
+							new ArrayList<Item>(Arrays.asList(meat, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.Red())), new MysteryMeat(){
+								@Override public String name() { return "comida com erva (+" + com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.HERB_STEPS + " passos)"; }
+								@Override public String info() { return ""; }
+							}));
+				}
 				return result;
 			case 3:
 				r = new ExoticPotion.PotionToExotic();

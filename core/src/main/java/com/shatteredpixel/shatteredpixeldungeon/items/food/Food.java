@@ -54,6 +54,8 @@ public class Food extends Item {
 	public int freshStage = 0, freshCharges = com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.CHARGES, freshSteps = 0;
 	public boolean freshTouched = false;
 	public int freshLeftAt = -1;
+	//seshpd 960: a herb mixed in (1 red, 2 blue, 3 yellow) and the extra steps it gave
+	public int freshHerb = 0, freshBonus = 0;
 
 	/** steps per charge, 0 = never goes off */
 	public float freshRate() { return 0; }
@@ -157,6 +159,7 @@ public class Food extends Item {
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.active(this) && freshStage > 0) {
 			n += " " + com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.stageName(this);
 		}
+		if (freshHerb != 0) n += " com " + com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.herbName(freshHerb);   //960
 		return n;
 	}
 
@@ -176,7 +179,7 @@ public class Food extends Item {
 	@Override
 	public boolean isSimilar(Item item) {
 		if (!super.isSimilar(item)) return false;
-		return !(item instanceof Food) || ((Food) item).freshStage == freshStage;
+		return !(item instanceof Food) || (((Food) item).freshStage == freshStage && ((Food) item).freshHerb == freshHerb);
 	}
 
 	@Override
@@ -186,6 +189,7 @@ public class Food extends Item {
 			freshCharges = Math.min(freshCharges, o.freshCharges);
 			freshSteps = Math.max(freshSteps, o.freshSteps);
 			freshTouched |= o.freshTouched;
+			freshBonus = Math.min(freshBonus, o.freshBonus);
 		}
 		return super.merge(other);
 	}
@@ -211,6 +215,8 @@ public class Food extends Item {
 			bundle.put("fresh_steps", freshSteps);
 			bundle.put("fresh_touched", freshTouched);
 			bundle.put("fresh_left", freshLeftAt);
+			bundle.put("fresh_herb", freshHerb);
+			bundle.put("fresh_bonus", freshBonus);
 		}
 	}
 
@@ -223,6 +229,8 @@ public class Food extends Item {
 			freshSteps = bundle.getInt("fresh_steps");
 			freshTouched = bundle.getBoolean("fresh_touched");
 			freshLeftAt = bundle.getInt("fresh_left");
+			freshHerb = bundle.getInt("fresh_herb");
+			freshBonus = bundle.getInt("fresh_bonus");
 		}
 	}
 

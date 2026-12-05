@@ -31,6 +31,9 @@ public class SceneryView {
 	private static final HashMap<Integer, Image> tops = new HashMap<>();
 	private static final HashMap<Integer, Image> glints = new HashMap<>();
 	private static final HashMap<Integer, Image> eyes = new HashMap<>();
+	/** 960: nail planks drawn as loose barricade planks (faint while hidden) */
+	private static final HashMap<Integer, Image> planks = new HashMap<>();
+	private static float plankSync = 0;
 	/** purely decorative images (nothing to search) and the cell that must be in view for them to be drawn */
 	private static final HashMap<Image, Integer> deco = new HashMap<>();
 	/** see-through strength of a tall piece's top when our hero is behind it (player: 40-65%) */
@@ -39,7 +42,7 @@ public class SceneryView {
 	/** GameScene: the layer under characters (added right after the level visuals) */
 	public static Group makeGround() {
 		ground = new Group();
-		tops.clear(); glints.clear(); eyes.clear(); deco.clear();
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); plankSync = 0;
 		return ground;
 	}
 
@@ -74,6 +77,12 @@ public class SceneryView {
 					if (!see && c + w < fov.length && c + w >= 0) see = fov[c + w];   // a top is seen with its base
 					e.getKey().visible = see;
 				}
+				plankSync -= Game.elapsed;
+				if (plankSync <= 0) { plankSync = 0.25f; syncPlanks(); }
+				for (HashMap.Entry<Integer, Image> e : planks.entrySet()) {
+					int c = e.getKey();
+					e.getValue().visible = c < fov.length && fov[c];
+				}
 				for (HashMap.Entry<Integer, Image> e : eyes.entrySet()) {
 					boolean blink = ((int) (time * 4 + e.getKey()) % 23) == 0;
 					int f = Scenery.regional(blink ? SceneryArt.WALL_EYES_BLINK : SceneryArt.WALL_EYES);
@@ -93,9 +102,25 @@ public class SceneryView {
 		if (ground == null || upper == null) return;
 		ground.clear();
 		upper.clear();
-		tops.clear(); glints.clear(); eyes.clear(); deco.clear();
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); plankSync = 0;
 		for (int cell = 0; cell < s.cur.length; cell++) {
 			if (s.cur[cell] > 0) add(cell);
+		}
+		buildForage(Forage.get());
+	}
+
+	/** 960: green glints on tall grass with something to pick out */
+	public static void buildForage(Forage f) {
+		if (f == null || upper == null) return;
+		for (int cell = 0; cell < f.cur.length; cell++) {
+			if (f.cur[cell] <= 0 || glints.containsKey(cell)) continue;
+			PointF p = DungeonTilemap.tileToWorld(cell);
+			Image g = Scenery.image(SceneryArt.GLINT);
+			g.hardlight(0.35f, 1f, 0.3f);
+			g.origin.set(8, 8);
+			g.point(new PointF(p.x + 3 + Random.Int(4), p.y + 1 + Random.Int(4)));
+			upper.add(g);
+			glints.put(cell, g);
 		}
 	}
 
@@ -140,6 +165,29 @@ public class SceneryView {
 			g.point(new PointF(p.x + 4 + Random.Int(3), p.y - 3 + Random.Int(3)));
 			upper.add(g);
 			glints.put(cell, g);
+		}
+	}
+
+	/** 960: one image per active nail plank: 75% size, barely visible until found */
+	private static void syncPlanks() {
+		if (ground == null || Dungeon.level == null) return;
+		java.util.HashSet<Integer> live = new java.util.HashSet<>();
+		for (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t : Dungeon.level.traps.valueList()) {
+			if (!(t instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap) || !t.active) continue;
+			live.add(t.pos);
+			Image im = planks.get(t.pos);
+			if (im == null) {
+				im = Scenery.image(SceneryArt.PLANK + Math.abs(t.pos * 7 + 3) % 5);
+				im.origin.set(8, 8);
+				im.scale.set(0.75f);
+				im.point(DungeonTilemap.tileToWorld(t.pos));
+				ground.add(im);
+				planks.put(t.pos, im);
+			}
+			im.alpha(t.visible ? 1f : 0.28f);
+		}
+		for (Integer c : new java.util.ArrayList<>(planks.keySet())) {
+			if (!live.contains(c)) planks.remove(c).killAndErase();
 		}
 	}
 

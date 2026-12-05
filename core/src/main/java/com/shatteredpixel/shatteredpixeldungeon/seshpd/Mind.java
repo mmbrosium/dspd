@@ -168,9 +168,10 @@ public class Mind {
 			}
 			//959: light soothes. Room light and a lit lamp both help, together most; even with enemies in sight a little
 			boolean lamp = Lamp.heroLit();
-			float soothe = Pavor.isSafeFloor() ? 1 / 10f : lit && lamp ? 1 / 12f : lit ? 1 / 18f : lamp ? 1 / 25f : 1 / 80f;
+			//960: much faster (the user saw no rise): ~1% per 2 turns with the lamp, 1%/turn safe floor
+			float soothe = Pavor.isSafeFloor() ? 1f : lit && lamp ? 0.6f : lit ? 0.4f : lamp ? 0.3f : 0.02f;
 			if (calm && !dark) d += soothe;
-			else if (!dark && panic == 0) d += soothe / 4f;
+			else if (!dark && panic == 0) d += soothe / 3f;
 			if (d != 0) change(d);
 
 			// low sanity: whispers, then things that are not there

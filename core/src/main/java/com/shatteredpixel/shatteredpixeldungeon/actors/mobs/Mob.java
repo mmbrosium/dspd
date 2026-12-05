@@ -1408,7 +1408,16 @@ public abstract class Mob extends Char {
 		}
 
 		protected int randomDestination(){
-			return Dungeon.level.randomDestination( Mob.this );
+			int dest = Dungeon.level.randomDestination( Mob.this );
+			//seshpd 960: enemies would rather wander in the dark (but still go into the light sometimes)
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.active() && dest >= 0 && Random.Int(10) < 7) {
+				for (int k = 0; k < 2; k++) {
+					int other = Dungeon.level.randomDestination( Mob.this );
+					if (other >= 0 && com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.ambientAt(other)
+							< com.shatteredpixel.shatteredpixeldungeon.seshpd.Lighting.ambientAt(dest)) dest = other;
+				}
+			}
+			return dest;
 		}
 		
 	}

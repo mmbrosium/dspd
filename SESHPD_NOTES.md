@@ -366,3 +366,22 @@ Decidido pelo jogador:
 - Fonte: menu (FountainRoom.menu) ao tocar; pisar só dá dica.
 - Visibilidade: luz do lugar até 75%, lampião 75%, os dois 100%. Lighting MAX_DARK 0.76 → 0.6, lampião raio 3.4 → 4.2, sombra azul-escura. Mente: luz recupera (lugar+lampião 1/12, lugar 1/18, lampião 1/25 por turno; 1/4 disso com inimigos à vista).
 - Pendente: paredes "sem os pixels de ligação" (não reproduzido, pedir print de perto).
+
+## 960 feito (2º teste no celular)
+- Perguntas: coluna = alinhamento (índice/2), descrição limpa entre perguntas, (i) com optionDetail, botões em h-48.
+- SeshpdStatsPane: 11 linhas fixas (+Vel. de ataque = 100/attackDelay, +Lampião com passos), linhas vazias sem ícone,
+  EXPLAIN[] por linha; WndHero BuffsTab registra faixas (seshpdHits) e abre WndTitledMessage. Painel em screentop+52.
+- Lamp.stepsLeft(), aviso em 20 passos. Lighting: lampião aceso raio 6.5 (visão normal), apagado 1.5; limitSight distância 1 (3x3).
+- Mind: soothe por turno = seguro 1, luz+lampião 0.6, luz 0.4, lampião 0.3 (com inimigo à vista /3).
+- Healing960: materiais (Junk, energyVal), poções (HealPotion -> regen via buff Healing 25%/turno, devolve Oil.Empty),
+  receitas (FlaskRecipe/BarroRecipe com Waterskin.seshpdUse(3), Red/StrongRed/RedBlue/Yellow/Split, FoodHerbRecipe).
+  Herb.heal agora é regen. Food: freshHerb/freshBonus (bônus gasto antes das cargas), Fresh.stepsLeft, ItemSlot.extra mostra passos.
+- Forage (blob): 10% do mato alto com brilho verde (SceneryView.buildForage), toque coleta via Scenery.search.
+- FoodBag (sacola de comida) nas lojas do Pavor; VelvetPouch + Herb/Junk/Whetstone; PotionBandolier + Oil.*/HealPotion/PolishCream.
+- Luzes: SceneryDefs TORCH_ 52, CAMPFIRE_ 53, FIRE_BARREL_ 54 (frames 134-136, tools/light_planks.py; clean = sem musgo);
+  SceneryRooms.lights em todos os andares (tocha na parede de trás + floorLight por região). Mob.Wandering.randomDestination
+  escolhe o destino mais escuro de 3 (70%).
+- Tábua com pregos: SceneryView.syncPlanks desenha PLANK 137-141 a 75%, alpha 0.28 escondida / 1 achada.
+- WideTunnelRoom: remove paredes finas (piso dos dois lados ou em 3 lados) repetidamente.
+- Contato: PavorEffects 1/10 (forte 1/20), metade se golpe < 10% da vida, 15 turnos entre efeitos; mofado 1/8, podre 1/7.
+- Ícones itens 601-615 (tools/heal_items.py).

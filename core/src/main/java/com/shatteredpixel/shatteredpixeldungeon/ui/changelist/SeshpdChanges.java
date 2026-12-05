@@ -26,6 +26,46 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Segundo teste no celular (960)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_POT_RED2), "Cura nova",
+				"Toda cura agora é _aos poucos_ (regeneração), nunca de uma vez.\n\n"
+				+ "No caldeirão, com um _frasco vazio_:\n"
+				+ "- 1 erva vermelha = _poção vermelha_ (45%), 1 de energia\n"
+				+ "- 2 ervas vermelhas = _poção de cura_ (75%), 3 de energia\n"
+				+ "- vermelha + azul = _poção limpadora_ (40%, tira efeitos ruins e dá 50 turnos de imunidade), 1 de energia\n"
+				+ "- amarela = _tônico amarelo_ (mente, pânico, cansaço, sono e um pouco de vida), 1 de energia\n"
+				+ "- Poção de Cura + 2 de energia = 2 _poções de cura menores_ (2/3 cada)\n\n"
+				+ "O frasco volta vazio depois de beber. Frascos e poções também aparecem explorando."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CLAY), "Materiais e frascos",
+				"Alguns matos altos _brilham verde_: toque para achar graveto, lascas de pedra, cascalho, pederneira, palha, argila, "
+				+ "barro, lama ou terra seca. Todos viram energia no caldeirão.\n\n"
+				+ "_Argila (ou barro, ou lama) + água do odre_ = frasco vazio. _Terra seca + água_ = barro."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_APPLE), "Comida + erva",
+				"No caldeirão, _uma erva + uma comida que estraga_ = a comida dura _mais 150 passos_ e leva o efeito da erva. "
+				+ "Funciona com comida cozida e congelada também (soma com a duração dela). Uma erva por comida.\n\n"
+				+ "O ícone da comida mostra quantos passos faltam para estragar. As receitas estão na página de comida do guia de alquimia."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_FOOD_BAG), "Bolsas",
+				"Ervas e materiais vão na bolsa de sementes. Óleo, frascos, poções novas e creme de polir vão na bolsa de poções. "
+				+ "Nova _sacola de comida_ nas lojas (enquanto você não tiver uma)."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_LAMP_LIT), "Luz e lampião",
+				"A masmorra tem luz própria agora: tochas, fogueiras, barris de fogo, velas, lampiões e postes. Os inimigos preferem "
+				+ "andar no escuro, mas às vezes entram na luz.\n\n"
+				+ "Lampião apagado: no escuro você só enxerga as casas ao seu lado. Aceso: visão normal. O lampião mostra os passos que "
+				+ "faltam e avisa quando faltam 20. A mente agora sobe bem mais rápido na luz e com o lampião."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.BUFFS), "Atributos e perguntas",
+				"Nova linha _Velocidade de ataque_. Toque numa linha na aba de efeitos do herói para ver a explicação. O painel desceu "
+				+ "um pouco para não brigar com o ícone de ação.\n\n"
+				+ "Tela de perguntas: alinhamentos em colunas (bom, neutro, mau), a descrição não fica presa da pergunta anterior, o (i) "
+				+ "explica os números e os botões subiram."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Outros",
+				"- A escada do andar 1 não volta mais para o andar 0.\n"
+				+ "- Tábua com pregos: parece uma tábua solta no chão, bem apagada (5 jeitos), e continua sendo armadilha.\n"
+				+ "- Corredores largos sem pedacinhos de parede soltos.\n"
+				+ "- Efeitos ao contato (sangramento, infecção...) bem mais raros.\n"
+				+ "- O odre explica como purificar a água."));
+
 		changes = new ChangeInfo("Correções do teste no celular (959)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

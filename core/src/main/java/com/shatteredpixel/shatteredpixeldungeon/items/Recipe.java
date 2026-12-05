@@ -194,7 +194,8 @@ public abstract class Recipe {
 		new SummonElemental.Recipe(),
 		new StewedMeat.oneMeat(),
 		new TrinketCatalyst.Recipe(),
-		new Trinket.UpgradeTrinket()
+		new Trinket.UpgradeTrinket(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.SplitRecipe()   //seshpd 960
 	};
 	
 	private static Recipe[] twoIngredientRecipes = new Recipe[]{
@@ -210,13 +211,21 @@ public abstract class Recipe {
 		new CurseInfusion.Recipe(),
 		new ReclaimTrap.Recipe(),
 		new WildEnergy.Recipe(),
-		new StewedMeat.twoMeat()
+		new StewedMeat.twoMeat(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FlaskRecipe(),   //seshpd 960
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.BarroRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.StrongRedRecipe(),   //2 reds stacked in one slot
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.YellowRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FoodHerbRecipe()
 	};
 	
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
 		new Potion.SeedToPotion(),
 		new StewedMeat.threeMeat(),
-		new MeatPie.Recipe()
+		new MeatPie.Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.StrongRedRecipe(),   //seshpd 960 (2 red herbs + flask)
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedBlueRecipe()
 	};
 	
 	public static ArrayList<Recipe> findRecipes(ArrayList<Item> ingredients){

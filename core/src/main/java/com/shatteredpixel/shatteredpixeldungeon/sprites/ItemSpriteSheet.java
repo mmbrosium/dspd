@@ -872,6 +872,21 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_CRYSTAL_SHARD= SESHPD+86;
 	public static final int SESHPD_FUNGUS_NODE  = SESHPD+87;
 	public static final int SESHPD_POCKET       = SESHPD+88;
+	public static final int SESHPD_FOOD_BAG     = SESHPD+89;  //960: healing rework
+	public static final int SESHPD_POT_RED      = SESHPD+90;
+	public static final int SESHPD_POT_RED2     = SESHPD+91;
+	public static final int SESHPD_POT_RB       = SESHPD+92;
+	public static final int SESHPD_POT_YELLOW   = SESHPD+93;
+	public static final int SESHPD_POT_LESSER   = SESHPD+94;
+	public static final int SESHPD_STICK        = SESHPD+95;
+	public static final int SESHPD_STONE_CHIPS  = SESHPD+96;
+	public static final int SESHPD_GRAVEL       = SESHPD+97;
+	public static final int SESHPD_FLINT        = SESHPD+98;
+	public static final int SESHPD_STRAW        = SESHPD+99;
+	public static final int SESHPD_CLAY         = SESHPD+100;
+	public static final int SESHPD_BARRO        = SESHPD+101;
+	public static final int SESHPD_MUD          = SESHPD+102;
+	public static final int SESHPD_DRY_EARTH    = SESHPD+103;
 	static{
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
@@ -909,6 +924,7 @@ public class ItemSpriteSheet {
 		assignItemRect(SESHPD_CRYSTAL_SHARD, 12, 12);
 		assignItemRect(SESHPD_FUNGUS_NODE, 13, 10);
 		assignItemRect(SESHPD_POCKET, 14, 15);
+		for (int i = SESHPD_FOOD_BAG; i <= SESHPD_DRY_EARTH; i++) assignItemRect(i, 16, 16);   //960
 		int[][] rot = {{15, 11}, {15, 11}, {15, 11}, {15, 11}, {16, 12}, {16, 16}, {16, 16}, {16, 16}};
 		for (int i = 0; i < rot.length; i++) {
 			assignItemRect(SESHPD_ROT + i * 2, rot[i][0], rot[i][1]);

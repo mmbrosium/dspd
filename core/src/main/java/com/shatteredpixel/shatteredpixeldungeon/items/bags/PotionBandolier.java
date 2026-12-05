@@ -35,7 +35,10 @@ public class PotionBandolier extends Bag {
 
 	@Override
 	public boolean canHold( Item item ) {
-		if (item instanceof Potion || item instanceof LiquidMetal || item instanceof Waterskin){
+		if (item instanceof Potion || item instanceof LiquidMetal || item instanceof Waterskin
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.HealPotion   //seshpd 960
+				|| item.getClass().getEnclosingClass() == com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.class
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.WearFixer.PolishCream){
 			return super.canHold(item);
 		} else {
 			return false;

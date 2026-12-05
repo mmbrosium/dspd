@@ -286,6 +286,7 @@ public class WndHero extends WndTabbed {
 		private float pos;
 		private ScrollPane buffList;
 		private ArrayList<BuffSlot> slots = new ArrayList<>();
+		private ArrayList<float[]> seshpdHits = new ArrayList<>(); //seshpd 960
 
 		@Override
 		protected void createChildren() {
@@ -295,6 +296,12 @@ public class WndHero extends WndTabbed {
 			buffList = new ScrollPane( new Component() ){
 				@Override
 				public void onClick( float x, float y ) {
+					for (float[] hit : seshpdHits) { //seshpd 960: tap a moodle row for its explanation
+						if (y >= hit[0] && y <= hit[1]) {
+							com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.explain((int) hit[2]);
+							return;
+						}
+					}
 					int size = slots.size();
 					for (int i=0; i < size; i++) {
 						if (slots.get( i ).onClick( x, y )) {
@@ -314,7 +321,7 @@ public class WndHero extends WndTabbed {
 		
 		private void setupList() {
 			Component content = buffList.content();
-			pos = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.addRows(content, pos, WIDTH); //seshpd 959: moodles
+			pos = com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.addRows(content, pos, WIDTH, seshpdHits); //seshpd 959: moodles (960: tappable)
 			for (Buff buff : Dungeon.hero.buffs()) {
 				if (buff.icon() != BuffIndicator.NONE) {
 					BuffSlot slot = new BuffSlot(buff);

@@ -92,7 +92,8 @@ public class SeshpdStoryScene extends PixelScene {
 			protected void onClick() {
 				int c = chosen[step];
 				if (c < 0) return;
-				ShatteredPixelDungeon.scene().addToFront(new WndTitledMessage(optionIcon(step, c), optionName(step, c), optionDesc(step, c)));
+				ShatteredPixelDungeon.scene().addToFront(new WndTitledMessage(optionIcon(step, c), optionName(step, c),
+						optionDesc(step, c) + "\n\n_Como funciona_\n" + optionDetail(step, c)));
 			}
 		};
 		add(info);
@@ -148,6 +149,39 @@ public class SeshpdStoryScene extends PixelScene {
 		return SeshpdStory.KEEPSAKE_DESC[i][cls().ordinal()];
 	}
 
+	private static final String SCALE = "O bônus começa em _0%_ e cresce com a partida: +0,6% por andar alcançado (até 15%) "
+			+ "e +1%, +2%, +4% e +8% depois de cada chefe (andares 5, 10, 15 e 20). Máximo: _30%_. "
+			+ "O valor atual aparece no retrato do herói (aba de estatísticas, \"Bônus atual\").";
+
+	/** 960: the numbers behind each answer, for the (i) window */
+	String optionDetail(int s, int i) {
+		if (s == 0) {
+			String side;
+			if (i <= 1) side = "_Bom:_ lojas (andares 6, 11, 16, 21) dão 5% de desconto a mais em cada loja, até 25%. "
+					+ "Em troca os inimigos te notam mais cedo (sua furtividade cai 20%).";
+			else if (i <= 3) side = "_Neutro:_ nenhum efeito colateral. Lojas e inimigos te tratam normalmente.";
+			else side = "_Mau:_ lojas cobram 2% a mais em cada loja, até 10%. Em troca os inimigos acertam 10% menos em você.";
+			String stat = new String[]{"Esquiva multiplicada pelo bônus.", "Velocidade da regeneração de vida multiplicada pelo bônus.",
+					"Defesa (bloqueio da armadura) multiplicada pelo bônus.", "Vida máxima multiplicada pelo bônus.",
+					"Todo dano que você causa multiplicado pelo bônus.", "Dano de ataques surpresa (inimigo dormindo ou sem te ver) multiplicado pelo bônus."}[i];
+			return stat + "\n\n" + SCALE + "\n\n" + side;
+		}
+		if (s == 1) {
+			if (i == 0) return "Ouro encontrado multiplicado pelo bônus. Também melhora a sorte ao vasculhar barris, caixas e estantes.\n\n" + SCALE;
+			if (i == 1) return "Dano multiplicado pelo bônus inteiro; defesa e esquiva pela metade dele (até 15%).\n\n" + SCALE;
+			return "Armas, armaduras e anéis se identificam 25% mais rápido desde o começo, e mais o bônus da partida (até 55%).\n\n" + SCALE;
+		}
+		if (s == 2) {
+			return "A lembrança não ocupa espaço: é uma parte da história do herói, e o efeito acima vale a partida inteira, "
+					+ "desde o primeiro turno. Ela aparece no retrato do herói (aba de estatísticas). "
+					+ "Cada classe tem uma lembrança diferente em cada categoria.";
+		}
+		return "Na primeira vez que você vê cada inimigo desse tipo, a mente cai _" + (i == 3 ? "2" : "3") + " pontos_. "
+				+ "Ficar ao lado dele tira um pouco por turno. Com a mente baixa podem vir sussurros, pavor e alucinações.\n\n"
+				+ "Depois de matar _5_ de um mesmo tipo, você perde o medo dele.\n\n"
+				+ "A mente volta na luz e com o lampião aceso, e muito mais rápido no quarto seguro.";
+	}
+
 	Image optionIcon(int s, int i) {
 		if (s == 0) {
 			int[] icons = {BuffIndicator.MARK, BuffIndicator.HEALING, BuffIndicator.ARMOR, BuffIndicator.HEART,
@@ -192,7 +226,8 @@ public class SeshpdStoryScene extends PixelScene {
 		optName.text(c < 0 ? "Escolha uma resposta" : optionName(step, c));
 		optName.hardlight(c < 0 ? 0x999999 : Window.TITLE_COLOR);
 		info.visible = info.active = c >= 0;
-		optDesc.text(c < 0 ? "" : optionDesc(step, c));
+		optDesc.text(c < 0 ? " " : optionDesc(step, c));
+		optDesc.visible = c >= 0;   //960: the previous question's text no longer stays on screen
 		btnNext.text(step == 3 ? "Começar" : "Próximo");
 		btnNext.enable(c >= 0);
 		for (OptionButton b : options) b.selected(b.index == c);
@@ -214,6 +249,7 @@ public class SeshpdStoryScene extends PixelScene {
 		float top = question.bottom() + 16;
 		for (OptionButton b : options) {
 			int col = b.index % cols, row = b.index / cols;
+			if (step == 0) { col = b.index / 2; row = b.index % 2; }   //960: columns = good, neutral, evil
 			b.setRect(cx - gridW / 2f + col * (size + gap), top + row * (size + gap), size, size);
 		}
 		int rows = (optionCount(step) + cols - 1) / cols;
@@ -227,7 +263,7 @@ public class SeshpdStoryScene extends PixelScene {
 		optDesc.setPos(cx - optDesc.width() / 2f, optName.bottom() + 8);
 		align(optDesc);
 
-		float by = h - 30;
+		float by = h - 48;   //960: higher, away from the phone's own buttons
 		//959: three equal buttons that never overlap, whatever the screen width
 		float bw = (w - 16 - 4) / 3f;
 		btnBack.setRect(8, by, bw, 21);

@@ -48,7 +48,8 @@ public class SceneryDefs {
 			WALL_SHELF_L_ = 29, WALL_SHELF_R_ = 30, WALL_CRACK_ = 31, WALL_HOLE_ = 32, WALL_EYES_ = 33,
 			WALL_HOOKS_ = 34, WALL_TAP_ = 35, PAPERS_ = 36, OPEN_BOOK_ = 37, BURNED_BOOKS_ = 38, FOOD_SCRAPS_ = 39,
 			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45,
-			LAMP_ = 46, LAMP_POST_ = 47, SAFE_BED_ = 48, STASH_ = 49, DESK_ = 50, SAFE_SHELF_ = 51;
+			LAMP_ = 46, LAMP_POST_ = 47, SAFE_BED_ = 48, STASH_ = 49, DESK_ = 50, SAFE_SHELF_ = 51,
+			TORCH_ = 52, CAMPFIRE_ = 53, FIRE_BARREL_ = 54;   //960: light sources
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -190,6 +191,19 @@ public class SceneryDefs {
 			new Def("a estante", BOOKCASE, BOOKCASE_UP, SOLID, L_NONE,
 					"Livros velhos, mas secos. Um deles ensina a fazer curativos.",
 					"Um mapa rabiscado da masmorra, cheio de Xs vermelhos."),
+			//960: light sources (decorative, examine only)
+			new Def("a tocha", TORCH, -1, WALL, L_NONE,
+					"Uma tocha presa na parede por uma argola de ferro. Alguém a acendeu não faz muito tempo.",
+					"A chama dança e estala. Os inimigos não gostam muito de ficar perto da luz.",
+					"Piche e pano velho enrolados num cabo de madeira. Cheira a fumaça."),
+			new Def("a fogueira", CAMPFIRE, -1, SOLID, L_NONE,
+					"Uma fogueira pequena dentro de um círculo de pedras. Ainda tem brasa.",
+					"O calor é bom. Por um momento a masmorra parece menos fria.",
+					"Restos de um acampamento: alguém passou a noite aqui."),
+			new Def("o barril de fogo", FIRE_BARREL, -1, SOLID, L_NONE,
+					"Um barril de ferro cheio de lenha queimando. Ilumina bem longe.",
+					"As chamas sobem pela boca do barril. O ferro está quente demais para encostar.",
+					"Fuligem por toda a borda. Alguém alimenta esse fogo."),
 	};
 
 	static {

@@ -96,11 +96,8 @@ public abstract class Herb extends MedItem {
 	// ---- effects
 	protected static boolean heal(Hero h, float frac) {
 		if (h.HP >= h.HT) return false;
-		int amt = Math.max(5, Math.round(h.HT * frac));
-		amt = Math.min(amt, h.HT - h.HP);
-		h.HP += amt;
-		h.sprite.emitter().burst(Speck.factory(Speck.HEALING), 3);
-		h.sprite.showStatusWithIcon(CharSprite.POSITIVE, Integer.toString(amt), com.shatteredpixel.shatteredpixeldungeon.effects.FloatingText.HEALING);
+		//960: all healing is over time
+		Healing960.regen(h, Math.max(5, Math.round(h.HT * frac)));
 		return true;
 	}
 
@@ -127,7 +124,7 @@ public abstract class Herb extends MedItem {
 		{ image = ItemSpriteSheet.SESHPD_HERB_RED; red = 1; }
 		@Override public String name() { return "erva vermelha"; }
 		@Override public String desc() {
-			return "Folhas vermelhas e grossas. Mastigar fecha os machucados: cura _30%_ da vida.\n\n"
+			return "Folhas vermelhas e grossas. Mastigar vai fechando os machucados aos poucos: cura _30%_ da vida.\n\nNo caldeirão, com um _frasco vazio_, vira poção (cura mais).\n\n"
 					+ "Misture com outra vermelha para uma cura forte, ou com uma azul para curar e desintoxicar. "
 					+ "Também salva carne arriscada (com água).";
 		}

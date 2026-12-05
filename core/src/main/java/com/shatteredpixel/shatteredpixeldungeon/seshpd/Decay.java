@@ -103,7 +103,7 @@ public class Decay {
 
 		@Override
 		public void onAttackProc(Char enemy) {
-			if (enemy instanceof Hero && Random.Int(4) == 0 && enemy.buff(SporeMask.Worn.class) == null) {
+			if (enemy instanceof Hero && Random.Int(8) == 0 && enemy.buff(SporeMask.Worn.class) == null) {   //960: was 1 in 4
 				Buff.prolong(enemy, Wounds.Nausea.class, 8f);
 			}
 		}
@@ -135,7 +135,7 @@ public class Decay {
 
 		@Override
 		public void onAttackProc(Char enemy) {
-			if (enemy instanceof Hero && Random.Int(3) == 0 && enemy.buff(Wounds.Infection.class) == null
+			if (enemy instanceof Hero && Random.Int(7) == 0 && enemy.buff(Wounds.Infection.class) == null   //960: was 1 in 3
 					&& enemy.buff(Wounds.Parasites.class) == null) {
 				Buff.affect(enemy, Wounds.Infection.class);
 				GLog.w("A mordida podre deixa a ferida suja: infecção.");

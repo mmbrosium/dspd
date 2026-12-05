@@ -207,3 +207,20 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] L8. Visibilidade: lampião aceso no escuro = 75%; lugar iluminado sem lampião = até 75%; os dois = 100%.
 - [ ] L9. A masmorra está mais clara? (dizer se ainda está escura demais no celular)
 - [ ] L10. Mente: perto de luz ou com o lampião aceso ela volta a subir.
+
+## M. Novidades da 960 (2º teste no celular)
+- [ ] M1. Tela de perguntas: alinhamentos em colunas (esquerda bom, meio neutro, direita mau). Ao passar para a próxima pergunta a descrição some. O (i) mostra "Como funciona" com números. Botões mais altos (longe dos botões do Android).
+- [ ] M2. Corredores largos: as linhas das paredes ficam contínuas, sem pedacinhos soltos no topo.
+- [ ] M3. Lampião: o painel mostra "Lampião aceso N passos"; com 20 passos sobrando aparece "Cuidado: o lampião vai se apagar em 20 passos!".
+- [ ] M4. Tábua com pregos: aparece como uma tábua solta no chão, bem apagada (5 jeitos, menor que a casa). Depois de achada fica nítida. Continua ferindo.
+- [ ] M5. Mente: na luz e/ou com o lampião aceso, sobe rápido (dá para ver subir em poucos turnos).
+- [ ] M6. Bolsas: ervas e materiais vão para a bolsa de sementes; óleo, frascos, poções novas e creme de polir vão para a bolsa de poções. Loja vende a sacola de comida (se você não tiver).
+- [ ] M7. Escada do andar 1 para cima: "Você não pode sair ainda...". Não volta para o andar 0.
+- [ ] M8. Painel: nova linha "Vel. de ataque". Retrato → aba das setas → tocar numa linha abre a explicação. O painel não fica mais por baixo do ícone de ação (círculo cinza).
+- [ ] M9. Odre com água contaminada: a descrição explica como purificar (ao lado do caldeirão, PURIFICAR).
+- [ ] M10. Luz: tochas na parede, barris de fogo, velas, fogueiras (cavernas), lampiões e postes. Lampião apagado no escuro: só as casas ao seu lado. Aceso: visão normal. Inimigos vagando preferem o escuro.
+- [ ] M11. Mato alto brilhando verde: tocar → acha graveto/lascas/cascalho/pederneira/palha/argila/barro/lama/terra seca (1 turno).
+- [ ] M12. Caldeirão: argila (ou barro/lama) + odre com 3 goles = frasco vazio; terra seca + odre = barro. Erva(s) + frasco = poções (vermelha 45%, 2 vermelhas 75%, vermelha+azul limpa e dá imunidade 50 turnos, amarela = tônico). Poção de Cura + 2 de energia = 2 menores. Materiais viram energia.
+- [ ] M13. Toda cura é aos poucos (os números verdes vão subindo). Depois de beber, o frasco vazio volta.
+- [ ] M14. Comida que estraga + 1 erva no caldeirão = "com erva vermelha/azul/amarela", +150 passos. O ícone da comida mostra os passos que faltam (verde limpa, laranja arriscada). Guia de alquimia → página da comida tem as receitas novas.
+- [ ] M15. Efeitos ao contato (sangrando, infecção...) acontecem bem menos.

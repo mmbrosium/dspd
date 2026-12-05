@@ -81,8 +81,10 @@ public class Lamp extends Item {
 	public String desc() {
 		return "Um lampião de ferro e vidro, seu desde o começo. Queima óleo: _1 gota a cada " + STEPS + " passos_ enquanto aceso.\n\n"
 				+ "_Aceso:_ você enxerga no escuro, mas chama atenção nele e não consegue se esconder nas sombras.\n"
-				+ "_Apagado:_ no escuro você só enxerga 2 passos à frente, mas pode se esconder.\n\n"
-				+ "Acender ou apagar gasta 1 turno.\n\nÓleo: _" + charges + "/" + max + " gotas_ (máximo " + MAX + ")."
+				+ "_Apagado:_ no escuro você só enxerga o que está bem ao seu lado, mas pode se esconder.\n\n"
+				+ "Acender ou apagar gasta 1 turno.\n\nÓleo: _" + charges + "/" + max + " gotas_ (máximo " + MAX + ").\n"
+				+ "Com esse óleo dá para andar _" + stepsLeft() + " passos_ com ele aceso"
+				+ (charges > 0 ? " (a gota atual dura mais " + (STEPS - steps) + ")." : ".")
 				+ (lit ? "" : "\n\nEle está apagado agora.");
 	}
 
@@ -138,9 +140,13 @@ public class Lamp extends Item {
 		changed();
 	}
 
+	/** 960: how many more steps the oil lasts while lit */
+	public int stepsLeft() { return Math.max(0, charges * STEPS - steps); }
+
 	/** Shadows.heroTurn: our hero moved one square */
 	public void step() {
 		if (!lit) return;
+		if (stepsLeft() == 21) GLog.w("Cuidado: o lampião vai se apagar em 20 passos!");
 		if (++steps >= STEPS) {
 			steps = 0;
 			charges--;

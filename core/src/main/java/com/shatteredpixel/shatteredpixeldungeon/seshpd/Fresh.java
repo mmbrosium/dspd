@@ -77,8 +77,16 @@ public class Fresh {
 		String s = "\n\nEstado: _" + stageName(f) + "_";
 		if (f.freshStage < PODRE) {
 			s += ", " + f.freshCharges + "/" + CHARGES + " cargas (1 carga a cada " + (int) f.freshRate() + " passos na mochila)";
+			s += ". Faltam _" + stepsLeft(f) + " passos_ para " + (f.freshStage == LIMPA ? "começar a estragar" : "apodrecer")
+					+ (f.freshBonus > 0 ? " (" + f.freshBonus + " deles vêm da erva)" : "");
 		}
 		s += ".";
+		if (f.freshHerb != 0) {   //960
+			s += "\n\nTem _" + Healing960.herbName(f.freshHerb) + "_ misturada: "
+					+ (f.freshHerb == 1 ? "ao comer, recupera 15% da vida aos poucos." : f.freshHerb == 2 ? "ao comer, cura veneno, infecção e enjoo." : "ao comer, acalma a cabeça.");
+		} else if (f.freshStage < PODRE) {
+			s += "\n\nNo caldeirão: _uma erva + esta comida_ = dura mais " + Healing960.HERB_STEPS + " passos (e leva o efeito da erva).";
+		}
 		if (f.freshStage == ARRISCADA) {
 			s += " Comer assim pode dar enjoo ou envenenar."
 					+ (savable(f) ? " Com _água e uma erva_ dá para salvar: vira carne cozida." : "");
@@ -88,6 +96,12 @@ public class Fresh {
 			s += " Só começa a estragar depois que você pegar.";
 		}
 		return s;
+	}
+
+	/** 960: steps (in the bag) until the next stage */
+	public static int stepsLeft(Food f) {
+		int rate = (int) f.freshRate();
+		return f.freshBonus + Math.max(0, f.freshCharges - 1) * rate + Math.max(0, rate - f.freshSteps);
 	}
 
 	/** can this food be saved with water + a herb (when arriscada)? */
@@ -104,6 +118,7 @@ public class Fresh {
 	/** Food.execute: our hero ate it */
 	public static void onEaten(Hero h, Food f) {
 		if (!active(f)) return;
+		if (f.freshHerb != 0) Healing960.herbEaten(h, f);   //960
 		if (f.freshStage == ARRISCADA) {
 			if (Random.Int(2) == 0) {
 				Buff.prolong(h, Wounds.Nausea.class, 20f);
@@ -134,6 +149,8 @@ public class Fresh {
 			b.freshStage = a.freshStage;
 			b.freshCharges = a.freshCharges;
 			b.freshTouched = a.freshTouched;
+			b.freshHerb = a.freshHerb;   //960: herb steps stack with the cooked food's own
+			b.freshBonus = a.freshBonus;
 		}
 		return to;
 	}
@@ -143,11 +160,14 @@ public class Fresh {
 	/** Shadows.heroTurn: our hero moved one square */
 	public static void step(Hero h) {
 		if (!Pavor.active()) return;
+		boolean any = false;
 		for (Item i : h.belongings) {
 			if (!(i instanceof Food)) continue;
 			Food f = (Food) i;
 			if (f.freshRate() <= 0 || f.freshStage >= PODRE) continue;
 			f.freshTouched = true;
+			any = true;
+			if (f.freshBonus > 0) { f.freshBonus--; continue; }   //960: herb steps go first
 			if (++f.freshSteps >= f.freshRate()) {
 				f.freshSteps = 0;
 				if (--f.freshCharges <= 0) {
@@ -159,6 +179,7 @@ public class Fresh {
 				Item.updateQuickslot();
 			}
 		}
+		if (any) Item.updateQuickslot();   //960: the step counter on the food icons
 	}
 
 	/** Shadows.heroTurn: food on the floor - gas rots it; and remember it was seen on this floor */

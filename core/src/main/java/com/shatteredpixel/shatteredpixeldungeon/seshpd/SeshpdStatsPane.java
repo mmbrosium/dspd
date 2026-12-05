@@ -41,10 +41,31 @@ public class SeshpdStatsPane extends Component {
 		SPDSettings.put(KEY, value);
 	}
 
-	//icons: damage, accuracy, evasion, defense, speed, hunger, thirst, visibility
+	//icons: damage, accuracy, evasion, defense, speed, attack speed, hunger, thirst, visibility, mind, lamp
 	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK,
-			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.HUNGER, BuffIndicator.HUNGER, BuffIndicator.SHADOWS, BuffIndicator.VERTIGO};
+			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.FURY, BuffIndicator.HUNGER, BuffIndicator.HUNGER,
+			BuffIndicator.SHADOWS, BuffIndicator.VERTIGO, BuffIndicator.LIGHT};
+	private static final String[] TITLES = {"Dano", "Precisão", "Esquiva", "Defesa", "Velocidade", "Velocidade de ataque",
+			"Fome", "Sede", "Visibilidade", "Mente", "Lampião"};
+	/** 960: what each row means (tap a row in the hero window) */
+	public static final String[] EXPLAIN = {
+			"Quanto cada golpe seu tira de vida, do menor ao maior. Já conta arma, força, ferimentos e bônus da história.",
+			"Chance de acertar. Quanto maior que a esquiva do inimigo, mais você acerta. Ferimentos e mente baixa reduzem.",
+			"Chance de desviar. Armaduras pesadas, ferimentos e cansaço reduzem.",
+			"Quanto a armadura bloqueia de cada golpe recebido (do menor ao maior). Força abaixo do pedido pela armadura reduz.",
+			"Velocidade de movimento. 100% = um passo por turno. Perna machucada, cansaço e peso reduzem.",
+			"Velocidade de ataque. 100% = um golpe por turno. Armas leves batem mais rápido, pesadas mais devagar.",
+			"0% = satisfeito, 100% = morrendo de fome. Comer baixa. Com muita fome a vida para de voltar e depois cai.",
+			"0% = matou a sede, 100% = desidratado. Beba água do odre (encha nas fontes). Com muita sede você fica fraco.",
+			"O quanto os inimigos te enxergam. Só a luz do lugar: até 75%. Só o lampião aceso: 75%. Os dois juntos: 100%. "
+					+ "Parado no escuro com o lampião apagado você se esconde nas sombras (15%).",
+			"Sua sanidade. Cai ao ver inimigos que você teme, no escuro com o lampião apagado e em pânico. "
+					+ "Volta na luz e com o lampião aceso (mais rápido com os dois) e muito mais no quarto seguro. "
+					+ "Abaixo de 70% você fica inquieto, abaixo de 40% perturbado (sussurros e alucinações).",
+			"Aceso: você enxerga no escuro, mas chama atenção. Apagado: só enxerga o que está ao seu lado, mas pode se esconder. "
+					+ "Os passos mostram quanto o óleo ainda dura com ele aceso."};
 	private static final int ROWS = ICONS.length;
+	private final boolean[] empty = new boolean[ROWS];
 
 	private ColorBlock bg;
 	private BuffIcon[] icons;          //created in createChildren (runs before field initialisers)
@@ -61,8 +82,7 @@ public class SeshpdStatsPane extends Component {
 		texts = new RenderedTextBlock[ROWS];
 		for (int i = 0; i < ROWS; i++) {
 			icons[i] = new BuffIcon(ICONS[i], false);
-			if (i == 2) icons[i].hardlight(0.3f, 0.6f, 1f);   // evasion: blue target
-			if (i == 6) icons[i].hardlight(0.35f, 0.65f, 1f); // thirst: blue
+			tint(icons[i], i);
 			add(icons[i]);
 			texts[i] = PixelScene.renderTextBlock(6);
 			add(texts[i]);
@@ -74,7 +94,7 @@ public class SeshpdStatsPane extends Component {
 		float w = 0;
 		float yy = y + 2;
 		for (int i = 0; i < ROWS; i++) {
-			boolean vis = i < shown;
+			boolean vis = i < shown && !empty[i];   //960: rows with nothing to say leave no lone icon
 			icons[i].visible = texts[i].visible = vis;
 			if (!vis) continue;
 			icons[i].x = x + 2;
@@ -110,20 +130,31 @@ public class SeshpdStatsPane extends Component {
 		if (!key.equals(last)) {
 			last = key;
 			shown = rows.length;
-			for (int i = 0; i < rows.length; i++) texts[i].text(rows[i]);
+			for (int i = 0; i < rows.length && i < ROWS; i++) {
+				texts[i].text(rows[i]);
+				empty[i] = rows[i] == null || rows[i].isEmpty();
+				icons[i].resetColor();
+				tint(icons[i], i);
+			}
 			layout();
 		}
 	}
 
-	/** 959: the same rows inside the hero window's buff tab (always shown there, even with the pane off) */
-	public static float addRows(Component content, float pos, float width) {
+	private static void tint(BuffIcon ic, int i) {
+		if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);    // evasion: blue target
+		if (i == 7) ic.hardlight(0.35f, 0.65f, 1f);  // thirst: blue
+		if (i == 10 && !Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
+	}
+
+	/** 959: the same rows inside the hero window's buff tab (always shown there, even with the pane off).
+	 *  960: each row can be tapped: hits gets {top, bottom, row} */
+	public static float addRows(Component content, float pos, float width, java.util.ArrayList<float[]> hits) {
 		String[] rows;
 		try { rows = describe(Dungeon.hero); } catch (Throwable t) { return pos; }
 		for (int i = 0; i < rows.length && i < ROWS; i++) {
 			if (rows[i] == null || rows[i].isEmpty()) continue;
 			BuffIcon ic = new BuffIcon(ICONS[i], true);
-			if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);
-			if (i == 6) ic.hardlight(0.35f, 0.65f, 1f);
+			tint(ic, i);
 			ic.x = 0; ic.y = pos;
 			content.add(ic);
 			RenderedTextBlock t = PixelScene.renderTextBlock(rows[i], 8);
@@ -131,20 +162,19 @@ public class SeshpdStatsPane extends Component {
 			t.setPos(ic.width() + 2, pos + (ic.height() - t.height()) / 2f);
 			PixelScene.align(t);
 			content.add(t);
-			pos += Math.max(ic.height(), t.height()) + 2;
-		}
-		if (Lamp.get() != null) {
-			BuffIcon ic = new BuffIcon(BuffIndicator.LIGHT, true);
-			if (!Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
-			ic.x = 0; ic.y = pos;
-			content.add(ic);
-			RenderedTextBlock t = PixelScene.renderTextBlock(Lamp.heroLit() ? "Lampião _aceso_" : "Lampião apagado", 8);
-			t.setPos(ic.width() + 2, pos + (ic.height() - t.height()) / 2f);
-			PixelScene.align(t);
-			content.add(t);
-			pos += Math.max(ic.height(), t.height()) + 2;
+			float h = Math.max(ic.height(), t.height());
+			if (hits != null) hits.add(new float[]{pos, pos + h, i});
+			pos += h + 2;
 		}
 		return pos + 4;
+	}
+
+	/** 960: the explanation window of a row */
+	public static void explain(int i) {
+		BuffIcon ic = new BuffIcon(ICONS[i], true);
+		tint(ic, i);
+		com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show(
+				new com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage(ic, TITLES[i], EXPLAIN[i]));
 	}
 
 	static String[] describe(Hero h) {
@@ -210,6 +240,7 @@ public class SeshpdStatsPane extends Component {
 		out.add("Esquiva _" + Math.max(1, Math.round(eva)) + "_");
 		out.add("Defesa _" + bmin + "-" + bmax + "_");
 		out.add("Velocidade _" + speed + "%_");
+		out.add("Vel. de ataque _" + Math.round(100f / Math.max(0.05f, h.attackDelay())) + "%_");   //960
 		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger hunger = h.buff(com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger.class);
 		if (hunger != null) {
 			out.add("Fome _" + Math.round(100f * hunger.hunger() / com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Hunger.STARVING) + "%_");
@@ -220,13 +251,18 @@ public class SeshpdStatsPane extends Component {
 			out.add("Sede _" + Math.round(100f * thirst.level() / Thirst.PARCHED) + "%_");
 		}
 		if (Lighting.active()) {    //950: how easy our hero is to spot
-			while (out.size() < 7) out.add("");
+			while (out.size() < 8) out.add("");
 			out.add("Visibilidade _" + Shadows.visibility() + "%_" + (Shadows.hidden() ? " (nas sombras)" : ""));
 		}
 		Mind.Sanity san = h.buff(Mind.Sanity.class);
 		if (san != null) {   //953: sanity
-			while (out.size() < 8) out.add("");
+			while (out.size() < 9) out.add("");
 			out.add("Mente _" + Math.round(san.value) + "%_" + (san.tier() == 0 ? "" : " (" + san.name().toLowerCase() + ")"));
+		}
+		Lamp lamp = Lamp.get();
+		if (lamp != null) {  //960: how long the oil lasts
+			while (out.size() < 10) out.add("");
+			out.add("Lampião " + (Lamp.heroLit() ? "_aceso_ " : "apagado ") + "_" + lamp.stepsLeft() + "_ passos");
 		}
 		return out.toArray(new String[0]);
 	}

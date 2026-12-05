@@ -270,6 +270,15 @@ public class ItemSlot extends Button {
 			}
 			extra.measure();
 
+		} else if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.Food
+				&& com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.active((com.shatteredpixel.shatteredpixeldungeon.items.food.Food) item)
+				&& ((com.shatteredpixel.shatteredpixeldungeon.items.food.Food) item).freshStage < com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.PODRE) {
+			//seshpd 960: steps left before it goes off, always visible
+			com.shatteredpixel.shatteredpixeldungeon.items.food.Food f = (com.shatteredpixel.shatteredpixeldungeon.items.food.Food) item;
+			extra.text( Integer.toString(com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.stepsLeft(f)) );
+			if (f.freshStage > 0) extra.hardlight( WARNING ); else extra.hardlight( 0x88DD66 );
+			extra.measure();
+
 		} else {
 
 			extra.text( null );

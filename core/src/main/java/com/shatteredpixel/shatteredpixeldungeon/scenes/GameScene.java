@@ -483,7 +483,7 @@ public class GameScene extends PixelScene {
 		//seshpd: live hero stats under the portrait
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane seshpdStats = new com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane();
 		seshpdStats.camera = uiCamera;
-		seshpdStats.setPos(insets.left + 1, uiSize > 0 ? screentop + 1 : screentop + 40);
+		seshpdStats.setPos(insets.left + 1, uiSize > 0 ? screentop + 1 : screentop + 52);   //960: below the action circle
 		add(seshpdStats);
 
 		if (uiSize < 2 && largeInsetTop != 0) {

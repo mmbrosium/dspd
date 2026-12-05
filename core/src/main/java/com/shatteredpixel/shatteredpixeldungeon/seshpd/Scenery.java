@@ -109,7 +109,7 @@ public class Scenery extends Blob {
 
 	/** 959: safe room furniture is clean, never mossy */
 	public static boolean clean(int type) {
-		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.SAFE_SHELF_;
+		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.FIRE_BARREL_;   //960: and the new light sources (no moss copy)
 	}
 
 	public static SceneryDefs.Def defAt(int cell) {
@@ -128,6 +128,7 @@ public class Scenery extends Blob {
 
 	/** tapping it walks next to it and searches (only things that can hold loot) */
 	public static boolean searchableAt(int cell) {
+		if (Forage.at(cell)) return true;   //960: green glint in the grass
 		SceneryDefs.Def d = defAt(cell);
 		int t = typeAt(cell);
 		if (t == SceneryDefs.SAFE_BED_ || t == SceneryDefs.STASH_) return true; //958: used, not searched
@@ -188,6 +189,7 @@ public class Scenery extends Blob {
 	/** called at the end of RegularLevel.createItems when the challenge is on */
 	public static void place(RegularLevel level) {
 		SceneryRooms.place(level);
+		Forage.place(level);   //960
 	}
 
 	/** puts a piece in the blob (no terrain change here) */
@@ -254,6 +256,7 @@ public class Scenery extends Blob {
 	/** searches the object at cell; returns the time it took */
 	public static float search(Hero hero, int cell) {
 		if (FountainRoom.isFountain(cell)) { FountainRoom.menu(hero, cell); return 0; } //959
+		if (Forage.at(cell)) return Forage.collect(hero, cell); //960
 		Scenery blob = get();
 		int type = typeAt(cell);
 		SceneryDefs.Def d = SceneryDefs.get(type);
@@ -306,6 +309,20 @@ public class Scenery extends Blob {
 		// things to fix worn gear: whetstones among weapons and stones, polishing cream among crates and shelves
 		if ((table == SceneryDefs.L_WEAPON || table == SceneryDefs.L_STONE) && Random.Float() < 0.05f * luck) return new WearFixer.Whetstone();
 		if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_SHELF) && Random.Float() < 0.04f * luck) return new WearFixer.PolishCream();
+		//960: healing - flasks and herb potions on shelves, tables and medical spots; junk in rubble, bones and nests
+		if (Pavor.active()) {
+			if ((table == SceneryDefs.L_SHELF || table == SceneryDefs.L_POTION_FOOD || table == SceneryDefs.L_MED) && Random.Float() < 0.08f * luck) {
+				switch (Random.chances(new float[]{4, 3, 1, 1})) {
+					case 0: default: return new Oil.Empty();
+					case 1: return new Healing960.RedPotion();
+					case 2: return new Healing960.RedBluePotion();
+					case 3: return new Healing960.YellowTonic();
+				}
+			}
+			if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_BONES || table == SceneryDefs.L_STONE) && Random.Float() < 0.12f * luck) {
+				return Healing960.randomJunk();
+			}
+		}
 		float r = Random.Float();
 		switch (table) {
 			case SceneryDefs.L_FOOD:        if (r < 0.25f * luck) return Pavor.active() ? pavorFood() : Generator.random(Generator.Category.FOOD); break;

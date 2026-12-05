@@ -483,6 +483,10 @@ public class InventoryPane extends Component {
 			return Icons.get( Icons.WAND_HOLSTER );
 		} else if (bag instanceof PotionBandolier) {
 			return Icons.get( Icons.POTION_BANDOLIER );
+		} else if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.FoodBag) { //seshpd 960
+			com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite fb = new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.SESHPD_FOOD_BAG);
+			fb.scale.set(0.75f);
+			return fb;
 		} else {
 			return Icons.get( Icons.BACKPACK );
 		}

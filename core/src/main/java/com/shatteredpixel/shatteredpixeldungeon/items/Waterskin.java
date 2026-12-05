@@ -272,7 +272,7 @@ public class Waterskin extends Item {
 			//seshpd: replace the healing text, the waterskin only holds drinking water here
 			info = desc() + "\n\nNeste desafio o odre guarda _água para beber_: mata a sede, mas não cura."
 					+ "\n\nCabem " + maxVolume() + " goles (cresce conforme você bebe). "
-					+ (volume == 0 ? "Está vazio." : impure ? "_A água está contaminada_: 1 em 10 de envenenar. Purifique perto de um caldeirão." : "A água está pura.");
+					+ (volume == 0 ? "Está vazio." : impure ? "_A água está contaminada_: 1 em 10 de envenenar. \n\n_Como purificar:_ vá até o _caldeirão de alquimia_ do andar, fique em pé _ao lado dele_ (ou em cima), abra o odre e toque em _PURIFICAR_. A água ferve e fica limpa (1 turno)." : "A água está pura.");
 		}
 
 		if (Pavor.active()) return info;

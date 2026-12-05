@@ -74,13 +74,12 @@ public class SceneryRooms {
 		for (Room r : other) new Ctx(level, r).scatter();
 
 		//950: the prison has lanterns on the floor and lamp posts (decorative, they only give light)
-		if (Dungeon.depth >= 6 && Dungeon.depth <= 10) {
-			for (Room r : level.rooms()) {
-				if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
-				if (r.width() < 5 || r.height() < 5) continue;
-				int n = (r.width() >= 8 && r.height() >= 8) ? 2 : (Random.Int(10) < 7 ? 1 : 0);
-				new Ctx(level, r).lights(n);
-			}
+		//960: every region has its own light sources now (torches, campfires, fire barrels, candles, lamps)
+		for (Room r : level.rooms()) {
+			if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
+			if (r.width() < 5 || r.height() < 5) continue;
+			int n = (r.width() >= 8 && r.height() >= 8) ? 2 : (Random.Int(10) < 6 ? 1 : 0);
+			new Ctx(level, r).lights(n);
 		}
 	}
 
@@ -140,23 +139,45 @@ public class SceneryRooms {
 			Random.shuffle(wallSide);
 			Random.shuffle(open);
 			int placed = 0;
+			int d = Dungeon.depth;
+			boolean prison = d >= 6 && d <= 10;
+			//960: a torch on the back wall first (every region but the prison, which already has its wall torches)
+			if (!prison && n > 0 && Random.Int(3) > 0) {
+				ArrayList<Integer> xs = new ArrayList<>();
+				for (int x = r.left + 1; x < r.right; x++) xs.add(x);
+				Random.shuffle(xs);
+				for (int x : xs) {
+					int below = cell(x, r.top + 1);
+					if (!floorFree(below) || nearDoor(below)) continue;
+					if (wall(x, SceneryDefs.TORCH_, 0)) { placed++; used.add(cell(x, r.top)); break; }
+				}
+			}
 			for (int c : wallSide) {
 				if (placed >= n) break;
 				if (tooClose(c)) continue;
-				boolean post = level.map[c - w] == Terrain.WALL || level.map[c - w] == Terrain.WALL_DECO;   // posts lean on the back wall
-				if (solid(c, post ? SceneryDefs.LAMP_POST_ : SceneryDefs.LAMP_)) placed++;
+				boolean back = level.map[c - w] == Terrain.WALL || level.map[c - w] == Terrain.WALL_DECO;   // posts lean on the back wall
+				if (solid(c, prison ? (back ? SceneryDefs.LAMP_POST_ : SceneryDefs.LAMP_) : floorLight(d, back))) placed++;
 			}
 			for (int c : open) {
 				if (placed >= n) break;
 				if (tooClose(c)) continue;
-				if (solid(c, SceneryDefs.LAMP_)) placed++;
+				if (solid(c, prison ? SceneryDefs.LAMP_ : floorLight(d, false))) placed++;
 			}
+		}
+
+		/** 960: what stands on the floor and gives light, by region */
+		private int floorLight(int depth, boolean byWall) {
+			if (depth <= 5) return Random.Int(3) == 0 ? SceneryDefs.FIRE_BARREL_ : SceneryDefs.CANDLES_;          // sewers
+			if (depth <= 15) return byWall && Random.Int(2) == 0 ? SceneryDefs.FIRE_BARREL_ : SceneryDefs.CAMPFIRE_; // caves (miners' camps)
+			if (depth <= 20) return byWall ? SceneryDefs.LAMP_POST_ : SceneryDefs.LAMP_;                            // city
+			return Random.Int(2) == 0 ? SceneryDefs.FIRE_BARREL_ : SceneryDefs.CANDLES_;                              // halls
 		}
 
 		private boolean tooClose(int c) {
 			for (int o : used) {
 				int t = Scenery.typeAt0(level, o);
-				if ((t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_) && level.distance(o, c) < 4) return true;
+				if ((t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_ || t == SceneryDefs.CANDLES_ || t == SceneryDefs.TORCH_
+						|| t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_) && level.distance(o, c) < 4) return true;
 			}
 			return false;
 		}

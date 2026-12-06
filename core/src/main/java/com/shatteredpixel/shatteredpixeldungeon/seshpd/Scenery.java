@@ -320,7 +320,7 @@ public class Scenery extends Blob {
 				}
 			}
 			if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_BONES || table == SceneryDefs.L_STONE) && Random.Float() < 0.12f * luck) {
-				return Healing960.randomJunk();
+				return Random.Int(2) == 0 ? Healing960.randomJunk() : Junk.randomJunk(); //961: tralha too
 			}
 		}
 		float r = Random.Float();

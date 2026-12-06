@@ -284,6 +284,9 @@ public class ShopRoom extends SpecialRoom {
 				&& Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.seshpd.FoodBag.class) == null) {
 			itemsToSpawn.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.FoodBag());
 		}
+		//seshpd 961: the next backpack
+		Item seshpdPack = com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.forShop();
+		if (seshpdPack != null) itemsToSpawn.add(seshpdPack);
 
 		itemsToSpawn.add( new PotionOfHealing() );
 		itemsToSpawn.add( Generator.randomUsingDefaults( Generator.Category.POTION ) );

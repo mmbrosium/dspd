@@ -225,6 +225,7 @@ public class WndSettings extends WndTabbed {
 		CheckBox chkFullscreen;
 		CheckBox chkLandscape;
 		CheckBox chkPhone; //seshpd 958
+		CheckBox chkPounds; //seshpd 961
 		ColorBlock sep2;
 		OptionSlider optBrightness;
 		OptionSlider optVisGrid;
@@ -273,6 +274,17 @@ public class WndSettings extends WndTabbed {
 				chkPhone.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.PhoneMode.on());
 				add(chkPhone);
 			}
+
+			//seshpd 961: weight in pounds instead of kilos
+			chkPounds = new CheckBox("Peso em libras (lb)") {
+				@Override
+				protected void onClick() {
+					super.onClick();
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.setPounds(checked());
+				}
+			};
+			chkPounds.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.pounds());
+			add(chkPounds);
 
 			if (DeviceCompat.isAndroid()) {
 				chkLandscape = new CheckBox(Messages.get(this, "landscape")) {
@@ -351,6 +363,10 @@ public class WndSettings extends WndTabbed {
 			if (chkPhone != null) {
 				chkPhone.setRect(0, bottom + GAP, width, BTN_HEIGHT);
 				bottom = chkPhone.bottom();
+			}
+			if (chkPounds != null) {
+				chkPounds.setRect(0, bottom + GAP, width, BTN_HEIGHT);
+				bottom = chkPounds.bottom();
 			}
 
 			if (chkLandscape != null) {

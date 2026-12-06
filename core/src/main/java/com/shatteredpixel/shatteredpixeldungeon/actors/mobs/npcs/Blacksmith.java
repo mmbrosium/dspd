@@ -94,7 +94,7 @@ public class Blacksmith extends NPC {
 					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
 							new BlacksmithSprite(), "Ferreiro",
 							"\"Fala. Que que vai ser?\"\n\nFavor guardado: _" + Quest.favor + "_. Tudo aqui custa favor.",
-							"Conversar", "Missões", "Manutenção", "Forja") {
+							"Conversar", "Missões", "Manutenção", "Forja", "Tralha") {
 						@Override
 						protected void onSelect(int index) {
 							switch (index) {
@@ -102,6 +102,7 @@ public class Blacksmith extends NPC {
 								case 1: seshpdMissions(); break;
 								case 2: seshpdMaintenance(); break;
 								case 3: seshpdForge(); break;
+								case 4: seshpdJunk(); break;
 							}
 						}
 					});
@@ -181,6 +182,27 @@ public class Blacksmith extends NPC {
 				} else if (index == 2) {
 					interact(Dungeon.hero);
 				}
+			}
+		});
+	}
+
+	//961: junk for favor
+	private void seshpdJunk() {
+		final com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero h = Dungeon.hero;
+		final int total = com.shatteredpixel.shatteredpixeldungeon.seshpd.Junk.totalFavor(h);
+		if (total == 0) {
+			tell("\"Tralha? Pano velho, lâmina quebrada, prego torto... Eu derreto, desmancho e reaproveito. Traz que eu pago em favor.\"");
+			return;
+		}
+		GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(
+				new BlacksmithSprite(), "Tralha",
+				"\"Deixa eu ver o que você arrastou até aqui.\"\n\nA tralha que você carrega vale _" + total + " de favor_. Favor guardado: _" + Quest.favor + "_.",
+				"Entregar toda a tralha (+" + total + ")", "Escolher", "Voltar") {
+			@Override
+			protected void onSelect(int index) {
+				if (index == 0) com.shatteredpixel.shatteredpixeldungeon.seshpd.Junk.giveAll(h);
+				else if (index == 1) com.shatteredpixel.shatteredpixeldungeon.seshpd.Junk.choose(h);
+				else interact(h);
 			}
 		});
 	}

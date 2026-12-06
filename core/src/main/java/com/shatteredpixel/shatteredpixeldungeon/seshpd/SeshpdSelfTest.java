@@ -331,6 +331,22 @@ public class SeshpdSelfTest {
 				Pocket.sewn = sewn0 + 1;
 				check("bolso: +1 espaço na mochila", h.belongings.backpack.capacity() == cap0 + 1, cap0 + " -> " + h.belongings.backpack.capacity());
 				Pocket.sewn = sewn0;
+				// 961: weight, backpack, junk
+				int lv0 = Backpacks.level;
+				Backpacks.level = 3;
+				check("mochila nv3: +8 espaços", h.belongings.backpack.capacity() == cap0 + 8 - (lv0 - 1) * 4, cap0 + " -> " + h.belongings.backpack.capacity());
+				check("mochila nv3: ícone cinza", h.belongings.backpack.image() == com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.SESHPD_PACK + 2, "" + h.belongings.backpack.image());
+				Backpacks.level = lv0;
+				Backpacks.Upgrade up = new Backpacks.Upgrade(); up.target = 4;
+				check("mochila nv4 custa 1200", com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper.sellPrice(up) == 1200, "" + com.shatteredpixel.shatteredpixeldungeon.actors.mobs.npcs.Shopkeeper.sellPrice(up));
+				check("peso: ouro não pesa", Weight.unit(new com.shatteredpixel.shatteredpixeldungeon.items.Gold(500)) == 0, "");
+				check("peso: capacidade = classe + força", Weight.capacity(h) == Weight.baseCapacity(h) + Weight.subclassBonus(h) + Math.max(0, h.STR() - 10), "" + Weight.capacity(h));
+				Weight.invalidate();
+				float ld = Weight.load(h);
+				check("peso: carga calculada", ld > 0 && ld < 200, Weight.statsValue(h) + " " + Weight.tierName(Weight.tier(h)));
+				check("tralha: 26 tipos, 1 energia", Junk.ALL.length == 26 && Junk.randomJunk().energyVal() == 1, "");
+				check("tralha: favor 25-50", new Junk.Rag().favor() == 25 && new Junk.ArmorPiece().favor() == 50, "");
+				check("bainha: guarda arma corpo a corpo", new Compartments.WeaponBag().canHold(new com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.Sword()), "");
 				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat rr = new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat();
 				int ht = rr.HT;
 				Buff.affect(rr, Decay.Rotten.class);

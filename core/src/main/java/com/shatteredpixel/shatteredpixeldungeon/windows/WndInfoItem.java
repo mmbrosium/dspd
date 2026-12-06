@@ -97,7 +97,7 @@ public class WndInfoItem extends Window {
 		IconTitle titlebar = new IconTitle( item );
 		titlebar.color( color );
 		
-		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info(), 6 );
+		RenderedTextBlock txtInfo = PixelScene.renderTextBlock( item.info() + com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.descLine(item), 6 ); //seshpd 961: weight
 		
 		layoutFields(titlebar, txtInfo);
 	}

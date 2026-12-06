@@ -66,9 +66,12 @@ public class Belongings implements Iterable<Item> {
 				//secondary weapons still occupy an inv. slot
 				cap--;
 			}
-			cap += com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket.sewn; //958: sewn pockets
+			cap += com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket.sewn; //958: sewn pockets (old saves)
+			cap += com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.extraSlots(); //961: backpack level
 			return cap;
 		}
+		@Override
+		public int image() { return com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.icon(); } //961
 	}
 
 	public Backpack backpack;

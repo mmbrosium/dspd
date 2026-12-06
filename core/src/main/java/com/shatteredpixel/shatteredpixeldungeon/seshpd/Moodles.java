@@ -61,6 +61,7 @@ public class Moodles {
 					if (hu != null) add += hu.isStarving() ? 1f : hu.hunger() >= Hunger.HUNGRY ? 0.5f : 0f;
 					Thirst th = h.buff(Thirst.class);
 					if (th != null) add += th.isParched() ? 1f : th.isThirsty() ? 0.5f : 0f;
+					add += Weight.tiredAdd(h); //961: overloaded
 					points += add;
 				}
 				int lv = level();

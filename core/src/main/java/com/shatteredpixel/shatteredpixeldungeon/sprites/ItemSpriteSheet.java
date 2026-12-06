@@ -29,7 +29,7 @@ public class ItemSpriteSheet {
 	public static final int SIZE = 16;
 
 	private static final int TX_WIDTH = 256;
-	private static final int TX_HEIGHT = 624; //seshpd: 7 extra rows
+	private static final int TX_HEIGHT = 688; //seshpd: 7 extra rows
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
 
@@ -887,7 +887,18 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_BARRO        = SESHPD+101;
 	public static final int SESHPD_MUD          = SESHPD+102;
 	public static final int SESHPD_DRY_EARTH    = SESHPD+103;
+	//seshpd 961: backpacks, compartments, junk (rows 40-43)
+	private static final int SESHPD2 = xy(1, 40);
+	public static final int SESHPD_PACK          = SESHPD2+0;   //lv1..lv4 = +0..+3
+	public static final int SESHPD_PACK5_RED     = SESHPD2+4;   //+ subclass ordinal-1
+	public static final int SESHPD_PACK5_HERO    = SESHPD2+16;  //+ subclass ordinal-1
+	public static final int SESHPD_WEAPON_BAG    = SESHPD2+28;
+	public static final int SESHPD_ARMOR_BAG     = SESHPD2+29;
+	public static final int SESHPD_TRINKET_BAG   = SESHPD2+30;
+	public static final int SESHPD_JUNK          = SESHPD2+31;  //26 junk items
 	static{
+		for (int i = SESHPD2; i <= SESHPD_JUNK+25; i++) assignItemRect(i, 16, 16);
+
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);
 		assignItemRect(MANTLE,         14, 12);

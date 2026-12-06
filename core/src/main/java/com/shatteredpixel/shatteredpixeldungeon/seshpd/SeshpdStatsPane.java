@@ -44,9 +44,9 @@ public class SeshpdStatsPane extends Component {
 	//icons: damage, accuracy, evasion, defense, speed, attack speed, hunger, thirst, visibility, mind, lamp
 	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK,
 			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.FURY, BuffIndicator.HUNGER, BuffIndicator.HUNGER,
-			BuffIndicator.SHADOWS, BuffIndicator.VERTIGO, BuffIndicator.LIGHT};
+			BuffIndicator.SHADOWS, BuffIndicator.VERTIGO, BuffIndicator.LIGHT, BuffIndicator.WEAKNESS};
 	private static final String[] TITLES = {"Dano", "Precisão", "Esquiva", "Defesa", "Velocidade", "Velocidade de ataque",
-			"Fome", "Sede", "Visibilidade", "Mente", "Lampião"};
+			"Fome", "Sede", "Visibilidade", "Mente", "Lampião", "Carga"};
 	/** 960: what each row means (tap a row in the hero window) */
 	public static final String[] EXPLAIN = {
 			"Quanto cada golpe seu tira de vida, do menor ao maior. Já conta arma, força, ferimentos e bônus da história.",
@@ -63,7 +63,11 @@ public class SeshpdStatsPane extends Component {
 					+ "Volta na luz e com o lampião aceso (mais rápido com os dois) e muito mais no quarto seguro. "
 					+ "Abaixo de 70% você fica inquieto, abaixo de 40% perturbado (sussurros e alucinações).",
 			"Aceso: você enxerga no escuro, mas chama atenção. Apagado: só enxerga o que está ao seu lado, mas pode se esconder. "
-					+ "Os passos mostram quanto o óleo ainda dura com ele aceso."};
+					+ "Os passos mostram quanto o óleo ainda dura com ele aceso.",
+			"Quanto peso você carrega e quanto aguenta. A capacidade vem da classe, da subclasse e da força (+1 kg por ponto acima de 10). "
+					+ "Cada compartimento que você tem (sementes, pergaminhos, poções, varinhas, comida, armas, armaduras, relíquias) tira 5% do peso, até 35%. "
+					+ "Até 40%: leve (+esquiva, +dano surpresa). 40-70%: normal. 70-100%: pesado (+dano físico com a força). "
+					+ "100-125%: lento e cansa mais. 125-150%: muito lento, esquiva menos. Acima de 150%: não anda. Ouro não pesa."};
 	private static final int ROWS = ICONS.length;
 	private final boolean[] empty = new boolean[ROWS];
 
@@ -144,6 +148,13 @@ public class SeshpdStatsPane extends Component {
 		if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);    // evasion: blue target
 		if (i == 7) ic.hardlight(0.35f, 0.65f, 1f);  // thirst: blue
 		if (i == 10 && !Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
+		if (i == 11 && Dungeon.hero != null) {   //961: load tier colour
+			int t = Weight.tier(Dungeon.hero);
+			if (t == Weight.LIGHT) ic.hardlight(0.4f, 1f, 0.4f);
+			else if (t == Weight.HEAVY) ic.hardlight(1f, 0.7f, 0.2f);
+			else if (t > Weight.HEAVY) ic.hardlight(1f, 0.25f, 0.25f);
+			else ic.resetColor();
+		}
 	}
 
 	/** 959: the same rows inside the hero window's buff tab (always shown there, even with the pane off).
@@ -263,6 +274,11 @@ public class SeshpdStatsPane extends Component {
 		if (lamp != null) {  //960: how long the oil lasts
 			while (out.size() < 10) out.add("");
 			out.add("Lampião " + (Lamp.heroLit() ? "_aceso_ " : "apagado ") + "_" + lamp.stepsLeft() + "_ passos");
+		}
+		if (Pavor.active()) {  //961: load
+			while (out.size() < 11) out.add("");
+			int t = Weight.tier(h);
+			out.add("Carga _" + Weight.statsValue(h) + "_" + (t == Weight.NORMAL ? "" : " (" + Weight.tierName(t) + ")"));
 		}
 		return out.toArray(new String[0]);
 	}

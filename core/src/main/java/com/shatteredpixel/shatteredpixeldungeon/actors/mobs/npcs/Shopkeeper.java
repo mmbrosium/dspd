@@ -199,6 +199,7 @@ public class Shopkeeper extends NPC {
 
 	//shopkeepers are greedy!
 	public static int sellPrice(Item item){
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.fixedPrice(item)) return com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.price(((com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.Upgrade) item).target); //961
 		return Math.round(item.value() * 5 * (Dungeon.depth / 5 + 1) * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.priceMult()); //seshpd
 	}
 	

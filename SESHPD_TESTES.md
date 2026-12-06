@@ -224,3 +224,15 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] M13. Toda cura é aos poucos (os números verdes vão subindo). Depois de beber, o frasco vazio volta.
 - [ ] M14. Comida que estraga + 1 erva no caldeirão = "com erva vermelha/azul/amarela", +150 passos. O ícone da comida mostra os passos que faltam (verde limpa, laranja arriscada). Guia de alquimia → página da comida tem as receitas novas.
 - [ ] M15. Efeitos ao contato (sangrando, infecção...) acontecem bem menos.
+
+## N. Novidades da 961 (peso e mochila)
+- [ ] N1. Menu (três pontinhos) → Histórico: lista as mensagens antigas do registro, com as cores, rolando até a última.
+- [ ] N2. Atributos: nova linha "Carga X / Y kg" (ícone verde = leve, laranja = pesado, vermelho = sobrecarregado). Tocar nela explica as faixas.
+- [ ] N3. Descrição de qualquer item: "Peso: N kg" (pilhas mostram o total). Ouro não mostra peso.
+- [ ] N4. Configurações → Tela: "Peso em libras (lb)" troca kg por lb em todo lugar.
+- [ ] N5. Carregar muita coisa: acima de 100% fica lento; acima de 150% o herói não anda ("Você está carregando peso demais...").
+- [ ] N6. 1ª loja (andar 6): vende "mochila nível 2" por 400. Comprar troca o ícone da mochila (ocre), dá +4 espaços e a bainha de armas (armas corpo a corpo vão para ela).
+- [ ] N7. Lojas seguintes: nível 3 (800, cinza, amarras de armadura), nível 4 (1200, deserto, bolsinha de relíquias), nível 5 (1600, vermelha com objeto da subclasse; cores do herói com a armadura da coroa).
+- [ ] N8. Bolsos costurados não aparecem mais nos andares (saves antigos mantêm os espaços já costurados).
+- [ ] N9. Tralha pelo chão e nos cenários (pano gasto, lâmina quebrada, prego torto...). Caldeirão: 1 de energia cada.
+- [ ] N10. Ferreiro → Tralha: "Entregar toda a tralha (+N)" dá o favor de uma vez; "Escolher" abre a mochila só com a tralha e reabre depois de cada peça até acabar ou você fechar.

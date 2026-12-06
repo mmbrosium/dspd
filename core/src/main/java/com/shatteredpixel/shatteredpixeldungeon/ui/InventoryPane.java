@@ -483,8 +483,9 @@ public class InventoryPane extends Component {
 			return Icons.get( Icons.WAND_HOLSTER );
 		} else if (bag instanceof PotionBandolier) {
 			return Icons.get( Icons.POTION_BANDOLIER );
-		} else if (bag instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.FoodBag) { //seshpd 960
-			com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite fb = new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.SESHPD_FOOD_BAG);
+		} else if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Compartments.isSeshpdBag(bag)
+				|| (bag instanceof com.shatteredpixel.shatteredpixeldungeon.actors.hero.Belongings.Backpack && com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.level > 1)) { //seshpd 960/961
+			com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite fb = new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(bag.image());
 			fb.scale.set(0.75f);
 			return fb;
 		} else {

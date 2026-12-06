@@ -67,6 +67,7 @@ public class GameLog extends Component implements Signal.Listener<String> {
 						lastEntry = null;
 						continue;
 					}
+					seshpdRecord( text ); //seshpd 961: full history
 
 					int color = CharSprite.DEFAULT;
 					if (text.startsWith( GLog.POSITIVE )) {
@@ -171,6 +172,16 @@ public class GameLog extends Component implements Signal.Listener<String> {
 		public Entry( String text, int color ) {
 			this.text = text;
 			this.color = color;
+		}
+	}
+
+	//seshpd 961: everything said in this session, for Menu -> Histórico (color prefix kept)
+	public static final ArrayList<String> HISTORY = new ArrayList<>();
+	public static final int HISTORY_MAX = 300;
+	private static void seshpdRecord( String text ) {
+		synchronized (HISTORY) {
+			HISTORY.add( text );
+			while (HISTORY.size() > HISTORY_MAX) HISTORY.remove( 0 );
 		}
 	}
 

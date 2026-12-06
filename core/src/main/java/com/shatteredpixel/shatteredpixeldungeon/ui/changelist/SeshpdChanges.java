@@ -26,6 +26,30 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Peso e mochila (961)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_PACK + 1), "Mochila que cresce",
+				"Os bolsos costurados saíram. Agora a _mochila evolui_ nas lojas, +4 espaços por nível:\n"
+				+ "- nível 2 (1ª loja, 400 de ouro): camuflagem ocre, vem com a _bainha de armas_\n"
+				+ "- nível 3 (2ª loja, 800): cinza, vem com as _amarras de armadura_\n"
+				+ "- nível 4 (3ª loja, 1200): deserto, vem com a _bolsinha de relíquias_ (artefatos e anéis)\n"
+				+ "- nível 5 (4ª loja, 1600): vermelha, com um objeto da sua subclasse. Ganha as cores do herói quando a armadura é encantada com a coroa do rei.\n\n"
+				+ "Se pular uma loja, a próxima oferece o nível que faltou."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.BACKPACK), "Peso",
+				"Todo item tem peso (kg, ou libras nas configurações). Ouro não pesa. A capacidade vem da classe (Guerreiro 30, Duelista 26, "
+				+ "Caçadora 22, Clériga 20, Ladino 20, Mago 18), da subclasse (+4 nas de força, +2 nas outras) e da força (+1 por ponto acima de 10).\n\n"
+				+ "Cada compartimento que você tem tira 5% do peso (até 35%).\n\n"
+				+ "_Até 40%_: leve, +esquiva e +dano surpresa. _70-100%_: pesado, +dano físico com a força. _100-125%_: lento e cansa mais. "
+				+ "_125-150%_: muito lento e esquiva menos. _Acima de 150%_: não anda.\n\n"
+				+ "Nova linha _Carga_ nos atributos. O peso aparece na descrição de cada item."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_JUNK + 5), "Tralha",
+				"26 tipos de tralha pelos andares e nos cenários: pano gasto, lâminas quebradas, engrenagens, madeiras, pregos tortos, ossos...\n\n"
+				+ "Cada uma vale _1 de energia_ no caldeirão, ou _25 a 50 de favor_ com o ferreiro (conforme o tamanho). "
+				+ "No menu do ferreiro, _Tralha_: entregar tudo de uma vez ou escolher uma por uma."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.JOURNAL), "Histórico",
+				"Menu (três pontinhos) > _Histórico_: mostra as últimas 300 mensagens do registro."));
+
 		changes = new ChangeInfo("Segundo teste no celular (960)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

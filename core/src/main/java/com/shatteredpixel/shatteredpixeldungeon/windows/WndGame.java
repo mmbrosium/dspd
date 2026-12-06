@@ -74,6 +74,18 @@ public class WndGame extends Window {
 			curBtn.icon(Icons.get(Icons.KEYBOARD));
 		}
 
+		//seshpd 961: message history
+		if (Dungeon.hero != null) {
+			addButton( curBtn = new RedButton( "Histórico" ) {
+				@Override
+				protected void onClick() {
+					hide();
+					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.seshpd.WndLogHistory());
+				}
+			});
+			curBtn.icon(Icons.get(Icons.JOURNAL));
+		}
+
 		//seshpd 958: the run's seed (items of the floors reached; everything with cheats on)
 		if (Dungeon.hero != null && Dungeon.hero.isAlive() && !Dungeon.daily) {
 			addButton( curBtn = new RedButton( "Seed da partida" ) {

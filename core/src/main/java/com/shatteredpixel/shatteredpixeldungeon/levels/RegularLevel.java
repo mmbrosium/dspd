@@ -727,7 +727,7 @@ public abstract class RegularLevel extends Level {
 			//952: a herb on every floor, often some fresh food, now and then a treat
 			drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.randomHerb(), randomDropCell());
 			if (Random.Float() < 0.6f) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.random(), randomDropCell());
-			for (int i = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket.toPlace(); i > 0; i--) drop(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Pocket(), randomDropCell()); //958
+			for (int i = com.watabou.utils.Random.IntRange(1, 3); i > 0; i--) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Junk.randomJunk(), randomDropCell()); //961: junk on the floor (pockets are gone; the backpack grows in shops)
 			if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.seshpdShouldDrop()) drop(new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns(), randomDropCell()).type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST; //958
 			if (Random.Float() < 0.2f) drop(Random.Int(2) == 0 ? new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Cookie() : new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Bolacha(), randomDropCell());
 		}

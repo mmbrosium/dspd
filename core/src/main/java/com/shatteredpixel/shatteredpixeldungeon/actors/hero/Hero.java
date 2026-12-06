@@ -626,6 +626,7 @@ public class Hero extends Char {
 
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.evasionMult(this); //seshpd
 		evasion *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.evasionMultiplier(this); //seshpd: cansado etc, floored at 66%
+		evasion *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.evasionMult(this); //961: load
 		if (enemy != null) evasion /= com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.enemyAccuracyMult(); //seshpd
 		return Math.max(1, Math.round(evasion));
 	}
@@ -723,6 +724,7 @@ public class Hero extends Char {
 		}
 
 		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.Wounds.damageMultiplier(this)); //seshpd
+		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.damageMult(this)); //961: load
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Limbs.surprise = false; //953
 		dmg = Math.round(dmg * com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.damageMult(this)); //seshpd
 		if (dmg < 0) dmg = 0;
@@ -745,6 +747,7 @@ public class Hero extends Char {
 
 		speed *= RingOfHaste.speedMultiplier(this);
 		speed *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Limbs.speedMult(this); //953: hurt leg
+		speed *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.speedMult(this); //961: load
 		
 		if (belongings.armor() != null) {
 			speed = belongings.armor().speedFactor(this, speed);
@@ -1053,6 +1056,11 @@ public class Hero extends Char {
 	}
 	
 	private boolean actMove( HeroAction.Move action ) {
+
+		if (action.dst != pos && com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.blocksMove(this)) { //961: too heavy
+			ready();
+			return false;
+		}
 
 		if (getCloser( action.dst )) {
 			canSelfTrample = false;

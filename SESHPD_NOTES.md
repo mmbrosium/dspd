@@ -385,3 +385,13 @@ Decidido pelo jogador:
 - WideTunnelRoom: remove paredes finas (piso dos dois lados ou em 3 lados) repetidamente.
 - Contato: PavorEffects 1/10 (forte 1/20), metade se golpe < 10% da vida, 15 turnos entre efeitos; mofado 1/8, podre 1/7.
 - Ícones itens 601-615 (tools/heal_items.py).
+
+## 961 feito (peso e mochila)
+- Histórico do log: GameLog.HISTORY (300), WndGame "Histórico" → seshpd/WndLogHistory.
+- Peso: seshpd/Weight.java (unit/of/capacity/compartments/load/tier, efeitos speed/evasion/damage/tired/blocksMove, kg/lb em GameSettings "seshpd_pounds").
+  Hooks: Hero.speed/defenseSkill/damageRoll/actMove, Moodles.Tiredness, WndInfoItem (descLine), SeshpdStatsPane linha 11 "Carga".
+- Mochila: seshpd/Backpacks.java (level 1-5 em SeshpdRun, Upgrade vendido em ShopRoom, preço fixo em Shopkeeper.sellPrice, ícone em Backpack.image()).
+- Compartimentos: seshpd/Compartments.java (WeaponBag, ArmorBag, TrinketBag), ícones nas abas (WndBag/InventoryPane).
+- Tralha: seshpd/Junk.java (26 classes, favor 25/37/50, energia 1), chão (RegularLevel 1-3) e cenários; Blacksmith opção "Tralha".
+- Bolsos: geração removida; Pocket.sewn continua somando (saves antigos).
+- Sprites: items.png 688 de altura, SESHPD2 = xy(1,40), 624-680 (tools/backpacks.py).

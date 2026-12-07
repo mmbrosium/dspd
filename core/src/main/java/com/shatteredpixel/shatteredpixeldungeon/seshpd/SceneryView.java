@@ -168,12 +168,17 @@ public class SceneryView {
 		//963: fire sources burn (flames rising, like the prison torches)
 		if (t == SceneryDefs.TORCH_ || t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_) {
 			int first = t == SceneryDefs.TORCH_ ? SceneryArt.FLAME_TORCH : t == SceneryDefs.CAMPFIRE_ ? SceneryArt.FLAME_CAMPFIRE : SceneryArt.FLAME_BARREL;
-			int dy = t == SceneryDefs.CAMPFIRE_ ? -4 : -9;      // the flame's foot sits on the coals / the barrel's mouth / the torch's wrap
+			int dy = t == SceneryDefs.CAMPFIRE_ ? -4 : t == SceneryDefs.TORCH_ ? -10 : -9;   // the flame's foot sits in the ring / the cup / the drum
 			Image fl = Scenery.image(first);
 			fl.point(new PointF(p.x, p.y + dy));
 			upper.add(fl);
 			deco.put(fl, cell);
 			flames.put(fl, new int[]{first, Math.abs(cell * 7) % 5});
+			//the fire sits INSIDE the drum / cup / stone ring: their front part is drawn again over the flame's foot
+			Image lip = Scenery.image(t == SceneryDefs.TORCH_ ? SceneryArt.TORCH_LIP : t == SceneryDefs.CAMPFIRE_ ? SceneryArt.CAMPFIRE_LIP : SceneryArt.FIRE_BARREL_LIP);
+			lip.point(p);
+			upper.add(lip);
+			deco.put(lip, cell);
 			upper.add(new FireFx(cell, t));
 		}
 
@@ -221,7 +226,7 @@ public class SceneryView {
 		FireFx(int cell, int type) {
 			pos = cell;
 			PointF p = DungeonTilemap.tileToWorld(cell);
-			if (type == SceneryDefs.TORCH_)          pos(p.x + 6, p.y - 3, 4, 1);
+			if (type == SceneryDefs.TORCH_)          pos(p.x + 6, p.y - 4, 4, 1);
 			else if (type == SceneryDefs.CAMPFIRE_)  pos(p.x + 5, p.y + 3, 6, 2);
 			else                                     pos(p.x + 5, p.y - 2, 6, 2);   // above the barrel's flame
 			pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle.FACTORY, type == SceneryDefs.TORCH_ ? 0.3f : 0.18f);

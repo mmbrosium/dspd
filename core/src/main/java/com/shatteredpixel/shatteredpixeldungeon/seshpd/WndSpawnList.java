@@ -66,7 +66,7 @@ public class WndSpawnList extends Window {
 			}
 			if (item == null) continue;
 			int n = Food963.variants(item);   //963: one row per kind
-			for (int v = n > 1 ? 0 : -1; v < Math.max(n, 0); v++) {
+			for (int v = n > 1 ? 0 : -1; v < (n > 1 ? n : 0); v++) {
 				Item it = item;
 				if (v >= 0) { it = (Item) Reflection.newInstance(c); Food963.setVariant(it, v); }
 				Row r = new Row(c, it, width);

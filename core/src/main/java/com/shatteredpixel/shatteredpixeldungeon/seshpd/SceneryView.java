@@ -159,6 +159,9 @@ public class SceneryView {
 			if (decorative) deco.put(top, cell);
 		}
 
+		//963: fire sources burn (flames rising, like the prison torches)
+		if (t == SceneryDefs.TORCH_ || t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_) upper.add(new FireFx(cell, t));
+
 		if (d.searchable() && !Scenery.searched(cell)) {
 			Image g = Scenery.image(SceneryArt.GLINT);
 			g.origin.set(8, 8);
@@ -195,5 +198,22 @@ public class SceneryView {
 	public static void searched(int cell) {
 		Image g = glints.remove(cell);
 		if (g != null) g.killAndErase();
+	}
+
+	/** 963: flames over a torch, campfire or fire barrel (only while in view) */
+	public static class FireFx extends com.watabou.noosa.particles.Emitter {
+		private final int pos;
+		FireFx(int cell, int type) {
+			pos = cell;
+			PointF p = DungeonTilemap.tileToWorld(cell);
+			if (type == SceneryDefs.TORCH_)          pos(p.x + 6, p.y + 2, 4, 1);
+			else if (type == SceneryDefs.CAMPFIRE_)  pos(p.x + 4, p.y + 7, 8, 3);
+			else                                     pos(p.x + 4, p.y + 2, 8, 2);   // the mouth of the fire barrel
+			pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle.FACTORY, type == SceneryDefs.TORCH_ ? 0.12f : 0.07f);
+		}
+		@Override public void update() {
+			boolean[] fov = Dungeon.level == null ? null : Dungeon.level.heroFOV;
+			if (visible = (fov != null && pos < fov.length && fov[pos])) super.update();
+		}
 	}
 }

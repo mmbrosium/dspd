@@ -113,7 +113,11 @@ public class Lighting {
 	private static void GLog0() {}
 
 	private static void source(ArrayList<float[]> list, int cell, float radius, float strength) {
-		list.add(new float[]{cell, radius, strength});
+		list.add(new float[]{cell, radius, strength, 0});
+	}
+	/** a light that is full strength up to "inner" tiles and fades from there to "radius" */
+	private static void source(ArrayList<float[]> list, int cell, float radius, float strength, float inner) {
+		list.add(new float[]{cell, radius, strength, inner});
 	}
 
 	private static void compute(Level lv) {
@@ -124,8 +128,9 @@ public class Lighting {
 
 		ArrayList<float[]> src = new ArrayList<>();
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
-		float heroR = Dungeon.hero.buff(Light.class) != null ? 6.5f : (Lamp.heroLit() ? 6.5f : 1.5f);   //960: lit lamp = normal sight, out = only around you
-		source(src, Dungeon.hero.pos, heroR + flicker * 0.15f, 1f);
+		boolean lit = Dungeon.hero.buff(Light.class) != null || Lamp.heroLit();
+		if (lit) source(src, Dungeon.hero.pos, 8.5f + flicker * 0.15f, 1f, 5.5f);   //963: lit lamp = normal sight (fully lit around you)
+		else     source(src, Dungeon.hero.pos, 2.2f, 0.9f, 1.2f);                    //963: out = only the 3x3 around you
 
 		boolean prison = lv instanceof PrisonLevel;
 		Scenery sc = Scenery.get();
@@ -154,13 +159,13 @@ public class Lighting {
 			float[] s = src.get(i);
 			if (i == src.size() - 1) System.arraycopy(light, 0, ambient, 0, len);
 			int sc0 = (int) s[0];
-			float r = s[1], str = s[2];
+			float r = s[1], str = s[2], inner = s[3];
 			int sx = sc0 % w, sy = sc0 / w, ir = (int) Math.ceil(r);
 			for (int y = Math.max(0, sy - ir); y <= Math.min(lv.height() - 1, sy + ir); y++) {
 				for (int x = Math.max(0, sx - ir); x <= Math.min(w - 1, sx + ir); x++) {
 					float d = (float) Math.sqrt((x - sx) * (x - sx) + (y - sy) * (y - sy));
 					if (d >= r) continue;
-					float f = 1f - d / r;
+					float f = d <= inner ? 1f : 1f - (d - inner) / (r - inner);
 					f = str * f * f * (3 - 2 * f);           // smooth falloff
 					int c = x + y * w;
 					light[c] = Math.min(1f, light[c] + f * (1f - light[c]));   // overlapping lights add softly

@@ -119,6 +119,7 @@ public abstract class Wand extends Item {
 
 		if (action.equals( AC_ZAP )) {
 			
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.blocks(hero, this)) return; //962: still waking up
 			curUser = hero;
 			curItem = this;
 			GameScene.selectCell( zapper );

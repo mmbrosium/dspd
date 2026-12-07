@@ -322,6 +322,9 @@ public class Scenery extends Blob {
 			if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_BONES || table == SceneryDefs.L_STONE) && Random.Float() < 0.12f * luck) {
 				return Random.Int(2) == 0 ? Healing960.randomJunk() : Junk.randomJunk(); //961: tralha too
 			}
+			//962: drinks in pantries and shelves, rosemary and chewing herbs in food spots
+			if ((table == SceneryDefs.L_POTION_FOOD || table == SceneryDefs.L_FOOD || table == SceneryDefs.L_SHELF) && Random.Float() < 0.07f * luck) return Healing962.randomDrink();
+			if ((table == SceneryDefs.L_FOOD || table == SceneryDefs.L_POTION_FOOD) && Random.Float() < 0.05f * luck) return Random.Int(2) == 0 ? new Healing962.Rosemary() : Healing962.randomChew();
 		}
 		float r = Random.Float();
 		switch (table) {

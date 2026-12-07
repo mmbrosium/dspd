@@ -74,7 +74,7 @@ public class Thirst extends Buff {
 					partialDamage -= (int) partialDamage;
 				}
 			} else {
-				float newLevel = level + com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.hungerMult(hero); //seshpd: placas de couro
+				float newLevel = level + com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.hungerMult(hero) * Sleep.hungerMult(hero); //seshpd: placas de couro; 962 asleep
 				if (newLevel >= PARCHED) {
 					GLog.n("Você está sedento! A garganta arde.");
 					hero.damage(1, this);

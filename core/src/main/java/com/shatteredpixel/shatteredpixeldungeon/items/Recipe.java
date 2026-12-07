@@ -195,7 +195,14 @@ public abstract class Recipe {
 		new StewedMeat.oneMeat(),
 		new TrinketCatalyst.Recipe(),
 		new Trinket.UpgradeTrinket(),
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.SplitRecipe()   //seshpd 960
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.SplitRecipe(),   //seshpd 960
+		//seshpd 962: herb -> powder, double powders
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderRedRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderBlueRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderYellowRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixRRRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixBBRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixYYRecipe()
 	};
 	
 	private static Recipe[] twoIngredientRecipes = new Recipe[]{
@@ -217,7 +224,24 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.StrongRedRecipe(),   //2 reds stacked in one slot
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.YellowRecipe(),
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FoodHerbRecipe()
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FoodHerbRecipe(),
+		//seshpd 962: powder mixes and powder potions
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixPurpleRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixGreenRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixOrangeRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotRedRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotRR2Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotRRRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBlueRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBB2Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBBRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYellowRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYY2Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYYRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotPurpleRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotGreenRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotOrangeRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe()
 	};
 	
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
@@ -225,7 +249,13 @@ public abstract class Recipe {
 		new StewedMeat.threeMeat(),
 		new MeatPie.Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.StrongRedRecipe(),   //seshpd 960 (2 red herbs + flask)
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedBlueRecipe()
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedBlueRecipe(),
+		//seshpd 962: two powders/herbs in separate slots + flask, complete meals
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotRR2Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBB2Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYY2Recipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe()
 	};
 	
 	public static ArrayList<Recipe> findRecipes(ArrayList<Item> ingredients){

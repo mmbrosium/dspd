@@ -287,6 +287,10 @@ public class ShopRoom extends SpecialRoom {
 		//seshpd 961: the next backpack
 		Item seshpdPack = com.shatteredpixel.shatteredpixeldungeon.seshpd.Backpacks.forShop();
 		if (seshpdPack != null) itemsToSpawn.add(seshpdPack);
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) { //962: a drink, rosemary
+			itemsToSpawn.add(com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.randomDrink());
+			itemsToSpawn.add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary().quantity(2));
+		}
 
 		itemsToSpawn.add( new PotionOfHealing() );
 		itemsToSpawn.add( Generator.randomUsingDefaults( Generator.Category.POTION ) );

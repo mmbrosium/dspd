@@ -172,6 +172,36 @@ public class SeshpdSelfTest {
 			check("150 passos: acaba e apaga", lp.charges == 0 && !lp.lit, lp.charges + " aceso=" + lp.lit);
 			Lighting.dirty();
 
+			// 962: powders, powder potions, meals, food healing, sleep
+			{
+				java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new java.util.ArrayList<>();
+				in.add(new Herb.Red());
+				com.shatteredpixel.shatteredpixeldungeon.items.Item o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Healing962.PowderRedRecipe) o = r.sampleOutput(in);
+				check("962: erva vermelha sozinha = pó vermelho", o instanceof Healing962.PRed, "" + o);
+				in.clear(); in.add(new Healing962.PRed()); in.add(new Healing962.PBlue()); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Healing962.MixPurpleRecipe) o = r.sampleOutput(in);
+				check("962: pó vermelho + azul = roxo", o instanceof Healing962.PPurple, "" + o);
+				in.clear(); in.add(new Healing962.PRed().quantity(2)); in.add(new Oil.Empty()); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Healing962.PotRR2Recipe) o = r.sampleOutput(in);
+				check("962: 2 pós vermelhos + frasco = 70%", o instanceof Healing962.PotRR, "" + o);
+				in.clear(); in.add(new Healing962.POrange()); in.add(new Oil.Empty()); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Healing962.PotOrangeRecipe) o = r.sampleOutput(in);
+				check("962: pó laranja + frasco = poção laranja", o instanceof Healing962.PotOrange, "" + o);
+				in.clear(); in.add(new Healing962.Rosemary()); in.add(new com.shatteredpixel.shatteredpixeldungeon.items.food.MysteryMeat()); in.add(new Produce.Potato()); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Healing962.MealRecipe) o = r.sampleOutput(in);
+				check("962: alecrim + carne + batata = ensopado", o instanceof Healing962.Meal && ((Healing962.Meal) o).dish == 1 && o.name().startsWith("ensopado"), "" + o);
+				check("962: comida que não estraga cura 2%", Healing962.foodHeal(new com.shatteredpixel.shatteredpixeldungeon.items.food.Food()) == 0.02f, "");
+				com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat cm = new com.shatteredpixel.shatteredpixeldungeon.items.food.ChargrilledMeat();
+				check("962: carne assada fresca cura 6%", Math.abs(Healing962.foodHeal(cm) - 0.06f) < 0.001f, "" + Healing962.foodHeal(cm));
+				cm.freshStage = Fresh.PODRE;
+				check("962: podre não cura", Healing962.foodHeal(cm) == 0, "");
+				check("962: dormindo fora, fome a 20%", Sleep.hungerMult(h) == 1f, "acordado=" + Sleep.hungerMult(h));
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(h, Sleep.Waking.class, 3f);
+				check("962: ainda acordando bloqueia varinha", Sleep.blocks(h, new com.shatteredpixel.shatteredpixeldungeon.items.wands.WandOfMagicMissile()), "");
+				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.detach(h, Sleep.Waking.class);
+			}
+
 			// 960: healing rework recipes
 			{
 				java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new java.util.ArrayList<>();

@@ -29,7 +29,7 @@ public class ItemSpriteSheet {
 	public static final int SIZE = 16;
 
 	private static final int TX_WIDTH = 256;
-	private static final int TX_HEIGHT = 688; //seshpd: 7 extra rows
+	private static final int TX_HEIGHT = 752; //seshpd: 7 extra rows
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
 
@@ -896,8 +896,27 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_ARMOR_BAG     = SESHPD2+29;
 	public static final int SESHPD_TRINKET_BAG   = SESHPD2+30;
 	public static final int SESHPD_JUNK          = SESHPD2+31;  //26 junk items
+	//seshpd 962: powders, powder potions, chewing herbs, drinks, rosemary, meals (rows 44-46)
+	private static final int SESHPD3 = xy(1, 44);
+	public static final int SESHPD_POWDER        = SESHPD3+0;   //R, B, Y, RB, BY, RY, RR, BB, YY
+	public static final int SESHPD_POT_YELLOW2   = SESHPD3+9;
+	public static final int SESHPD_POT_POWDER    = SESHPD3+10;  //R, RR, B, BB, Y, YY, RB(purple), BY(green), RY(orange)
+	public static final int SESHPD_HORTELA       = SESHPD3+19;
+	public static final int SESHPD_MENTA         = SESHPD3+20;
+	public static final int SESHPD_ERVA_DOCE     = SESHPD3+21;
+	public static final int SESHPD_BEER_LARGE    = SESHPD3+22;
+	public static final int SESHPD_WINE_SMALL    = SESHPD3+23;
+	public static final int SESHPD_WINE_LARGE    = SESHPD3+24;
+	public static final int SESHPD_MILK          = SESHPD3+25;
+	public static final int SESHPD_HONEY_WATER   = SESHPD3+26;
+	public static final int SESHPD_TEA           = SESHPD3+27;
+	public static final int SESHPD_MUST          = SESHPD3+28;
+	public static final int SESHPD_BROTH         = SESHPD3+29;
+	public static final int SESHPD_ROSEMARY      = SESHPD3+30;
+	public static final int SESHPD_MEAL          = SESHPD3+31;  //roast, stew, loin
 	static{
 		for (int i = SESHPD2; i <= SESHPD_JUNK+25; i++) assignItemRect(i, 16, 16);
+		for (int i = SESHPD3; i <= SESHPD_MEAL+2; i++) assignItemRect(i, 16, 16);
 
 		assignItemRect(PADDED,         12, 12);
 		assignItemRect(YELLOW_ROBES,   15, 12);

@@ -159,12 +159,12 @@ public class Healing960 {
 		{ image = ItemSpriteSheet.SESHPD_POT_RED; }
 		@Override public String name() { return "poção vermelha"; }
 		@Override public String desc() {
-			return "Uma erva vermelha fervida num frasco. Vai fechando seus ferimentos aos poucos até recuperar _45% da vida_.\n\n"
+			return "Uma erva vermelha fervida num frasco. Vai fechando seus ferimentos aos poucos até recuperar _25% da vida_.\n\n"
 					+ "Sobra o frasco vazio.";
 		}
 		@Override protected boolean drink(Hero h) {
 			if (h.HP >= h.HT) return false;
-			regen(h, Math.round(h.HT * 0.45f));
+			regen(h, Math.round(h.HT * 0.25f));
 			GLog.p("O calor da poção se espalha pelo corpo.");
 			return true;
 		}
@@ -174,12 +174,12 @@ public class Healing960 {
 		{ image = ItemSpriteSheet.SESHPD_POT_RED2; }
 		@Override public String name() { return "poção de cura"; }
 		@Override public String desc() {
-			return "Duas ervas vermelhas fervidas juntas. Vai fechando seus ferimentos aos poucos até recuperar _75% da vida_.\n\n"
+			return "Duas ervas vermelhas fervidas juntas. Vai fechando seus ferimentos aos poucos até recuperar _40% da vida_.\n\n"
 					+ "Sobra o frasco vazio.";
 		}
 		@Override protected boolean drink(Hero h) {
 			if (h.HP >= h.HT) return false;
-			regen(h, Math.round(h.HT * 0.75f));
+			regen(h, Math.round(h.HT * 0.40f));
 			GLog.p("A poção de cura aquece seu peito e os ferimentos começam a fechar.");
 			return true;
 		}
@@ -189,12 +189,12 @@ public class Healing960 {
 		{ image = ItemSpriteSheet.SESHPD_POT_RB; }
 		@Override public String name() { return "poção limpadora"; }
 		@Override public String desc() {
-			return "Erva vermelha e azul fervidas juntas. Recupera _40% da vida_ aos poucos, _tira todos os efeitos ruins_ "
+			return "Erva vermelha e azul fervidas juntas. Recupera _25% da vida_ aos poucos, _tira todos os efeitos ruins_ "
 					+ "(veneno, sangramento, infecção, enjoo...) e te deixa _imune a eles por 50 turnos_.\n\nSobra o frasco vazio.";
 		}
 		@Override protected boolean drink(Hero h) {
 			PotionOfHealing.cure(h);
-			regen(h, Math.round(h.HT * 0.40f));
+			regen(h, Math.round(h.HT * 0.25f));
 			Buff.prolong(h, PotionOfCleansing.Cleanse.class, 50f);
 			GLog.p("A poção limpa seu sangue. Por um tempo nada de ruim te pega.");
 			return true;
@@ -205,13 +205,12 @@ public class Healing960 {
 		{ image = ItemSpriteSheet.SESHPD_POT_YELLOW; }
 		@Override public String name() { return "tônico amarelo"; }
 		@Override public String desc() {
-			return "Erva amarela fervida. Doce e forte: _recupera 25% da mente_, tira o _pânico_, o _pavor_, um nível de _cansaço_ "
+			return "Erva amarela fervida. Doce e forte: _+30 de mente_, tira o _pânico_, o _pavor_, um nível de _cansaço_ "
 					+ "e o _sono_, e recupera um pouco de vida (_15%_) aos poucos.\n\nSobra o frasco vazio.";
 		}
 		@Override protected boolean drink(Hero h) {
-			Mind.restore(h, 3);
-			Mind.Sanity s = h.buff(Mind.Sanity.class);
-			if (s != null) s.change(25);
+			Healing962.mind(h, 30, 3);   //962: flat mind
+			Buff.detach(h, Wounds.Dread.class);
 			Buff.detach(h, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Drowsy.class);
 			Moodles.Tiredness t = h.buff(Moodles.Tiredness.class);
 			if (t != null) t.points = Math.max(0, t.points - Moodles.Tiredness.STEP);   // one level less tired

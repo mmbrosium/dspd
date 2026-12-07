@@ -98,6 +98,7 @@ public class Food extends Item {
 			satisfy(hero);
 			GLog.i( Messages.get(this, "eat_msg") );
 			com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.onEaten(hero, eaten == null ? this : eaten);
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.foodEaten(hero, eaten == null ? this : eaten); //962: food heals a little
 			
 			hero.sprite.operate( hero.pos );
 			hero.busy();

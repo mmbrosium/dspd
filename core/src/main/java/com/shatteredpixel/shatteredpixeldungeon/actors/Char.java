@@ -1288,6 +1288,7 @@ public abstract class Char extends Actor {
 		float stealth = 0;
 
 		stealth += Obfuscation.stealthBoost(this, glyphLevel(Obfuscation.class));
+		stealth += com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.stealth(this); //962: asleep in tall grass / water
 
 		//seshpd: a good-hearted hero is noticed sooner
 		if (this == com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStory.good()) stealth -= 0.4f;

@@ -1557,6 +1557,28 @@ public class GameScene extends PixelScene {
 		flash( color, true);
 	}
 
+	//seshpd 962: the screen dims while our hero sleeps outside a bed
+	private static com.watabou.noosa.ColorBlock seshpdShade;
+	public static void seshpdSleepShade( final boolean on ) {
+		ShatteredPixelDungeon.runOnRenderThread(new Callback() {
+			@Override
+			public void call() {
+				if (scene == null) return;
+				if (on && (seshpdShade == null || seshpdShade.parent == null)) {
+					seshpdShade = new com.watabou.noosa.ColorBlock(1, 1, 0xFF000010);
+					seshpdShade.camera = uiCamera;
+					seshpdShade.size(uiCamera.width, uiCamera.height);
+					seshpdShade.alpha(0f);
+					scene.add(seshpdShade);
+					scene.add(new com.watabou.noosa.tweeners.AlphaTweener(seshpdShade, 0.55f, 1.2f));
+				} else if (!on && seshpdShade != null) {
+					seshpdShade.killAndErase();
+					seshpdShade = null;
+				}
+			}
+		});
+	}
+
 	public static void flash( int color, boolean lightmode ) {
 		if (scene != null) {
 			//don't want to do this on the actor thread

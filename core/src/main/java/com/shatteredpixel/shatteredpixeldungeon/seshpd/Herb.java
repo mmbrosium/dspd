@@ -124,12 +124,12 @@ public abstract class Herb extends MedItem {
 		{ image = ItemSpriteSheet.SESHPD_HERB_RED; red = 1; }
 		@Override public String name() { return "erva vermelha"; }
 		@Override public String desc() {
-			return "Folhas vermelhas e grossas. Mastigar vai fechando os machucados aos poucos: cura _30%_ da vida.\n\nNo caldeirão, com um _frasco vazio_, vira poção (cura mais).\n\n"
+			return "Folhas vermelhas e grossas. Mastigar vai fechando os machucados aos poucos: cura _15%_ da vida.\n\nNo caldeirão, com um _frasco vazio_, vira poção (25%; duas ervas, 40%). Sem frasco vira _pó_ (gasta energia), que com frasco cura ainda mais (55%, dois pós 70%).\n\n"
 					+ "Misture com outra vermelha para uma cura forte, ou com uma azul para curar e desintoxicar. "
 					+ "Também salva carne arriscada (com água).";
 		}
 		@Override protected boolean treat(Hero h) {
-			if (!heal(h, 0.3f)) return false;
+			if (!heal(h, 0.15f)) return false;
 			GLog.p("O amargor da erva vermelha alivia a dor.");
 			return true;
 		}
@@ -153,11 +153,11 @@ public abstract class Herb extends MedItem {
 		{ image = ItemSpriteSheet.SESHPD_HERB_YELLOW; yellow = 1; }
 		@Override public String name() { return "erva amarela"; }
 		@Override public String desc() {
-			return "Folhas amarelas, de cheiro doce. Acalmam a cabeça: tiram o _pânico_ e o _pavor_.\n\n"
+			return "Folhas amarelas, de cheiro doce. Acalmam a cabeça: _+20 de mente_ e menos _pânico_. Com frasco vira tônico (+30; duas ervas, +55).\n\n"
 					+ "Junto de uma mistura vermelha+azul, faz a mistura completa. Também salva carne arriscada (com água).";
 		}
 		@Override protected boolean treat(Hero h) {
-			if (!Mind.restore(h, 2)) return false;
+			if (!Healing962.mind(h, 20, 1)) return false;
 			GLog.p("O cheiro doce da erva amarela acalma sua cabeça.");
 			return true;
 		}
@@ -166,9 +166,9 @@ public abstract class Herb extends MedItem {
 	public static class MixRR extends Herb {
 		{ image = ItemSpriteSheet.SESHPD_HERB_RR; red = 2; }
 		@Override public String name() { return "mistura vermelha"; }
-		@Override public String desc() { return "Duas ervas vermelhas amassadas juntas. Cura _70%_ da vida."; }
+		@Override public String desc() { return "Duas ervas vermelhas amassadas juntas. Cura _25%_ da vida (no frasco renderiam mais)."; }
 		@Override protected boolean treat(Hero h) {
-			if (!heal(h, 0.7f)) return false;
+			if (!heal(h, 0.25f)) return false;
 			GLog.p("A mistura vermelha fecha seus ferimentos.");
 			return true;
 		}
@@ -178,11 +178,11 @@ public abstract class Herb extends MedItem {
 		{ image = ItemSpriteSheet.SESHPD_HERB_RB; red = 1; blue = 1; }
 		@Override public String name() { return "mistura vermelha e azul"; }
 		@Override public String desc() {
-			return "Erva vermelha e azul amassadas juntas. Cura _45%_ da vida e também _veneno, infecção e enjoo_.\n\n"
+			return "Erva vermelha e azul amassadas juntas. Cura _15%_ da vida e também _veneno, infecção e enjoo_.\n\n"
 					+ "Junte uma erva amarela para a mistura completa.";
 		}
 		@Override protected boolean treat(Hero h) {
-			boolean a = heal(h, 0.45f), b = cure(h);
+			boolean a = heal(h, 0.15f), b = cure(h);
 			if (!a && !b) return false;
 			GLog.p("A mistura cura e limpa seu corpo.");
 			return true;
@@ -193,10 +193,10 @@ public abstract class Herb extends MedItem {
 		{ image = ItemSpriteSheet.SESHPD_HERB_RBY; red = 1; blue = 1; yellow = 1; }
 		@Override public String name() { return "mistura completa"; }
 		@Override public String desc() {
-			return "As três ervas juntas. Cura _toda a vida_, _veneno, infecção e enjoo_, e acalma a cabeça por completo.";
+			return "As três ervas juntas. Cura _25%_ da vida, _veneno, infecção e enjoo_, e dá _+20 de mente_.";
 		}
 		@Override protected boolean treat(Hero h) {
-			boolean a = heal(h, 1f), b = cure(h), c = Mind.restore(h, 3);
+			boolean a = heal(h, 0.25f), b = cure(h), c = Healing962.mind(h, 20, 1);
 			if (!a && !b && !c) return false;
 			GLog.p("A mistura completa te deixa inteiro de novo.");
 			return true;

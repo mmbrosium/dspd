@@ -350,6 +350,37 @@ public class QuickRecipe extends Component {
 					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.YellowRecipe() ));
 					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.SplitRecipe() ));
 					result.add(null);
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderRedRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderBlueRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderYellowRecipe() ));
+					result.add(null);
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixPurpleRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixGreenRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixOrangeRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixRRRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixBBRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixYYRecipe() ));
+					result.add(null);
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotRedRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotRRRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBlueRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBBRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYellowRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYYRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotPurpleRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotGreenRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotOrangeRecipe() ));
+					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe() ));
+					result.add(null);
+					{ //962: rosemary + meat + vegetable
+						java.util.ArrayList<Item> mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary(), new MysteryMeat(), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Carrot()));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary(), new MysteryMeat(), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Potato()));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary(), new MysteryMeat(), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Apple()));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe().sampleOutput(mi)));
+					}
+					result.add(null);
 					Item meat = new MysteryMeat();
 					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FoodHerbRecipe(),
 							new ArrayList<Item>(Arrays.asList(meat, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.Red())), new MysteryMeat(){

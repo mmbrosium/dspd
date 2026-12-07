@@ -92,7 +92,7 @@ public class Regeneration extends Buff {
 					partialRegen -= (int)partialRegen;
 					if (target.HP >= regencap()) {
 						target.HP = regencap();
-						((Hero) target).resting = false;
+						if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.keepSleeping((Hero) target)) ((Hero) target).resting = false; //962: sleeping until rested
 					}
 				}
 

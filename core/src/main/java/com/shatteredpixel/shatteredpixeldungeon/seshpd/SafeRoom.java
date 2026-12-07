@@ -208,6 +208,7 @@ public class SafeRoom extends StandardRoom {
 	}
 
 	public static float sleep(Hero hero) {
+		com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.affect(hero, Sleep.BedRest.class, 31f); //962: hunger and thirst at 10% in bed
 		Moodles.Tiredness tired = hero.buff(Moodles.Tiredness.class);
 		if (tired != null) tired.sleep();
 		Wounds.Hurt hurt = hero.buff(Wounds.Hurt.class);

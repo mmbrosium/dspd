@@ -26,6 +26,33 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Cura, bebidas e sono (962)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_POWDER + 6), "Escada de cura e pó",
+				"Erva sozinha: _15%_. Frasco + erva: _25%_. Frasco + 2 ervas: _40%_. Frasco + pó: _55%_. Frasco + 2 pós: _70%_.\n\n"
+				+ "_Pó_: erva sozinha no caldeirão (gasta 1 de energia). Não se come, só mistura:\n"
+				+ "- vermelho + azul = _roxo_ (cura 40%, limpa e imuniza)\n"
+				+ "- azul + amarelo = _verde_ (limpa, imuniza e acalma a mente)\n"
+				+ "- vermelho + amarelo = _laranja_ (cura 40% e +40 de mente)\n"
+				+ "- dois iguais = _duplo_ (vermelho 70%, azul imunidade de 150 turnos, amarelo +85 de mente)\n\n"
+				+ "Mente: erva amarela +20, tônico +30, tônico forte (2 ervas) +55."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_HORTELA), "Ervas de mascar",
+				"_Hortelã_: +15 de mente na hora. _Menta_: +15 de mente aos poucos e cura o enjoo. _Erva-doce_: +10 de mente e engana a fome."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_WINE_LARGE), "Bebidas",
+				"Cerveja e vinho não deixam mais bêbado: curam vida e mente. Cerveja 5%/+5, caneco grande 10%/+10, garrafinha de vinho 10%/+15, "
+				+ "garrafa de vinho 20%/+25. Frasco de água limpa cura 20%.\n\n"
+				+ "Novas: _leite_, _água com mel_, _chá de ervas_, _mosto_ e _caldo_. Aparecem em despensas, prateleiras e lojas."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_MEAL), "Comida que cura e refeições",
+				"Comer cura um pouco aos poucos: comida que não estraga 2%, fresca 4% (+2% se cozida), arriscada 1%, podre nada.\n\n"
+				+ "Novo tempero _alecrim_. No caldeirão: _alecrim + carne + cenoura, batata ou maçã_ = assado com alecrim, ensopado de batata "
+				+ "ou lombo com maçã. Enche como torta de carne e deixa _bem alimentado_. Estraga devagar."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.SLEEP), "Dormir fora da cama",
+				"Segure o botão de esperar sem inimigos à vista: o herói dorme ali mesmo e a tela escurece. A vida volta conforme o chão: "
+				+ "_grama 100%_, _chão 70%_, _água 30%_. O cansaço passa. Fome e sede andam a 20% (na cama, 10%).\n\n"
+				+ "Inimigo chegando te acorda assustado: _Ainda acordando_ por 3 turnos (sem varinhas nem arremesso). "
+				+ "Dormir no mato alto esconde você; na água é fácil ser notado. Mais ervas pelos andares."));
+
 		changes = new ChangeInfo("Peso e mochila (961)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

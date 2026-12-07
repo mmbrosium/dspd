@@ -37,7 +37,7 @@ public class Drinks {
 
 	public static final String AC_DRINK = "DRINK";
 
-	private static abstract class Drink extends Item {
+	public static abstract class Drink extends Item {
 		{
 			stackable = true;
 			defaultAction = AC_DRINK;
@@ -88,12 +88,12 @@ public class Drinks {
 		{ image = ItemSpriteSheet.SESHPD_BEER; }
 		@Override public String name() { return "caneca de cerveja"; }
 		@Override public String desc() {
-			return "Uma caneca de madeira com cerveja morna e espuma rala. Mata um pouco da sede e deixa você _alegre_ por "
-					+ (int) Tipsy.BEER + " turnos: _+10% de dano_, mas _-15% de esquiva_.";
+			return "Uma caneca de madeira com cerveja morna e espuma rala. Mata a sede (2 goles), recupera _5% da vida_ aos poucos e dá _+5 de mente_.";
 		}
 		@Override protected void drink(Hero hero) {
 			quench(hero, 2);
-			Buff.prolong(hero, Tipsy.class, Tipsy.BEER);
+			Healing962.heal(hero, 0.05f);   //962: no more drunkenness from beer
+			Healing962.mind(hero, 5, 0);
 			GLog.i("Você vira a caneca. O mundo fica um pouco mais quente.");
 		}
 		@Override public int value() { return 20 * quantity; }
@@ -119,11 +119,12 @@ public class Drinks {
 		{ image = ItemSpriteSheet.SESHPD_WATER_FLASK; }
 		@Override public String name() { return "frasco de água"; }
 		@Override public String desc() {
-			return "Um frasco cheio de água. Mata a sede (3 goles) e sobra o frasco vazio. "
+			return "Um frasco cheio de água limpa. Mata a sede (3 goles), recupera _20% da vida_ aos poucos e sobra o frasco vazio. "
 					+ "Também serve para salvar carne arriscada, junto com uma erva.";
 		}
 		@Override protected void drink(Hero hero) {
 			quench(hero, 3);
+			Healing962.heal(hero, 0.20f);   //962: clean water heals
 			GLog.i("Você bebe o frasco de água.");
 			giveEmpty(hero);
 		}

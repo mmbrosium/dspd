@@ -168,6 +168,7 @@ public class Item implements Bundlable {
 			
 		} else if (action.equals( AC_THROW )) {
 			
+			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.blocks(hero, this)) return; //962: still waking up
 			if (hero.belongings.backpack.contains(this) || isEquipped(hero)) {
 				doThrow(hero);
 			}

@@ -910,6 +910,7 @@ public class Hero extends Char {
 		if (curAction == null) {
 			
 			if (resting) {
+				com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.onRestTurn(this); //962: fall asleep where you stand
 				spendConstant( TIME_TO_REST );
 				next();
 			} else {

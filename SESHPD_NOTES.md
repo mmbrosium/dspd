@@ -395,3 +395,13 @@ Decidido pelo jogador:
 - Tralha: seshpd/Junk.java (26 classes, favor 25/37/50, energia 1), chão (RegularLevel 1-3) e cenários; Blacksmith opção "Tralha".
 - Bolsos: geração removida; Pocket.sewn continua somando (saves antigos).
 - Sprites: items.png 688 de altura, SESHPD2 = xy(1,40), 624-680 (tools/backpacks.py).
+
+## 962 feito (cura, bebidas e sono)
+- seshpd/Healing962.java: heal()/mind() flat; pós (PRed..PYellowD) e receitas; poções de pó (PotRed..PotOrange), StrongYellow;
+  Chew (Hortela, Menta+MintCalm, ErvaDoce); Restorative drinks (BeerLarge, WineSmall/Large, Milk, HoneyWater, Tea, Must, Broth);
+  Rosemary + Meal (dish 0 assado/1 ensopado/2 lombo) + MealRecipe; foodHeal (2/4/+2/1/0%) chamado em Food.execute.
+- Valores antigos: Herb.Red 15%, Yellow +20, misturas à mão 25/15/25; RedPotion 25, StrongRed 40, RedBlue 25; YellowTonic +30; Beer sem Tipsy; Water 20%.
+- seshpd/Sleep.java: Outside (Hero.act resting -> onRestTurn), cura 1%/turno x chão, cansaço extra; BedRest (cama); Waking 3 turnos
+  (Item AC_THROW / Wand AC_ZAP); hungerMult em Hunger/Thirst; stealth em Char; Regeneration não acorda se ainda cansado;
+  GameScene.seshpdSleepShade (escurece).
+- Sprites 688-721 (tools/heal962.py). tools/icon_sheet.py gera folha com nome/tamanho + zip de PNGs.

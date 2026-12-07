@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """seshpd 960 - extra frames appended to sprites/seshpd_props.png (after the moss copies, 134+):
-134 wall torch, 135 campfire, 136 fire barrel, 137-141 nail plank (5 looks, barricade wood colours).
+134 wall torch, 135 campfire, 136 fire barrel, 137-141 nail plank (5 looks, barricade wood colours),
+142-156 flame animation (5 frames each: torch, campfire, fire barrel; 963).
 Run from the repo root: python3 tools/light_planks.py [preview.png]"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -16,55 +17,101 @@ NAIL = (150, 146, 140)
 RUST = (120, 70, 40)
 
 
-def px(o, x, y, c):
+def px(o, x, y, c, a=255):
     if 0 <= x < 16 and 0 <= y < 16:
-        o[x, y] = c + (255,)
+        o[x, y] = tuple(c[:3]) + (a,)
 
 
-def flame(o, cx, base, h, w):
-    """a little tear-shaped flame, bottom centre at (cx, base)"""
-    for k in range(h):
-        y = base - k
-        half = max(0, round(w / 2 * (1 - (k / h) ** 1.3)))
-        for x in range(cx - half, cx + half + 1):
-            d = abs(x - cx) / max(1, half) if half else 0
-            c = FIRE[3] if (d < 0.35 and k < h * 0.6) else FIRE[2] if d < 0.7 else FIRE[1]
-            if k >= h - 2: c = FIRE[1] if d < 0.5 else FIRE[0]
-            px(o, x, y, c)
+EDGE = (24, 19, 20)
+RUSTI = [(40, 32, 31), (58, 46, 41), (78, 61, 50), (98, 76, 58), (120, 92, 66)]   # rusty iron, dark -> light
+EMBER = [(70, 24, 14), (140, 46, 20), (205, 92, 34), (240, 150, 60)]
+FL = [(150, 46, 22), (212, 98, 32), (242, 170, 62), (255, 232, 160)]               # softer flame colours
+
+
+def soft_outline(img):
+    return P.outline(img, EDGE + (255,))
+
+
+def flame_frame(kind, f):
+    """one of 5 animation frames of a flame, its foot at the bottom middle of the 16x16 picture.
+    kind: 0 torch (small), 1 campfire (medium), 2 fire barrel (wide)"""
+    import math
+    img = P.blank(); o = img.load()
+    h0, w = ((7, 4), (9, 7), (9, 8))[kind]
+    ph = 2 * math.pi * f / 5
+    h = h0 + (0, 1, 0, -1, 1)[f]
+    def tongue(cx, h, w, amp, phase, base=15):
+        for k in range(h):
+            y = base - k
+            t = k / h
+            half = w / 2 * (1 - t ** 1.25) * (1 + 0.12 * math.sin(phase + k))
+            sx = cx + amp * t ** 1.4 * math.sin(phase + k * 0.55)
+            for x in range(round(sx - half - 0.4), round(sx + half + 0.4) + 1):
+                d = abs(x - sx) / max(0.5, half + 0.5)
+                if d > 1: continue
+                if t > 0.82 or d > 0.8: c, a = FL[0] if t > 0.82 else FL[1], 200 if t > 0.82 else 235
+                elif d < 0.3 and t < 0.45: c, a = FL[3], 255
+                elif d < 0.66: c, a = FL[2], 255
+                else: c, a = FL[1], 255
+                if o[x, y][3] and o[x, y][:3] in (FL[3], FL[2]) and c in (FL[0], FL[1]): continue
+                px(o, x, y, c, a)
+    amp = (0.9, 1.4, 1.5)[kind]
+    tongue(7.5, h, w, amp, ph)
+    if kind:
+        tongue(7.5 - w * 0.33, max(3, h // 2 + (1, 0, 2, 1, 0)[f]), max(2, w // 3), 0.8, ph + 2)
+        tongue(7.5 + w * 0.33, max(3, h // 2 + (0, 2, 1, 0, 1)[f]), max(2, w // 3), 0.8, ph + 4)
+    # a spark that comes loose and rises
+    sy = 15 - h - 1 - (f % 3)
+    sx = 7 + (-1, 1, 0, 2, -2)[f] * (1 + kind // 2)
+    if sy >= 0: px(o, sx, sy, FL[2], 200)
+    return img
 
 
 def torch():
+    """an iron wall sconce with a wrapped torch (the flame is drawn on top, animated)"""
     img = P.blank(); o = img.load()
-    for y in range(8, 15): px(o, 7, y, WOOD[4]); px(o, 8, y, WOOD[2])     # handle
-    for x in range(5, 11): px(o, x, 11, IRON[2])                         # bracket ring
-    px(o, 5, 12, IRON[1]); px(o, 10, 12, IRON[1]); px(o, 7, 13, IRON[3]); px(o, 8, 13, IRON[2])
-    for x in range(6, 10): px(o, x, 8, IRON[3]); px(o, x, 7, WOOD[0])   # head wrap
-    flame(o, 7, 6, 6, 4); px(o, 8, 5, FIRE[2])
-    return P.outline(img)
+    for y in range(10, 14): px(o, 7, y, RUSTI[1]); px(o, 8, y, RUSTI[2])      # wall plate
+    px(o, 7, 14, RUSTI[0]); px(o, 8, 14, RUSTI[1])
+    for x in range(5, 11): px(o, x, 12, RUSTI[3] if x < 9 else RUSTI[2])     # bracket arm / ring
+    px(o, 5, 11, RUSTI[2]); px(o, 10, 11, RUSTI[1])
+    for y in range(7, 13): px(o, 7, y, WOOD[4]); px(o, 8, y, WOOD[2])        # handle
+    for x in (6, 7, 8, 9): px(o, x, 6, (52, 40, 30)); px(o, x, 5, (70, 52, 36))   # charred wrap
+    px(o, 7, 5, EMBER[2]); px(o, 8, 4, EMBER[1]); px(o, 6, 4, EMBER[0])
+    return soft_outline(img)
 
 
 def campfire():
     img = P.blank(); o = img.load()
-    for (x, y) in ((3, 13), (5, 14), (8, 14), (11, 14), (13, 13), (2, 11), (14, 11)):
-        px(o, x, y, STONE[2]); px(o, x + 1, y, STONE[1])
-    for k in range(9):                                                    # two crossed logs
-        px(o, 3 + k, 13 - k // 3, WOOD[4] if k % 2 else WOOD[3]); px(o, 3 + k, 14 - k // 3, WOOD[1])
-        px(o, 12 - k, 13 - k // 3, WOOD[5] if k % 2 else WOOD[2]); px(o, 12 - k, 14 - k // 3, WOOD[0])
-    flame(o, 8, 11, 9, 6); flame(o, 5, 11, 5, 2); flame(o, 11, 11, 6, 2)
-    return P.outline(img)
+    stones = ((2, 11), (4, 13), (7, 14), (10, 13), (12, 11), (3, 9), (12, 9))
+    for (x, y) in stones:
+        px(o, x, y, STONE[2]); px(o, x + 1, y, STONE[1]); px(o, x, y + 1, STONE[1]); px(o, x + 1, y + 1, STONE[0])
+    for k in range(8):                                                       # two crossed logs
+        px(o, 4 + k, 12 - k // 3, WOOD[3] if k % 2 else WOOD[2]); px(o, 4 + k, 13 - k // 3, WOOD[0])
+        px(o, 11 - k, 12 - k // 3, WOOD[4] if k % 2 else WOOD[3]); px(o, 11 - k, 13 - k // 3, WOOD[1])
+    for (x, y) in ((4, 12), (11, 12)): px(o, x, y, (42, 32, 26))             # charred ends
+    for (x, y, c) in ((6, 11, 1), (7, 11, 3), (8, 11, 2), (9, 11, 1), (7, 12, 2), (8, 12, 1), (6, 10, 0), (9, 10, 0)):
+        px(o, x, y, EMBER[c])                                                # glowing coals
+    return soft_outline(img)
 
 
 def fire_barrel():
+    """a dented rusty drum with vent holes, coals glowing at the mouth"""
     img = P.blank(); o = img.load()
-    for y in range(8, 16):
-        for x in range(4, 12):
-            c = IRON[3] if x == 10 else IRON[2] if x > 7 else IRON[1]
-            if y in (9, 13): c = IRON[4] if x > 6 else IRON[3]
+    shade = [0, 1, 2, 3, 4, 3, 3, 2, 1, 0]
+    for y in range(6, 16):
+        for i, x in enumerate(range(3, 13)):
+            c = RUSTI[shade[i]]
+            if y in (8, 13): c = RUSTI[min(4, shade[i] + 1)]                 # hoops
+            if y == 15: c = RUSTI[max(0, shade[i] - 1)]
             px(o, x, y, c)
-    for x in range(4, 12): px(o, x, 7, IRON[0])
-    for x in range(5, 11): px(o, x, 7, (60, 30, 16))
-    flame(o, 8, 7, 7, 6); flame(o, 6, 7, 4, 2); flame(o, 10, 7, 5, 2)
-    return P.outline(img)
+    for (x, y) in ((5, 10), (9, 11), (10, 7), (4, 14)): px(o, x, y, (112, 62, 36))   # rust
+    for x in (6, 7): px(o, x, 11, EMBER[2])                                  # vent holes
+    for x in (9, 10): px(o, x, 10, EMBER[1])
+    px(o, 6, 10, EMBER[0]); px(o, 10, 11, EMBER[0])
+    for x in range(3, 13): px(o, x, 5, RUSTI[3] if 4 < x < 11 else RUSTI[2])   # rim
+    for x in range(4, 12): px(o, x, 6, EMBER[(x * 7) % 3])                  # coals inside the mouth
+    px(o, 7, 6, EMBER[3]); px(o, 9, 6, EMBER[2])
+    return soft_outline(img)
 
 
 def plank(x0, y0, x1, y1, o, nails=(), broken=False):
@@ -96,7 +143,10 @@ def planks(v):
 
 
 frames = [torch(), campfire(), fire_barrel()] + [planks(v) for v in range(5)]
+frames += [flame_frame(k, f) for k in range(3) for f in range(5)]   # 142-156: flames (torch, campfire, barrel) x 5
 sheet = Image.open(SHEET).convert('RGBA')
+if sheet.height < 160:                       # room for the flame frames
+    big = Image.new('RGBA', (sheet.width, 160)); big.paste(sheet, (0, 0)); sheet = big
 for k, img in enumerate(frames):
     f = 134 + k
     x, y = (f % 16) * 16, (f // 16) * 16

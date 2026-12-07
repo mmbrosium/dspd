@@ -84,4 +84,6 @@ public class SceneryArt {
 	public static final int CAMPFIRE = 135;
 	public static final int FIRE_BARREL = 136;
 	public static final int PLANK = 137;   //5 looks
+	//963: flame animation, 5 frames each (drawn over the torch / campfire / fire barrel)
+	public static final int FLAME_TORCH = 142, FLAME_CAMPFIRE = 147, FLAME_BARREL = 152;
 }

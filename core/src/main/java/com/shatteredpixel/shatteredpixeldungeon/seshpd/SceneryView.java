@@ -34,6 +34,8 @@ public class SceneryView {
 	/** 960: nail planks drawn as loose barricade planks (faint while hidden) */
 	private static final HashMap<Integer, Image> planks = new HashMap<>();
 	private static float plankSync = 0;
+	/** 963: animated flames: image -> {first frame, phase} */
+	private static final HashMap<Image, int[]> flames = new HashMap<>();
 	/** purely decorative images (nothing to search) and the cell that must be in view for them to be drawn */
 	private static final HashMap<Image, Integer> deco = new HashMap<>();
 	/** see-through strength of a tall piece's top when our hero is behind it (player: 40-65%) */
@@ -42,7 +44,7 @@ public class SceneryView {
 	/** GameScene: the layer under characters (added right after the level visuals) */
 	public static Group makeGround() {
 		ground = new Group();
-		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); plankSync = 0;
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); flames.clear(); plankSync = 0;
 		return ground;
 	}
 
@@ -88,6 +90,10 @@ public class SceneryView {
 					int f = Scenery.regional(blink ? SceneryArt.WALL_EYES_BLINK : SceneryArt.WALL_EYES);
 					setFrame(e.getValue(), f);
 				}
+				for (HashMap.Entry<Image, int[]> e : flames.entrySet()) {
+					int[] a = e.getValue();
+					setFrame(e.getKey(), a[0] + (int) (time * 8 + a[1]) % 5);
+				}
 			}
 		};
 		return upper;
@@ -102,7 +108,7 @@ public class SceneryView {
 		if (ground == null || upper == null) return;
 		ground.clear();
 		upper.clear();
-		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); plankSync = 0;
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); flames.clear(); plankSync = 0;
 		for (int cell = 0; cell < s.cur.length; cell++) {
 			if (s.cur[cell] > 0) add(cell);
 		}
@@ -160,7 +166,16 @@ public class SceneryView {
 		}
 
 		//963: fire sources burn (flames rising, like the prison torches)
-		if (t == SceneryDefs.TORCH_ || t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_) upper.add(new FireFx(cell, t));
+		if (t == SceneryDefs.TORCH_ || t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_) {
+			int first = t == SceneryDefs.TORCH_ ? SceneryArt.FLAME_TORCH : t == SceneryDefs.CAMPFIRE_ ? SceneryArt.FLAME_CAMPFIRE : SceneryArt.FLAME_BARREL;
+			int dy = t == SceneryDefs.CAMPFIRE_ ? -4 : -9;      // the flame's foot sits on the coals / the barrel's mouth / the torch's wrap
+			Image fl = Scenery.image(first);
+			fl.point(new PointF(p.x, p.y + dy));
+			upper.add(fl);
+			deco.put(fl, cell);
+			flames.put(fl, new int[]{first, Math.abs(cell * 7) % 5});
+			upper.add(new FireFx(cell, t));
+		}
 
 		if (d.searchable() && !Scenery.searched(cell)) {
 			Image g = Scenery.image(SceneryArt.GLINT);
@@ -206,10 +221,10 @@ public class SceneryView {
 		FireFx(int cell, int type) {
 			pos = cell;
 			PointF p = DungeonTilemap.tileToWorld(cell);
-			if (type == SceneryDefs.TORCH_)          pos(p.x + 6, p.y + 2, 4, 1);
-			else if (type == SceneryDefs.CAMPFIRE_)  pos(p.x + 4, p.y + 7, 8, 3);
-			else                                     pos(p.x + 4, p.y + 2, 8, 2);   // the mouth of the fire barrel
-			pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle.FACTORY, type == SceneryDefs.TORCH_ ? 0.12f : 0.07f);
+			if (type == SceneryDefs.TORCH_)          pos(p.x + 6, p.y - 3, 4, 1);
+			else if (type == SceneryDefs.CAMPFIRE_)  pos(p.x + 5, p.y + 3, 6, 2);
+			else                                     pos(p.x + 5, p.y - 2, 6, 2);   // above the barrel's flame
+			pour(com.shatteredpixel.shatteredpixeldungeon.effects.particles.FlameParticle.FACTORY, type == SceneryDefs.TORCH_ ? 0.3f : 0.18f);
 		}
 		@Override public void update() {
 			boolean[] fov = Dungeon.level == null ? null : Dungeon.level.heroFOV;

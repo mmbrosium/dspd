@@ -1383,6 +1383,7 @@ public abstract class Char extends Actor {
 	protected final HashSet<Class> immunities = new HashSet<>();
 	
 	public boolean isImmune(Class effect ){
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Cheats.immune(this, effect)) return true; //seshpd 963: editor
 		if (com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.immune(this, effect)) return true; //seshpd: armour traits
 		HashSet<Class> immunes = new HashSet<>(immunities);
 		for (Property p : properties()){

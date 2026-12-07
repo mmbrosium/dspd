@@ -238,7 +238,8 @@ public class WndBag extends WndTabbed {
 
 		String title = selector != null ? selector.textPrompt() : null;
 		RenderedTextBlock txtTitle = PixelScene.renderTextBlock(
-				title != null ? Messages.titleCase(title) : Messages.titleCase( bag.name() ), 8 );
+				title != null ? Messages.titleCase(title) : Messages.titleCase( bag.name() )
+						+ (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.hero != null ? "  _" + com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.statsValue(Dungeon.hero) + "_" : ""), 8 ); //seshpd 963: weight in the bag
 		txtTitle.hardlight( TITLE_COLOR );
 		txtTitle.maxWidth( (int)titleWidth - 2 );
 		txtTitle.setPos(

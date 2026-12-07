@@ -30,6 +30,8 @@ import com.watabou.noosa.ui.Component;
 
 public class SeshpdStatsPane extends Component {
 
+	private static final float SCALE = 0.85f;
+
 	private static final String KEY = "seshpd_stats_pane";
 
 	private static boolean enabled = SPDSettings.getBoolean(KEY, true);
@@ -88,7 +90,9 @@ public class SeshpdStatsPane extends Component {
 			icons[i] = new BuffIcon(ICONS[i], false);
 			tint(icons[i], i);
 			add(icons[i]);
+			icons[i].scale.set(SCALE);   //963: smaller panel (0.85)
 			texts[i] = PixelScene.renderTextBlock(6);
+			texts[i].zoom(SCALE);
 			add(texts[i]);
 		}
 	}

@@ -200,6 +200,27 @@ public class WndEditor extends Window {
 			constants.setRect(0, pos, width, BTN_H);
 			pos = constants.bottom() + GAP;
 
+			//963: on/off switches (Ankh)
+			IconTitle cheatsTitle = new IconTitle(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ANKH), "Trapaças (liga/desliga)");
+			cheatsTitle.setRect(0, pos, width, 0);
+			add(cheatsTitle);
+			pos = cheatsTitle.bottom() + GAP;
+			for (int ci = 0; ci < Cheats.NAMES.length; ci++) {
+				final int flag = ci;
+				CheckBox cb = new CheckBox(Cheats.NAMES[ci]) {
+					@Override
+					protected void onClick() {
+						super.onClick();
+						Cheats.set(flag, checked());
+						GLog.i(Cheats.NAMES[flag] + ": " + (checked() ? "LIGADO" : "desligado"));
+					}
+				};
+				cb.checked(Cheats.on(flag));
+				add(cb);
+				cb.setRect(0, pos, width, BTN_H);
+				pos = cb.bottom() + GAP;
+			}
+
 			CheckBox show = new CheckBox("Atributos na tela") {
 				@Override
 				protected void onClick() {
@@ -278,6 +299,32 @@ public class WndEditor extends Window {
 				add(safe);
 				safe.setRect(0, pos, width, BTN_H);
 				pos = safe.bottom() + GAP;
+
+				//963: jump next to a torch / campfire / fire barrel (to look at the flames)
+				RedButton fire = new RedButton("[teste] ir até um fogo", 7) {
+					@Override
+					protected void onClick() {
+						com.shatteredpixel.shatteredpixeldungeon.levels.Level l = Dungeon.level;
+						int start = Math.max(0, Dungeon.hero.pos + 1);
+						for (int k = 0; k < l.length(); k++) {
+							int c = (start + k) % l.length(), t = Scenery.typeAt(c);
+							if (t != SceneryDefs.TORCH_ && t != SceneryDefs.CAMPFIRE_ && t != SceneryDefs.FIRE_BARREL_) continue;
+							for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+								int d = c + n;
+								if (d < 0 || d >= l.length() || !l.passable[d] || com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(d) != null) continue;
+								com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(Dungeon.hero, d);
+								Dungeon.observe();
+								com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();
+								hide();
+								return;
+							}
+						}
+						GLog.w("Nenhum fogo neste andar.");
+					}
+				};
+				add(fire);
+				fire.setRect(0, pos, width, BTN_H);
+				pos = fire.bottom() + GAP;
 
 				RedButton themed = new RedButton("[teste] ir para sala com tema", 7) {
 					@Override

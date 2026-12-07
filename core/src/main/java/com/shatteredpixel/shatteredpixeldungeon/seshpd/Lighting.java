@@ -130,7 +130,7 @@ public class Lighting {
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
 		boolean lit = Dungeon.hero.buff(Light.class) != null || Lamp.heroLit();
 		if (lit) source(src, Dungeon.hero.pos, 8.5f + flicker * 0.15f, 1f, 5.5f);   //963: lit lamp = normal sight (fully lit around you)
-		else     source(src, Dungeon.hero.pos, 2.2f, 0.9f, 1.2f);                    //963: out = only the 3x3 around you
+		else     source(src, Dungeon.hero.pos, 1.9f, 0.9f, 0.6f);                    //963: out = only the 3x3 around you, round (corners dimmer)
 
 		boolean prison = lv instanceof PrisonLevel;
 		Scenery sc = Scenery.get();

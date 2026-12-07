@@ -564,6 +564,7 @@ public abstract class Mob extends Char {
 	}
 	
 	protected boolean canAttack( Char enemy ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Cheats.peaceful(enemy)) return false; //seshpd 963: editor
 		if (Dungeon.level.adjacent( pos, enemy.pos )){
 			return true;
 		}

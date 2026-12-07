@@ -1716,6 +1716,7 @@ public class Hero extends Char {
 			return;
 		}
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.on()) return; //seshpd 958: nobody gets hurt on floor 0
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Cheats.invulnerable(this)) return; //seshpd 963: editor
 
 		//seshpd: the large dwarven shard turns part of magic damage into wand/artifact charge
 		dmg = BigShardBuff.absorb(this, dmg, src);
@@ -2264,6 +2265,7 @@ public class Hero extends Char {
 
 	@Override
 	public void die( Object cause ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Cheats.invulnerable(this)) { HP = HT; return; } //seshpd 963: editor - nothing kills
 		
 		curAction = null;
 

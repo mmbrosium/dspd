@@ -202,7 +202,8 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PowderYellowRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixRRRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixBBRecipe(),
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixYYRecipe()
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MixYYRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.RoastRecipe()   //963
 	};
 	
 	private static Recipe[] twoIngredientRecipes = new Recipe[]{
@@ -241,7 +242,8 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotPurpleRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotGreenRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotOrangeRecipe(),
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe()
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.PreserveRecipe()   //963
 	};
 	
 	private static Recipe[] threeIngredientRecipes = new Recipe[]{
@@ -255,7 +257,8 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotBB2Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYY2Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe(),
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe()
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe()   //963
 	};
 	
 	public static ArrayList<Recipe> findRecipes(ArrayList<Item> ingredients){

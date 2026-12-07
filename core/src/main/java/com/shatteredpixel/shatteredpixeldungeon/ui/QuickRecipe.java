@@ -381,6 +381,24 @@ public class QuickRecipe extends Component {
 						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe().sampleOutput(mi)));
 					}
 					result.add(null);
+					{ //963: typical dishes
+						java.util.ArrayList<Item> mi;
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Spice(0), new MysteryMeat(), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(24)));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(24)));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.RoastRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.RoastRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(16)));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.RoastRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.RoastRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(23), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(23), new com.shatteredpixel.shatteredpixeldungeon.items.Waterskin()));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(23), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(24), new com.shatteredpixel.shatteredpixeldungeon.items.Waterskin()));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Spice(com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SAL), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(9)));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.PreserveRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.PreserveRecipe().sampleOutput(mi)));
+						mi = new ArrayList<Item>(Arrays.asList(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Spice(com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.ACUCAR), new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Crop(22)));
+						result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.PreserveRecipe(), mi, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.PreserveRecipe().sampleOutput(mi)));
+					}
+					result.add(null);
 					Item meat = new MysteryMeat();
 					result.add(new QuickRecipe( new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FoodHerbRecipe(),
 							new ArrayList<Item>(Arrays.asList(meat, new com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.Red())), new MysteryMeat(){

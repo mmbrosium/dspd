@@ -32,6 +32,13 @@ public class WndSpawnItem extends Window {
 	private int qty = 1;
 	private int level = 0;
 
+	private int variant = -1;   //963: kind of a multi-kind item (crops, spices, dishes, naco)
+	public WndSpawnItem(Class<?> cls, int variant) {
+		this(cls);
+		this.variant = variant;
+		Food963.setVariant(preview, variant);
+	}
+
 	public WndSpawnItem(Class<?> cls) {
 		super();
 		this.cls = cls;
@@ -82,6 +89,7 @@ public class WndSpawnItem extends Window {
 		if (Dungeon.hero == null || !Dungeon.hero.isAlive()) return;
 
 		Item item = (Item) Reflection.newInstance(cls);
+		Food963.setVariant(item, variant);
 		if (item == null) return;
 		if (level > 0) SeshpdLevels.set(item, level);
 		if (item.stackable) item.quantity(qty);

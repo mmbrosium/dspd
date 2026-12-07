@@ -405,3 +405,11 @@ Decidido pelo jogador:
   (Item AC_THROW / Wand AC_ZAP); hungerMult em Hunger/Thirst; stealth em Char; Regeneration não acorda se ainda cansado;
   GameScene.seshpdSleepShade (escurece).
 - Sprites 688-721 (tools/heal962.py). tools/icon_sheet.py gera folha com nome/tamanho + zip de PNGs.
+
+## 963 feito (comidas e receitas)
+- seshpd/Food963.java: Crop (kind 0-29, tabela nome/gênero/grupo/ritmo/tamanho; ritmos 100/130/170/230/400), Spice (kind 0-9, sal=6, açúcar=7),
+  Dish (ASSADO/SOPA/SOPA_LEGUMES/FRUTA_SECA/PICLES/GELEIA + ing), Naco (extends MysteryMeat, rato/bruto; Mob.rollToDropLoot -> mobDied).
+- Receitas: RoastRecipe (1), PreserveRecipe (2), SoupRecipe (3, com odre). MealRecipe aceita qualquer tempero e qualquer planta; Meal.ing guarda o nome.
+- Loot: Scenery pavorFood -> randomProduce; barril 20% tempero; RegularLevel 60% planta + 20% tempero. Editor: categoria Comidas com variantes
+  (WndSpawnList/WndSpawnItem + Food963.variants/setVariant).
+- Sprites 722-769 (tools/food963.py), TX_HEIGHT 784.

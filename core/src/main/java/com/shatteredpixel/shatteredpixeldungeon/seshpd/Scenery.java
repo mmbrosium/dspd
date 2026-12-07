@@ -280,7 +280,8 @@ public class Scenery extends Blob {
 
 		float luck = SeshpdStory.intent == SeshpdStory.GREED ? 1.5f + SeshpdStory.progress() : 1f;
 		luck *= Lighting.lootMult(cell);   // you find more where you can see
-		Item found = loot(d.loot, luck);
+		Item found = Pavor.active() && d.name.equals("o barril") && Random.Float() < 0.2f * luck
+				? Food963.randomSpice() : loot(d.loot, luck);   //963: spices in barrels
 		if (found == null) {
 			GLog.i("Você vasculha " + d.name + ". Não encontrou nada.");
 		} else {
@@ -294,7 +295,7 @@ public class Scenery extends Blob {
 	/** 952: Pavor larders - fresh food, a drink now and then, a treat */
 	private static Item pavorFood() {
 		switch (Random.chances(new float[]{4, 3, 1, 1})) {
-			case 0: default: return Produce.random();
+			case 0: default: return Food963.randomProduce();   //963
 			case 1: return Generator.random(Generator.Category.FOOD);
 			case 2: return Random.Int(2) == 0 ? new Drinks.Beer() : new Drinks.Mead();
 			case 3: return Random.Int(2) == 0 ? new Produce.Cookie() : new Produce.Bolacha();

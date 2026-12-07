@@ -1107,6 +1107,7 @@ public abstract class Mob extends Char {
 	}
 	
 	public void rollToDropLoot(){
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.mobDied(this);   //seshpd 963: a small cut of meat
 		if (Dungeon.hero.lvl > maxLvl + 2) return;
 
 		MasterThievesArmband.StolenTracker stolen = buff(MasterThievesArmband.StolenTracker.class);

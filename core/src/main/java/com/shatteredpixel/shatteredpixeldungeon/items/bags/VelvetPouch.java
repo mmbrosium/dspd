@@ -40,7 +40,7 @@ public class VelvetPouch extends Bag {
 				|| item instanceof GooBlob || item instanceof MetalShard
 				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb   //seshpd 960: herbs and junk
 				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.Junk
-				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Powder || item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Chew || item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary   //962
+				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Powder || item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Chew || item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary || item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.Spice   //962, 963
 				|| item instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.WearFixer.Whetstone){
 			return super.canHold(item);
 		} else {

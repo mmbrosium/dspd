@@ -252,3 +252,15 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] O12. Na grama a vida volta mais rápido que no chão; na água bem devagar. Fome e sede sobem bem devagar dormindo.
 - [ ] O13. Inimigo aparecendo: acorda assustado, efeito "Ainda acordando" 3 turnos; tentar usar varinha ou arremessar mostra "Você ainda está acordando".
 - [ ] O14. Mais ervas pelo chão (2 por andar), às vezes hortelã/menta/erva-doce e alecrim.
+
+## P. Novidades da 963 (comidas e receitas)
+- [ ] P1. Caixas de comida e o chão trazem vegetais, frutas, legumes e fungos novos (30 tipos), com ícone e nome certos.
+- [ ] P2. Alface/rúcula estragam rápido; abóbora e batatas duram bastante (ver "Faltam X passos" na descrição).
+- [ ] P3. Barris às vezes dão temperos (sal, açúcar, alho...). Temperos nunca estragam e vão para a bolsa de veludo.
+- [ ] P4. Caldeirão: abóbora sozinha = "abóbora assada"; manga sozinha = "manga seca" (nunca estraga).
+- [ ] P5. 2 tomates + odre com água = "sopa de tomate"; tomate + abóbora + água = "sopa de legumes"; comida arriscada + água = "sopa de restos".
+- [ ] P6. Sal + pepino = "picles de pepino"; açúcar + morango = "geleia de morango" (acalma a cabeça).
+- [ ] P7. Qualquer tempero + carne + qualquer planta = refeição com nome ("ensopado de abóbora", "lombo com manga", "refogado de shimeji").
+- [ ] P8. Matar ratos às vezes deixa "naco de rato"; gnolls brutos, "naco de bruto".
+- [ ] P9. Editor > Itens > Comidas: cada comida nova aparece separada na lista.
+- [ ] P10. Guia de alquimia (página da comida) mostra os pratos novos.

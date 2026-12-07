@@ -202,6 +202,44 @@ public class SeshpdSelfTest {
 				com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.detach(h, Sleep.Waking.class);
 			}
 
+			// 963: food variety
+			{
+				java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new java.util.ArrayList<>();
+				com.shatteredpixel.shatteredpixeldungeon.items.Item o;
+				Food963.Crop alface = new Food963.Crop(0), abobora = new Food963.Crop(24), morango = new Food963.Crop(22), tomate = new Food963.Crop(23), pepino = new Food963.Crop(9);
+				check("963: alface estraga rápido, abóbora devagar", alface.freshRate() < morango.freshRate() && morango.freshRate() < abobora.freshRate(), alface.freshRate() + "/" + abobora.freshRate());
+				check("963: 30 plantas, nomes", Food963.CROP_COUNT == 30 && alface.name().equals("alface") && abobora.name().equals("abóbora"), alface.name());
+				check("963: tempero nunca estraga", !(((Object) new Food963.Spice(0)) instanceof com.shatteredpixel.shatteredpixeldungeon.items.food.Food), "");
+				in.add(abobora); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Food963.RoastRecipe) o = r.sampleOutput(in);
+				check("963: abóbora sozinha = abóbora assada", o != null && o.name().equals("abóbora assada"), "" + (o == null ? null : o.name()));
+				in.clear(); in.add(new Food963.Crop(16)); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Food963.RoastRecipe) o = r.sampleOutput(in);
+				check("963: manga sozinha = manga seca (não estraga)", o instanceof Food963.Dish && o.name().equals("manga seca") && ((Food963.Dish) o).freshRate() == 0, "" + (o == null ? null : o.name()));
+				com.shatteredpixel.shatteredpixeldungeon.items.Waterskin ws = new com.shatteredpixel.shatteredpixeldungeon.items.Waterskin();
+				com.watabou.utils.Bundle wb = new com.watabou.utils.Bundle(); ws.storeInBundle(wb); wb.put("volume", 20); ws.restoreFromBundle(wb);
+				in.clear(); in.add(new Food963.Crop(23)); in.add(new Food963.Crop(23)); in.add(ws); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Food963.SoupRecipe) o = r.sampleOutput(in);
+				check("963: 2 tomates + água = sopa de tomate", o != null && o.name().equals("sopa de tomate"), "" + (o == null ? null : o.name()));
+				in.clear(); in.add(tomate); in.add(abobora); in.add(ws); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Food963.SoupRecipe) o = r.sampleOutput(in);
+				check("963: tomate + abóbora + água = sopa de legumes", o != null && o.name().equals("sopa de legumes"), "" + (o == null ? null : o.name()));
+				in.clear(); in.add(new Food963.Spice(Food963.SAL)); in.add(pepino); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Food963.PreserveRecipe) o = r.sampleOutput(in);
+				check("963: sal + pepino = picles de pepino", o != null && o.name().equals("picles de pepino"), "" + (o == null ? null : o.name()));
+				in.clear(); in.add(new Food963.Spice(Food963.ACUCAR)); in.add(morango); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Food963.PreserveRecipe) o = r.sampleOutput(in);
+				check("963: açúcar + morango = geleia de morango", o != null && o.name().equals("geleia de morango"), "" + (o == null ? null : o.name()));
+				in.clear(); in.add(new Food963.Spice(1)); in.add(new Food963.Naco(1)); in.add(abobora); o = null;
+				for (com.shatteredpixel.shatteredpixeldungeon.items.Recipe r : com.shatteredpixel.shatteredpixeldungeon.items.Recipe.findRecipes(in)) if (r instanceof Healing962.MealRecipe) o = r.sampleOutput(in);
+				check("963: alho + naco + abóbora = ensopado de abóbora", o instanceof Healing962.Meal && o.name().equals("ensopado de abóbora"), "" + (o == null ? null : o.name()));
+				check("963: naco é carne", Healing962.isMeat(new Food963.Naco(0)) && new Food963.Naco(0).name().equals("naco de rato"), "");
+				com.watabou.utils.Bundle cb = new com.watabou.utils.Bundle(); abobora.storeInBundle(cb);
+				Food963.Crop back = new Food963.Crop(); back.restoreFromBundle(cb);
+				check("963: planta salva e carrega o tipo", back.kind == 24 && back.image() == abobora.image(), "" + back.kind);
+				check("963: assado conta como cozido", Healing962.cooked(new Food963.Dish(Food963.ASSADO, "tomate", false)), "");
+			}
+
 			// 960: healing rework recipes
 			{
 				java.util.ArrayList<com.shatteredpixel.shatteredpixeldungeon.items.Item> in = new java.util.ArrayList<>();

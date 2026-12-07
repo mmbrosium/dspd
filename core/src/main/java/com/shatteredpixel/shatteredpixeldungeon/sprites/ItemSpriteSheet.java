@@ -29,7 +29,7 @@ public class ItemSpriteSheet {
 	public static final int SIZE = 16;
 
 	private static final int TX_WIDTH = 256;
-	private static final int TX_HEIGHT = 752; //seshpd: 7 extra rows
+	private static final int TX_HEIGHT = 784; //seshpd: 9 extra rows
 
 	private static final int WIDTH = TX_WIDTH / SIZE;
 
@@ -914,8 +914,15 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_BROTH         = SESHPD3+29;
 	public static final int SESHPD_ROSEMARY      = SESHPD3+30;
 	public static final int SESHPD_MEAL          = SESHPD3+31;  //roast, stew, loin
+	//963: crops (30), spices (10), dishes (6), naco (2)
+	private static final int SESHPD4 = SESHPD3+34;
+	public static final int SESHPD_CROP          = SESHPD4+0;
+	public static final int SESHPD_SPICE         = SESHPD4+30;
+	public static final int SESHPD_DISH          = SESHPD4+40;  //assado, sopa, sopa de legumes, fruta seca, picles, geleia
+	public static final int SESHPD_NACO          = SESHPD4+46;  //rato, bruto
 	static{
 		for (int i = SESHPD2; i <= SESHPD_JUNK+25; i++) assignItemRect(i, 16, 16);
+		for (int i = SESHPD4; i <= SESHPD_NACO+1; i++) assignItemRect(i, 16, 16);
 		for (int i = SESHPD3; i <= SESHPD_MEAL+2; i++) assignItemRect(i, 16, 16);
 
 		assignItemRect(PADDED,         12, 12);

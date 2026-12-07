@@ -26,6 +26,25 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		changes = new ChangeInfo("Comidas e receitas (963)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_CROP + 24), "30 vegetais, frutas, legumes e fungos",
+				"Alface, repolho, pimentões, brócolis, pepino, laranja, melancia, manga, morango, tomate, abóbora, batatas, shimeji, shitake e mais. "
+				+ "Aparecem em caixas de comida e pelo chão.\n\nCada um estraga no seu ritmo: _folhas muito rápido_, frutas moles rápido, "
+				+ "frutas duras e vegetais num tempo razoável, _raízes e abóbora bem devagar_. Frutas matam um pouco a sede."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_SPICE + 6), "Temperos",
+				"Manjericão, alho, alho poró, cebola, cebolinha, cebola roxa, sal, açúcar, pimenta e salsinha (e o alecrim). "
+				+ "_Nunca estragam_. Aparecem mais em _barris_. Vão para a bolsa de veludo."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_DISH + 1), "Pratos típicos",
+				"No caldeirão:\n- 1 vegetal/legume/fungo sozinho = _assado_ (\"abóbora assada\")\n- 1 fruta sozinha = _fruta seca_ (nunca estraga)\n"
+				+ "- 2 iguais + água do odre = _sopa de X_\n- 2 diferentes + água = _sopa de legumes_\n- comida começando a estragar + água = _sopa de restos_ (salva a comida)\n"
+				+ "- sal + pepino/vagem/repolho = _picles_ (nunca estraga)\n- açúcar + fruta = _geleia_ (nunca estraga, acalma a cabeça)\n"
+				+ "- qualquer tempero + carne + qualquer planta = _refeição completa_ com nome do prato (\"ensopado de abóbora\", \"lombo com manga\")."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_NACO + 1), "Nacos de carne",
+				"Ratos às vezes deixam um _naco de rato_ (1 em 4) e gnolls brutos um _naco de bruto_ (1 em 2). É carne crua pequena: estraga, "
+				+ "e serve na refeição completa."));
+
 		changes = new ChangeInfo("Cura, bebidas e sono (962)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

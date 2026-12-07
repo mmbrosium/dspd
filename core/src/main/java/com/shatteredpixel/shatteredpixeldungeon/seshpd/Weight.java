@@ -100,7 +100,9 @@ public class Weight {
 		if (i instanceof Bomb) return 1f;
 		if (i instanceof Herb) return 0.05f;
 		if (i instanceof Healing962.Powder || i instanceof Healing962.Chew) return 0.05f;
-		if (i instanceof Healing962.Rosemary) return 0.02f;
+		if (i instanceof Healing962.Rosemary || i instanceof Food963.Spice) return 0.02f;
+		if (i instanceof Food963.Naco) return 0.15f;
+		if (i instanceof Food963.Crop) return 0.3f;
 		if (i instanceof Drinks.Drink) return 0.5f;
 		if (i instanceof Berry) return 0.1f;
 		if (i instanceof SmallRation) return 0.3f;

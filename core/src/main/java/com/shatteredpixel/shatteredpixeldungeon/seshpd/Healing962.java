@@ -312,7 +312,7 @@ public class Healing962 {
 		@Override public String name() { return "alecrim"; }
 		@Override public String desc() {
 			return "Raminhos de alecrim seco. Tempero: não estraga e não se come sozinho.\n\n"
-					+ "No caldeirão: _alecrim + uma carne + uma maçã, cenoura ou batata_ = uma _refeição completa_ (deixa bem alimentado).";
+					+ "No caldeirão: _alecrim (ou outro tempero) + uma carne + um vegetal, fruta, legume ou fungo_ = uma _refeição completa_ (deixa bem alimentado).";
 		}
 		@Override public boolean isUpgradable() { return false; }
 		@Override public boolean isIdentified() { return true; }
@@ -321,6 +321,7 @@ public class Healing962 {
 
 	public static class Meal extends Food {
 		public int dish = 0;   // 0 roast (carrot), 1 stew (potato), 2 loin (apple)
+		public String ing = "";   //963: full name by the produce used ("ensopado de abóbora")
 		{ image = ItemSpriteSheet.SESHPD_MEAL; energy = Hunger.STARVING * 2f; stackable = true; }
 		private static final String[] NAMES = {"assado com alecrim", "ensopado de batata", "lombo com maçã"};
 		private static final String[] LOOKS = {"Carne assada com cenoura e alecrim, ainda cheirando a lenha.",
@@ -330,18 +331,18 @@ public class Healing962 {
 		@Override public float freshRate() { return 500; }
 		@Override public boolean freshFem() { return false; }
 		@Override public String name() {
-			String n = NAMES[Math.max(0, Math.min(2, dish))];
+			String n = ing.isEmpty() ? NAMES[Math.max(0, Math.min(2, dish))] : ing;
 			return com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.active(this) && freshStage > 0 ? n + " " + com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.stageName(this) : n;
 		}
 		@Override public String desc() {
-			return LOOKS[Math.max(0, Math.min(2, dish))] + "\n\nUma _refeição completa_: enche como uma torta de carne e deixa você _bem alimentado_ "
+			return (ing.isEmpty() ? LOOKS[Math.max(0, Math.min(2, dish))] : "Carne preparada no caldeirão com tempero: " + ing + ". Cheira a comida de verdade.") + "\n\nUma _refeição completa_: enche como uma torta de carne e deixa você _bem alimentado_ "
 					+ "(a fome para por um bom tempo). Estraga como qualquer comida." + com.shatteredpixel.shatteredpixeldungeon.seshpd.Fresh.descLine(this);
 		}
 		@Override protected void satisfy(Hero hero) { super.satisfy(hero); Buff.affect(hero, WellFed.class).reset(); }
-		@Override public boolean isSimilar(Item item) { return super.isSimilar(item) && ((Meal) item).dish == dish; }
+		@Override public boolean isSimilar(Item item) { return super.isSimilar(item) && ((Meal) item).dish == dish && ((Meal) item).ing.equals(ing); }
 		@Override public int value() { return 45 * quantity; }
-		@Override public void storeInBundle(com.watabou.utils.Bundle b) { super.storeInBundle(b); b.put("dish", dish); }
-		@Override public void restoreFromBundle(com.watabou.utils.Bundle b) { super.restoreFromBundle(b); dish = b.getInt("dish"); }
+		@Override public void storeInBundle(com.watabou.utils.Bundle b) { super.storeInBundle(b); b.put("dish", dish); b.put("ing", ing); }
+		@Override public void restoreFromBundle(com.watabou.utils.Bundle b) { super.restoreFromBundle(b); dish = b.getInt("dish"); ing = b.getString("ing"); }
 	}
 
 	public static boolean isMeat(Item i) {
@@ -352,13 +353,14 @@ public class Healing962 {
 		private static Item find(ArrayList<Item> in, Class<?> c) { for (Item i : in) if (c.isInstance(i)) return i; return null; }
 		private static Item meat(ArrayList<Item> in) { for (Item i : in) if (isMeat(i)) return i; return null; }
 		private static Item veg(ArrayList<Item> in) {
-			for (Item i : in) if (i instanceof Produce.Apple || i instanceof Produce.Carrot || i instanceof Produce.Potato) return i;
+			for (Item i : in) if (Food963.isProduce(i)) return i;   //963: any vegetable, fruit, legume or fungus
 			return null;
 		}
 		private static boolean fresh(Item i) { return !(i instanceof Food) || ((Food) i).freshStage < Fresh.PODRE; }
 		@Override public boolean testIngredients(ArrayList<Item> in) {
 			if (in.size() != 3) return false;
-			Item r = find(in, Rosemary.class), m = meat(in), v = veg(in);
+			Item r = null, m = meat(in), v = veg(in);
+			for (Item i : in) if (Food963.isSpice(i)) r = i;   //963: any spice
 			return r != null && m != null && v != null && fresh(m) && fresh(v);
 		}
 		@Override public int cost(ArrayList<Item> in) { return 2; }
@@ -371,7 +373,9 @@ public class Healing962 {
 		@Override public Item sampleOutput(ArrayList<Item> in) {
 			Meal m = new Meal();
 			Item v = veg(in);
-			m.dish = v instanceof Produce.Carrot ? 0 : v instanceof Produce.Potato ? 1 : 2;
+			if (v == null) return m;
+			m.dish = Food963.mealDish(v);
+			m.ing = Food963.mealName(v);
 			return m;
 		}
 	}
@@ -379,7 +383,7 @@ public class Healing962 {
 	// ================================================================ food heals a little
 
 	public static boolean cooked(Food f) {
-		return f instanceof ChargrilledMeat || f instanceof StewedMeat || f instanceof MeatPie || f instanceof Meal;
+		return f instanceof ChargrilledMeat || f instanceof StewedMeat || f instanceof MeatPie || f instanceof Meal || Food963.cooked(f);
 	}
 
 	/** % of max HP a food heals over time, by its state (Pavor only) */

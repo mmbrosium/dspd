@@ -236,3 +236,19 @@ fez** e, se der, mande um print. Para ir rápido, ligue **Trapaças** e **Modo d
 - [ ] N8. Bolsos costurados não aparecem mais nos andares (saves antigos mantêm os espaços já costurados).
 - [ ] N9. Tralha pelo chão e nos cenários (pano gasto, lâmina quebrada, prego torto...). Caldeirão: 1 de energia cada.
 - [ ] N10. Ferreiro → Tralha: "Entregar toda a tralha (+N)" dá o favor de uma vez; "Escolher" abre a mochila só com a tralha e reabre depois de cada peça até acabar ou você fechar.
+
+## O. Novidades da 962 (cura, bebidas e sono)
+- [ ] O1. Erva vermelha crua cura 15%. Caldeirão: erva + frasco = 25%; 2 ervas + frasco = 40%.
+- [ ] O2. Erva sozinha no caldeirão = pó (gasta 1 de energia). Pó + frasco = 55%; 2 pós (ou pó duplo) + frasco = 70%.
+- [ ] O3. Misturas de pó: vermelho+azul = roxo, azul+amarelo = verde, vermelho+amarelo = laranja, dois iguais = duplo. Cada um + frasco vira a poção do nome.
+- [ ] O4. Guia de alquimia, página da comida: aparecem as receitas de pó, poções de pó, tônico forte e as 3 refeições.
+- [ ] O5. Erva amarela +20 de mente; tônico amarelo +30; tônico amarelo forte (2 ervas + frasco) +55.
+- [ ] O6. Hortelã (+15 na hora), menta (+15 aos poucos, ícone "Menta" contando turnos, cura enjoo), erva-doce (+10 e menos fome).
+- [ ] O7. Cerveja não deixa mais "Alegre"; cura 5% e +5 de mente. Caneco grande, garrafinha e garrafa de vinho curam vida e mente. Frasco de água cura 20%.
+- [ ] O8. Leite, água com mel, chá de ervas, mosto e caldo aparecem em despensas/prateleiras e na loja; vão para a bolsa de poções.
+- [ ] O9. Comer cura um pouquinho aos poucos (números verdes): fresca mais, arriscada menos, podre nada.
+- [ ] O10. Alecrim + carne + cenoura/batata/maçã no caldeirão = refeição completa; comer dá "Bem alimentado".
+- [ ] O11. Segurar o botão de esperar sem inimigos: "Você fecha os olhos e dorme ali mesmo", a tela escurece, ícone "Dormindo". Acorda descansado sozinho.
+- [ ] O12. Na grama a vida volta mais rápido que no chão; na água bem devagar. Fome e sede sobem bem devagar dormindo.
+- [ ] O13. Inimigo aparecendo: acorda assustado, efeito "Ainda acordando" 3 turnos; tentar usar varinha ou arremessar mostra "Você ainda está acordando".
+- [ ] O14. Mais ervas pelo chão (2 por andar), às vezes hortelã/menta/erva-doce e alecrim.

@@ -142,12 +142,15 @@ def panel_bash_hero(f):
     put(img,hero(hk),HX+hx,HY+hy)
     return shake(img,rt)
 def panel_bash_enemy(f):
+    """the brute jumps IN PLACE and slams its own spot: the impact is under the brute, the shockwave reaches the hero"""
     img=floor()
-    by=[0,-4,-9,-12,-7,0,0,0,0,0][f]; bx=[0,2,5,8,10,11,9,6,3,0][f]
+    by=[0,-3,-8,-11,-6,0,0,0,0,0][f]
     rt=f-5
-    put(img,whiteflash(hero(0,True)) if rt in(0,1) else hero(0,True),TX+3,TY)
-    put(img,brutef(2 if 1<=f<=5 else 0),HX-6+bx,HY+by)
-    if f>=5: bash_fx(img,TX+2,TY+1,rt)
+    BX=HX+2
+    if f>=5: bash_fx(img,BX,HY+1,rt)
+    hurt=rt in(1,2)
+    put(img,whiteflash(hero(0,True)) if hurt else hero(0,True),TX+(1 if hurt else 0),TY)
+    put(img,brutef(2 if 1<=f<=5 else 0),BX,HY+by)
     return shake(img,rt)
 
 N=10; Z=4

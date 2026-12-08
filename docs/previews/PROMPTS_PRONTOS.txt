@@ -1,0 +1,223 @@
+===== FILEIRA 01 (anexe os 6 PNGs da pasta fileira_01, na ordem 1 a 6) =====
+
+Você é um pixel artist de jogos no estilo Shattered Pixel Dungeon.
+
+Anexei 6 imagens. Cada uma é UM ícone de item do meu jogo (16x16, ampliado, fundo rosa).
+Refaça cada um como uma versão ATUALIZADA e em HD, mantendo o mesmo objeto, a mesma silhueta e as mesmas cores principais.
+
+ESTILO (obrigatório)
+- PIXEL ART de verdade: não foto, não pintura, não 3D, não vetor.
+- Cada ícone numa grade de 32x32 pixels, pixels grandes, quadrados e visíveis.
+- Cores chapadas, 3 a 4 tons por material, luz vinda de cima à esquerda.
+- Contorno escuro no tom do próprio objeto (não preto puro).
+- Sem anti-aliasing, sem degradê suave, sem brilho difuso, sem sombra no chão.
+- Silhueta forte: tem que continuar reconhecível reduzido para 16x16.
+- Vidro com borda clara visível e líquido de cor forte. Nada de detalhes de 1 pixel muito finos.
+
+ENTREGA (obrigatório)
+- UMA imagem só, quadrada, fundo rosa liso #FF00FF, sem quadriculado, sem moldura, sem grade.
+- 3 colunas x 2 linhas, um ícone centralizado em cada espaço, bem separados e do mesmo tamanho.
+- NENHUM texto, número ou legenda.
+- Mesma ordem das imagens anexadas (1 a 6), da esquerda para a direita, de cima para baixo:
+
+1. bandagem (rolo de atadura branca)
+2. álcool (frasco de vidro com líquido azul-claro)
+3. kit de costura (carretel de linha vermelha com agulha)
+4. pano rasgado (pedaço de pano bege rasgado)
+5. tala (duas tábuas amarradas com tiras)
+6. caixote (caixote de madeira)
+
+===== FILEIRA 02 (anexe os 6 PNGs da pasta fileira_02, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. pedra de afiar (pedra oval amarelada)
+2. creme de polir (potinho de creme com tampa)
+3. lampião aceso (lampião de ferro com chama laranja)
+4. lampião apagado (lampião de ferro, vidro escuro)
+5. gota de óleo (gota dourada)
+6. frasco de óleo (frasco de vidro com óleo âmbar)
+
+===== FILEIRA 03 (anexe os 6 PNGs da pasta fileira_03, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. frasco vazio (frasco de vidro vazio)
+2. biscoito (biscoito redondo com pontinhos)
+3. bolacha (bolacha quadrada, tipo água e sal)
+4. erva vermelha (raminho com frutinhas vermelhas)
+5. erva azul (raminho com frutinhas azuis)
+6. erva amarela (raminho com frutinhas amarelas)
+
+===== FILEIRA 04 (anexe os 6 PNGs da pasta fileira_04, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. erva vermelha dupla (dois raminhos vermelhos)
+2. erva vermelha e azul (raminhos vermelho e azul juntos)
+3. erva vermelha, azul e amarela (três raminhos juntos)
+4. cerveja (caneca de madeira com espuma)
+5. hidromel (garrafa com líquido dourado)
+6. coquetel molotov (garrafa com pano aceso)
+
+===== FILEIRA 05 (anexe os 6 PNGs da pasta fileira_05, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. cantil (cantil de vidro azul)
+2. maçã (maçã vermelha)
+3. cenoura (cenoura com folhas)
+4. batata (batata marrom)
+5. máscara de esporos (máscara esverdeada de fungo)
+6. luva mágica (luva azul com punho dourado)
+
+===== FILEIRA 06 (anexe os 6 PNGs da pasta fileira_06, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. bolsa purificadora (bolsa de couro marrom com fecho)
+2. estilhaços (cristais pequenos verdes e azuis)
+3. nó de fungo (fungo verde-claro com raízes)
+4. bolso (bolsinha de pano marrom com remendo)
+5. sacola de comida (saco de pano bege com cruz vermelha)
+6. poção vermelha (frasco com líquido vermelho)
+
+===== FILEIRA 07 (anexe os 6 PNGs da pasta fileira_07, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. poção de cura (frasco com líquido vermelho escuro)
+2. poção limpadora (frasco com líquido roxo)
+3. tônico amarelo (frasco com líquido amarelo)
+4. poção de cura menor (frasco com líquido rosa claro)
+5. graveto (galho seco e torto)
+6. lascas de pedra (pedaços de pedra afiados)
+
+===== FILEIRA 08 (anexe os 6 PNGs da pasta fileira_08, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. cascalho (punhado de pedrinhas)
+2. pederneira (pedra escura e lisa)
+3. palha (feixe de palha amarrado)
+4. argila (bolo de argila avermelhada)
+5. barro (bolo de barro marrom)
+6. lama (poça de lama escura)
+
+===== FILEIRA 09 (anexe os 6 PNGs da pasta fileira_09, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. terra seca (montinho de terra clara)
+2. bainha de armas (bainha de couro escuro com fivela)
+3. amarras de armadura (tiras de couro com fivela de metal)
+4. bolsinha de relíquias (saquinho roxo com selo dourado)
+5. pano gasto (pedaço de pano bege dobrado)
+6. trapo (pano branco amassado)
+
+===== FILEIRA 10 (anexe os 6 PNGs da pasta fileira_10, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. ferrugem (lasca de metal enferrujado)
+2. lata aberta (lata de metal aberta)
+3. bota furada (bota de couro velha)
+4. lâmina quebrada (pedaço de lâmina de espada)
+5. lâmina sem fio (lâmina cega com cabo)
+6. cabo (cabo de madeira de arma)
+
+===== FILEIRA 11 (anexe os 6 PNGs da pasta fileira_11, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. pomo (pomo de espada redondo, de latão)
+2. guarda de espada (travessa de metal)
+3. peça de armadura (placa de metal amassada)
+4. peça de anel (aro de anel quebrado, dourado)
+5. pedaço de cajado (pedaço de cajado de madeira)
+6. cristal apagado (cristal cinza sem brilho)
+
+===== FILEIRA 12 (anexe os 6 PNGs da pasta fileira_12, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. engrenagem quebrada (engrenagem de metal)
+2. peça mecânica quebrada (peça de metal com parafuso)
+3. madeira talhada (tábua talhada)
+4. madeira rachada (tábua rachada)
+5. madeira estilhaçada (lascas de madeira)
+6. madeira queimada (tora preta queimada)
+
+===== FILEIRA 13 (anexe os 6 PNGs da pasta fileira_13, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. carvão inútil (pedaço de carvão)
+2. prego torto (prego de ferro torto)
+3. corrente partida (elos de corrente quebrada)
+4. fivela (fivela quadrada de latão)
+5. osso roído (osso branco roído)
+6. caco de cerâmica (caco de vaso de barro)
+
+===== FILEIRA 14 (anexe os 6 PNGs da pasta fileira_14, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. braçadeiras reforçadas (couro gasto com espinhos de ferro)
+2. cristal de safira (cristal azul lascado)
+3. botas reforçadas (botas de couro remendadas)
+4. aljava de couro (aljava marrom com flechas)
+5. luvas finas de couro (luvas claras)
+6. vela abençoada (vela branca acesa num pires dourado)
+
+===== FILEIRA 15 (anexe os 6 PNGs da pasta fileira_15, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. carne seca (tiras de carne seca)
+2. punhado de runas (pedrinhas roxas com runas)
+3. polimento de lâmina (pote de polimento com pano)
+4. flechas de aço (flecha com ponta de aço)
+5. pano reforçado (rolo de pano branco com faixa vermelha)
+6. folhas de chá (folhas verdes)
+
+===== FILEIRA 16 (anexe os 6 PNGs da pasta fileira_16, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. bainha sem alça (bainha roxa escura)
+2. página arrancada (página com escrita azul)
+3. rubi rachado (rubi vermelho rachado)
+4. linha de costura (carretel de linha branca)
+5. óleo de manutenção (almotolia de metal)
+6. terço partido (contas douradas com cruz)
+
+===== FILEIRA 17 (anexe os 6 PNGs da pasta fileira_17, na ordem 1 a 6) =====
+
+Ótimo. Agora aplique exatamente o mesmo estilo e a mesma entrega nestes 6 novos ícones anexados.
+Uma imagem só, fundo rosa #FF00FF liso, 3 colunas x 2 linhas, sem texto, nesta ordem:
+
+1. espada de madeira (espadinha de brinquedo)
+2. folha rabiscada (papel com rabiscos vermelhos)
+3. arame torto (aro de arame cinza)
+4. pena de rapina desgastada (pena escura longa)
+5. moeda antiga (moeda dourada)
+6. flor seca (flor laranja seca com cabo)
+
+===== SE ELE COMEÇAR A PIORAR =====
+Abra conversa nova e cole o texto da FILEIRA 01 (o completo), trocando só a lista pela fileira onde você parou.

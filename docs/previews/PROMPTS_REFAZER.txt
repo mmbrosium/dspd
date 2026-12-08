@@ -1,0 +1,144 @@
+PROMPTS PRO GEMINI — refazer os "na dúvida" e os "ficaram piores" (67 itens, 12 lotes)
+====================================================================================
+Use um CHAT NOVO. Mande o PROMPT INICIAL junto com o LOTE 1; depois "Agora o lote X:" + o lote.
+
+-------------------------------------------------------------------------------
+PROMPT INICIAL
+-------------------------------------------------------------------------------
+Você vai desenhar ícones de itens para um jogo roguelike de fantasia sombria em pixel art,
+no estilo de Shattered Pixel Dungeon. O ícone vai aparecer MINÚSCULO na tela (16x16 pixels de verdade),
+então a regra número 1 é SIMPLICIDADE. Regras para TODAS as imagens desta conversa:
+
+- Uma imagem horizontal com 6 ícones lado a lado (ou quantos eu listar), na ordem, com espaço igual entre eles.
+- Cada ícone é desenhado numa grade de EXATAMENTE 16x16 pixels e ampliado: cada pixel vira um quadrado
+  grande e nítido. Conte: o objeto inteiro tem no máximo 14 pixels de largura e 14 de altura.
+- Formas grandes e chapadas. Nada de textura fina, ranhura, costura, letra, desenho pequeno, ruído.
+  Se um detalhe precisar de menos de 2 pixels para existir, não desenhe.
+- No máximo 3 tons por material (claro, base, sombra) e no máximo 8 cores no ícone todo.
+- Contorno escuro de 1 pixel em volta do objeto inteiro. Luz vindo de cima à esquerda.
+- Silhueta reconhecível só pela forma, como se fosse visto do tamanho de uma unha.
+- Fundo magenta puro (#FF00FF) liso, sem brilho em volta, sem sombra no chão, sem texto, sem moldura.
+- Proibido: degradê, anti-aliasing, borrão, brilho suave, pixels de tamanhos diferentes.
+Responda só com a imagem.
+
+-------------------------------------------------------------------------------
+LOTE 1 — ervas
+-------------------------------------------------------------------------------
+1. Erva vermelha: um raminho com 3 folhas vermelhas grandes e caule verde curto.
+2. Erva azul: um raminho com 3 folhas azuis grandes e caule verde curto.
+3. Erva amarela: um raminho com 3 folhas amarelas grandes e caule verde curto.
+4. Erva vermelha dupla: dois raminhos vermelhos grossos cruzados, amarrados com um laço bege.
+5. Erva vermelha e azul: um raminho vermelho e um azul cruzados, amarrados com um laço bege.
+6. Erva vermelha, azul e amarela: três raminhos (vermelho, azul, amarelo) em leque, amarrados com laço bege.
+
+-------------------------------------------------------------------------------
+LOTE 2 — frascos e poções
+-------------------------------------------------------------------------------
+1. Álcool: garrafinha quadrada de vidro azul-claro, líquido transparente, rolha marrom, cruz vermelha de 3 pixels.
+2. Frasco vazio: frasco redondo de vidro azul-claro, vazio, gargalo curto e rolha marrom.
+3. Poção de cura: frasco redondo com líquido vermelho vivo e rolha marrom, um brilho branco de 1 pixel.
+4. Poção limpadora: frasco redondo com líquido azul-claro e rolha marrom.
+5. Tônico amarelo: frasco alto e fino com líquido amarelo e rolha escura.
+6. Poção de cura menor: frasco pequeno e baixinho com líquido vermelho pela metade.
+
+-------------------------------------------------------------------------------
+LOTE 3 — cura e mochila
+-------------------------------------------------------------------------------
+1. Bandagem: rolo de atadura branco visto de lado (um círculo com furo no meio) e uma ponta solta curta.
+2. Kit de costura: carretel vermelho grande com uma agulha prateada atravessada.
+3. Pano rasgado: retalho bege quadrado com 2 bordas em zigue-zague.
+4. Tala: duas ripas de madeira paralelas com duas faixas brancas em volta.
+5. Molotov: garrafa verde inclinada com pano branco no gargalo e chama laranja pequena.
+6. Cantil: cantil redondo de couro marrom com tampinha cinza e alça escura.
+
+-------------------------------------------------------------------------------
+LOTE 4 — luz e ferramentas
+-------------------------------------------------------------------------------
+1. Lampião aceso: lampião de ferro com alça em cima e um vidro com chama laranja forte no meio.
+2. Lampião apagado: o mesmo lampião de ferro, vidro cinza escuro, sem chama.
+3. Pedra de afiar: tijolinho cinza-azulado inclinado, com borda clara em cima.
+4. Creme de polir: latinha redonda vista de cima e de lado, aberta, com creme branco dentro.
+5. Pederneira: pedra preta pontuda e um anel de ferro em C ao lado, com 2 faíscas laranjas.
+6. Caixote: cubo de madeira marrom com 2 tábuas horizontais e cantos de ferro escuro.
+
+-------------------------------------------------------------------------------
+LOTE 5 — sacos e bolsas
+-------------------------------------------------------------------------------
+1. Bolsa purificadora: saquinho branco amarrado no topo, com 2 folhinhas verdes saindo.
+2. Sacola de comida: saco bege amarrado com um pão marrom aparecendo na boca.
+3. Bolso: bolso marrom em forma de escudo, com aba e um botão.
+4. Bolsinha de relíquias: saquinho roxo redondo amarrado com cordão amarelo.
+5. Bainha de armas: bainha marrom comprida e inclinada com ponta de metal cinza.
+6. Bainha sem alça: bainha marrom comprida e inclinada, com uma tira arrebentada pendurada.
+
+-------------------------------------------------------------------------------
+LOTE 6 — máscaras, fungos e chão
+-------------------------------------------------------------------------------
+1. Máscara de esporos: máscara marrom de focinho com um filtro redondo cinza na frente e alça escura.
+2. Nó de fungo: bolota roxo-amarronzada irregular com 3 pintas claras.
+3. Cascalho: montinho triangular de pedrinhas cinzas e bege, com pedras grandes.
+4. Palha: feixe de palha amarela em forma de ampulheta, amarrado no meio.
+5. Lama: poça marrom-escura achatada com 2 bolhas claras.
+6. Terra seca: torrão marrom-claro redondo com uma rachadura escura.
+
+-------------------------------------------------------------------------------
+LOTE 7 — panos e couro
+-------------------------------------------------------------------------------
+1. Amarras de armadura: tira de couro marrom enrolada em espiral com uma fivela cinza.
+2. Pano gasto: pano cinza-bege dobrado em quadrado, com 2 furinhos.
+3. Trapo: trapo marrom-acinzentado amassado em bola, com pontas soltas.
+4. Pano reforçado: pano marrom grosso dobrado em quadrado, com borda mais escura.
+5. Carne seca: três tiras de carne vermelho-escuras lado a lado, amarradas com barbante bege.
+6. Folhas de chá: montinho de folhas verde-escuras secas, formato arredondado.
+
+-------------------------------------------------------------------------------
+LOTE 8 — sucata de metal
+-------------------------------------------------------------------------------
+1. Ferrugem: pedaço de metal irregular laranja-ferrugem com manchas marrons.
+2. Lata aberta: lata cinza cilíndrica com a tampa redonda levantada em cima.
+3. Prego torto: prego de ferro grosso dobrado em L, cabeça larga.
+4. Fivela: fivela quadrada de metal cinza com o pino no meio.
+5. Corrente partida: três elos grossos de ferro em diagonal, o último aberto.
+6. Arame torto: arame cinza grosso dobrado em zigue-zague.
+
+-------------------------------------------------------------------------------
+LOTE 9 — peças de equipamento
+-------------------------------------------------------------------------------
+1. Guarda de espada: barra de metal horizontal com um furo no meio e pontas arredondadas.
+2. Peça de armadura: ombreira de metal cinza curva, como meia cúpula, com 2 rebites.
+3. Peça mecânica quebrada: uma mola cinza grossa e um parafuso grande cruzados.
+4. Bota furada: bota marrom de lado com um furo escuro na sola.
+5. Carvão inútil: três pedras pretas arredondadas empilhadas, com brilho cinza.
+6. Madeira queimada: tora preta com 2 pontos laranja de brasa.
+
+-------------------------------------------------------------------------------
+LOTE 10 — equipamento de couro
+-------------------------------------------------------------------------------
+1. Braçadeiras reforçadas: uma braçadeira marrom em forma de tubo com uma placa cinza na frente.
+2. Botas reforçadas: uma bota marrom com bico e canela de metal cinza.
+3. Aljava de couro: aljava marrom inclinada com 3 penas brancas saindo do topo.
+4. Luvas finas de couro: uma luva marrom-clara aberta, dedos bem separados.
+5. Flechas de aço: três flechas em leque, pontas cinzas grandes e penas brancas.
+6. Punhado de runas: três pedras cinzas redondas com um traço azul em cada.
+
+-------------------------------------------------------------------------------
+LOTE 11 — manutenção e papel
+-------------------------------------------------------------------------------
+1. Polimento de lâmina: paninho bege dobrado com um frasquinho amarelo do lado.
+2. Linha de costura: carretel marrom com linha branca enrolada.
+3. Óleo de manutenção: almotolia cinza (lata com bico fino comprido) e uma gota amarela na ponta.
+4. Folha rabiscada: papel bege amassado com 2 rabiscos pretos grossos.
+5. Flor seca: flor roxo-desbotada caída de lado, caule marrom curvado.
+6. Pena de rapina desgastada: pena marrom grande inclinada, com 2 falhas na borda.
+
+-------------------------------------------------------------------------------
+LOTE 12 — madeira (só 1 item)
+-------------------------------------------------------------------------------
+1. Madeira estilhaçada: tábua marrom-clara quebrada em duas partes com pontas em zigue-zague.
+
+-------------------------------------------------------------------------------
+CORREÇÕES (mesma conversa)
+-------------------------------------------------------------------------------
+- "Ainda está detalhado demais. Refaça com metade dos detalhes e formas maiores, como 16x16 de verdade."
+- "Tire o brilho/halo rosa em volta dos ícones. Fundo magenta liso."
+- "Refaça só o ícone N do lote: <descrição>. Mantenha os outros."

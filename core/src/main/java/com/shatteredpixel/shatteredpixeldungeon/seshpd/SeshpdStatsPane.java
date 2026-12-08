@@ -91,8 +91,9 @@ public class SeshpdStatsPane extends Component {
 			tint(icons[i], i);
 			add(icons[i]);
 			icons[i].scale.set(SCALE);   //963: smaller panel (0.85)
-			texts[i] = PixelScene.renderTextBlock(6);
-			texts[i].zoom(SCALE);
+			texts[i] = PixelScene.renderTextBlock(9);   //965: 9 at the right zoom = about the size approved on the PC
+			//965 fix: keep the device zoom (the text is rendered at screen size); just shrink it by SCALE
+			texts[i].zoom(SCALE / (float) Math.round(PixelScene.defaultZoom * com.watabou.utils.DeviceCompat.getRealPixelScaleX()));
 			add(texts[i]);
 		}
 	}

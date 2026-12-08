@@ -1,0 +1,199 @@
+PROMPTS PRO GEMINI — gerar as fileiras SEM anexar imagem
+=========================================================
+Como usar: mande o PROMPT INICIAL junto com a FILEIRA 1. Depois, na mesma conversa,
+mande só "Agora a fileira X:" + o texto da fileira.
+
+-------------------------------------------------------------------------------
+PROMPT INICIAL (mandar uma vez, colado antes da fileira 1)
+-------------------------------------------------------------------------------
+Você vai desenhar ícones de itens para um jogo roguelike de fantasia sombria em pixel art,
+no estilo de Shattered Pixel Dungeon. Regras para TODAS as imagens desta conversa:
+
+- Uma única imagem horizontal com 6 ícones lado a lado, na ordem que eu listar, com espaço igual entre eles.
+- Cada ícone é pixel art de verdade numa grade de 16x16 pixels, ampliada em HD (cada pixel vira um
+  quadrado grande e nítido, sem borrão, sem antialiasing, sem degradê suave).
+- Contorno escuro de 1 pixel (marrom bem escuro ou quase preto, não preto puro) em volta de cada objeto.
+- Luz vindo de cima à esquerda: 1 tom de brilho, 1 tom base, 1–2 tons de sombra por material.
+  Paleta limitada, cores um pouco dessaturadas e terrosas, nada neon.
+- O objeto ocupa uns 12–14 pixels da grade, centralizado, levemente inclinado quando for comprido.
+- Fundo magenta puro (#FF00FF) liso, sem sombra no chão, sem cenário, sem texto, sem números, sem moldura.
+- Visual legível em tamanho pequeno: formas simples e silhueta clara.
+Responda só com a imagem.
+
+-------------------------------------------------------------------------------
+FILEIRA 1
+-------------------------------------------------------------------------------
+1. Bandagem: rolo de atadura branco-creme meio desenrolado, com a ponta solta.
+2. Álcool: garrafinha de vidro transparente-azulado com líquido claro e rolha, cruz vermelha pequena no rótulo.
+3. Kit de costura: estojinho de couro marrom aberto com agulha prateada e carretel de linha vermelha.
+4. Pano rasgado: retalho de tecido bege com bordas desfiadas e irregulares.
+5. Tala: duas ripas de madeira clara amarradas com tiras de pano branco.
+6. Caixote: caixa de madeira pequena com tábuas e cantoneiras de ferro escuro.
+
+-------------------------------------------------------------------------------
+FILEIRA 2
+-------------------------------------------------------------------------------
+1. Pedra de afiar: pedra retangular cinza-azulada, lisa em cima, com risquinhos de uso.
+2. Creme de polir: latinha redonda aberta com pasta branca-amarelada dentro.
+3. Lampião aceso: lampião de ferro com vidro e chama laranja brilhante dentro, alça em cima.
+4. Lampião apagado: o mesmo lampião de ferro, vidro escuro e sem chama.
+5. Gota de óleo: uma gota grande de óleo âmbar-dourado, com brilho branco.
+6. Frasco de óleo: frasco de vidro bojudo com óleo âmbar até a metade e rolha de cortiça.
+
+-------------------------------------------------------------------------------
+FILEIRA 3
+-------------------------------------------------------------------------------
+1. Frasco vazio: frasco de vidro bojudo vazio, transparente-azulado, com rolha.
+2. Biscoito: biscoito redondo dourado com furinhos em cima.
+3. Bolacha: bolacha quadrada seca e bege, tipo bolacha de marinheiro, com furinhos.
+4. Erva vermelha: raminho com folhas vermelhas e caule verde.
+5. Erva azul: raminho com folhas azuis e caule verde.
+6. Erva amarela: raminho com folhas amarelas e caule verde.
+
+-------------------------------------------------------------------------------
+FILEIRA 4
+-------------------------------------------------------------------------------
+1. Erva vermelha dupla: dois raminhos de folhas vermelhas amarrados juntos com barbante.
+2. Erva vermelha e azul: um raminho vermelho e um azul amarrados juntos com barbante.
+3. Erva vermelha, azul e amarela: três raminhos (vermelho, azul, amarelo) amarrados num maço.
+4. Cerveja: caneca de madeira com aros de ferro, cerveja dourada e espuma branca no topo.
+5. Hidromel: garrafa de barro bojuda com líquido mel-dourado escorrendo pela boca e rolha.
+6. Molotov: garrafa de vidro verde com pano enfiado no gargalo e chama pequena na ponta do pano.
+
+-------------------------------------------------------------------------------
+FILEIRA 5
+-------------------------------------------------------------------------------
+1. Cantil: cantil de couro marrom achatado com tampa de metal e alça.
+2. Maçã: maçã vermelha com cabinho e uma folhinha verde.
+3. Cenoura: cenoura laranja com folhas verdes em cima.
+4. Batata: batata marrom-clara irregular com olhinhos escuros.
+5. Máscara de esporos: máscara de pano/couro cobrindo nariz e boca, com filtro redondo e esporos verdes em volta.
+6. Luva mágica: luva de tecido roxo com runas brilhantes azul-claras no dorso.
+
+-------------------------------------------------------------------------------
+FILEIRA 6
+-------------------------------------------------------------------------------
+1. Bolsa purificadora: saquinho de pano branco amarrado, com brilho suave e folhinhas saindo.
+2. Estilhaços: três cacos de metal/vidro cinza afiados e pontudos.
+3. Nó de fungo: bolota de cogumelo marrom-arroxeado nodosa com pintinhas claras.
+4. Bolso: bolso de tecido marrom costurado, com aba e botão.
+5. Sacola de comida: saco de pano bege amarrado com pão e cenoura aparecendo na boca.
+6. Poção vermelha: frasco redondo de vidro com líquido vermelho vivo e rolha.
+
+-------------------------------------------------------------------------------
+FILEIRA 7
+-------------------------------------------------------------------------------
+1. Poção de cura: frasco de vidro alto com líquido vermelho-rosado brilhante e uma cruz branca no rótulo.
+2. Poção limpadora: frasco de vidro com líquido azul-claro transparente e bolhinhas.
+3. Tônico amarelo: frasco fino com líquido amarelo e rolha escura.
+4. Poção de cura menor: frasquinho pequeno com líquido vermelho até a metade.
+5. Graveto: galho de madeira seco e fino, com um nó e uma bifurcação.
+6. Lascas de pedra: três lascas de pedra cinza pontudas, tipo pedra lascada.
+
+-------------------------------------------------------------------------------
+FILEIRA 8
+-------------------------------------------------------------------------------
+1. Cascalho: montinho de pedrinhas cinzas e bege de tamanhos variados.
+2. Pederneira: pedra escura de sílex com uma barrinha de ferro curva ao lado, faísca laranja pequena.
+3. Palha: feixe de palha dourada amarrado no meio.
+4. Argila: bloco de argila avermelhada-alaranjada, macio, com marca de dedo.
+5. Barro: bolota de barro marrom úmido e brilhante.
+6. Lama: poça/montinho de lama marrom-escura com bolhas.
+
+-------------------------------------------------------------------------------
+FILEIRA 9
+-------------------------------------------------------------------------------
+1. Terra seca: torrão de terra marrom-claro rachado.
+2. Bainha de armas: bainha de couro marrom com detalhe de metal na ponta e cinto.
+3. Amarras de armadura: tiras de couro com fivelas de metal, enroladas.
+4. Bolsinha de relíquias: bolsinha de veludo roxo amarrada com cordão dourado.
+5. Pano gasto: pano cinza-bege desbotado e dobrado, com furinhos.
+6. Trapo: trapo sujo marrom-acinzentado amassado e rasgado.
+
+-------------------------------------------------------------------------------
+FILEIRA 10
+-------------------------------------------------------------------------------
+1. Ferrugem: lasca de metal coberta de ferrugem laranja-avermelhada, com pó caindo.
+2. Lata aberta: lata cilíndrica de metal com a tampa dobrada para cima, vazia.
+3. Bota furada: bota de couro velha com furo na sola e cadarço solto.
+4. Lâmina quebrada: lâmina de espada partida no meio, com a ponta faltando, borda irregular.
+5. Lâmina sem fio: lâmina de faca cinza fosca, gasta e arredondada, sem brilho.
+6. Cabo: cabo de espada de madeira enrolado em couro, sem lâmina.
+
+-------------------------------------------------------------------------------
+FILEIRA 11
+-------------------------------------------------------------------------------
+1. Pomo: pomo de espada redondo de metal dourado-escuro.
+2. Guarda de espada: guarda cruzada de metal (a parte em T entre lâmina e cabo), sozinha.
+3. Peça de armadura: placa de metal curva (ombreira), amassada.
+4. Peça de anel: aro de anel quebrado, metal dourado, com o engaste vazio.
+5. Pedaço de cajado: pedaço de madeira escura quebrado de um cajado, com runa apagada.
+6. Cristal apagado: cristal pontudo cinza-azulado opaco, sem brilho.
+
+-------------------------------------------------------------------------------
+FILEIRA 12
+-------------------------------------------------------------------------------
+1. Engrenagem quebrada: engrenagem de bronze com dentes faltando e uma rachadura.
+2. Peça mecânica quebrada: mola e parafuso de metal tortos, com pedaço de placa.
+3. Madeira talhada: pedaço de madeira clara entalhado, liso, com bordas retas.
+4. Madeira rachada: tora pequena de madeira com uma rachadura no meio.
+5. Madeira estilhaçada: tábua quebrada com lascas pontudas saindo.
+6. Madeira queimada: pedaço de madeira preto-carbonizado com brasas laranjas pequenas.
+
+-------------------------------------------------------------------------------
+FILEIRA 13
+-------------------------------------------------------------------------------
+1. Carvão inútil: pedaços de carvão preto-acinzentado esfarelando.
+2. Prego torto: prego de ferro grande dobrado.
+3. Corrente partida: três elos de corrente de ferro, o último aberto/quebrado.
+4. Fivela: fivela de cinto quadrada de metal com o pino.
+5. Osso roído: osso branco-amarelado com marcas de mordida nas pontas.
+6. Caco de cerâmica: caco curvo de pote de barro alaranjado com faixa pintada.
+
+-------------------------------------------------------------------------------
+FILEIRA 14
+-------------------------------------------------------------------------------
+1. Braçadeiras reforçadas: par de braçadeiras de couro com placas de metal rebitadas.
+2. Cristal de safira: gema azul lapidada brilhante com reflexo branco.
+3. Botas reforçadas: par de botas de couro com biqueira e caneleira de metal.
+4. Aljava de couro: aljava marrom com três flechas de penas aparecendo.
+5. Luvas finas de couro: par de luvas de couro marrom-claro, finas e justas.
+6. Vela abençoada: vela branca acesa com chama dourada e um brilho suave em volta.
+
+-------------------------------------------------------------------------------
+FILEIRA 15
+-------------------------------------------------------------------------------
+1. Carne seca: tiras de carne seca vermelho-escuras amarradas com barbante.
+2. Punhado de runas: pedrinhas lisas cinzas com símbolos azuis gravados.
+3. Polimento de lâmina: paninho dobrado com frasquinho de óleo ao lado.
+4. Flechas de aço: feixe de três flechas com pontas de aço brilhantes e penas cinzas.
+5. Pano reforçado: tecido grosso dobrado, com costura dupla aparente.
+6. Folhas de chá: punhado de folhas verdes secas e enroladas.
+
+-------------------------------------------------------------------------------
+FILEIRA 16
+-------------------------------------------------------------------------------
+1. Bainha sem alça: bainha de couro simples, sem cinto, com a alça arrebentada.
+2. Página arrancada: folha de pergaminho amarelada com borda rasgada e linhas de texto ilegíveis.
+3. Rubi rachado: gema vermelha com uma rachadura branca no meio.
+4. Linha de costura: carretel de madeira com linha branca enrolada e ponta solta.
+5. Óleo de manutenção: almotolia de metal (lata com bico fino) com gota de óleo saindo.
+6. Terço partido: terço de contas de madeira com o fio arrebentado e uma cruzinha pendurada.
+
+-------------------------------------------------------------------------------
+FILEIRA 17
+-------------------------------------------------------------------------------
+1. Espada de madeira: espadinha de treino de madeira clara, com guarda simples.
+2. Folha rabiscada: papel amassado com rabiscos e desenhos tortos em carvão.
+3. Arame torto: pedaço de arame cinza todo dobrado e enrolado.
+4. Pena de rapina desgastada: pena grande marrom com pintas, com as barbas falhando.
+5. Moeda antiga: moeda de bronze esverdeada com um rosto gasto gravado.
+6. Flor seca: flor murcha de pétalas roxo-desbotadas com caule seco.
+
+-------------------------------------------------------------------------------
+SE PRECISAR CORRIGIR (mande na mesma conversa)
+-------------------------------------------------------------------------------
+- "Está suave demais. Refaça como pixel art de verdade: grade 16x16, pixels quadrados nítidos, sem degradê."
+- "Ficou detalhado demais pra 16x16. Simplifique a forma, menos pixels, silhueta mais clara."
+- "O fundo tem que ser magenta liso #FF00FF, sem sombra e sem cenário."
+- "Refaça só o ícone N da fileira: <descrição nova>. Mantenha os outros iguais."

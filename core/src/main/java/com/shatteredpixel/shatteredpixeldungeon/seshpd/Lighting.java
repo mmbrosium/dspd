@@ -41,6 +41,8 @@ public class Lighting {
 	private static float[] light;
 	/** 950: light without our hero's own glow (what reaches the hero from the room) */
 	private static float[] ambient;
+	/** 963c: warmth (0-1): how much fire light reaches a cell (fires tint the place yellow-orange) */
+	private static float[] warm;
 	private static Level lightLevel;
 	private static float lightTime = -1;
 	private static int lightHeroPos = -1;
@@ -113,11 +115,16 @@ public class Lighting {
 	private static void GLog0() {}
 
 	private static void source(ArrayList<float[]> list, int cell, float radius, float strength) {
-		list.add(new float[]{cell, radius, strength, 0});
+		list.add(new float[]{cell, radius, strength, 0, 0});
 	}
 	/** a light that is full strength up to "inner" tiles and fades from there to "radius" */
 	private static void source(ArrayList<float[]> list, int cell, float radius, float strength, float inner) {
-		list.add(new float[]{cell, radius, strength, inner});
+		list.add(new float[]{cell, radius, strength, inner, 0});
+	}
+
+	/** 963c: a fire: same light, plus warmth */
+	private static void fire(ArrayList<float[]> list, int cell, float radius, float strength) {
+		list.add(new float[]{cell, radius, strength, 0, 1});
 	}
 
 	private static void compute(Level lv) {
@@ -125,6 +132,8 @@ public class Lighting {
 		if (light == null || light.length != len) light = new float[len];
 		if (ambient == null || ambient.length != len) ambient = new float[len];
 		java.util.Arrays.fill(light, 0f);
+		if (warm == null || warm.length != len) warm = new float[len];
+		java.util.Arrays.fill(warm, 0f);
 
 		ArrayList<float[]> src = new ArrayList<>();
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
@@ -137,20 +146,20 @@ public class Lighting {
 		Blob fire = lv.blobs.get(Fire.class);
 		for (int c = 0; c < len; c++) {
 			int t = lv.map[c];
-			if (prison && t == Terrain.WALL_DECO)                source(src, c, 4.5f + flicker * 0.3f, 1f);   // wall torches
-			else if (t == Terrain.EMBERS)                         source(src, c, 1.6f, 0.45f);
+			if (prison && t == Terrain.WALL_DECO)                fire(src, c, 4.5f + flicker * 0.3f, 1f);   // wall torches
+			else if (t == Terrain.EMBERS)                         fire(src, c, 1.6f, 0.45f);
 			else if (t == Terrain.ENTRANCE || t == Terrain.ENTRANCE_SP) source(src, c, 3f, 0.7f);    // light from above
 			else if (t == Terrain.ALCHEMY)                        source(src, c, 2.2f, 0.6f);
 			if (sc != null) {
 				int st = Scenery.typeAt(c);
-				if (st == SceneryDefs.CANDLES_)          source(src, c, 3.4f + flicker * 0.25f, 0.95f);
+				if (st == SceneryDefs.CANDLES_)          fire(src, c, 3.4f + flicker * 0.25f, 0.95f);
 				else if (st == SceneryDefs.LAMP_)        source(src, c, 3.8f + flicker * 0.25f, 0.95f);   // floor lantern
 				else if (st == SceneryDefs.LAMP_POST_)   source(src, c, 5.0f + flicker * 0.3f, 1f);      // lamp post
-				else if (st == SceneryDefs.TORCH_)       source(src, c, 4.2f + flicker * 0.35f, 1f);     //960: wall torch
-				else if (st == SceneryDefs.CAMPFIRE_)    source(src, c, 4.6f + flicker * 0.4f, 1f);
-				else if (st == SceneryDefs.FIRE_BARREL_) source(src, c, 5.2f + flicker * 0.4f, 1f);
+				else if (st == SceneryDefs.TORCH_)       fire(src, c, 4.2f + flicker * 0.35f, 1f);     //960: wall torch
+				else if (st == SceneryDefs.CAMPFIRE_)    fire(src, c, 4.6f + flicker * 0.4f, 1f);
+				else if (st == SceneryDefs.FIRE_BARREL_) fire(src, c, 5.2f + flicker * 0.4f, 1f);
 			}
-			if (fire != null && fire.volume > 0 && fire.cur[c] > 0) source(src, c, 3.5f, 1f);
+			if (fire != null && fire.volume > 0 && fire.cur[c] > 0) fire(src, c, 3.5f, 1f);
 		}
 
 		//the hero's glow (first source) is added last, so the light without it can be kept apart
@@ -169,6 +178,7 @@ public class Lighting {
 					f = str * f * f * (3 - 2 * f);           // smooth falloff
 					int c = x + y * w;
 					light[c] = Math.min(1f, light[c] + f * (1f - light[c]));   // overlapping lights add softly
+					if (s[4] > 0) warm[c] = Math.min(1f, warm[c] + f * (1f - warm[c]));
 				}
 			}
 		}
@@ -180,7 +190,10 @@ public class Lighting {
 	private static float mistTime = 0;
 
 	/** shade over a cell with light l: RGBA8888, the same for the floor, the walls and the characters */
-	static int shadeColor(float l, int x, int y) {
+	static int shadeColor(float l, int x, int y) { return shadeColor(l, 0f, x, y); }
+
+	/** 963c: ... and a yellow-orange veil where fire light reaches (it breathes with the flames) */
+	static int shadeColor(float l, float heat, int x, int y) {
 		float dark = 1f - l;
 		// a slow mist drifting over the dark parts
 		float mist = 0.10f * (float) Math.sin(mistTime * 0.6f + x * 0.55f + y * 0.35f)
@@ -189,6 +202,16 @@ public class Lighting {
 		// near light the shade is a grey-blue mist, far away it becomes almost black
 		float m = dark * dark;
 		int r = Math.round(46 + (14 - 46) * m), g = Math.round(52 + (17 - 52) * m), b = Math.round(66 + (26 - 66) * m);   //959: dark blue, not black
+		if (heat > 0.01f) {
+			float wa = WARM * heat * (0.85f + 0.15f * flicker);                 // the veil's own strength
+			float na = a + wa * (1f - a);
+			if (na > 0.001f) {
+				r = Math.round((r * a + 255 * wa * (1f - a)) / na);
+				g = Math.round((g * a + 150 * wa * (1f - a)) / na);
+				b = Math.round((b * a + 50 * wa * (1f - a)) / na);
+				a = na;
+			}
+		}
 		return (r << 24) | (g << 16) | (b << 8) | Math.round(a * 255);
 	}
 
@@ -196,8 +219,13 @@ public class Lighting {
 	public static int shadeFor(int cell) {
 		if (!active() || Dungeon.level == null) return 0;
 		int w = Dungeon.level.width();
-		return shadeColor(at(cell), cell % w, cell / w);
+		return shadeColor(at(cell), warmAt(cell), cell % w, cell / w);
 	}
+
+	/** 963c: strength of the fires' yellow-orange veil at full warmth */
+	public static final float WARM = 0.24f;
+
+	static float warmAt(int cell) { return warm == null || cell < 0 || cell >= warm.length ? 0f : warm[cell]; }
 
 	/** 950: time for the red twinkle of enemies in the dark */
 	public static float time() { return mistTime; }
@@ -267,7 +295,7 @@ public class Lighting {
 			for (int c = 0; c < lv.length(); c++) {
 				int col = 0;
 				boolean draw = !wallsOnly || isWallish(lv, c);
-				if (draw) col = shadeColor(light[c], c % w, c / w);
+				if (draw) col = shadeColor(light[c], warm[c], c % w, c / w);
 				p.drawPixel(c % w, c / w, col);
 			}
 			texture.bitmap(p);

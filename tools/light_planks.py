@@ -59,6 +59,10 @@ def flame_frame(kind, f):
         shape(8 - w * 0.3, sh, max(2, w // 3), 0.9, ph + 2, base=15 - (1 if kind == 1 else 0), foot=1.0)
         sh = max(3, int(h * 0.62) + (0, 2, 1, 0, 1)[f])
         shape(8 + w * 0.3, sh, max(2, w // 3), 0.9, ph + 4, base=15 - (1 if kind == 1 else 0), foot=1.0)
+    # 963c: the foot is rounded like the bowl it burns in (drum mouth / torch cup / stone ring), so its corners are eaten
+    bcy, brx, bry = ((13.0, 2.8, 3.0), (11.0, 3.9, 4.0), (12.0, 5.6, 3.6))[kind]
+    for (x, y) in list(mask):
+        if y + 0.5 > bcy and ((x + 0.5 - 8) / brx) ** 2 + ((y + 0.5 - bcy) / bry) ** 2 > 1: mask.discard((x, y))
     top = min(y for _, y in mask)
 
     def depth(x, y):                                                     # steps to the outside (the foot counts as inside)
@@ -158,7 +162,17 @@ def campfire():
 
 
 def campfire_lip():
-    return lip_of(campfire(), CCX, CCY - 0.4, CRX, CRY, 0, 15)
+    """only the front stones (and their outline) go over the flame: the coals and logs stay behind its rounded foot"""
+    img = lip_of(campfire(), CCX, CCY - 0.4, CRX, CRY, 0, 15); o = img.load()
+    keep = set(STONE) | {(44, 42, 46), EDGE}
+    for x in range(16):
+        for y in range(16):
+            if o[x, y][3] and o[x, y][:3] not in keep: o[x, y] = (0, 0, 0, 0)
+    for x in range(16):                          # an outline pixel left floating inside the ring goes too
+        for y in range(16):
+            if o[x, y][3] and o[x, y][:3] == EDGE and not any(0 <= x + dx < 16 and 0 <= y + dy < 16 and o[x + dx, y + dy][3] and o[x + dx, y + dy][:3] != EDGE for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                o[x, y] = (0, 0, 0, 0)
+    return img
 
 
 BCX, BCY, BRX, BRY = 7.5, 5.0, 6.0, 2.2      # the drum's mouth: an oval seen from a little above (like the vanilla barrel lid)

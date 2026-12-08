@@ -262,6 +262,7 @@ public class CharSprite extends MovieClip implements Tweener.Listener, MovieClip
 		turnTo( ch.pos, cell );
 		play( attack );
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdAttackFx.onAttack( this, cell ); //seshpd: enemy attack moves
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.SlashFx.heroAttack( this, cell ); //seshpd 965: weapon hit effects
 	}
 	
 	public void operate( int cell ) {

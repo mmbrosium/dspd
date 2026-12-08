@@ -401,6 +401,21 @@ public class WndEditor extends Window {
 				wounds.setRect(0, pos, width, BTN_H);
 				pos = wounds.bottom() + GAP;
 
+				RedButton arms = new RedButton("[teste] armas de golpe", 7) {
+					@Override
+					protected void onClick() {
+						String w = "com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.";
+						for (String n : new String[]{"Sword","Mace","Dagger","Greataxe","WarHammer","Spear","Glaive","Scimitar"}) {
+							try { ((Item) Class.forName(w + n).newInstance()).identify().collect(); } catch (Exception e) { }
+						}
+						Dungeon.hero.STR = 20;
+						hide();
+					}
+				};
+				add(arms);
+				arms.setRect(0, pos, width, BTN_H);
+				pos = arms.bottom() + GAP;
+
 				RedButton mob = new RedButton("[teste] inimigo ao lado", 7) {
 					@Override
 					protected void onClick() {
@@ -413,7 +428,10 @@ public class WndEditor extends Window {
 								RareMobs.RunicGolem.class,
 								RareMobs.WhiteShaman.class,
 								RareMobs.BlackShaman.class,
-								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.FungalCore.class};
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.FungalCore.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Brute.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem.class,
+								com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime.class};
 						String[] names = new String[types.length + 8];
 						for (int i = 0; i < types.length; i++) names[i] = types[i].getSimpleName();
 						names[types.length] = "Rato vagando, longe (testa o \"?\")";

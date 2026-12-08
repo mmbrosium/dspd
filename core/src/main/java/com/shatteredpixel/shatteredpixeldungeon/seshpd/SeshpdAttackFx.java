@@ -197,9 +197,10 @@ public class SeshpdAttackFx extends Gizmo {
 				oy = -dy * 2 * bump(t);
 				break;
 			case HOP_SMASH: case GROUND_SLAM:
-				float h = move == Move.GROUND_SLAM ? 4 : 8;
-				ox = dx * 5 * bump(t);
-				oy = dy * 5 * bump(t) - h * bump(Math.min(1, t * 1.6f));
+				//965: it jumps on its own spot and slams it (the impact is under it, the shock reaches the hero)
+				float h = move == Move.GROUND_SLAM ? 4 : 10;
+				ox = 0;
+				oy = -h * bump(Math.min(1, t * 1.6f));
 				if (t > 0.62f && !fxDone) { fxDone = true; slam(); }
 				break;
 			case C_DOWN: case C_UP:
@@ -262,6 +263,7 @@ public class SeshpdAttackFx extends Gizmo {
 
 	/** wind slash (Hyper Light Drifter style): a bright arc that fades */
 	private void slash() {
+		if (move != Move.CLAW3 && Dungeon.hero != null) { SlashFx.enemyCut(sprite, Dungeon.hero.pos); return; }   //965: the new crescent
 		Group g = fxLayer();
 		if (g == null) return;
 		int lines = move == Move.CLAW3 ? 3 : 1;
@@ -299,9 +301,10 @@ public class SeshpdAttackFx extends Gizmo {
 	}
 
 	private void slam() {
-		PixelScene.shake(1, 0.15f);
-		if (sprite.ch != null) CellEmitter.get(sprite.ch.pos + (int) Math.signum(dx) + (int) Math.signum(dy) * Dungeon.level.width())
-				.burst(Speck.factory(Speck.DUST), 4);
+		if (sprite.ch == null) return;
+		String n = sprite.ch.getClass().getSimpleName();
+		boolean small = n.contains("Slime") || n.contains("Mimic") || n.contains("Elemental") || n.contains("Crab");
+		SlashFx.impactCell(fxLayer(), sprite.ch.pos, small ? 1f : 2f);
 	}
 
 	private void lash(int color) {

@@ -36,6 +36,17 @@ public class SceneryView {
 	private static float plankSync = 0;
 	/** 963: animated flames: image -> {first frame, phase} */
 	private static final HashMap<Image, int[]> flames = new HashMap<>();
+	/** 964: looping animations of the area lights: image -> {first frame, frame step, phase, sequence} */
+	private static final HashMap<Image, int[]> anims = new HashMap<>();
+	private static final int[][] SEQ = {
+			{0, 1, 2, 1},                                         // 0 candeeiro: the flame flickers
+			{0, 1, 2, 3, 2, 1},                                   // 1 wall fungi: pulse
+			{0, 0, 1, 2, 3, 3, 2, 1},                             // 2 crystals: dark -> bright -> dark
+			{0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 3, 4, 5, 0, 0},   // 3 geyser: idle, then a bolt
+			{0, 1, 2, 1},                                         // 4 lava: slow pulse
+	};
+	private static final float[] FPS = {6, 3, 2.5f, 9, 2};
+
 	/** purely decorative images (nothing to search) and the cell that must be in view for them to be drawn */
 	private static final HashMap<Image, Integer> deco = new HashMap<>();
 	/** see-through strength of a tall piece's top when our hero is behind it (player: 40-65%) */
@@ -44,7 +55,7 @@ public class SceneryView {
 	/** GameScene: the layer under characters (added right after the level visuals) */
 	public static Group makeGround() {
 		ground = new Group();
-		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); flames.clear(); plankSync = 0;
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); flames.clear(); anims.clear(); plankSync = 0;
 		return ground;
 	}
 
@@ -94,6 +105,11 @@ public class SceneryView {
 					int[] a = e.getValue();
 					setFrame(e.getKey(), a[0] + (int) (time * 8 + a[1]) % 5);
 				}
+				for (HashMap.Entry<Image, int[]> e : anims.entrySet()) {
+					int[] a = e.getValue();
+					int[] seq = SEQ[a[3]];
+					setFrame(e.getKey(), a[0] + a[1] * seq[(int) (time * FPS[a[3]] + a[2]) % seq.length]);
+				}
 			}
 		};
 		return upper;
@@ -108,7 +124,7 @@ public class SceneryView {
 		if (ground == null || upper == null) return;
 		ground.clear();
 		upper.clear();
-		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); flames.clear(); plankSync = 0;
+		tops.clear(); glints.clear(); eyes.clear(); deco.clear(); planks.clear(); flames.clear(); anims.clear(); plankSync = 0;
 		for (int cell = 0; cell < s.cur.length; cell++) {
 			if (s.cur[cell] > 0) add(cell);
 		}
@@ -180,6 +196,20 @@ public class SceneryView {
 			upper.add(lip);
 			deco.put(lip, cell);
 			upper.add(new FireFx(cell, t));
+		}
+
+		//964: the area lights move
+		int seq = -1, step = 1;
+		if (t == SceneryDefs.CANDEEIRO_) { seq = 0; step = 2; }
+		else if (t == SceneryDefs.WALL_FUNGI_) seq = 1;
+		else if (t == SceneryDefs.WALL_CRYSTAL_ || t == SceneryDefs.FIRE_CRYSTAL_) seq = 2;
+		else if (t == SceneryDefs.GEYSER_) { seq = 3; step = 2; }
+		else if (t == SceneryDefs.LAVA_ROCK_) seq = 4;
+		if (seq >= 0) {
+			int phase = Math.abs(cell * 13) % SEQ[seq].length;
+			anims.put(body, new int[]{Scenery.frameAt(cell), step, phase, seq});
+			Image top = tops.get(cell);
+			if (top != null) anims.put(top, new int[]{d.up, step, phase, seq});
 		}
 
 		if (d.searchable() && !Scenery.searched(cell)) {

@@ -130,7 +130,15 @@ public class AscensionChallenge extends Buff {
 				&& Dungeon.hero.buff(AscensionChallenge.class).stacks >= 2f){
 			for (Mob m : Dungeon.level.mobs){
 				if (m.alignment == Char.Alignment.ENEMY && m.distance(Dungeon.hero) > 8) {
-					m.beckon(Dungeon.hero.pos);
+					//seshpd 964: inside a safe room our hero's place is not given away - they roam somewhere random
+					if (com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom.hidden()) {
+						if (m.state != m.WANDERING || com.watabou.utils.Random.Int(10) == 0) {
+							int to = Dungeon.level.randomDestination(m);
+							if (to != -1) m.beckon(to);
+						}
+					} else {
+						m.beckon(Dungeon.hero.pos);
+					}
 				}
 			}
 		}

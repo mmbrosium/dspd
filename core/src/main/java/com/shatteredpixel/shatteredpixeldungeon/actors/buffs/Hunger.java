@@ -42,6 +42,11 @@ public class Hunger extends Buff implements Hero.Doom {
 
 	private float level;
 	private float partialDamage;
+	/** seshpd 964: after eating, hunger stays still for a while */
+	private int pause;
+	public static final int EAT_PAUSE = 30;
+	/** seshpd 964: with Pavor hunger grows 1.5x slower (food still fills the same share of the bar) */
+	public static final float PAVOR_PACE = 1f / 1.5f;
 
 	private static final String LEVEL			= "level";
 	private static final String PARTIALDAMAGE 	= "partialDamage";
@@ -51,6 +56,7 @@ public class Hunger extends Buff implements Hero.Doom {
 		super.storeInBundle(bundle);
 		bundle.put( LEVEL, level );
 		bundle.put( PARTIALDAMAGE, partialDamage );
+		bundle.put( "pause", pause );
 	}
 
 	@Override
@@ -58,6 +64,7 @@ public class Hunger extends Buff implements Hero.Doom {
 		super.restoreFromBundle( bundle );
 		level = bundle.getFloat( LEVEL );
 		partialDamage = bundle.getFloat(PARTIALDAMAGE);
+		pause = bundle.getInt("pause");
 	}
 
 	@Override
@@ -94,7 +101,10 @@ public class Hunger extends Buff implements Hero.Doom {
 				hungerDelay *= com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.hungerDelay(); //seshpd: carne seca
 				hungerDelay /= com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.hungerMult(target); //seshpd: placas de couro
 
-				float newLevel = level + (1f/hungerDelay) * com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.hungerMult(target); //962: asleep
+				if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) hungerDelay /= PAVOR_PACE; //seshpd 964: slower
+				float gain = (1f/hungerDelay) * com.shatteredpixel.shatteredpixeldungeon.seshpd.Sleep.hungerMult(target); //962: asleep
+				if (pause > 0) { pause--; gain = 0; }                                            //seshpd 964: just ate
+				float newLevel = level + gain;
 				if (newLevel >= STARVING) {
 
 					GLog.n( Messages.get(this, "onstarving") );
@@ -129,7 +139,11 @@ public class Hunger extends Buff implements Hero.Doom {
 
 	public void satisfy( float energy ) {
 		affectHunger( energy, false );
+		if (energy > 0 && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) pause = EAT_PAUSE; //seshpd 964
 	}
+
+	/** seshpd 964: turns left before hunger grows again */
+	public int pause() { return pause; }
 
 	public void affectHunger(float energy ){
 		affectHunger( energy, false );

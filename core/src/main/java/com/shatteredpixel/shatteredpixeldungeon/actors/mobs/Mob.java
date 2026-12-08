@@ -295,7 +295,8 @@ public abstract class Mob extends Char {
 		
 		boolean enemyInFOV = enemy != null && enemy.isAlive() && fieldOfView[enemy.pos] && enemy.invisible <= 0;
 		//958: nothing hunts the hero inside a safe room
-		if (enemyInFOV && alignment == Alignment.ENEMY && com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom.safe(enemy)) enemyInFOV = false;
+		if (enemyInFOV && alignment == Alignment.ENEMY && com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom.safe(enemy)
+				&& com.shatteredpixel.shatteredpixeldungeon.seshpd.SafeRoom.protects()) enemyInFOV = false;
 
 		//prevents action, but still updates enemy seen status
 		if (buff(Feint.AfterImage.FeintConfusion.class) != null){

@@ -118,7 +118,7 @@ public class Mind {
 		private int lastTier = 0;
 		private final HashSet<Integer> seen = new HashSet<>();   // feared enemies already met (not saved: a reload re-scares)
 
-		void change(float d) {
+		public void change(float d) {
 			value = Math.max(0, Math.min(MAX, value + d));
 			int t = tier();
 			if (t > lastTier && target instanceof Hero) {

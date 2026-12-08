@@ -49,7 +49,8 @@ public class SceneryDefs {
 			WALL_HOOKS_ = 34, WALL_TAP_ = 35, PAPERS_ = 36, OPEN_BOOK_ = 37, BURNED_BOOKS_ = 38, FOOD_SCRAPS_ = 39,
 			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45,
 			LAMP_ = 46, LAMP_POST_ = 47, SAFE_BED_ = 48, STASH_ = 49, DESK_ = 50, SAFE_SHELF_ = 51,
-			TORCH_ = 52, CAMPFIRE_ = 53, FIRE_BARREL_ = 54;   //960: light sources
+			TORCH_ = 52, CAMPFIRE_ = 53, FIRE_BARREL_ = 54,   //960: light sources
+			CANDEEIRO_ = 55, WALL_FUNGI_ = 56, WALL_CRYSTAL_ = 57, GEYSER_ = 58, LAVA_ROCK_ = 59, FIRE_CRYSTAL_ = 60;   //964: lights by area
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -204,6 +205,31 @@ public class SceneryDefs {
 					"Um barril de ferro cheio de lenha queimando. Ilumina bem longe.",
 					"As chamas sobem pela boca do barril. O ferro está quente demais para encostar.",
 					"Fuligem por toda a borda. Alguém alimenta esse fogo."),
+			//964: lights by area
+			new Def("o candeeiro", CANDEEIRO, CANDEEIRO_UP, SOLID, L_NONE,
+					"Um candeeiro de ferro fundido, com pé de degraus e uma lanterna de vidro no alto. Parece ter vindo de uma praça antiga.",
+					"A chama dentro do vidro treme. O ferro tem desenhos de folhas, já gastos pela ferrugem.",
+					"Alguém trouxe isso lá de cima, peça por peça. A prisão tinha pretensões."),
+			new Def("os fungos brilhantes", WALL_FUNGI, -1, WALL, L_NONE,
+					"Fungos minúsculos crescem nas frestas da pedra e brilham num verde-azulado. Pulsam devagar, como se respirassem.",
+					"Esporos luminosos flutuam perto da parede. É bonito, de um jeito meio inquietante.",
+					"Eles iluminam a sala dos dois lados da parede. Os mineiros usavam isso como lampião."),
+			new Def("os cristais", WALL_CRYSTAL, -1, WALL, L_NONE,
+					"Cristais azuis brotam de uma rachadura na parede. A luz deles vai e volta, escurece e clareia.",
+					"Frios ao toque. Brilham para os dois lados da parede.",
+					"Os anões arrancavam isso para vender. Estes sobraram."),
+			new Def("o feixe de luz", GEYSER, GEYSER_UP, FLOOR, L_NONE,
+					"Uma fenda fina no chão. De tempos em tempos, um raio violeta sobe dela até o teto.",
+					"Ficar em cima não faz nada, só arrepia os pelos do braço.",
+					"Magia antiga dos anões, ainda vazando da cidade."),
+			new Def("a rocha de lava", LAVA_ROCK, -1, SOLID, L_NONE,
+					"Uma rocha escura com veios de lava por dentro. Esquenta o ar, mas não queima quem passa perto.",
+					"A lava pulsa devagar nas rachaduras, como um coração.",
+					"Aqui embaixo até as pedras estão vivas."),
+			new Def("os cristais de fogo", FIRE_CRYSTAL, -1, SOLID, L_NONE,
+					"Cristais vermelhos saindo de uma base de basalto. Brilham como brasa e esfriam, e brilham de novo.",
+					"Quentes, mas não queimam. A luz deles é cor de sangue.",
+					"Dizem que nascem onde algum demônio morreu."),
 	};
 
 	static {
@@ -220,6 +246,8 @@ public class SceneryDefs {
 		DEFS[DESK_].scale = 0.92f;
 		DEFS[STASH_].scale = 0.9f;
 		DEFS[POTION_SHELF_].scale = 0.9f;
+		DEFS[LAVA_ROCK_].scale = 0.9f;
+		DEFS[FIRE_CRYSTAL_].scale = 0.9f;
 	}
 
 	public static Def get(int id) {

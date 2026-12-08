@@ -43,6 +43,10 @@ public class Lighting {
 	private static float[] ambient;
 	/** 963c: warmth (0-1): how much fire light reaches a cell (fires tint the place yellow-orange) */
 	private static float[] warm;
+	/** 964: the veil's colour per cell (weighted sum of the colours of the lights that reach it) */
+	private static float[] tintR, tintG, tintB, tintW;
+	/** 964: light colours: 1 fire (amber), 2 pale yellow (prison), 3 teal (fungi), 4 ice blue (crystals), 5 violet (city), 6 red-orange (halls) */
+	static final int[][] TINT = {{0, 0, 0}, {255, 150, 50}, {255, 226, 140}, {70, 232, 200}, {130, 196, 255}, {196, 110, 255}, {255, 84, 40}};
 	private static Level lightLevel;
 	private static float lightTime = -1;
 	private static int lightHeroPos = -1;
@@ -127,6 +131,11 @@ public class Lighting {
 		list.add(new float[]{cell, radius, strength, 0, 1});
 	}
 
+	/** 964: a coloured light (tint: see TINT) */
+	private static void tinted(ArrayList<float[]> list, int cell, float radius, float strength, int tint) {
+		list.add(new float[]{cell, radius, strength, 0, tint});
+	}
+
 	private static void compute(Level lv) {
 		int w = lv.width(), len = lv.length();
 		if (light == null || light.length != len) light = new float[len];
@@ -134,6 +143,8 @@ public class Lighting {
 		java.util.Arrays.fill(light, 0f);
 		if (warm == null || warm.length != len) warm = new float[len];
 		java.util.Arrays.fill(warm, 0f);
+		if (tintW == null || tintW.length != len) { tintR = new float[len]; tintG = new float[len]; tintB = new float[len]; tintW = new float[len]; }
+		java.util.Arrays.fill(tintR, 0f); java.util.Arrays.fill(tintG, 0f); java.util.Arrays.fill(tintB, 0f); java.util.Arrays.fill(tintW, 0f);
 
 		ArrayList<float[]> src = new ArrayList<>();
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
@@ -152,12 +163,19 @@ public class Lighting {
 			else if (t == Terrain.ALCHEMY)                        source(src, c, 2.2f, 0.6f);
 			if (sc != null) {
 				int st = Scenery.typeAt(c);
-				if (st == SceneryDefs.CANDLES_)          fire(src, c, 3.4f + flicker * 0.25f, 0.95f);
+				if (st == SceneryDefs.CANDLES_)          tinted(src, c, 3.4f + flicker * 0.25f, 0.95f, prison ? 2 : 1);
 				else if (st == SceneryDefs.LAMP_)        source(src, c, 3.8f + flicker * 0.25f, 0.95f);   // floor lantern
 				else if (st == SceneryDefs.LAMP_POST_)   source(src, c, 5.0f + flicker * 0.3f, 1f);      // lamp post
 				else if (st == SceneryDefs.TORCH_)       fire(src, c, 4.2f + flicker * 0.35f, 1f);     //960: wall torch
 				else if (st == SceneryDefs.CAMPFIRE_)    fire(src, c, 4.6f + flicker * 0.4f, 1f);
 				else if (st == SceneryDefs.FIRE_BARREL_) fire(src, c, 5.2f + flicker * 0.4f, 1f);
+				//964: lights by area
+				else if (st == SceneryDefs.CANDEEIRO_)   tinted(src, c, 5.0f + flicker * 0.3f, 1f, 2);
+				else if (st == SceneryDefs.WALL_FUNGI_)  tinted(src, c, 3.6f + Math.abs(flicker) * 0.3f, 0.9f, 3);
+				else if (st == SceneryDefs.WALL_CRYSTAL_) tinted(src, c, 4.0f + flicker * 0.2f, 0.95f, 4);
+				else if (st == SceneryDefs.GEYSER_)      tinted(src, c, 4.4f + flicker * 0.4f, 1f, 5);
+				else if (st == SceneryDefs.LAVA_ROCK_)   tinted(src, c, 3.8f + flicker * 0.3f, 0.95f, 6);
+				else if (st == SceneryDefs.FIRE_CRYSTAL_) tinted(src, c, 4.2f + flicker * 0.3f, 1f, 6);
 			}
 			if (fire != null && fire.volume > 0 && fire.cur[c] > 0) fire(src, c, 3.5f, 1f);
 		}
@@ -178,7 +196,11 @@ public class Lighting {
 					f = str * f * f * (3 - 2 * f);           // smooth falloff
 					int c = x + y * w;
 					light[c] = Math.min(1f, light[c] + f * (1f - light[c]));   // overlapping lights add softly
-					if (s[4] > 0) warm[c] = Math.min(1f, warm[c] + f * (1f - warm[c]));
+					if (s[4] > 0) {
+						warm[c] = Math.min(1f, warm[c] + f * (1f - warm[c]));
+						int[] col = TINT[(int) s[4]];
+						tintR[c] += f * col[0]; tintG[c] += f * col[1]; tintB[c] += f * col[2]; tintW[c] += f;
+					}
 				}
 			}
 		}
@@ -193,7 +215,10 @@ public class Lighting {
 	static int shadeColor(float l, int x, int y) { return shadeColor(l, 0f, x, y); }
 
 	/** 963c: ... and a yellow-orange veil where fire light reaches (it breathes with the flames) */
-	static int shadeColor(float l, float heat, int x, int y) {
+	static int shadeColor(float l, float heat, int x, int y) { return shadeColor(l, heat, 255, 150, 50, x, y); }
+
+	/** 964: the veil in any colour */
+	static int shadeColor(float l, float heat, int vr, int vg, int vb, int x, int y) {
 		float dark = 1f - l;
 		// a slow mist drifting over the dark parts
 		float mist = 0.10f * (float) Math.sin(mistTime * 0.6f + x * 0.55f + y * 0.35f)
@@ -206,9 +231,9 @@ public class Lighting {
 			float wa = WARM * heat * (0.85f + 0.15f * flicker);                 // the veil's own strength
 			float na = a + wa * (1f - a);
 			if (na > 0.001f) {
-				r = Math.round((r * a + 255 * wa * (1f - a)) / na);
-				g = Math.round((g * a + 150 * wa * (1f - a)) / na);
-				b = Math.round((b * a + 50 * wa * (1f - a)) / na);
+				r = Math.round((r * a + vr * wa * (1f - a)) / na);
+				g = Math.round((g * a + vg * wa * (1f - a)) / na);
+				b = Math.round((b * a + vb * wa * (1f - a)) / na);
 				a = na;
 			}
 		}
@@ -219,7 +244,15 @@ public class Lighting {
 	public static int shadeFor(int cell) {
 		if (!active() || Dungeon.level == null) return 0;
 		int w = Dungeon.level.width();
-		return shadeColor(at(cell), warmAt(cell), cell % w, cell / w);
+		return shadeAt(cell, at(cell), w);
+	}
+
+	/** 964: shade of a cell with its own light colour */
+	static int shadeAt(int c, float l, int w) {
+		float h = warmAt(c);
+		if (h <= 0.01f || tintW == null || c >= tintW.length || tintW[c] <= 0) return shadeColor(l, 0f, c % w, c / w);
+		float k = 1f / tintW[c];
+		return shadeColor(l, h, Math.round(tintR[c] * k), Math.round(tintG[c] * k), Math.round(tintB[c] * k), c % w, c / w);
 	}
 
 	/** 963c: strength of the fires' yellow-orange veil at full warmth */
@@ -295,7 +328,7 @@ public class Lighting {
 			for (int c = 0; c < lv.length(); c++) {
 				int col = 0;
 				boolean draw = !wallsOnly || isWallish(lv, c);
-				if (draw) col = shadeColor(light[c], warm[c], c % w, c / w);
+				if (draw) col = shadeAt(c, light[c], w);
 				p.drawPixel(c % w, c / w, col);
 			}
 			texture.bitmap(p);

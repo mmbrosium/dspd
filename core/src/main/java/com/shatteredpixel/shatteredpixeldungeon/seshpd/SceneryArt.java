@@ -87,4 +87,11 @@ public class SceneryArt {
 	//963: flame animation, 5 frames each (drawn over the torch / campfire / fire barrel)
 	public static final int FLAME_TORCH = 142, FLAME_CAMPFIRE = 147, FLAME_BARREL = 152;
 	public static final int FIRE_BARREL_LIP = 157, TORCH_LIP = 158, CAMPFIRE_LIP = 159;   //front lips, drawn over the flames
+	//964: lights by area (tools/light_regions.py)
+	public static final int CANDEEIRO = 160, CANDEEIRO_UP = 161;    //3 frames: low/up interleaved (160,161 / 162,163 / 164,165)
+	public static final int WALL_FUNGI = 166;     //3 looks x 4 frames
+	public static final int WALL_CRYSTAL = 178;   //3 looks x 4 brightness
+	public static final int GEYSER = 190, GEYSER_UP = 191;   //6 frames: low/up interleaved
+	public static final int LAVA_ROCK = 202;      //2 looks x 3 frames
+	public static final int FIRE_CRYSTAL = 208;   //2 looks x 4 brightness
 }

@@ -34,6 +34,8 @@ import com.watabou.noosa.Image;
 import com.watabou.utils.DeviceCompat;
 
 public class WndEditor extends Window {
+	private static int lastFire = -1;
+
 
 	static final int WIDTH_P = 124;
 	static final int WIDTH_L = 160;
@@ -300,15 +302,17 @@ public class WndEditor extends Window {
 				safe.setRect(0, pos, width, BTN_H);
 				pos = safe.bottom() + GAP;
 
-				//963: jump next to a torch / campfire / fire barrel (to look at the flames)
+				//963: jump next to a torch (964: cycles through every light of the floor) / campfire / fire barrel (to look at the flames)
 				RedButton fire = new RedButton("[teste] ir até um fogo", 7) {
 					@Override
 					protected void onClick() {
 						com.shatteredpixel.shatteredpixeldungeon.levels.Level l = Dungeon.level;
-						int start = Math.max(0, Dungeon.hero.pos + 1);
+						int start = (lastFire + 1) % l.length();
 						for (int k = 0; k < l.length(); k++) {
 							int c = (start + k) % l.length(), t = Scenery.typeAt(c);
-							if (t != SceneryDefs.TORCH_ && t != SceneryDefs.CAMPFIRE_ && t != SceneryDefs.FIRE_BARREL_) continue;
+							if (t != SceneryDefs.TORCH_ && t != SceneryDefs.CAMPFIRE_ && t != SceneryDefs.FIRE_BARREL_ && t < SceneryDefs.CANDEEIRO_) continue;   //964: and the area lights
+							lastFire = c;
+							GLog.i("[teste] " + Scenery.name(c));
 							for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
 								int d = c + n;
 								if (d < 0 || d >= l.length() || !l.passable[d] || com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(d) != null) continue;

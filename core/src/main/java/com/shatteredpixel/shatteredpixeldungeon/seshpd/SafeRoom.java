@@ -160,9 +160,16 @@ public class SafeRoom extends StandardRoom {
 
 	public static boolean safe(Char ch) { return ch != null && safe(ch.pos); }
 
+	/** 964: with the Amulet of Yendor in hand the safe rooms no longer protect (the climb back up is a challenge) */
+	public static boolean protects() { return !Campfire.amulet(); }
+
+	/** 964: ...but they still hide where our hero is: with the Amulet inside a safe room, nothing is called to them */
+	public static boolean hidden() { return Dungeon.hero != null && Campfire.amulet() && safe(Dungeon.hero.pos); }
+
 	/** monsters (not allies) never step into a safe room */
 	public static void blockMobs(Char ch, boolean[] passable) {
 		if (!(ch instanceof Mob) || ch.alignment != Char.Alignment.ENEMY || Dungeon.level == null) return;
+		if (!protects()) return;   //964
 		Blob b = Dungeon.level.blobs.get(Zone.class);
 		if (b == null || b.volume <= 0) return;
 		for (int i = 0; i < passable.length && i < b.cur.length; i++) if (b.cur[i] > 0) passable[i] = false;

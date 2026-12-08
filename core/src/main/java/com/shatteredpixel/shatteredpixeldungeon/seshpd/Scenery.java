@@ -69,6 +69,7 @@ public class Scenery extends Blob {
 		super.storeInBundle(bundle);
 		if (extra != null) bundle.put("seshpd_extra", extra);
 		bundle.put("seshpd_rooms", rooms);
+		Campfire.store(fires, bundle);   //964
 	}
 
 	@Override
@@ -76,7 +77,11 @@ public class Scenery extends Blob {
 		super.restoreFromBundle(bundle);
 		if (bundle.contains("seshpd_extra")) extra = bundle.getIntArray("seshpd_extra");
 		if (bundle.contains("seshpd_rooms")) rooms = bundle.getIntArray("seshpd_rooms");
+		Campfire.restore(fires, bundle);   //964
 	}
+
+	/** 964: what each campfire still has to give, by cell */
+	public java.util.HashMap<Integer, float[]> fires = new java.util.HashMap<>();
 
 	// ------------------------------------------------------------ queries
 	public static Scenery get() {
@@ -109,7 +114,7 @@ public class Scenery extends Blob {
 
 	/** 959: safe room furniture is clean, never mossy */
 	public static boolean clean(int type) {
-		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.FIRE_BARREL_;   //960: and the new light sources (no moss copy)
+		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.FIRE_CRYSTAL_;   //960: and the new light sources (no moss copy)
 	}
 
 	public static SceneryDefs.Def defAt(int cell) {
@@ -132,6 +137,7 @@ public class Scenery extends Blob {
 		SceneryDefs.Def d = defAt(cell);
 		int t = typeAt(cell);
 		if (t == SceneryDefs.SAFE_BED_ || t == SceneryDefs.STASH_) return true; //958: used, not searched
+		if (t == SceneryDefs.CAMPFIRE_) return true;   //964: cook / throw in the fire
 		return d != null && d.searchable();
 	}
 
@@ -142,6 +148,9 @@ public class Scenery extends Blob {
 		if (d == null) return -1;
 		int f = d.frame;
 		if (t == SceneryDefs.WALL_SHELF_L_ || t == SceneryDefs.WALL_SHELF_R_) f += 2 * (extraAt(cell) % 4);
+		if (t == SceneryDefs.WALL_FUNGI_ || t == SceneryDefs.WALL_CRYSTAL_) f += 4 * (extraAt(cell) % 3);   //964: looks
+		if (t == SceneryDefs.LAVA_ROCK_) f += 3 * (extraAt(cell) % 2);
+		if (t == SceneryDefs.FIRE_CRYSTAL_) f += 4 * (extraAt(cell) % 2);
 		return clean(t) ? f : regional(f);
 	}
 
@@ -177,6 +186,7 @@ public class Scenery extends Blob {
 		if (d.searchable()) {
 			txt += searched(cell) ? "\n\nVocê já vasculhou aqui." : "\n\nToque para vasculhar.";
 		}
+		if (t == SceneryDefs.CAMPFIRE_) txt += Campfire.status(cell);   //964
 		int on = extraAt(cell);
 		if (on > 0 && t >= SceneryDefs.TABLE_FAR_L_ && t <= SceneryDefs.TABLE_NEAR_R_) {
 			String[] things = {"uma caneca", "faca e garfo", "um prato com restos", "um pano sujo", "uma gaze manchada", "uma garrafa vazia"};
@@ -257,6 +267,7 @@ public class Scenery extends Blob {
 	public static float search(Hero hero, int cell) {
 		if (FountainRoom.isFountain(cell)) { FountainRoom.menu(hero, cell); return 0; } //959
 		if (Forage.at(cell)) return Forage.collect(hero, cell); //960
+		if (typeAt(cell) == SceneryDefs.CAMPFIRE_) { Campfire.menu(hero, cell); return 0; }   //964
 		Scenery blob = get();
 		int type = typeAt(cell);
 		SceneryDefs.Def d = SceneryDefs.get(type);

@@ -35,12 +35,16 @@ public class Thirst extends Buff {
 
 	private float level;
 	private float partialDamage;
+	/** 964: after drinking, thirst stays still for a while */
+	private int pause;
+	public static final int DRINK_PAUSE = 15;
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
 		super.storeInBundle(bundle);
 		bundle.put("level", level);
 		bundle.put("partialDamage", partialDamage);
+		bundle.put("pause", pause);
 	}
 
 	@Override
@@ -48,6 +52,7 @@ public class Thirst extends Buff {
 		super.restoreFromBundle(bundle);
 		level = bundle.getFloat("level");
 		partialDamage = bundle.getFloat("partialDamage");
+		pause = bundle.getInt("pause");
 	}
 
 	@Override
@@ -74,7 +79,9 @@ public class Thirst extends Buff {
 					partialDamage -= (int) partialDamage;
 				}
 			} else {
-				float newLevel = level + com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.hungerMult(hero) * Sleep.hungerMult(hero); //seshpd: placas de couro; 962 asleep
+				float gain = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.hungerMult(hero) * Sleep.hungerMult(hero); //seshpd: placas de couro; 962 asleep
+				if (pause > 0) { pause--; gain = 0; }                         //964: just drank
+				float newLevel = level + gain;
 				if (newLevel >= PARCHED) {
 					GLog.n("Você está sedento! A garganta arde.");
 					hero.damage(1, this);
@@ -95,13 +102,23 @@ public class Thirst extends Buff {
 	public void quench(float amount) {
 		float old = level;
 		level = Math.max(0, level - amount);
+		if (amount > 0) pause = DRINK_PAUSE;   //964
 		if (old >= THIRSTY && level < THIRSTY) GLog.p("Sua sede passou.");
+		BuffIndicator.refreshHero();
+	}
+
+	/** 964: the campfire's warmth - eases thirst without the after-drink pause */
+	public void relieve(float amount) {
+		level = Math.max(0, level - amount);
 		BuffIndicator.refreshHero();
 	}
 
 	public float level() {
 		return level;
 	}
+
+	/** 964: turns left before thirst grows again */
+	public int pause() { return pause; }
 
 	public boolean isThirsty() {
 		return level >= THIRSTY;

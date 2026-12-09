@@ -90,6 +90,7 @@ public class SlashFx extends Gizmo {
 		if (k == null) return;
 		Char target = Actor.findChar(cell);
 		boolean crit = target instanceof Mob && ((Mob) target).surprisedBy(h, true);
+		HitFx.lastCrit = crit;   //967
 		boolean heavy = k == Kind.CONTUNDENTE && (crit || (w instanceof Weapon && ((Weapon) w).STRReq(0) >= 16));
 		final int col = tint(w);
 		//the actor thread holds the sprite's lock here: build the swing on the render thread (else they deadlock)

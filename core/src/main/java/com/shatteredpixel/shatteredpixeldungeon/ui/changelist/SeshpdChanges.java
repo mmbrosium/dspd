@@ -26,6 +26,26 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//967
+		changes = new ChangeInfo("Maiores (967)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.MACE), "Efeitos de golpe por tier",
+				"Quando um golpe acerta, aparece um efeito em cima do alvo, de acordo com o tipo da arma e o _tier_ (1 a 5). O crítico usa o tier de cima.\n\n"
+				+ "_Contundente:_ estrela, faíscas, onda de choque, explosão de fogo e coluna de luz.\n"
+				+ "_Corte:_ meia-lua fina, grossa, com eco, em X e meia-lua grande com estilhaços.\n"
+				+ "_Estocada:_ faísca, losango, estrela com anel, anel duplo e estrela com linhas de velocidade."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Golpes dos inimigos em você",
+				"Cada golpe de inimigo que te acerta mostra o seu efeito: _mordida_ (mandíbula fechando), _garra_, _pinça_, _ferrão_, "
+				+ "_esmagar_, _chicote_ e _cuspe_."));
+
+		changes = new ChangeInfo("Correções (966d-967)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(ChangeIcons.V061_BUGFIX, com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene.class, "bugfixes"),
+				"- O golpe especial de um inimigo podia _travar o jogo_ de vez\n"
+				+ "- O jogo agora se chama _DSPD_ (Dread & Starvation Pixel Dungeon); os saves continuam onde estavam"));
+
 		//966
 		changes = new ChangeInfo("Maiores (966)", false, null);
 		changes.hardlight(0xCCCCCC);

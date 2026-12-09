@@ -112,10 +112,19 @@ public class SeshpdAttackFx extends Gizmo {
 		return enc == null ? null : MOVES.get(enc.getSimpleName());
 	}
 
+	/** 967: the blow an enemy is known for (its first move that is not a plain lunge) */
+	static Move primary(Char ch) {
+		Move[] m = movesFor(ch);
+		if (m == null) return null;
+		for (Move x : m) if (x != Move.LUNGE) return x;
+		return m[0];
+	}
+
 	/** called from CharSprite.attack */
 	public static void onAttack(CharSprite sprite, int cell) {
 		if (!Pavor.active()) return; //966 vanilla gate
 		Char ch = sprite.ch;
+		if (ch instanceof Mob) HitFx.lastMove.put(ch, null);   //967: the game's own attack unless a move is picked below
 		if (!(ch instanceof Mob) || Dungeon.hero == null || cell != Dungeon.hero.pos || sprite.parent == null) return;
 		if (!sprite.visible || sprite.isMoving) return;
 		Move[] moves = movesFor(ch);
@@ -131,6 +140,7 @@ public class SeshpdAttackFx extends Gizmo {
 		}
 		//966: the actor thread holds the sprite's lock here - adding to the scene from it deadlocked the game
 		final Move m = move;
+		HitFx.lastMove.put(ch, move);   //967
 		com.watabou.noosa.Game.runOnRenderThread(() -> { if (sprite.parent != null) sprite.parent.add(new SeshpdAttackFx(sprite, cell, m)); });
 	}
 

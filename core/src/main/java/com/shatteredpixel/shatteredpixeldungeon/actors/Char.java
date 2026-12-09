@@ -559,6 +559,7 @@ public abstract class Char extends Actor {
 				enemy.sprite.bloodBurstA(sprite.center(), effectiveDamage);
 				enemy.sprite.flash();
 			}
+			com.shatteredpixel.shatteredpixeldungeon.seshpd.HitFx.onHit(this, enemy);   //dspd 967: hit effect on the target
 
 			if (!enemy.isAlive() && visibleFight) {
 				if (enemy == Dungeon.hero) {

@@ -222,6 +222,7 @@ public abstract class Recipe {
 		new StewedMeat.twoMeat(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.FlaskRecipe(),   //seshpd 960
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.BarroRecipe(),
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Junk.RopeSplintRecipe(),   //965
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.RedRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.StrongRedRecipe(),   //2 reds stacked in one slot
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing960.YellowRecipe(),

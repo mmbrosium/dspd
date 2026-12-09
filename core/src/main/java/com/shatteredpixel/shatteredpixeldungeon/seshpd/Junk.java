@@ -106,6 +106,16 @@ public abstract class Junk extends Item {
 	}
 
 	public static class WornCloth extends Junk { { image = ItemSpriteSheet.SESHPD_JUNK+0; } @Override public String name() { return "pano gasto"; } @Override protected String flavor() { return "Um pedaço de pano puído, bom só pra forrar alguma coisa."; } @Override public int size() { return 1; } }
+	/** 965: pulled from vines or cobwebs on the walls - tralha for the blacksmith, and with a stick it makes a splint */
+	public static class Rope extends Junk {
+		{ image = ItemSpriteSheet.SESHPD_ROPE; }
+		@Override public String name() { return "corda improvisada"; }
+		@Override protected String flavor() { return "Cipó e fios de teia trançados até virar uma corda. Não aguenta peso, mas amarra bem.\n\nNo caldeirão, com um _graveto_, vira uma _tala_."; }
+		@Override public int size() { return 1; }
+	}
+	public static class RopeSplintRecipe extends com.shatteredpixel.shatteredpixeldungeon.items.Recipe.SimpleRecipe {
+		{ inputs = new Class[]{Rope.class, Healing960.Stick.class}; inQuantity = new int[]{1, 1}; cost = 0; output = Splint.class; outQuantity = 1; }
+	}
 	public static class Rag extends Junk { { image = ItemSpriteSheet.SESHPD_JUNK+1; } @Override public String name() { return "trapo"; } @Override protected String flavor() { return "Um trapo sujo e rasgado."; } @Override public int size() { return 1; } }
 	public static class Rust extends Junk { { image = ItemSpriteSheet.SESHPD_JUNK+2; } @Override public String name() { return "ferrugem"; } @Override protected String flavor() { return "Lascas de ferrugem que caíram de alguma coisa de ferro."; } @Override public int size() { return 1; } }
 	public static class OpenCan extends Junk { { image = ItemSpriteSheet.SESHPD_JUNK+3; } @Override public String name() { return "lata aberta"; } @Override protected String flavor() { return "Uma lata vazia, aberta à faca. O que tinha dentro sumiu faz tempo."; } @Override public int size() { return 1; } }

@@ -920,9 +920,11 @@ public class ItemSpriteSheet {
 	public static final int SESHPD_SPICE         = SESHPD4+30;
 	public static final int SESHPD_DISH          = SESHPD4+40;  //assado, sopa, sopa de legumes, fruta seca, picles, geleia
 	public static final int SESHPD_NACO          = SESHPD4+46;  //rato, bruto
+	public static final int SESHPD_ROPE          = SESHPD4+48;  //965: corda improvisada
 	static{
 		for (int i = SESHPD2; i <= SESHPD_JUNK+25; i++) assignItemRect(i, 16, 16);
 		for (int i = SESHPD4; i <= SESHPD_NACO+1; i++) assignItemRect(i, 16, 16);
+		assignItemRect(SESHPD_ROPE, 16, 16);
 		for (int i = SESHPD3; i <= SESHPD_MEAL+2; i++) assignItemRect(i, 16, 16);
 
 		assignItemRect(PADDED,         12, 12);

@@ -26,6 +26,56 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//965: in the base game's style, major and minor changes
+		changes = new ChangeInfo("Maiores (964-965)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.GREATAXE), "Golpes com peso",
+				"Cada arma tem seu efeito de golpe: _corte_ (espadas, machados, foices), _estocada_ (adagas, lanças) e _impacto_ "
+				+ "(maças, martelos). A cor do rastro segue a força do golpe, o _crítico_ faz um arco maior, e as armas pesadas dão um "
+				+ "pulinho e tremem a tela.\n\nOs inimigos que esmagam (brutos, golens, slimes) agora pulam _no próprio lugar_ e o "
+				+ "impacto aparece no chão."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_FLINT), "Fogueira",
+				"Uma fogueira por andar comum (não nos andares de chefe nem no anterior). Parado a até 2 quadrados dela, sem inimigos à "
+				+ "vista, ela devolve até _5% de cada atributo_: vida, fome, sede, mente e cansaço, uma vez por fogueira. O que já está "
+				+ "cheio vai para o resto.\n\nTocando nela: _cozinhar carne crua_ ou _jogar algo no fogo_. Examinar mostra o que ainda "
+				+ "pode dar."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_LAMP_LIT), "Luzes de cada região",
+				"Prisão: _candeeiros_ de ferro fundido. Cavernas: _fungos brilhantes_ e _cristais_ nas paredes, que acendem e apagam. "
+				+ "Cidade dos anões: _feixes de luz_ violeta saindo do chão. Profundezas: _rochas de lava_ e _cristais de fogo_."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.CHEST), "Depósitos de verdade",
+				"Peças novas de cenário: _barril aberto_ (com grãos), _barril enferrujado_, _barril quebrado_, _urna_, _urna velha_, "
+				+ "_urna quebrada_, _jarro_, _pote_, _pilha de pratos_ e _armário_ de duas portas (normal, quebrado e mofado).\n\n"
+				+ "Aparecem nos depósitos, cozinhas, refeitórios, salas da guarda e capelas, e soltas pelos andares. Barris dão comida e "
+				+ "temperos, urnas dão _moedas_ (às vezes uma pedra rúnica), jarros e potes dão _bebidas_ e armários um pouco de tudo."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_ROPE), "Vinhas, teias e corda",
+				"Esgoto e cavernas têm _vinhas_ e _teias_ nas paredes (na prisão, só teias). Puxe uma vez e ganhe uma _corda improvisada_.\n\n"
+				+ "A corda é _tralha_ para o ferreiro e, no caldeirão, _corda + graveto = tala_."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.AMULET), "Amuleto x quarto seguro",
+				"Com o Amuleto de Yendor em mãos os quartos seguros _não protegem mais_: inimigos podem entrar. Mas ainda escondem você: "
+				+ "dentro de um, nada é chamado até lá. As fogueiras também param de aquecer. A subida é um desafio."));
+
+		changes = new ChangeInfo("Menores (964-965)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_POT_POWDER), "Cerca de 100 ícones novos",
+				"Ervas, pós, poções, bebidas, comidas, ferramentas e tralhas redesenhados, em pixel art mais caprichada.\n\n"
+				+ "Poções _grandes_ usam o frasco redondo; as _menores_ (cura menor, tônicos, álcool) usam um _tubo_ fino, e a cruz da "
+				+ "cura menor agora é azul. Pederneira nova (pedra, fuzil de ferro e faíscas)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.SLEEP), "Fome e sede com pausa",
+				"Depois de comer, a fome fica parada por _30 turnos_; depois de beber, a sede por _15 turnos_. Ninguém fica com fome logo "
+				+ "depois de almoçar."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Painel de atributos",
+				"O painel do canto da tela usa letra um pouco maior no PC e o tamanho certo no celular."));
+
+		changes = new ChangeInfo("Correções (964-965)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(ChangeIcons.V061_BUGFIX, com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene.class, "bugfixes"),
+				"- O painel de atributos ficava _gigante_ no celular\n"
+				+ "- Dois pixels cinza dentro do frasco vazio\n"
+				+ "- Os tubos das poções menores sumiam quando reduzidos"));
+
 		changes = new ChangeInfo("Comidas e receitas (963)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);

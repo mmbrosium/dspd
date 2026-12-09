@@ -114,7 +114,7 @@ public class Scenery extends Blob {
 
 	/** 959: safe room furniture is clean, never mossy */
 	public static boolean clean(int type) {
-		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.FIRE_CRYSTAL_;   //960: and the new light sources (no moss copy)
+		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.WALL_WEB_;   //965: and storage (own looks)   //960: and the new light sources (no moss copy)
 	}
 
 	public static SceneryDefs.Def defAt(int cell) {
@@ -291,7 +291,13 @@ public class Scenery extends Blob {
 
 		float luck = SeshpdStory.intent == SeshpdStory.GREED ? 1.5f + SeshpdStory.progress() : 1f;
 		luck *= Lighting.lootMult(cell);   // you find more where you can see
-		Item found = Pavor.active() && d.name.equals("o barril") && Random.Float() < 0.2f * luck
+		if (d.loot == SceneryDefs.L_ROPE) {   //965: vines and webs always give a rope
+			Item rope = new Junk.Rope();
+			GLog.p("Você puxa " + d.name + " e trança uma " + rope.title() + ".");
+			if (!rope.doPickUp(hero, hero.pos)) Dungeon.level.drop(rope, hero.pos).sprite.drop();
+			return 1f;
+		}
+		Item found = Pavor.active() && d.name.startsWith("o barril") && d.loot == SceneryDefs.L_FOOD && Random.Float() < 0.2f * luck
 				? Food963.randomSpice() : loot(d.loot, luck);   //963: spices in barrels
 		if (found == null) {
 			GLog.i("Você vasculha " + d.name + ". Não encontrou nada.");
@@ -350,6 +356,14 @@ public class Scenery extends Blob {
 			case SceneryDefs.L_SHELF:       if (r < 0.15f * luck) return Generator.random(Random.Int(2) == 0 ? Generator.Category.POTION : Generator.Category.SCROLL); break;
 			case SceneryDefs.L_MED:         if (r < 0.20f * luck && Pavor.active()) return Pavor.randomMedical(); break;
 			case SceneryDefs.L_BONES:       if (r < 0.15f * luck) return Generator.random(); break;
+			//965: urns hold coins (and now and then a runestone), jugs and pots hold drinks, cabinets a bit of everything
+			case SceneryDefs.L_URN:         if (r < 0.35f * luck) return new Gold(Random.IntRange(8 + Dungeon.depth * 3, 20 + Dungeon.depth * 6));
+			                                if (r < 0.40f * luck) return Generator.random(Generator.Category.STONE); break;
+			case SceneryDefs.L_DRINK:       if (r < 0.15f * luck) return new Drinks.Water();
+			                                if (r < 0.30f * luck && Pavor.active()) return Healing962.randomDrink(); break;
+			case SceneryDefs.L_CABINET:     if (r < 0.10f * luck && Pavor.active()) return Junk.randomJunk();
+			                                if (r < 0.20f * luck) return Pavor.active() ? pavorFood() : Generator.random(Generator.Category.FOOD);
+			                                if (r < 0.28f * luck) return Generator.random(Random.Int(2) == 0 ? Generator.Category.POTION : Generator.Category.SCROLL); break;
 		}
 		if (Random.Float() < 0.15f * luck) return new Gold(Random.IntRange(5 + Dungeon.depth * 2, 15 + Dungeon.depth * 5));
 		if (Pavor.active() && Random.Float() < 0.06f * luck) return Pavor.randomMedical();

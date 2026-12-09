@@ -19,7 +19,8 @@ public class SceneryDefs {
 
 	/** loot tables used when searching */
 	public static final int L_NONE = -1, L_FOOD = 0, L_ANY = 1, L_WEAPON = 2, L_STONE = 3, L_SCROLL = 4,
-			L_POTION_FOOD = 5, L_MED = 6, L_SHELF = 7, L_BONES = 8;
+			L_POTION_FOOD = 5, L_MED = 6, L_SHELF = 7, L_BONES = 8,
+			L_URN = 9, L_DRINK = 10, L_CABINET = 11, L_ROPE = 12;   //965
 
 	public static class Def {
 		public final String name;      // with article, e.g. "o barril"
@@ -50,7 +51,10 @@ public class SceneryDefs {
 			CHAINS_ = 40, SHACKLES_ = 41, BALL_CHAIN_ = 42, CAULDRON_ = 43, TORTURE_TOP_ = 44, TORTURE_BOTTOM_ = 45,
 			LAMP_ = 46, LAMP_POST_ = 47, SAFE_BED_ = 48, STASH_ = 49, DESK_ = 50, SAFE_SHELF_ = 51,
 			TORCH_ = 52, CAMPFIRE_ = 53, FIRE_BARREL_ = 54,   //960: light sources
-			CANDEEIRO_ = 55, WALL_FUNGI_ = 56, WALL_CRYSTAL_ = 57, GEYSER_ = 58, LAVA_ROCK_ = 59, FIRE_CRYSTAL_ = 60;   //964: lights by area
+			CANDEEIRO_ = 55, WALL_FUNGI_ = 56, WALL_CRYSTAL_ = 57, GEYSER_ = 58, LAVA_ROCK_ = 59, FIRE_CRYSTAL_ = 60,   //964: lights by area
+			BARREL_OPEN_ = 61, BARREL_RUSTY_ = 62, BARREL_BROKEN_ = 63, URN_ = 64, URN_OLD_ = 65, URN_BROKEN_ = 66,
+			JUG_ = 67, POT_ = 68, PLATES_ = 69, CABINET_ = 70, CABINET_BROKEN_ = 71, CABINET_MOULD_ = 72,
+			WALL_VINES_ = 73, WALL_WEB_ = 74;   //965: storage
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -230,6 +234,64 @@ public class SceneryDefs {
 					"Cristais vermelhos saindo de uma base de basalto. Brilham como brasa e esfriam, e brilham de novo.",
 					"Quentes, mas não queimam. A luz deles é cor de sangue.",
 					"Dizem que nascem onde algum demônio morreu."),
+			//965: storage
+			new Def("o barril aberto", BARREL_OPEN, -1, SOLID, L_FOOD,
+					"Um barril sem tampa, cheio até a metade de grãos. Os ratos já descobriram.",
+					"Cheira a trigo velho e poeira. Lá no fundo pode ter algo melhor.",
+					"Alguém abriu e não fechou. Típico."),
+			new Def("o barril enferrujado", BARREL_RUSTY, -1, SOLID, L_FOOD,
+					"Os aros estão podres de ferrugem e a madeira escureceu de umidade.",
+					"Um fio de ferrugem escorre pelas tábuas. Ainda aguenta, por pouco.",
+					"Pela cor, está aqui embaixo há anos."),
+			new Def("o barril quebrado", BARREL_BROKEN, -1, SOLID, L_FOOD,
+					"Só sobrou o fundo. As tábuas estão espalhadas e os grãos pelo chão.",
+					"Alguém (ou alguma coisa) arrebentou este barril com vontade.",
+					"Entre as lascas ainda dá para catar alguma coisa."),
+			new Def("a urna", URN, -1, SOLID, L_URN,
+					"Uma urna de barro com tampa e pintura de losangos. Pesa mais do que parece.",
+					"Algo tilinta lá dentro quando você encosta.",
+					"Os antigos guardavam moedas assim. Ou cinzas."),
+			new Def("a urna velha", URN_OLD, -1, SOLID, L_URN,
+					"Uma urna desbotada, rachada de cima a baixo e com a boca lascada.",
+					"O barro está tão seco que esfarela na mão.",
+					"Já foi bonita. Hoje é só pó e rachaduras."),
+			new Def("a urna quebrada", URN_BROKEN, -1, FLOOR, L_URN,
+					"Cacos de uma urna espalhados pelo chão. O fundo ainda está de pé.",
+					"Alguém quebrou para ver o que tinha dentro. Talvez tenha sobrado algo.",
+					"Cuidado com os cacos."),
+			new Def("o jarro", JUG, -1, SOLID, L_DRINK,
+					"Um jarro de barro esmaltado de azul, com bico e alça.",
+					"Ainda tem um pouco de líquido no fundo. Cheira a... água? Talvez.",
+					"O esmalte está trincado, mas segura bem."),
+			new Def("o pote", POT, -1, SOLID, L_DRINK,
+					"Um pote azul com a boca coberta por um pano amarrado com barbante.",
+					"Conserva, mel ou coisa pior. Só abrindo para saber.",
+					"O barbante está firme. Quem amarrou queria guardar bem."),
+			new Def("os pratos", PLATES, -1, SOLID, L_FOOD,
+					"Uma pilha de pratos lascados e uma caneca em cima.",
+					"Alguns ainda têm restos de comida grudados.",
+					"Ninguém lava louça aqui embaixo."),
+			new Def("o armário", CABINET, CABINET_UP, SOLID, L_CABINET,
+					"Um armário de madeira com duas portas e puxadores de ferro.",
+					"As portas rangem. Lá dentro, prateleiras empoeiradas.",
+					"Bem feito. Alguém se importava com este lugar."),
+			new Def("o armário quebrado", CABINET_BROKEN, CABINET_BROKEN_UP, SOLID, L_CABINET,
+					"Uma das portas caiu e está escorada do lado. As prateleiras estão à mostra.",
+					"Alguém revirou tudo com pressa. Talvez tenha deixado algo para trás.",
+					"A dobradiça arrancada ainda balança."),
+			new Def("o armário mofado", CABINET_MOULD, CABINET_MOULD_UP, SOLID, L_CABINET,
+					"Um armário tomado de mofo verde, com cogumelos brotando no pé.",
+					"O cheiro de umidade é forte. Melhor não respirar fundo.",
+					"Seja o que for que tem lá dentro, está úmido."),
+			//965: pull them once and they give a rope
+			new Def("as vinhas", WALL_VINES, -1, WALL, L_ROPE,
+					"Cipós finos descem pela parede, presos nas frestas da pedra.",
+					"As vinhas são duras e compridas. Dariam uma boa corda.",
+					"Como algo cresce aqui sem sol? Melhor não pensar."),
+			new Def("a teia", WALL_WEB, -1, WALL, L_ROPE,
+					"Uma teia grossa no canto da parede. A dona não parece estar em casa.",
+					"Os fios são grossos como barbante. Enrolados, dariam uma corda.",
+					"Tem uma aranha pequena pendurada. Ela te encara."),
 	};
 
 	static {
@@ -248,6 +310,8 @@ public class SceneryDefs {
 		DEFS[POTION_SHELF_].scale = 0.9f;
 		DEFS[LAVA_ROCK_].scale = 0.9f;
 		DEFS[FIRE_CRYSTAL_].scale = 0.9f;
+		for (int id = BARREL_OPEN_; id <= PLATES_; id++) DEFS[id].scale = 0.9f;   //965
+		DEFS[JUG_].scale = 0.8f; DEFS[POT_].scale = 0.85f; DEFS[PLATES_].scale = 0.85f;
 	}
 
 	public static Def get(int id) {

@@ -94,4 +94,11 @@ public class SceneryArt {
 	public static final int GEYSER = 190, GEYSER_UP = 191;   //6 frames: low/up interleaved
 	public static final int LAVA_ROCK = 202;      //2 looks x 3 frames
 	public static final int FIRE_CRYSTAL = 208;   //2 looks x 4 brightness
+	//965: storage (tools/storage_props.py)
+	public static final int BARREL_OPEN = 216, BARREL_RUSTY = 217, BARREL_BROKEN = 218;
+	public static final int URN = 219, URN_OLD = 220, URN_BROKEN = 221;
+	public static final int JUG = 222, POT = 223, PLATES = 224;
+	public static final int CABINET = 225, CABINET_UP = 226, CABINET_BROKEN = 227, CABINET_BROKEN_UP = 228,
+			CABINET_MOULD = 229, CABINET_MOULD_UP = 230;
+	public static final int WALL_VINES = 231, WALL_WEB = 232;
 }

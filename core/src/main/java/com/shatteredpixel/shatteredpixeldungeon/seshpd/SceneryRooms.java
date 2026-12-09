@@ -82,6 +82,16 @@ public class SceneryRooms {
 			new Ctx(level, r).lights(n);
 		}
 
+		//965: vines and cobwebs on the walls (sewers and caves; only cobwebs in the prison) - they give a rope
+		if (Dungeon.depth <= 15) {
+			for (Room r : level.rooms()) {
+				if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
+				if (r.width() < 4 || Random.Int(4) != 0) continue;
+				boolean prison = Dungeon.depth >= 6 && Dungeon.depth <= 10;
+				new Ctx(level, r).wallSome(1, prison ? new int[]{WALL_WEB_} : new int[]{WALL_VINES_, WALL_VINES_, WALL_WEB_});
+			}
+		}
+
 		//964: one campfire per floor (not on boss floors nor the floor before them, which has the safe room's beds)
 		int dd = Dungeon.depth;
 		if (dd % 5 != 0 && dd % 5 != 4) {
@@ -399,14 +409,20 @@ public class SceneryRooms {
 		void paint(int theme) {
 			switch (theme) {
 				case SceneryTexts.DEPOSITO:
-					some(Random.IntRange(4, 7), true, false, true, BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, CRATE_STONE_);
+					some(Random.IntRange(4, 7), true, false, true, BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, CRATE_STONE_,
+							BARREL_OPEN_, BARREL_RUSTY_, URN_, URN_OLD_, POT_);   //965
+					if (Random.Int(2) == 0) tallTop(1, CABINET_, CABINET_BROKEN_, CABINET_MOULD_);
+					some(Random.IntRange(0, 1), true, false, true, BARREL_BROKEN_);
+					some(Random.IntRange(0, 1), false, true, false, URN_BROKEN_);
 					wallSome(Random.IntRange(1, 2), WALL_CRACK_, WALL_HOOKS_);
 					some(Random.IntRange(0, 2), false, true, false, PAPERS_, FOOD_SCRAPS_);
 					break;
 				case SceneryTexts.COZINHA:
 					if (!longTable()) some(1, false, true, true, TABLE_SET_);
 					some(1, true, false, true, CAULDRON_);
-					some(Random.IntRange(1, 2), true, false, true, BUCKET_, BARREL_, CRATE_FOOD_);
+					some(Random.IntRange(1, 2), true, false, true, BUCKET_, BARREL_, CRATE_FOOD_, BARREL_OPEN_);
+					some(Random.IntRange(1, 3), true, false, true, JUG_, POT_, PLATES_, URN_);   //965
+					if (Random.Int(3) == 0) tallTop(1, CABINET_, CABINET_BROKEN_);
 					wallShelf();
 					some(Random.IntRange(1, 2), false, true, false, FOOD_SCRAPS_);
 					break;
@@ -425,7 +441,8 @@ public class SceneryRooms {
 				case SceneryTexts.REFEITORIO:
 					if (!longTable()) { some(2, false, true, true, TABLE_SET_); some(2, false, true, true, CHAIR_); }
 					wallShelf();
-					some(Random.IntRange(1, 2), true, false, true, CANDLES_, BUCKET_, BARREL_);
+					some(Random.IntRange(1, 2), true, false, true, CANDLES_, BUCKET_, BARREL_, JUG_, PLATES_);
+					if (Random.Int(2) == 0) tallTop(1, CABINET_, CABINET_BROKEN_, CABINET_MOULD_);   //965
 					some(1, false, true, false, FOOD_SCRAPS_);
 					break;
 				case SceneryTexts.ARSENAL:
@@ -447,7 +464,8 @@ public class SceneryRooms {
 					tallTop(1, BOOKCASE_);
 					wallShelf();
 					some(Random.IntRange(1, 2), false, true, false, PAPERS_, OPEN_BOOK_);
-					some(1, true, false, true, CRATE_);
+					some(1, true, false, true, CRATE_, JUG_);
+					if (Random.Int(3) == 0) tallTop(1, CABINET_, CABINET_BROKEN_);   //965
 					break;
 				case SceneryTexts.TORTURA:
 					torture();
@@ -460,6 +478,7 @@ public class SceneryRooms {
 					pews();
 					some(1, false, true, false, OPEN_BOOK_);
 					some(1, true, false, true, STOOL_);
+					some(Random.IntRange(1, 2), true, false, true, URN_, URN_OLD_);   //965: offering urns
 					break;
 			}
 		}
@@ -480,7 +499,8 @@ public class SceneryRooms {
 		/** ordinary room: a few loose barrels and crates as before */
 		void scatter() {
 			int[] pool;
-			if (Dungeon.depth <= 15) pool = new int[]{BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, WEAPONS_, CRATE_STONE_};
+			if (Dungeon.depth <= 15) pool = new int[]{BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, WEAPONS_, CRATE_STONE_,
+					BARREL_OPEN_, BARREL_RUSTY_, BARREL_BROKEN_, URN_, URN_OLD_, URN_BROKEN_, POT_};   //965
 			else if (Dungeon.depth <= 20) pool = new int[]{BOOKCASE_, TABLE_, CHAIR_, BARREL_, CRATE_};
 			else pool = new int[]{RUBBLE_, RUBBLE_, BONES_};
 			int want = Random.IntRange(0, 2);
@@ -488,7 +508,7 @@ public class SceneryRooms {
 				if (want <= 0) break;
 				int id = pool[Random.Int(pool.length)];
 				if (id == BOOKCASE_ && c - w >= 0 && Scenery.typeAt0(level, c - w) >= 0) continue;
-				if (solid(c, id)) want--;
+				if (SceneryDefs.get(id).kind == FLOOR ? floor(c, id) : solid(c, id)) want--;
 			}
 		}
 

@@ -50,7 +50,7 @@ public class WndEditor extends Window {
 		super();
 		int width = width();
 
-		IconTitle title = new IconTitle(Icons.TALENT.get(), "Editor seshpd");
+		IconTitle title = new IconTitle(Icons.TALENT.get(), "Editor DSPD");
 		title.setRect(0, 0, width, 0);
 		add(title);
 		float pos = title.bottom() + 4;

@@ -42,7 +42,7 @@ android {
             }
         }
         release {
-            versionNameSuffix '-seshpd'
+            versionNameSuffix '-dspd'
             signingConfig signingConfigs.seshpd
 
             //These lines enable R8, which is a code shrinker/optimizer/obfuscator.

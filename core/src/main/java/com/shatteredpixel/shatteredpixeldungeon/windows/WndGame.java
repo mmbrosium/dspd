@@ -101,7 +101,7 @@ public class WndGame extends Window {
 		//seshpd: in-game editor (only in runs started with cheats on)
 		if (Dungeon.hero != null && Dungeon.hero.isAlive() && com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.cheats
 				&& com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) {   //966: only inside the challenge
-			addButton( curBtn = new RedButton( "Editor seshpd" ) {
+			addButton( curBtn = new RedButton( "Editor DSPD" ) {
 				@Override
 				protected void onClick() {
 					hide();

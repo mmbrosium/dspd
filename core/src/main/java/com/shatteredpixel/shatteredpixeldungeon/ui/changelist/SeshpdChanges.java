@@ -22,7 +22,7 @@ public class SeshpdChanges {
 
 	public static void addAllChanges(ArrayList<ChangeInfo> changeInfos) {
 
-		ChangeInfo changes = new ChangeInfo("seshpd", true, "Mudanças desta versão modificada (o registro original do jogo vem logo abaixo).");
+		ChangeInfo changes = new ChangeInfo("DSPD", true, "Dread & Starvation Pixel Dungeon. Mudanças desta versão modificada (o registro original do jogo vem logo abaixo).");
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
@@ -432,7 +432,7 @@ public class SeshpdChanges {
 
 		changes.addButton(new ChangeButton(Icons.SEED.get(), "Seed Finder",
 				"Na tela inicial: procure seeds com os itens que você quer e jogue com elas."));
-		changes.addButton(new ChangeButton(Icons.TALENT.get(), "Editor seshpd",
+		changes.addButton(new ChangeButton(Icons.TALENT.get(), "Editor DSPD",
 				"No menu da partida (se as trapaças estiverem ligadas): _Status_ (vida, força, nível, ouro, efeitos constantes), "
 				+ "_Itens_ (criar qualquer item, editar e excluir itens da mochila, níveis de -máx a +máx, artefatos +0 a +10) e "
 				+ "_Teleporte de andar_.\n\nNa seleção de herói: _Trapaças_ e _Modo dev_."));

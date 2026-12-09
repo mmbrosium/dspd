@@ -36,7 +36,7 @@ public class SeshpdChanges {
 				+ "Dura 3 lances. As piranhas também deixam carne quando morrem."));
 		changes.addButton(new ChangeButton(Icons.get(Icons.CHALLENGE_COLOR), "Tudo só no desafio",
 				"Sem o desafio _Pavor e Inanição_, o jogo volta a ser o original: golpes, animações, luz, cenário e mecânicas novas só "
-				+ "aparecem com ele ligado. Editor, painel de atributos e buscador de seed continuam sempre disponíveis."));
+				+ "aparecem com ele ligado. O _editor_, os números dos inimigos e os nomes novos das armaduras também. Painel de atributos e buscador de seed continuam sempre disponíveis."));
 
 		changes = new ChangeInfo("Menores (966)", false, null);
 		changes.hardlight(0xCCCCCC);

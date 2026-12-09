@@ -1239,7 +1239,8 @@ public abstract class Mob extends Char {
 
 	public String info(){
 		String desc = description();
-		String seshpdState = seshpdStateText(), seshpdStats = seshpdStatsText(); //seshpd 959
+		boolean seshpdOn = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active();   //966 vanilla gate
+		String seshpdState = seshpdOn ? seshpdStateText() : null, seshpdStats = seshpdOn ? seshpdStatsText() : null; //seshpd 959
 		if (seshpdStats != null) desc += "\n\n" + seshpdStats;
 		if (seshpdState != null) desc += "\n\n" + seshpdState;
 

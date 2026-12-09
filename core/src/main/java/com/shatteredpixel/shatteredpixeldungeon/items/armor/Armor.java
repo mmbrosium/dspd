@@ -662,12 +662,19 @@ public class Armor extends EquipableItem {
 	public String name() {
 		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
 			&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){
-				return Messages.get(HolyWard.class, "glyph_name", super.name());
+				return Messages.get(HolyWard.class, "glyph_name", seshpdBaseName());
 			} else {
-				String n = glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name( super.name() ) : super.name();
+				String n = glyph != null && (cursedKnown || !glyph.curse()) ? glyph.name( seshpdBaseName() ) : seshpdBaseName();
 				return com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.name(n, seshpdWear); //seshpd: danificado
 
 		}
+	}
+
+	//966: the renamed vanilla armours keep their original name outside the challenge
+	private String seshpdBaseName() {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && (getClass() == ScaleArmor.class || getClass() == PlateArmor.class))
+			return Messages.get(this, "seshpdname");
+		return super.name();
 	}
 	
 	@Override

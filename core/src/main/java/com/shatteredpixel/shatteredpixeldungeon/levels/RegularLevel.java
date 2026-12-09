@@ -721,19 +721,9 @@ public abstract class RegularLevel extends Level {
 		Random.popGenerator();
 
 
-		//951: two drops of lamp oil on every floor
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) {
-			for (int i = 0; i < 2; i++) drop(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Oil.Drop(), randomDropCell());
-			//952: a herb on every floor, often some fresh food, now and then a treat
-			drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.randomHerb(), randomDropCell());
-			drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Herb.randomHerb(), randomDropCell()); //962: more herbs
-			if (Random.Float() < 0.5f) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.randomChew(), randomDropCell());
-			if (Random.Float() < 0.25f) drop(new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.Rosemary(), randomDropCell());
-			if (Random.Float() < 0.6f) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.randomProduce(), randomDropCell()); //963: many fruits and vegetables
-			if (Random.Float() < 0.2f) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.randomSpice(), randomDropCell());
-			for (int i = com.watabou.utils.Random.IntRange(1, 3); i > 0; i--) drop(com.shatteredpixel.shatteredpixeldungeon.seshpd.Junk.randomJunk(), randomDropCell()); //961: junk on the floor (pockets are gone; the backpack grows in shops)
+			//966: no extra items on the floor any more (only what the dungeon makes): oil, herbs, produce, junk come from scenery and grass
 			if (com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.seshpdShouldDrop()) drop(new com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns(), randomDropCell()).type = com.shatteredpixel.shatteredpixeldungeon.items.Heap.Type.CHEST; //958
-			if (Random.Float() < 0.2f) drop(Random.Int(2) == 0 ? new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Cookie() : new com.shatteredpixel.shatteredpixeldungeon.seshpd.Produce.Bolacha(), randomDropCell());
 		}
 
 		//seshpd: Pavor e Inanição searchable scenery

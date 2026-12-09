@@ -337,6 +337,8 @@ public class Scenery extends Blob {
 					case 3: return new Healing960.YellowTonic();
 				}
 			}
+			//966: lamp oil lives in barrels, crates, shelves and cabinets now (no more drops on the floor)
+			if ((table == SceneryDefs.L_FOOD || table == SceneryDefs.L_ANY || table == SceneryDefs.L_SHELF || table == SceneryDefs.L_CABINET) && Random.Float() < 0.10f * luck) return new Oil.Drop();
 			if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_BONES || table == SceneryDefs.L_STONE) && Random.Float() < 0.12f * luck) {
 				return Random.Int(2) == 0 ? Healing960.randomJunk() : Junk.randomJunk(); //961: tralha too
 			}

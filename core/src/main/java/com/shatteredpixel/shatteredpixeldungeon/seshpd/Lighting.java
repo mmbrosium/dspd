@@ -72,7 +72,7 @@ public class Lighting {
 		ensure(true);
 		int hp = Dungeon.hero.pos;
 		for (int c = 0; c < fov.length && c < ambient.length; c++) {
-			if (fov[c] && ambient[c] < Shadows.DARK && Dungeon.level.distance(c, hp) > 1) fov[c] = false;   //960: 3x3 without the lamp
+			if (fov[c] && ambient[c] < Shadows.DARK && Dungeon.level.distance(c, hp) > 2) fov[c] = false;   //966: 5x5 without the lamp
 		}
 	}
 
@@ -150,7 +150,7 @@ public class Lighting {
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
 		boolean lit = Dungeon.hero.buff(Light.class) != null || Lamp.heroLit();
 		if (lit) source(src, Dungeon.hero.pos, 8.5f + flicker * 0.15f, 1f, 5.5f);   //963: lit lamp = normal sight (fully lit around you)
-		else     source(src, Dungeon.hero.pos, 1.9f, 0.9f, 0.6f);                    //963: out = only the 3x3 around you, round (corners dimmer)
+		else     source(src, Dungeon.hero.pos, 2.9f, 0.9f, 1.3f);                    //966: out = the 5x5 around you, round (corners dimmer)
 
 		boolean prison = lv instanceof PrisonLevel;
 		Scenery sc = Scenery.get();

@@ -27,7 +27,7 @@ import com.watabou.utils.Random;
 public class Forage extends Blob {
 
 	/** chance for each tall grass cell */
-	public static final float CHANCE = 0.10f;
+	public static final float CHANCE = 0.14f;   //966: a bit more (herbs come from here now)
 
 	@Override
 	protected void evolve() {
@@ -89,7 +89,9 @@ public class Forage extends Blob {
 		hero.sprite.turnTo(hero.pos, cell);
 		CellEmitter.get(cell).burst(LeafParticle.LEVEL_SPECIFIC, 4);
 		Sample.INSTANCE.play(Assets.Sounds.TRAMPLE, 0.8f, 1.2f);
-		Item found = Healing960.randomJunk();
+		//966: the grass is where herbs are now (they no longer lie on the floor)
+		float r = Random.Float();
+		Item found = r < 0.35f ? Herb.randomHerb() : r < 0.45f ? Healing962.randomChew() : r < 0.50f ? new Healing962.Rosemary() : Healing960.randomJunk();
 		GLog.p("Você remexe no mato e encontra: " + found.title() + ".");
 		if (!found.doPickUp(hero, hero.pos)) Dungeon.level.drop(found, hero.pos).sprite.drop();
 		return 1f;

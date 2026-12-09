@@ -62,6 +62,23 @@ public class AndroidLauncher extends AndroidApplication {
 	protected void onCreate (Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
+		//seshpd 966: keep the last crash in a file, the title screen shows it on the next start
+		final Thread.UncaughtExceptionHandler previous = Thread.getDefaultUncaughtExceptionHandler();
+		final java.io.File crashFile = new java.io.File(getFilesDir(), "seshpd_crash.txt");
+		Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+			@Override
+			public void uncaughtException(Thread thread, Throwable throwable) {
+				try {
+					java.io.StringWriter sw = new java.io.StringWriter();
+					throwable.printStackTrace(new java.io.PrintWriter(sw));
+					java.io.FileWriter fw = new java.io.FileWriter(crashFile);
+					fw.write(sw.toString());
+					fw.close();
+				} catch (Throwable ignored) {}
+				if (previous != null) previous.uncaughtException(thread, throwable);
+			}
+		});
+
 		try {
 			GdxNativesLoader.load();
 			FreeType.initFreeType();

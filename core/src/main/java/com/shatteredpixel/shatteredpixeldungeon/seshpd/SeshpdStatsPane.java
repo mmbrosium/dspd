@@ -38,6 +38,23 @@ public class SeshpdStatsPane extends Component {
 
 	public static boolean enabled() { return enabled; }
 
+	//966: compact by default - icon and number only; the names come back from the settings
+	private static final String KEY_NAMES = "seshpd_stats_names";
+	private static boolean names = SPDSettings.getBoolean(KEY_NAMES, false);
+	public static boolean names() { return names; }
+	public static void setNames(boolean value) { names = value; SPDSettings.put(KEY_NAMES, value); forceRefresh = true; }
+	private static boolean forceRefresh = false;
+
+	/** "Dano _1-8_" -> "_1-8_", "Lampião _aceso_ _719_ passos" -> "_719_", "Carga _9,9 kg / 20 kg_ (pesado)" -> "_9,9/20_" */
+	static String compact(String row) {
+		if (row == null || row.isEmpty()) return row;
+		int b = row.lastIndexOf('_');
+		int a = b > 0 ? row.lastIndexOf('_', b - 1) : -1;
+		if (a < 0) return row;
+		String v = row.substring(a + 1, b).replace(" kg", "").replace(" lb", "").replace(" / ", "/");
+		return "_" + v + "_";
+	}
+
 	public static void setEnabled(boolean value) {
 		enabled = value;
 		SPDSettings.put(KEY, value);
@@ -135,8 +152,10 @@ public class SeshpdStatsPane extends Component {
 		} catch (Throwable t) {
 			return;
 		}
-		String key = String.join("|", rows);
-		if (!key.equals(last)) {
+		if (!names) for (int i = 0; i < rows.length; i++) rows[i] = compact(rows[i]);
+		String key = String.join("|", rows) + names;
+		if (forceRefresh || !key.equals(last)) {
+			forceRefresh = false;
 			last = key;
 			shown = rows.length;
 			for (int i = 0; i < rows.length && i < ROWS; i++) {
@@ -153,6 +172,7 @@ public class SeshpdStatsPane extends Component {
 		if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);    // evasion: blue target
 		if (i == 7) ic.hardlight(0.35f, 0.65f, 1f);  // thirst: blue
 		if (i == 10 && !Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
+		if (i == 8 && !names && Shadows.hidden()) ic.hardlight(0.55f, 0.4f, 0.9f);   //966: hidden in the shadows (purple eye)
 		if (i == 11 && Dungeon.hero != null) {   //961: load tier colour
 			int t = Weight.tier(Dungeon.hero);
 			if (t == Weight.LIGHT) ic.hardlight(0.4f, 1f, 0.4f);

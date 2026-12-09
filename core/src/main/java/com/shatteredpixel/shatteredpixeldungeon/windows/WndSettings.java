@@ -226,6 +226,7 @@ public class WndSettings extends WndTabbed {
 		CheckBox chkLandscape;
 		CheckBox chkPhone; //seshpd 958
 		CheckBox chkPounds; //seshpd 961
+		CheckBox chkStatNames; //seshpd 966
 		ColorBlock sep2;
 		OptionSlider optBrightness;
 		OptionSlider optVisGrid;
@@ -285,6 +286,17 @@ public class WndSettings extends WndTabbed {
 			};
 			chkPounds.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.Weight.pounds());
 			add(chkPounds);
+
+			//seshpd 966: the stats panel shows icon + number; names only if asked for
+			chkStatNames = new CheckBox("Nomes no painel de atributos") {
+				@Override
+				protected void onClick() {
+					super.onClick();
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.setNames(checked());
+				}
+			};
+			chkStatNames.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.names());
+			add(chkStatNames);
 
 			if (DeviceCompat.isAndroid()) {
 				chkLandscape = new CheckBox(Messages.get(this, "landscape")) {
@@ -367,6 +379,10 @@ public class WndSettings extends WndTabbed {
 			if (chkPounds != null) {
 				chkPounds.setRect(0, bottom + GAP, width, BTN_HEIGHT);
 				bottom = chkPounds.bottom();
+			}
+			if (chkStatNames != null) {
+				chkStatNames.setRect(0, bottom + GAP, width, BTN_HEIGHT);
+				bottom = chkStatNames.bottom();
 			}
 
 			if (chkLandscape != null) {

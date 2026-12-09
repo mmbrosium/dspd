@@ -322,6 +322,20 @@ public class TitleScene extends PixelScene {
 			com.shatteredpixel.shatteredpixeldungeon.seshpd.WndSeedGame.openFinder = false;
 			addToFront(new WndSeedFinder());
 		}
+		//seshpd 966: the game closed last time - show what broke (screenshot it for the developer)
+		try {
+			com.badlogic.gdx.files.FileHandle crash = com.badlogic.gdx.Gdx.files.local("seshpd_crash.txt");
+			if (crash.exists()) {
+				String t = crash.readString();
+				crash.delete();
+				t = t.replaceAll("\\(.*:([0-9]*)\\)", "($1)").replace("com.shatteredpixel.shatteredpixeldungeon.", "")
+						.replace("com.watabou.", "").replace("com.badlogic.gdx.", "").replace("\t", " ");
+				if (t.length() > 1400) t = t.substring(0, 1400) + "...";
+				addToFront(new com.shatteredpixel.shatteredpixeldungeon.windows.WndTitledMessage(
+						com.shatteredpixel.shatteredpixeldungeon.ui.Icons.get(com.shatteredpixel.shatteredpixeldungeon.ui.Icons.WARNING),
+						"O jogo fechou da última vez", "Tire um print disto e mande pro desenvolvedor:\n\n" + t));
+			}
+		} catch (Exception ignored) {}
 	}
 
 	private float uiAlpha;

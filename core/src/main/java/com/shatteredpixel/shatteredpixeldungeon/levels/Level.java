@@ -227,7 +227,7 @@ public abstract class Level implements Bundlable {
 			addItemToSpawn(Generator.random(Generator.Category.FOOD));
 
 			//seshpd: Pavor e Inanição puts 1-2 treatment items on each floor
-			if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.depth > 0) {
+			if (false && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.depth > 0) {   //966: off, they come from scenery now
 				int meds = 1 + Random.Int(2);
 				for (int m = 0; m < meds; m++) addItemToSpawn(com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.randomMedical());
 			}

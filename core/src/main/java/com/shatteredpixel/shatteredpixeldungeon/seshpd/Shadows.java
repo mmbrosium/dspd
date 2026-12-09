@@ -19,6 +19,8 @@ import com.shatteredpixel.shatteredpixeldungeon.actors.hero.Hero;
 import com.shatteredpixel.shatteredpixeldungeon.utils.GLog;
 
 public class Shadows {
+	private static boolean told = false;   //966
+
 
 	/** below this much light (without the hero's glow) a place counts as shadow */
 	public static final float DARK = 0.25f;
@@ -47,8 +49,8 @@ public class Shadows {
 		lastPos = h.pos;
 		acted = false;
 		boolean hid = hidden();
-		if (hid && !wasHidden) GLog.i("Você fica parado nas sombras. Fica difícil te ver.");
-		else if (!hid && wasHidden && still == 0 && Lighting.active()) GLog.i("Você sai das sombras.");
+		//966: said once per session only (the panel shows "nas sombras"), it was flooding the log
+		if (hid && !wasHidden && !told) { told = true; GLog.i("Você fica parado nas sombras. Fica difícil te ver (o painel mostra \"nas sombras\")."); }
 		wasHidden = hid;
 	}
 

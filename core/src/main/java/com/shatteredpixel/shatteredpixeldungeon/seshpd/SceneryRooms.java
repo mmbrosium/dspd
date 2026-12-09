@@ -236,17 +236,25 @@ public class SceneryRooms {
 				}
 			}
 			Random.shuffle(open);
-			for (int c : open) if (solid(c, SceneryDefs.CAMPFIRE_)) return true;
+			for (int c : open) if (!tooClose(c) && solid(c, SceneryDefs.CAMPFIRE_)) return true;   //966: away from other fires
 			return false;
 		}
 
+		/** 966: any light source within 3 steps, anywhere on the floor (not only the ones this room placed) */
 		private boolean tooClose(int c) {
-			for (int o : used) {
-				int t = Scenery.typeAt0(level, o);
-				if ((t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_ || t == SceneryDefs.CANDLES_ || t == SceneryDefs.TORCH_
-						|| t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_ || t >= SceneryDefs.CANDEEIRO_) && level.distance(o, c) < 4) return true;
+			int w = level.width(), cx = c % w, cy = c / w;
+			for (int y = Math.max(0, cy - 3); y <= Math.min(level.height() - 1, cy + 3); y++) {
+				for (int x = Math.max(0, cx - 3); x <= Math.min(w - 1, cx + 3); x++) {
+					int o = x + y * w;
+					if (o != c && isLight(Scenery.typeAt0(level, o)) && level.distance(o, c) < 4) return true;
+				}
 			}
 			return false;
+		}
+
+		static boolean isLight(int t) {
+			return t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_ || t == SceneryDefs.CANDLES_ || t == SceneryDefs.TORCH_
+					|| t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_ || (t >= SceneryDefs.CANDEEIRO_ && t <= SceneryDefs.FIRE_CRYSTAL_);
 		}
 
 		boolean nearWall(int c) {

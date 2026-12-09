@@ -129,7 +129,9 @@ public class SeshpdAttackFx extends Gizmo {
 			if (Random.Int(4) == 0) return;   // the game's own attack
 			move = Random.element(moves);
 		}
-		sprite.parent.add(new SeshpdAttackFx(sprite, cell, move));
+		//966: the actor thread holds the sprite's lock here - adding to the scene from it deadlocked the game
+		final Move m = move;
+		com.watabou.noosa.Game.runOnRenderThread(() -> { if (sprite.parent != null) sprite.parent.add(new SeshpdAttackFx(sprite, cell, m)); });
 	}
 
 	// ------------------------------------------------------------ instance

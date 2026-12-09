@@ -133,6 +133,7 @@ public class Armor extends EquipableItem {
 	}
 
 	public float seshpdDefenseMult(){
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return 1f; //966 vanilla gate
 		switch (weight){
 			case LIGHT: return 0.75f;
 			case HEAVY: return (seshpdAffinity() ? 1.35f : 1.25f) + (seshpdPolished() ? 0.15f : 0f)
@@ -142,6 +143,7 @@ public class Armor extends EquipableItem {
 	}
 
 	public int seshpdEvasionBonus(int lvl){
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return 0; //966 vanilla gate
 		float f;
 		switch (weight){
 			case LIGHT: f = (seshpdAffinity() ? 1.5f : 1f) + (seshpdPolished() ? 0.5f : 0f); break;
@@ -699,6 +701,7 @@ public class Armor extends EquipableItem {
 
 		info += com.shatteredpixel.shatteredpixeldungeon.seshpd.Wear.info(this); //seshpd: danificado
 		//seshpd: explain the armour weight
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) { //966 vanilla gate
 		if (weight == Weight.LIGHT){
 			info += "\n\nArmadura _leve_: protege menos, mas aumenta sua esquiva.";
 		} else if (weight == Weight.HEAVY){
@@ -716,6 +719,7 @@ public class Armor extends EquipableItem {
 		if (SeshpdArmorPerks.desc(this) != null){ //seshpd: armour traits
 			info += "\n\n" + SeshpdArmorPerks.desc(this);
 		}
+		} //966 vanilla gate
 
 		if (isEquipped(Dungeon.hero) && !hasCurseGlyph() && Dungeon.hero.buff(HolyWard.HolyArmBuff.class) != null
 				&& (Dungeon.hero.subClass != HeroSubClass.PALADIN || glyph == null)){

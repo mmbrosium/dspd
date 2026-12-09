@@ -105,7 +105,7 @@ public enum HeroClass {
 		Talent.initClassTalents(hero);
 
 		//seshpd: every hero starts with their own armour
-		Item i = SeshpdArmors.starting(this).identify();
+		Item i = (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.starting(this) : new ClothArmor()).identify(); //966 vanilla gate
 		if (!Challenges.isItemBlocked(i)) hero.belongings.armor = (Armor)i;
 
 		i = new Food();

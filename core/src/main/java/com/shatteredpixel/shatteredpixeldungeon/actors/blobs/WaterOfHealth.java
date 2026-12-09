@@ -56,6 +56,7 @@ public class WaterOfHealth extends WellWater {
 
 		PotionOfHealing.cure( hero );
 		//seshpd: the well of health removes every ailment, and quenches thirst
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) //966 vanilla gate
 		for (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b : hero.buffs()) {
 			if (b.type == com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE
 					&& !(b instanceof com.shatteredpixel.shatteredpixeldungeon.actors.buffs.LostInventory)

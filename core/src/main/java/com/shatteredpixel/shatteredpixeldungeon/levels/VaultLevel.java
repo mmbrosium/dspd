@@ -335,16 +335,16 @@ public class VaultLevel extends CityLevel {
 		switch (lootTier) {
 			default:
 			case 0:
-				loot = SeshpdArmors.ofTier(2); //seshpd
+				loot = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(2) : new LeatherArmor(); //seshpd; 966 vanilla gate
 				break;
 			case 1:
-				loot = SeshpdArmors.ofTier(3); //seshpd
+				loot = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(3) : new MailArmor(); //seshpd; 966 vanilla gate
 				break;
 			case 2:
-				loot = SeshpdArmors.ofTier(4); //seshpd
+				loot = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(4) : new ScaleArmor(); //seshpd; 966 vanilla gate
 				break;
 			case 3:
-				loot = SeshpdArmors.ofTier(5); //seshpd
+				loot = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(5) : new PlateArmor(); //seshpd; 966 vanilla gate
 				break;
 		}
 		//skip duplicate check, only 1 armor per tier atm anyway

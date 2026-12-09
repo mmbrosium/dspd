@@ -259,14 +259,21 @@ public abstract class Recipe {
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.PotYY2Recipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.StrongYellowRecipe(),
 		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Healing962.MealRecipe(),
-		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe()   //963
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Food963.SoupRecipe(),   //963
+		new com.shatteredpixel.shatteredpixeldungeon.seshpd.Fishing.NetRecipe()   //966
 	};
 	
+	//966 vanilla gate: the mod's own recipes only exist with the Pavor challenge
+	private static boolean seshpdOff(Recipe r){ //966 vanilla gate
+		return !com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && r.getClass().getName().startsWith("com.shatteredpixel.shatteredpixeldungeon.seshpd."); //966 vanilla gate
+	} //966 vanilla gate
+
 	public static ArrayList<Recipe> findRecipes(ArrayList<Item> ingredients){
 
 		ArrayList<Recipe> result = new ArrayList<>();
 
 		for (Recipe recipe : variableRecipes){
+			if (seshpdOff(recipe)) continue; //966 vanilla gate
 			if (recipe.testIngredients(ingredients)){
 				result.add(recipe);
 			}
@@ -274,6 +281,7 @@ public abstract class Recipe {
 
 		if (ingredients.size() == 1){
 			for (Recipe recipe : oneIngredientRecipes){
+				if (seshpdOff(recipe)) continue; //966 vanilla gate
 				if (recipe.testIngredients(ingredients)){
 					result.add(recipe);
 				}
@@ -281,6 +289,7 @@ public abstract class Recipe {
 			
 		} else if (ingredients.size() == 2){
 			for (Recipe recipe : twoIngredientRecipes){
+				if (seshpdOff(recipe)) continue; //966 vanilla gate
 				if (recipe.testIngredients(ingredients)){
 					result.add(recipe);
 				}
@@ -288,6 +297,7 @@ public abstract class Recipe {
 			
 		} else if (ingredients.size() == 3){
 			for (Recipe recipe : threeIngredientRecipes){
+				if (seshpdOff(recipe)) continue; //966 vanilla gate
 				if (recipe.testIngredients(ingredients)){
 					result.add(recipe);
 				}

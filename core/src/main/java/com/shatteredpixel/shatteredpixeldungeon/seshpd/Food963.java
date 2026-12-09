@@ -281,23 +281,26 @@ public class Food963 {
 	// ================================================================ naco (small cut of meat from enemies)
 
 	public static class Naco extends MysteryMeat {
-		public int kind = 0;   // 0 rat, 1 brute
+		public int kind = 0;   // 0 rat, 1 brute, 2 fish, 3 piranha (966)
+		public static final int FISH = 2, PIRANHA = 3;
 		{ apply(); }
 		public Naco() {}
 		public Naco(int kind) { this.kind = kind; apply(); }
 		void apply() {
-			image = ItemSpriteSheet.SESHPD_NACO + (kind == 1 ? 1 : 0);
-			energy = kind == 1 ? Hunger.HUNGRY / 3f : Hunger.HUNGRY / 5f;
+			image = kind >= FISH ? ItemSpriteSheet.SESHPD_FISH + (kind - FISH) : ItemSpriteSheet.SESHPD_NACO + (kind == 1 ? 1 : 0);
+			energy = kind == 1 ? Hunger.HUNGRY / 3f : kind == FISH ? Hunger.HUNGRY / 3f : kind == PIRANHA ? Hunger.HUNGRY / 4f : Hunger.HUNGRY / 5f;
 		}
 		@Override public boolean freshFem() { return false; }
 		@Override public String name() {
-			String n = kind == 1 ? "naco de bruto" : "naco de rato";
+			String n = kind == 1 ? "naco de bruto" : kind == FISH ? "peixe cru" : kind == PIRANHA ? "carne de piranha" : "naco de rato";
 			if (Fresh.active(this) && freshStage > 0) n += " " + Fresh.stageName(this);
 			if (freshHerb != 0) n += " com " + Healing960.herbName(freshHerb);
 			return n;
 		}
 		@Override public String desc() {
 			return (kind == 1 ? "Um naco de carne cortado de um gnoll bruto. Duro e fibroso, mas dá pra aproveitar."
+					: kind == FISH ? "Um peixe pálido das águas da masmorra. Ainda se mexe um pouco."
+					: kind == PIRANHA ? "Um pedaço de piranha, cheio de espinhas. Os dentes ficaram de lembrança."
 					: "Um pedacinho de carne de rato. Pouca coisa, e crua dá medo.")
 					+ "\n\nCarne crua: comer assim é arriscado. Melhor cozinhar, ou usar no caldeirão com _tempero + um vegetal_ para uma _refeição completa_."
 					+ Fresh.descLine(this);
@@ -315,6 +318,7 @@ public class Food963 {
 		if (m instanceof Rat && Random.Float() < 0.25f) n = new Naco(0);
 		else if (m instanceof Brute && Random.Float() < 0.5f) n = new Naco(1);
 		if (n != null) com.shatteredpixel.shatteredpixeldungeon.Dungeon.level.drop(n, m.pos).sprite.drop();
+		Fishing.mobDied(m);   //966
 	}
 
 	// ================================================================ recipes
@@ -439,7 +443,7 @@ public class Food963 {
 		if (i instanceof Crop) return CROP_COUNT;
 		if (i instanceof Spice) return SPICES.length;
 		if (i instanceof Dish) return GELEIA + 1;
-		if (i instanceof Naco) return 2;
+		if (i instanceof Naco) return 4;
 		return 1;
 	}
 	private static final String[] DISH_ING = {"abóbora", "tomate", "", "manga", "pepino", "morango"};

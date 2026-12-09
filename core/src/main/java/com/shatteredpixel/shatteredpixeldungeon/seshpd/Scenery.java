@@ -329,6 +329,8 @@ public class Scenery extends Blob {
 		if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_SHELF) && Random.Float() < 0.04f * luck) return new WearFixer.PolishCream();
 		//960: healing - flasks and herb potions on shelves, tables and medical spots; junk in rubble, bones and nests
 		if (Pavor.active()) {
+			//966: a fishing net, now and then, among crates, shelves and cabinets
+			if ((table == SceneryDefs.L_ANY || table == SceneryDefs.L_SHELF || table == SceneryDefs.L_CABINET) && Random.Float() < 0.025f * luck) return new Fishing.Net();
 			if ((table == SceneryDefs.L_SHELF || table == SceneryDefs.L_POTION_FOOD || table == SceneryDefs.L_MED) && Random.Float() < 0.08f * luck) {
 				switch (Random.chances(new float[]{4, 3, 1, 1})) {
 					case 0: default: return new Oil.Empty();

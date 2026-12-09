@@ -47,7 +47,7 @@ public class PotionBandolier extends Bag {
 	}
 
 	public int capacity(){
-		return 38; //seshpd 959: twice the room
+		return com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? 38 : 19; //seshpd 959: twice the room; 966 vanilla gate
 	}
 
 	@Override

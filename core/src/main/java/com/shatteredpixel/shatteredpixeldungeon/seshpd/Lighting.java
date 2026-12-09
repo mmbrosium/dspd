@@ -328,10 +328,30 @@ public class Lighting {
 			for (int c = 0; c < lv.length(); c++) {
 				int col = 0;
 				boolean draw = !wallsOnly || isWallish(lv, c);
-				if (draw) col = shadeAt(c, light[c], w);
+				if (draw) col = shadeAt(c, wallsOnly ? wallLight(lv, c, w) : light[c], w);
 				p.drawPixel(c % w, c / w, col);
 			}
 			texture.bitmap(p);
+		}
+
+		/** 966: a wall is lit by the floor in front of it: its top edge and the corners take the light of the
+		 *  floor below / beside them, so the room outline stays readable instead of fading into the dark */
+		private static float wallLight(Level lv, int c, int w) {
+			int cx = c % w, cy = c / w, h = lv.height();
+			float l = light[c];
+			for (int dy = -1; dy <= 3; dy++) {
+				int y = cy + dy;
+				if (y < 0 || y >= h) continue;
+				for (int dx = -1; dx <= 1; dx++) {
+					int x = cx + dx;
+					if (x < 0 || x >= w) continue;
+					int o = x + y * w;
+					if (isWallish(lv, o)) continue;
+					float k = dy <= 1 ? 0.95f : dy == 2 ? 0.85f : 0.75f;
+					l = Math.max(l, light[o] * k);
+				}
+			}
+			return l;
 		}
 
 		private static boolean isWallish(Level lv, int c) {

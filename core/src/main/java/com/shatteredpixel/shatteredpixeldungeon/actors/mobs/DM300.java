@@ -589,7 +589,7 @@ public class DM300 extends Mob {
 		}
 
 		//seshpd: plus the large dwarven shard
-		Dungeon.level.drop( new BigShard(), pos ).sprite.drop( pos );
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) Dungeon.level.drop( new BigShard(), pos ).sprite.drop( pos ); //966 vanilla gate
 
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){

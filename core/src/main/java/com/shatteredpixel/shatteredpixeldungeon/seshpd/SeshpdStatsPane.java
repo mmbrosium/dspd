@@ -38,12 +38,21 @@ public class SeshpdStatsPane extends Component {
 
 	public static boolean enabled() { return enabled; }
 
-	//966: compact by default - icon and number only; the names come back from the settings
-	private static final String KEY_NAMES = "seshpd_stats_names";
-	private static boolean names = SPDSettings.getBoolean(KEY_NAMES, false);
-	public static boolean names() { return names; }
-	public static void setNames(boolean value) { names = value; SPDSettings.put(KEY_NAMES, value); forceRefresh = true; }
+	//966: 3 modes - 0 icon + number (default), 1 short code + number ("VDA 100%"), 2 full names
+	private static final String KEY_MODE = "seshpd_stats_mode";
+	public static final String[] MODE_NAMES = {"Ícones", "Siglas", "Nomes"};
+	private static int mode = SPDSettings.getInt(KEY_MODE, SPDSettings.getBoolean("seshpd_stats_names", false) ? 2 : 0, 0, 2);
+	public static int mode() { return mode; }
+	public static void setMode(int value) { mode = Math.max(0, Math.min(2, value)); SPDSettings.put(KEY_MODE, mode); forceRefresh = true; }
+	public static boolean names() { return mode == 2; }
 	private static boolean forceRefresh = false;
+	private static final String[] CODES = {"DAN", "PRE", "ESQ", "DEF", "VEL", "VDA", "FOM", "SED", "VIS", "MEN", "LAM", "CAR"};
+
+	static String shortRow(String row, int i) {
+		if (row == null || row.isEmpty()) return row;
+		String v = compact(row);
+		return mode == 1 && i < CODES.length ? CODES[i] + " " + v : v;
+	}
 
 	/** "Dano _1-8_" -> "_1-8_", "Lampião _aceso_ _719_ passos" -> "_719_", "Carga _9,9 kg / 20 kg_ (pesado)" -> "_9,9/20_" */
 	static String compact(String row) {
@@ -152,8 +161,8 @@ public class SeshpdStatsPane extends Component {
 		} catch (Throwable t) {
 			return;
 		}
-		if (!names) for (int i = 0; i < rows.length; i++) rows[i] = compact(rows[i]);
-		String key = String.join("|", rows) + names;
+		if (mode != 2) for (int i = 0; i < rows.length; i++) rows[i] = shortRow(rows[i], i);
+		String key = String.join("|", rows) + mode;
 		if (forceRefresh || !key.equals(last)) {
 			forceRefresh = false;
 			last = key;
@@ -172,7 +181,7 @@ public class SeshpdStatsPane extends Component {
 		if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);    // evasion: blue target
 		if (i == 7) ic.hardlight(0.35f, 0.65f, 1f);  // thirst: blue
 		if (i == 10 && !Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
-		if (i == 8 && !names && Shadows.hidden()) ic.hardlight(0.55f, 0.4f, 0.9f);   //966: hidden in the shadows (purple eye)
+		if (i == 8 && mode != 2 && Shadows.hidden()) ic.hardlight(0.55f, 0.4f, 0.9f);   //966: hidden in the shadows (purple eye)
 		if (i == 11 && Dungeon.hero != null) {   //961: load tier colour
 			int t = Weight.tier(Dungeon.hero);
 			if (t == Weight.LIGHT) ic.hardlight(0.4f, 1f, 0.4f);

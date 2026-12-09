@@ -27,6 +27,7 @@ public class SeshpdArmorPerks {
 
 	/** the hero's worn armour is exactly this kind */
 	public static boolean wearing(Char ch, Class<? extends Armor> cls) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return false; //966 vanilla gate
 		if (!(ch instanceof Hero)) return false;
 		Armor a = ((Hero) ch).belongings.armor();
 		return a != null && a.getClass() == cls;
@@ -34,6 +35,7 @@ public class SeshpdArmorPerks {
 
 	/** one short line shown in the armour's description */
 	public static String desc(Armor a) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return null; //966 vanilla gate
 		String t = null;
 		if      (a instanceof LeatherArmor)      t = "Leve e justa: +20% de esquiva.";
 		else if (a instanceof LeatheretteArmor)  t = "Leve como nada: pede 1 de força a menos.";
@@ -59,6 +61,7 @@ public class SeshpdArmorPerks {
 	// ---------------------------------------------------------------- hooks
 
 	private static Armor worn(Char ch) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return null; //966 vanilla gate
 		return ch instanceof Hero ? ((Hero) ch).belongings.armor() : null;
 	}
 
@@ -103,6 +106,7 @@ public class SeshpdArmorPerks {
 
 	/** Armor.STRReq */
 	public static int strBonus(Armor a) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return 0; //966 vanilla gate
 		return a instanceof LeatheretteArmor ? 1 : 0;
 	}
 
@@ -113,6 +117,7 @@ public class SeshpdArmorPerks {
 
 	/** Hero.damage: damage the hero takes, after armour */
 	public static float incoming(Hero h, float dmg, Object src) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return dmg; //966 vanilla gate
 		Armor a = h.belongings.armor();
 		if (a == null || dmg <= 0 || src == null) return dmg;
 		boolean physical = src instanceof Char;

@@ -235,25 +235,25 @@ public class ShopRoom extends SpecialRoom {
 		case 6: default:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[1]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[1]);
-			itemsToSpawn.add( SeshpdArmors.ofTier(2).identify(false) ); //seshpd
+			itemsToSpawn.add( (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(2) : new LeatherArmor()).identify(false) ); //seshpd; 966 vanilla gate
 			break;
 			
 		case 11:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[2]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[2]);
-			itemsToSpawn.add( SeshpdArmors.ofTier(3).identify(false) ); //seshpd
+			itemsToSpawn.add( (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(3) : new MailArmor()).identify(false) ); //seshpd; 966 vanilla gate
 			break;
 			
 		case 16:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[3]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[3]);
-			itemsToSpawn.add( SeshpdArmors.ofTier(4).identify(false) ); //seshpd
+			itemsToSpawn.add( (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(4) : new ScaleArmor()).identify(false) ); //seshpd; 966 vanilla gate
 			break;
 
 		case 20: case 21:
 			w = (MeleeWeapon) Generator.random(Generator.wepTiers[4]);
 			m = (MissileWeapon) Generator.random(Generator.misTiers[4]);
-			itemsToSpawn.add( SeshpdArmors.ofTier(5).identify(false) ); //seshpd
+			itemsToSpawn.add( (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(5) : new PlateArmor()).identify(false) ); //seshpd; 966 vanilla gate
 			itemsToSpawn.add( new Torch() );
 			itemsToSpawn.add( new Torch() );
 			itemsToSpawn.add( new Torch() );

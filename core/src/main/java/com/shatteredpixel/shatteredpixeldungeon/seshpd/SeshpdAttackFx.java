@@ -114,6 +114,7 @@ public class SeshpdAttackFx extends Gizmo {
 
 	/** called from CharSprite.attack */
 	public static void onAttack(CharSprite sprite, int cell) {
+		if (!Pavor.active()) return; //966 vanilla gate
 		Char ch = sprite.ch;
 		if (!(ch instanceof Mob) || Dungeon.hero == null || cell != Dungeon.hero.pos || sprite.parent == null) return;
 		if (!sprite.visible || sprite.isMoving) return;

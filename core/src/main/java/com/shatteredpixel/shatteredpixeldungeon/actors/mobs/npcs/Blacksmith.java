@@ -78,6 +78,7 @@ public class Blacksmith extends NPC {
 	//seshpd: danificado - the blacksmith cleans worn weapons and armour for gold, whatever the state of his quest
 	@Override
 	public boolean interact(Char c) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return seshpdInteract(c); //966 vanilla gate
 		//951: the blacksmith has a flask of lamp oil to spare, once
 		if (c == Dungeon.hero && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && !Quest.seshpdOilGiven) {
 			Quest.seshpdOilGiven = true;
@@ -525,7 +526,7 @@ public class Blacksmith extends NPC {
 				reset();
 			}
 			//seshpd 955: a quest not handed out yet switches to the elevator mine
-			if (spawned && !given) com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator = true;
+			if (spawned && !given && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator = true; //966 vanilla gate
 		}
 		
 		public static ArrayList<Room> spawn( ArrayList<Room> rooms ) {
@@ -535,8 +536,13 @@ public class Blacksmith extends NPC {
 				spawned = true;
 
 				//seshpd 955: elevator mine with all three jobs (type kept for old code paths)
+				if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) { //966 vanilla gate
 				type = Random.IntRange(1, 3);
 				com.shatteredpixel.shatteredpixeldungeon.seshpd.Mine.elevator = true;
+				} else { //966 vanilla gate
+				//Currently cannot roll the fungi quest, as it is not fully implemented
+				type = Random.IntRange(1, 2); //966 vanilla gate
+				} //966 vanilla gate
 				
 				given = false;
 				generateRewards( true );

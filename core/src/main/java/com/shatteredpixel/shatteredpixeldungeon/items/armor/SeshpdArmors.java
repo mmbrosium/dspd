@@ -107,6 +107,7 @@ public class SeshpdArmors {
 
 	/** True if the hero is wearing their own starting armour of the given class. */
 	public static boolean ownerBonus(Hero hero, Class<? extends Armor> cls) {
+		if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return false; //966 vanilla gate
 		if (hero == null || hero.belongings.armor() == null) return false;
 		return hero.belongings.armor().getClass() == cls && starting(hero.heroClass).getClass() == cls;
 	}

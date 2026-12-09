@@ -341,6 +341,7 @@ public class Wounds {
 	}
 
 	public static float accuracyMultiplier(Hero h) {
+		if (!Pavor.active()) return 1f; //966 vanilla gate
 		float m = 1f;
 		if (h.buff(Nausea.class) != null) m *= 0.8f;
 		if (h.buff(Dread.class) != null) m *= 0.85f;
@@ -351,6 +352,7 @@ public class Wounds {
 	}
 
 	public static float damageMultiplier(Hero h) {
+		if (!Pavor.active()) return 1f; //966 vanilla gate
 		float m = 1f;
 		if (h.buff(Hurt.class) != null) m *= 0.85f;
 		if (h.buff(Dread.class) != null) m *= 0.85f;
@@ -362,6 +364,7 @@ public class Wounds {
 
 	/** Moodles.evasionMult and the like: evasion penalties, floored */
 	public static float evasionMultiplier(Hero h) {
+		if (!Pavor.active()) return 1f; //966 vanilla gate
 		return Math.max(FLOOR, Moodles.evasionMult(h) * Limbs.evasionMult(h) * Drinks.evasionMult(h));
 	}
 }

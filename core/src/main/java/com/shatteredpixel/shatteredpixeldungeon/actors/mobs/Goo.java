@@ -291,11 +291,23 @@ public class Goo extends Mob {
 		Dungeon.level.drop( new WornKey( Dungeon.depth ), pos ).sprite.drop();
 		
 		//seshpd: Goo drops its jelly (armour polish) instead of goo blobs
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) { //966 vanilla gate
 		int ofs;
 		do {
 			ofs = PathFinder.NEIGHBOURS8[Random.Int(8)];
 		} while (!Dungeon.level.passable[pos + ofs]);
 		Dungeon.level.drop( new GooJelly(), pos + ofs ).sprite.drop( pos );
+		} else { //966 vanilla gate
+		//60% chance of 2 blobs, 30% chance of 3, 10% chance for 4. Average of 2.5
+		int blobs = Random.chances(new float[]{0, 0, 6, 3, 1});
+		for (int i = 0; i < blobs; i++){
+			int ofs;
+			do {
+				ofs = PathFinder.NEIGHBOURS8[Random.Int(8)];
+			} while (!Dungeon.level.passable[pos + ofs]);
+			Dungeon.level.drop( new GooBlob(), pos + ofs ).sprite.drop( pos );
+		}
+		} //966 vanilla gate
 		
 		Badges.validateBossSlain();
 		if (Statistics.qualifiedForBossChallengeBadge){

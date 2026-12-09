@@ -47,7 +47,7 @@ public class SceneryRooms {
 		int themed = Math.min(plain.size(), Math.max(plain.isEmpty() ? 0 : 1, Math.round(total / 3f)));
 		Random.shuffle(plain);
 		int[] pool = Dungeon.depth <= 5
-				? new int[]{SceneryTexts.DEPOSITO, SceneryTexts.COZINHA, SceneryTexts.LATRINA, SceneryTexts.TOCA}
+				? new int[]{SceneryTexts.DEPOSITO, SceneryTexts.COZINHA, SceneryTexts.LATRINA, SceneryTexts.TOCA, SceneryTexts.SALA}
 				: new int[]{SceneryTexts.REFEITORIO, SceneryTexts.ARSENAL, SceneryTexts.CELA, SceneryTexts.GUARDAS,
 				SceneryTexts.TORTURA, SceneryTexts.CAPELA};
 		ArrayList<Integer> themes = new ArrayList<>();
@@ -270,6 +270,9 @@ public class SceneryRooms {
 
 		boolean solid(int c, int id, int variant) {
 			if (!floorFree(c) || nearDoor(c)) return false;
+			//966: never right above the front (south) wall - its edge covers the foot and the piece looks stuck on the wall
+			int south = c + level.width();
+			if (south < level.length() && com.shatteredpixel.shatteredpixeldungeon.tiles.DungeonTileSheet.wallStitcheable(level.map[south])) return false;
 			int before = reachable();
 			int old = level.map[c];
 			Level.set(c, Terrain.CUSTOM_DECO, level);
@@ -433,6 +436,15 @@ public class SceneryRooms {
 					if (Random.Int(3) == 0) tallTop(1, CABINET_, CABINET_BROKEN_);
 					wallShelf();
 					some(Random.IntRange(1, 2), false, true, false, FOOD_SCRAPS_);
+					break;
+				case SceneryTexts.SALA:   //966: living room
+					if (Random.Int(2) == 0 || !longTable()) { some(1, false, true, true, TABLE_SET_, TABLE_); }
+					some(Random.IntRange(2, 3), false, true, true, CHAIR_, CHAIR_, STOOL_);
+					some(Random.IntRange(1, 2), true, false, true, BOOKCASE_, BOOKCASE_SEW_);
+					some(1, true, false, true, CANDLES_);
+					if (Random.Int(3) == 0) tallTop(1, CABINET_, CABINET_MOULD_);
+					some(Random.IntRange(1, 2), false, true, false, OPEN_BOOK_, PAPERS_, BURNED_BOOKS_);
+					if (Random.Int(2) == 0) wallShelf(); else wallSome(1, WALL_CRACK_);
 					break;
 				case SceneryTexts.LATRINA:
 					some(Random.IntRange(2, 3), true, false, true, BUCKET_);

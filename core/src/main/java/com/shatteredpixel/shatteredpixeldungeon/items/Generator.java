@@ -802,7 +802,8 @@ public class Generator {
 		floorSet = (int)GameMath.gate(0, floorSet, floorSetTierProbs.length-1);
 		
 		//seshpd: pick the tier as before, then any armour of that tier
-		Armor a = SeshpdArmors.ofTier(Random.chances(floorSetTierProbs[floorSet]) + 1);
+		Armor a = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() ? SeshpdArmors.ofTier(Random.chances(floorSetTierProbs[floorSet]) + 1) //966 vanilla gate
+				: (Armor)Reflection.newInstance(Category.ARMOR.classes[Random.chances(floorSetTierProbs[floorSet])]); //966 vanilla gate
 		a.random();
 		return a;
 	}

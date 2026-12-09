@@ -270,14 +270,14 @@ public abstract class Mob extends Char {
 		alerted = false;
 		
 		//seshpd 959: the "!" stays over an enemy for as long as it is hunting our hero
-		boolean seshpdChasing = state == HUNTING && enemy == Dungeon.hero && Dungeon.hero != null && Dungeon.hero.isAlive()
-				&& alignment == Alignment.ENEMY;
+		boolean seshpdChasing = com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && state == HUNTING && enemy == Dungeon.hero && Dungeon.hero != null && Dungeon.hero.isAlive()
+				&& alignment == Alignment.ENEMY; //966 vanilla gate
 		if (justAlerted || seshpdChasing){
 			sprite.showAlert();
 		} else {
 			sprite.hideAlert();
 			sprite.hideLost();
-			if (state != INVESTIGATING) sprite.hideInvestigate(); //seshpd: the "?" stays while investigating
+			if (state != INVESTIGATING || !com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) sprite.hideInvestigate(); //seshpd: the "?" stays while investigating; 966 vanilla gate
 		}
 		
 		if (paralysed > 0) {

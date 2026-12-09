@@ -44,7 +44,7 @@ public class SceneryTexts {
 
 	// ------------------------------------------------------------ themed rooms
 	public static final int DEPOSITO = 0, COZINHA = 1, LATRINA = 2, TOCA = 3,
-			REFEITORIO = 4, ARSENAL = 5, CELA = 6, GUARDAS = 7, TORTURA = 8, CAPELA = 9;
+			REFEITORIO = 4, ARSENAL = 5, CELA = 6, GUARDAS = 7, TORTURA = 8, CAPELA = 9, SALA = 10;   //966: sala de estar
 
 	public static final String[][] ROOM_LINES = {
 			{"Um depósito. Barris e caixas empilhados por alguém que pretendia voltar.",
@@ -67,6 +67,8 @@ public class SceneryTexts {
 					"Uma maca, correntes e ganchos. As manchas no chão não saíram com água."},
 			{"Uma capela improvisada. As velas ainda queimam.",
 					"Bancos virados para uma parede nua. Alguém rezava aqui, e não faz muito tempo."},
+			{"Uma sala de estar esquecida. Cadeiras em volta de uma mesa, como se esperassem visita.",
+					"Livros mofados, uma vela no fim e um tapete comido pelos ratos. Já foi um lugar aconchegante."},   //966
 	};
 
 	// ------------------------------------------------------------ the game's tiles, with Pavor on

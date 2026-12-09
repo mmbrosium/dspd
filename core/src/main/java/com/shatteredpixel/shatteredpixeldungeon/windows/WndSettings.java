@@ -226,7 +226,7 @@ public class WndSettings extends WndTabbed {
 		CheckBox chkLandscape;
 		CheckBox chkPhone; //seshpd 958
 		CheckBox chkPounds; //seshpd 961
-		CheckBox chkStatNames; //seshpd 966
+		RedButton chkStatNames; //seshpd 966
 		ColorBlock sep2;
 		OptionSlider optBrightness;
 		OptionSlider optVisGrid;
@@ -288,14 +288,14 @@ public class WndSettings extends WndTabbed {
 			add(chkPounds);
 
 			//seshpd 966: the stats panel shows icon + number; names only if asked for
-			chkStatNames = new CheckBox("Nomes no painel de atributos") {
+			chkStatNames = new RedButton("Painel de atributos: " + com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.MODE_NAMES[com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.mode()]) {
 				@Override
 				protected void onClick() {
-					super.onClick();
-					com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.setNames(checked());
+					int m = (com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.mode() + 1) % 3;
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.setMode(m);
+					text("Painel de atributos: " + com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.MODE_NAMES[m]);
 				}
 			};
-			chkStatNames.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdStatsPane.names());
 			add(chkStatNames);
 
 			if (DeviceCompat.isAndroid()) {

@@ -70,7 +70,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	@Override
 	protected boolean usableOnItem(Item item) {
 		//seshpd: armour can be transmuted too (starting and class armour refuse, with a message)
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor){
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()){ //966 vanilla gate
 			return true;
 		}
 		//all melee weapons, except pickaxe when in a mining level
@@ -104,7 +104,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	protected void onItemSelected(Item item) {
 
 		//seshpd: armour that won't change gives the scroll back
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) {
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) { //966 vanilla gate
 			String no = com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.refusal((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) item);
 			if (no != null) {
 				GLog.w(no);
@@ -169,7 +169,7 @@ public class ScrollOfTransmutation extends InventoryScroll {
 	}
 
 	public static Item changeItem( Item item ){
-		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) { //seshpd
+		if (item instanceof com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor && com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) { //seshpd; 966 vanilla gate
 			return com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmorPerks.transmute((com.shatteredpixel.shatteredpixeldungeon.items.armor.Armor) item);
 		} else if (item instanceof MagesStaff) {
 			return changeStaff((MagesStaff) item);

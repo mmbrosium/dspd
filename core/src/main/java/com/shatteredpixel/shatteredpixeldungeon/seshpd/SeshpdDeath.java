@@ -73,7 +73,7 @@ public class SeshpdDeath {
 	}
 
 	public static boolean wantsScene() {
-		return cause != null || forced != null;
+		return (cause != null && Pavor.active()) || forced != null; //966 vanilla gate (forced = editor preview)
 	}
 
 	// ---------------------------------------------------------------- classification

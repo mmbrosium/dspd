@@ -82,6 +82,7 @@ public class SlashFx extends Gizmo {
 
 	/** CharSprite.attack: our hero swings the weapon in hand */
 	public static void heroAttack(CharSprite sprite, int cell) {
+		if (!Pavor.active()) return; //966 vanilla gate
 		if (!(sprite.ch instanceof Hero) || sprite.parent == null || !sprite.visible) return;
 		Hero h = (Hero) sprite.ch;
 		KindOfWeapon w = h.belongings.attackingWeapon();
@@ -97,6 +98,7 @@ public class SlashFx extends Gizmo {
 
 	/** SeshpdAttackFx: an enemy blade (statues, skeletons, thieves...) */
 	public static void enemyCut(CharSprite sprite, int cell) {
+		if (!Pavor.active()) return; //966 vanilla gate
 		com.watabou.noosa.Game.runOnRenderThread(() -> { if (sprite.parent != null) sprite.parent.add(new SlashFx(sprite, cell, Kind.CORTANTE, 0xAAB9CD, false, false, false)); });
 	}
 

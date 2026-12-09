@@ -26,6 +26,37 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//966
+		changes = new ChangeInfo("Maiores (966)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_NET), "Rede de pesca",
+				"No caldeirão: _1 madeira_ (graveto ou tábua) + _2 cordas, trapos ou panos rasgados_. Também aparece em caixas e armários.\n\n"
+				+ "Jogue numa água com pelo menos _3x3_ e espere de _10 a 300 turnos_: vem _peixe_, _carne de piranha_ ou tralha do fundo. "
+				+ "Dura 3 lances. As piranhas também deixam carne quando morrem."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.CHALLENGE_COLOR), "Tudo só no desafio",
+				"Sem o desafio _Pavor e Inanição_, o jogo volta a ser o original: golpes, animações, luz, cenário e mecânicas novas só "
+				+ "aparecem com ele ligado. Editor, painel de atributos e buscador de seed continuam sempre disponíveis."));
+
+		changes = new ChangeInfo("Menores (966)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Painel de atributos em 3 modos",
+				"Ajustes: _Ícones_ (só ícone e número), _Siglas_ (VDA 100%, DAN 1-8...) ou _Nomes_ completos. Nas sombras, o olho fica roxo."));
+		changes.addButton(new ChangeButton(new ItemSprite(ItemSpriteSheet.SESHPD_FISH), "Sala de estar e chão limpo",
+				"Sala com tema nova no esgoto: mesa, cadeiras, estantes e livros. No chão, só o que a masmorra gera; óleo e ervas "
+				+ "vêm de móveis e do mato. Sem lampião a luz é de 5x5."));
+
+		changes = new ChangeInfo("Correções (966)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(ChangeIcons.V061_BUGFIX, com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene.class, "bugfixes"),
+				"- Barril de fogo e móveis parecendo presos na parede da frente\n"
+				+ "- O topo das paredes e os cantos sumiam no escuro\n"
+				+ "- Golpes novos apareciam fora do desafio\n"
+				+ "- Mensagem das sombras repetindo no registro\n"
+				+ "- Se o jogo fechar, a tela inicial mostra o erro pra mandar ao desenvolvedor"));
+
 		//965: in the base game's style, major and minor changes
 		changes = new ChangeInfo("Maiores (964-965)", false, null);
 		changes.hardlight(0xCCCCCC);

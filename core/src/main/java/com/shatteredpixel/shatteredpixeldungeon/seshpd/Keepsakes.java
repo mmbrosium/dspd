@@ -87,6 +87,7 @@ public class Keepsakes {
 	// ------------------------------------------------------------ damage on hit
 
 	public static int onAttack(Hero h, Char enemy, int damage) {
+		if (!Pavor.active()) return damage; //966 vanilla gate
 		Moodles.onHeroAttack(h);
 		if (!(enemy instanceof Mob)) return damage;
 		Mob mob = (Mob) enemy;

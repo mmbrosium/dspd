@@ -37,7 +37,7 @@ public class Mine {
 	public static boolean[] beaten = new boolean[4];
 	public static boolean[] paid = new boolean[4];
 
-	public static boolean on() { return elevator; }
+	public static boolean on() { return elevator && Pavor.active(); } //966 vanilla gate
 
 	public static void reset() {
 		elevator = false;
@@ -65,7 +65,7 @@ public class Mine {
 
 	/** the mine floor we are standing on (1-3), or 0 */
 	public static int floor() {
-		if (elevator && Dungeon.level instanceof MiningLevel && Dungeon.branch >= 1 && Dungeon.branch <= 3) return Dungeon.branch;
+		if (on() && Dungeon.level instanceof MiningLevel && Dungeon.branch >= 1 && Dungeon.branch <= 3) return Dungeon.branch; //966 vanilla gate
 		return 0;
 	}
 

@@ -20,7 +20,9 @@ public class SceneryDefs {
 	/** loot tables used when searching */
 	public static final int L_NONE = -1, L_FOOD = 0, L_ANY = 1, L_WEAPON = 2, L_STONE = 3, L_SCROLL = 4,
 			L_POTION_FOOD = 5, L_MED = 6, L_SHELF = 7, L_BONES = 8,
-			L_URN = 9, L_DRINK = 10, L_CABINET = 11, L_ROPE = 12;   //965
+			L_URN = 9, L_DRINK = 10, L_CABINET = 11, L_ROPE = 12,   //965
+			L_ORE = 13, L_WATER = 14, L_MINER = 15, L_COCOON = 16, L_BOMB = 17, L_ALE = 18, L_TECH = 19, L_ARMOR = 20,
+			L_RARE = 21, L_KEYS = 22;   //970
 
 	public static class Def {
 		public final String name;      // with article, e.g. "o barril"
@@ -55,7 +57,13 @@ public class SceneryDefs {
 			BARREL_OPEN_ = 61, BARREL_RUSTY_ = 62, BARREL_BROKEN_ = 63, URN_ = 64, URN_OLD_ = 65, URN_BROKEN_ = 66,
 			JUG_ = 67, POT_ = 68, PLATES_ = 69, CABINET_ = 70, CABINET_BROKEN_ = 71, CABINET_MOULD_ = 72,
 			WALL_VINES_ = 73, WALL_WEB_ = 74,   //965: storage
-			SAFE_SIGN_ = 75;   //969
+			SAFE_SIGN_ = 75,   //969
+			//970: points of interest by region
+			KEYS_WALL_ = 76, TALLY_ = 77, CART_TIPPED_ = 78, POOL_ = 79, MINER_ = 80, COCOON_ = 81, PICK_BROKEN_ = 82,
+			DYNAMITE_ = 83, BRACE_ = 84, CARBIDE_ = 85, RAIL_CART_ = 86, ANVIL_ = 87, ALE_KEG_ = 88, BRAZIER_ = 89,
+			KING_STATUE_ = 90, GEARS_ = 91, SPRINGS_ = 92, BOILER_ = 93, MECH_ARM_ = 94, BONE_ALTAR_ = 95,
+			RUNE_PILLAR_ = 96, CAGE_ = 97, SULFUR_ = 98, HELM_BROKEN_ = 99, CHEST_BROKEN_ = 100, GREAVES_BROKEN_ = 101,
+			COLUMN_ = 102, RUINS_ = 103, SCORCH_ = 104;
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -298,6 +306,127 @@ public class SceneryDefs {
 					"Uma placa de madeira com uma casinha verde pintada. Do outro lado da porta: um _quarto seguro_.",
 					"Alguém pendurou isso para quem viesse depois. Gentileza rara aqui embaixo.",
 					"A tinta verde ainda brilha um pouco no escuro."),
+			//970: points of interest - prison
+			new Def("o molho de chaves", KEYS_WALL, -1, WALL, L_KEYS,
+					"Um aro de ferro com chaves enferrujadas, pendurado num prego. O carcereiro nunca voltou para buscar.",
+					"Chaves de celas que já não existem. Ou existem, e ninguém lembra onde.",
+					"Uma delas é diferente das outras. Mais nova."),
+			new Def("os dias riscados", TALLY, -1, WALL, L_NONE,
+					"Riscos na parede, de quatro em quatro, cortados por um quinto. Alguém contou os dias aqui.",
+					"Os riscos param no meio de um grupo. O que aconteceu no dia seguinte?",
+					"Mais de cem dias. Embaixo, bem pequeno: \"ainda estou aqui\"."),
+			//caves: extraction
+			new Def("o carrinho tombado", CART_TIPPED, -1, SOLID, L_ORE,
+					"Um carrinho de minério virado de lado. As pedras se espalharam pelo chão.",
+					"As rodas ainda giram com um rangido quando você encosta.",
+					"Alguém empurrou com força demais. Ou foi empurrado."),
+			new Def("a poça de água", POOL, -1, FLOOR, L_WATER,
+					"Uma poça de água limpa que pinga do teto. Dá para beber.",
+					"A água é gelada e tem gosto de pedra. Melhor do que nada.",
+					"Seu reflexo parece cansado. Muito cansado."),
+			new Def("o minerador morto", MINER, -1, FLOOR, L_MINER,
+					"Os ossos de um minerador, ainda de capacete. A picareta ficou do lado.",
+					"A lâmpada do capacete apagou há muito tempo. A dele também.",
+					"Ele cavou até onde deu. Talvez tenha deixado algo útil na bolsa."),
+			new Def("o casulo", COCOON, -1, SOLID, L_COCOON,
+					"Um casulo de seda pendurado. Tem algo enrolado lá dentro.",
+					"O casulo se mexe? Não... é só a sua lamparina tremendo. Né?",
+					"Do tamanho de um cachorro. Melhor cortar com cuidado."),
+			new Def("a picareta quebrada", PICK_BROKEN, -1, FLOOR, L_STONE,
+					"Uma picareta partida ao meio. O cabo estalou na pedra mais dura.",
+					"A cabeça de ferro ainda tem fio. O cabo, nenhum futuro.",
+					"Quem quebra uma picareta aqui embaixo não volta para buscar outra."),
+			new Def("a caixa de dinamite", DYNAMITE, -1, SOLID, L_BOMB,
+					"Uma caixa com bananas de dinamite e uma placa vermelha de aviso. Longe do fogo.",
+					"Os pavios estão secos. Ótimo para os mineiros, péssimo para você se algo pegar fogo.",
+					"Alguém riscou na tampa: \"conta até três\"."),
+			//mine
+			new Def("a escora", BRACE, -1, WALL, L_NONE,
+					"Vigas de madeira segurando o teto da galeria. Rangem quando você passa.",
+					"A madeira está rachada no meio. Melhor não encostar.",
+					"Pregos enferrujados e uma marca a faca: o nome de um mineiro."),
+			new Def("a lanterna de carbureto", CARBIDE, -1, WALL, L_NONE,
+					"Uma lanterna de cobre pendurada num gancho. A chama branca chia baixinho.",
+					"Cheira a alho queimado. É o carbureto.",
+					"Quem acendeu ainda deve estar por perto."),
+			new Def("o vagonete", RAIL_CART, -1, SOLID, L_ORE,
+					"Um vagonete cheio de pedra e minério, parado nos trilhos.",
+					"As rodas estão travadas de ferrugem. Ninguém empurra isso há anos.",
+					"Brilha alguma coisa amarela no meio das pedras."),
+			//dwarf city: technology
+			new Def("a bigorna", ANVIL, -1, SOLID, L_WEAPON,
+					"Uma bigorna anã sobre um bloco de pedra, com o martelo ainda em cima.",
+					"A face está polida de tanto uso. Os anões batiam ferro aqui dia e noite.",
+					"Marcas de runas no pé da bigorna. Um nome de família."),
+			new Def("o barril de cerveja", ALE_KEG, -1, SOLID, L_ALE,
+					"Um barril anão de carvalho escuro, com torneira de latão e uma caneca em cima.",
+					"Ainda pinga. Cheira a malte e a festa que acabou mal.",
+					"Os anões nunca deixam um barril pela metade. Este ficou."),
+			new Def("o braseiro", BRAZIER, -1, SOLID, L_NONE,
+					"Uma bacia de pedra talhada com brasas que nunca apagam.",
+					"O calor é bom. Por um momento, você esquece onde está.",
+					"Os anões mantinham o fogo aceso. Quem mantém agora?"),
+			new Def("a estátua do rei", KING_STATUE, KING_STATUE_UP, SOLID, L_NONE,
+					"A estátua de um rei anão, de barba trançada. A cabeça caiu e está aos pés dele.",
+					"A placa diz: \"Ele cavou fundo demais, e o fundo cavou de volta\".",
+					"A coroa ainda está na cabeça caída. Ninguém teve coragem de pegar."),
+			new Def("as engrenagens", GEARS, -1, SOLID, L_TECH,
+					"Uma engrenagem de ferro do tamanho de uma roda, com outra de latão encostada.",
+					"Peças de alguma máquina enorme. Os dentes ainda estão afiados.",
+					"Graxa velha, endurecida. Faz tempo que nada gira aqui."),
+			new Def("as molas e parafusos", SPRINGS, -1, FLOOR, L_TECH,
+					"Molas, porcas e parafusos espalhados pelo chão. Alguém desmontou algo com pressa.",
+					"Cuidado onde pisa. Uma mola dessas salta longe.",
+					"Peças pequenas, bem feitas. Coisa de anão."),
+			new Def("a caldeira", BOILER, -1, SOLID, L_TECH,
+					"Uma caldeira de cobre rebitada, com um manômetro e um cano torto. Ainda solta vapor.",
+					"O ponteiro está no vermelho. Melhor não demorar aqui.",
+					"Morna. Alguém ou alguma coisa alimentou o fogo há pouco."),
+			new Def("o braço mecânico", MECH_ARM, -1, SOLID, L_RARE,
+					"Um braço de latão arrancado de alguma máquina, com uma garra de três dedos.",
+					"Fios saem do ombro. A garra ainda se fecha sozinha de vez em quando.",
+					"Os anões construíam servos assim. Onde está o resto dele?"),
+			//depths: ruin and war
+			new Def("o altar de ossos", BONE_ALTAR, -1, SOLID, L_URN,
+					"Uma laje de pedra negra com uma caveira, ossos cruzados e velas vermelhas.",
+					"Há uma tigela com algo escuro e seco. Não é vinho.",
+					"As velas queimam sem derreter. Melhor não perguntar."),
+			new Def("o pilar de runas", RUNE_PILLAR, RUNE_PILLAR_UP, SOLID, L_NONE,
+					"Um pilar de pedra negra com runas que brilham vermelho, como brasa.",
+					"Olhar as runas por muito tempo dá dor de cabeça. E vontade de tocar.",
+					"As runas pulsam devagar. No ritmo do seu coração."),
+			new Def("a gaiola", CAGE, CAGE_UP, SOLID, L_RARE,
+					"Uma gaiola de ferro pendurada por uma corrente. Um esqueleto encolhido lá dentro.",
+					"A gaiola balança sem vento. O prisioneiro ainda segura alguma coisa na mão.",
+					"Um osso caiu no chão. O resto continua esperando."),
+			new Def("a fenda de enxofre", SULFUR, -1, FLOOR, L_NONE,
+					"Uma rachadura no chão, crostada de enxofre amarelo. Lá dentro brilha brasa.",
+					"O cheiro de ovo podre arde no nariz. Fumaça sobe devagar.",
+					"O chão aqui é quente. O fundo está mais perto do que você pensa."),
+			new Def("o elmo quebrado", HELM_BROKEN, -1, FLOOR, L_ARMOR,
+					"Um elmo amassado e rachado, com a viseira arrancada ao lado.",
+					"Quem usava não precisou mais dele. Ou da cabeça.",
+					"O metal é bom. Talvez sobre algo inteiro por perto."),
+			new Def("o peitoral quebrado", CHEST_BROKEN, -1, FLOOR, L_ARMOR,
+					"Um peitoral de aço com um furo do tamanho de um punho bem no meio.",
+					"A correia de couro foi cortada. O resto ficou para trás.",
+					"Algo atravessou isso. Algo grande."),
+			new Def("as grevas quebradas", GREAVES_BROKEN, -1, FLOOR, L_ARMOR,
+					"Placas de perna: uma de pé, outra caída, uma joelheira rolou para longe.",
+					"Ferrugem nas juntas. Este soldado não corre mais.",
+					"Restos de uma batalha que ninguém venceu."),
+			new Def("a coluna caída", COLUMN, -1, SOLID, L_ANY,
+					"Uma coluna tombada, partida em dois. O capitel rolou até a parede.",
+					"Já sustentou um salão inteiro. Agora sustenta musgo.",
+					"Embaixo dela, um brilho? Ou só pedra molhada."),
+			new Def("os escombros da ruína", RUINS, -1, SOLID, L_ANY,
+					"Blocos de pedra talhada empilhados. Um ainda tem restos de tinta vermelha.",
+					"Era uma parede com desenhos. Agora é um monte.",
+					"Algo pode ter ficado soterrado aqui."),
+			new Def("o chão queimado", SCORCH, -1, FLOOR, L_NONE,
+					"O chão está preto de fuligem, com brasas ainda acesas no meio.",
+					"Algo queimou aqui. Ou alguém.",
+					"As cinzas ainda estão mornas."),
 	};
 
 	static {
@@ -317,6 +446,8 @@ public class SceneryDefs {
 		DEFS[LAVA_ROCK_].scale = 0.9f;
 		DEFS[FIRE_CRYSTAL_].scale = 0.9f;
 		for (int id = BARREL_OPEN_; id <= PLATES_; id++) DEFS[id].scale = 0.9f;   //965
+		for (int id : new int[]{CART_TIPPED_, COCOON_, DYNAMITE_, RAIL_CART_, ANVIL_, ALE_KEG_, BRAZIER_, GEARS_, BOILER_,
+				MECH_ARM_, BONE_ALTAR_, COLUMN_, RUINS_}) DEFS[id].scale = 0.9f;   //970
 		DEFS[JUG_].scale = 0.8f; DEFS[POT_].scale = 0.85f; DEFS[PLATES_].scale = 0.85f;
 	}
 

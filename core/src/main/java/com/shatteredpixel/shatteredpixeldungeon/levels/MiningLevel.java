@@ -232,6 +232,9 @@ public class MiningLevel extends CavesLevel {
 			}
 			drop( new Torch(), cell );
 		}
+
+		//seshpd 970: the mine has its own scenery (props, carbide lamps, dynamite)
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.Scenery.place(this);
 	}
 
 	@Override

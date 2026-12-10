@@ -88,11 +88,17 @@ public class Scenery extends Blob {
 		return Dungeon.level == null ? null : (Scenery) Dungeon.level.blobs.get(Scenery.class);
 	}
 
+	/** 970: old saves: id+1 / id+101 (searched); now id+1001 / id+2001, so there is room for more than 100 pieces */
+	static int decode(int v) {
+		return v > 2000 ? v - 2001 : v > 1000 ? v - 1001 : v > 100 ? v - 101 : v - 1;
+	}
+	static boolean isSearched(int v) { return v > 2000 || (v > 100 && v <= 1000); }
+
 	public static int typeAt(int cell) {
 		Scenery b = get();
 		if (b == null || cell < 0 || cell >= b.cur.length || b.cur[cell] <= 0) return -1;
 		int v = b.cur[cell];
-		return v > 100 ? v - 101 : v - 1;
+		return decode(v);
 	}
 
 	/** same as typeAt, for a level that is still being built (Dungeon.level is not it yet) */
@@ -100,7 +106,7 @@ public class Scenery extends Blob {
 		Blob b = level.blobs.get(Scenery.class);
 		if (b == null || cell < 0 || cell >= b.cur.length || b.cur[cell] <= 0) return -1;
 		int v = b.cur[cell];
-		return v > 100 ? v - 101 : v - 1;
+		return decode(v);
 	}
 
 	/** 959: the cell that owns this spot - the top half of a tall piece (bed, shelf, lamp post) belongs to the piece below */
@@ -114,7 +120,7 @@ public class Scenery extends Blob {
 
 	/** 959: safe room furniture is clean, never mossy */
 	public static boolean clean(int type) {
-		return type >= SceneryDefs.SAFE_BED_ && type <= SceneryDefs.WALL_WEB_;   //965: and storage (own looks)   //960: and the new light sources (no moss copy)
+		return type >= SceneryDefs.SAFE_BED_;   //970: and everything after   //965: and storage (own looks)   //960: and the new light sources (no moss copy)
 	}
 
 	public static SceneryDefs.Def defAt(int cell) {
@@ -123,7 +129,7 @@ public class Scenery extends Blob {
 
 	public static boolean searched(int cell) {
 		Scenery b = get();
-		return b != null && cell >= 0 && cell < b.cur.length && b.cur[cell] > 100;
+		return b != null && cell >= 0 && cell < b.cur.length && isSearched(b.cur[cell]);
 	}
 
 	public static int extraAt(int cell) {
@@ -206,10 +212,10 @@ public class Scenery extends Blob {
 	/** puts a piece in the blob (no terrain change here) */
 	public static Scenery put(com.shatteredpixel.shatteredpixeldungeon.levels.Level level, int cell, int id, int variant) {
 		Scenery b = (Scenery) level.blobs.get(Scenery.class);
-		if (b == null) b = Blob.seed(cell, id + 1, Scenery.class, level);
+		if (b == null) b = Blob.seed(cell, id + 1001, Scenery.class, level);
 		else {
 			b.cur[cell] = 0;
-			b.seed(level, cell, id + 1);
+			b.seed(level, cell, id + 1001);
 		}
 		if (variant != 0) {
 			if (b.extra == null) b.extra = new int[level.length()];
@@ -279,12 +285,12 @@ public class Scenery extends Blob {
 			GLog.i(SceneryTexts.pick(d.desc, cell));
 			return 0;
 		}
-		if (blob.cur[cell] > 100) {
+		if (isSearched(blob.cur[cell])) {
 			GLog.i("Você já vasculhou " + d.name + ".");
 			return 0;
 		}
-		blob.cur[cell] = type + 101;
-		blob.off[cell] = type + 101;
+		blob.cur[cell] = type + 2001;
+		blob.off[cell] = type + 2001;
 		SceneryView.searched(cell);
 		hero.sprite.turnTo(hero.pos, cell);
 		CellEmitter.get(cell).burst(Speck.factory(Speck.DUST), 4);
@@ -297,6 +303,37 @@ public class Scenery extends Blob {
 			GLog.p("Você puxa " + d.name + " e trança uma " + rope.title() + ".");
 			if (!rope.doPickUp(hero, hero.pos)) Dungeon.level.drop(rope, hero.pos).sprite.drop();
 			return 1f;
+		}
+		//970: the pool is drunk, the keg poured, the cocoon cut open
+		if (d.loot == SceneryDefs.L_WATER) {
+			Thirst th = hero.buff(Thirst.class);
+			if (th != null) th.quench(3 * Thirst.PER_SIP);
+			Sample.INSTANCE.play(Assets.Sounds.DRINK);
+			GLog.p("Você bebe da poça de água. Gelada, com gosto de pedra. A sede passa.");
+			return 1f;
+		}
+		if (d.loot == SceneryDefs.L_ALE) {
+			Item beer = new Drinks.Beer();
+			GLog.p("Você abre a torneira do barril e enche uma caneca: " + beer.title() + ".");
+			if (!beer.doPickUp(hero, hero.pos)) Dungeon.level.drop(beer, hero.pos).sprite.drop();
+			return 1f;
+		}
+		if (d.loot == SceneryDefs.L_COCOON && Random.Int(4) == 0) {
+			int spot = -1;
+			for (int n : com.watabou.utils.PathFinder.NEIGHBOURS8) {
+				int c = cell + n;
+				if (Dungeon.level.passable[c] && com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(c) == null) { spot = c; break; }
+			}
+			if (spot >= 0) {
+				com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m = Dungeon.depth >= 11
+						? new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Spinner()
+						: new com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat();
+				m.pos = spot;
+				m.state = m.HUNTING;
+				com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.add(m);
+				GLog.n("Você corta o casulo e algo vivo pula lá de dentro!");
+				return 1f;
+			}
 		}
 		Item found = Pavor.active() && d.name.startsWith("o barril") && d.loot == SceneryDefs.L_FOOD && Random.Float() < 0.2f * luck
 				? Food963.randomSpice() : loot(d.loot, luck);   //963: spices in barrels
@@ -348,6 +385,50 @@ public class Scenery extends Blob {
 			//962: drinks in pantries and shelves, rosemary and chewing herbs in food spots
 			if ((table == SceneryDefs.L_POTION_FOOD || table == SceneryDefs.L_FOOD || table == SceneryDefs.L_SHELF) && Random.Float() < 0.07f * luck) return Healing962.randomDrink();
 			if ((table == SceneryDefs.L_FOOD || table == SceneryDefs.L_POTION_FOOD) && Random.Float() < 0.05f * luck) return Random.Int(2) == 0 ? new Healing962.Rosemary() : Healing962.randomChew();
+		}
+		//970: points of interest
+		float q = Random.Float();
+		switch (table) {
+			case SceneryDefs.L_ORE:
+				if (q < 0.30f * luck) return new Gold(Random.IntRange(10 + Dungeon.depth * 3, 25 + Dungeon.depth * 6));
+				if (q < 0.42f * luck && Pavor.active()) return new Healing960.Flint();
+				if (q < 0.52f * luck) return Generator.random(Generator.Category.STONE);
+				break;
+			case SceneryDefs.L_MINER:
+				if (q < 0.45f * luck) {
+					switch (Random.chances(new float[]{3, 3, 2, 2})) {
+						case 0: default: return new com.shatteredpixel.shatteredpixeldungeon.items.Torch();
+						case 1: return Pavor.active() ? new Junk.Rope() : new com.shatteredpixel.shatteredpixeldungeon.items.Torch();
+						case 2: return Pavor.active() ? new Healing960.Flint() : new Gold(20 + Dungeon.depth * 4);
+						case 3: return new Gold(Random.IntRange(15 + Dungeon.depth * 3, 30 + Dungeon.depth * 6));
+					}
+				}
+				break;
+			case SceneryDefs.L_COCOON:
+				if (q < 0.30f * luck) return Generator.random();
+				break;
+			case SceneryDefs.L_BOMB:
+				if (q < 0.40f * luck) return new com.shatteredpixel.shatteredpixeldungeon.items.bombs.Bomb();
+				break;
+			case SceneryDefs.L_TECH:
+				if (q < 0.25f * luck && Pavor.active()) return Junk.randomJunk();
+				if (q < 0.35f * luck && Pavor.active()) return new Oil.Drop();
+				if (q < 0.42f * luck) return Generator.random(Generator.Category.STONE);
+				break;
+			case SceneryDefs.L_ARMOR:   // the gear you stopped seeing: real armour and weapons, worn
+				if (q < 0.10f * luck) return Wear.damage(Generator.random(Generator.Category.ARMOR));
+				if (q < 0.17f * luck) return Wear.damage(Generator.random(Generator.Category.WEAPON));
+				if (q < 0.30f * luck && Pavor.active()) return Junk.randomJunk();
+				break;
+			case SceneryDefs.L_RARE:
+				if (q < 0.06f * luck) return Generator.random(Generator.Category.RING);
+				if (q < 0.10f * luck) return Generator.random(Generator.Category.WAND);
+				if (q < 0.35f * luck) return new Gold(Random.IntRange(30 + Dungeon.depth * 5, 60 + Dungeon.depth * 8));
+				break;
+			case SceneryDefs.L_KEYS:
+				if (q < 0.30f * luck) return new Gold(Random.IntRange(10 + Dungeon.depth * 3, 25 + Dungeon.depth * 5));
+				if (q < 0.40f * luck && Pavor.active()) return Junk.randomJunk();
+				break;
 		}
 		float r = Random.Float();
 		switch (table) {

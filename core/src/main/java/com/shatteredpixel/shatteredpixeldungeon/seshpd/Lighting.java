@@ -46,7 +46,7 @@ public class Lighting {
 	/** 964: the veil's colour per cell (weighted sum of the colours of the lights that reach it) */
 	private static float[] tintR, tintG, tintB, tintW;
 	/** 964: light colours: 1 fire (amber), 2 pale yellow (prison), 3 teal (fungi), 4 ice blue (crystals), 5 violet (city), 6 red-orange (halls) */
-	static final int[][] TINT = {{0, 0, 0}, {255, 150, 50}, {255, 226, 140}, {70, 232, 200}, {130, 196, 255}, {196, 110, 255}, {255, 84, 40}, {120, 236, 140}};
+	static final int[][] TINT = {{0, 0, 0}, {255, 150, 50}, {255, 226, 140}, {70, 232, 200}, {130, 196, 255}, {196, 110, 255}, {255, 84, 40}, {120, 236, 140}, {255, 50, 60}, {240, 220, 90}};   //970: 8 rune red, 9 sulphur
 	private static Level lightLevel;
 	private static float lightTime = -1;
 	private static int lightHeroPos = -1;
@@ -178,6 +178,13 @@ public class Lighting {
 				else if (st == SceneryDefs.GEYSER_)      tinted(src, c, 4.4f + flicker * 0.4f, 1f, 5);
 				else if (st == SceneryDefs.LAVA_ROCK_)   tinted(src, c, 3.8f + flicker * 0.3f, 0.95f, 6);
 				else if (st == SceneryDefs.FIRE_CRYSTAL_) tinted(src, c, 4.2f + flicker * 0.3f, 1f, 6);
+				//970: points of interest
+				else if (st == SceneryDefs.CARBIDE_)     tinted(src, c, 4.6f + flicker * 0.15f, 1f, 2);
+				else if (st == SceneryDefs.BRAZIER_)     fire(src, c, 4.6f + flicker * 0.4f, 1f);
+				else if (st == SceneryDefs.RUNE_PILLAR_) tinted(src, c, 3.8f + Math.abs(flicker) * 0.4f, 0.9f, 8);
+				else if (st == SceneryDefs.SULFUR_)      tinted(src, c, 2.8f + flicker * 0.3f, 0.75f, 9);
+				else if (st == SceneryDefs.BONE_ALTAR_)  fire(src, c, 2.8f + flicker * 0.3f, 0.8f);
+				else if (st == SceneryDefs.SCORCH_)      fire(src, c, 1.4f, 0.35f);
 			}
 			if (fire != null && fire.volume > 0 && fire.cur[c] > 0) fire(src, c, 3.5f, 1f);
 		}

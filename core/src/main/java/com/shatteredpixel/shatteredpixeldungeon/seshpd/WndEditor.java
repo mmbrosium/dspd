@@ -505,7 +505,7 @@ public class WndEditor extends Window {
 					@Override
 					protected void onClick() {
 						int dest = Scenery.nextThemedRoomCell();
-						if (dest < 0) { GLog.w("Sem salas com tema neste andar (só esgoto e prisão, com Pavor)."); return; }
+						if (dest < 0) { GLog.w("Sem salas com tema neste andar."); return; }
 						com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(Dungeon.hero, dest);
 						Dungeon.observe();
 						com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.updateFog();

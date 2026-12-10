@@ -83,6 +83,7 @@ def pool():
             put(o, img, x, y, c)
     for x, y in ((5, 7), (6, 7), (9, 9), (10, 9), (11, 9), (7, 11)): put(o, img, x, y, WATER[3])
     put(o, img, 6, 6, WATER[4]); put(o, img, 10, 8, WATER[4])
+    img = soften(img); o = img.load()
     # a drip ring
     for x, y in ((8, 10), (9, 10), (7, 10), (8, 11)): put(o, img, x, y, WATER[3])
     return img
@@ -348,35 +349,275 @@ def sulfur_vent():
     for x, y, a in ((8, 7, 150), (9, 5, 120), (8, 4, 100), (10, 3, 80), (9, 2, 60)): put(o, img, x, y, (214, 208, 160), a)
     return img
 
+# ================================================================== 970: more pieces (2 more per region going down)
+def soften(img, a=0.55):
+    """floor pieces melt into the ground: their outer ring of pixels is half transparent"""
+    out = img.copy(); s = img.load(); o = out.load(); W, H = img.size
+    for y in range(H):
+        for x in range(W):
+            if not s[x, y][3]: continue
+            edge = any(not (0 <= x + dx < W and 0 <= y + dy < H) or not s[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if edge: o[x, y] = s[x, y][:3] + (int(s[x, y][3] * a),)
+    return out
+
+
+def keys_wall():
+    img, o = P(blank())
+    # an iron ring with rusty keys hanging from a nail (WALL kind)
+    put(o, img, 8, 2, IRON[3]); put(o, img, 8, 3, IRON[1])
+    ring = [(6, 4), (7, 4), (8, 4), (9, 4), (10, 4), (5, 5), (11, 5), (5, 6), (11, 6), (6, 7), (10, 7), (7, 8), (8, 8), (9, 8)]
+    for x, y in ring: put(o, img, x, y, IRON[2])
+    for x, y0, n, col in ((5, 7, 6, RUST[2]), (8, 8, 7, IRON[3]), (11, 7, 5, RUST[1])):
+        for y in range(y0, y0 + n): put(o, img, x, y, col)
+        put(o, img, x + 1, y0 + n - 1, col); put(o, img, x + 1, y0 + n - 3, col)   # teeth
+        put(o, img, x - 1, y0, col)
+    return outline(img)
+
+
+def tally_marks():
+    img, o = P(blank())
+    # day counts scratched in the wall: groups of four thin lines crossed by a fifth, then they stop
+    pale = (214, 208, 190)
+    for gx, gy in ((1, 2), (9, 2), (1, 9)):
+        for i in range(4):
+            for y in range(gy, gy + 5): put(o, img, gx + i * 2, y, pale, 210)
+        for i in range(7): put(o, img, gx - 0 + i, gy + 4 - (i * 4) // 6, pale, 240)
+    for i in range(3):
+        for y in range(9, 14): put(o, img, 10 + i * 2, y, pale, 210)
+    return img
+
+def pick_broken():
+    img, o = P(blank())
+    # a pickaxe snapped in two: the curved iron head with a stub of handle, the rest of the handle further away
+    head = [(1, 9), (2, 8), (3, 7), (4, 6), (5, 6), (6, 6), (7, 6), (8, 6), (9, 6), (10, 7), (11, 8), (12, 9)]
+    for x, y in head:
+        put(o, img, x, y, STEEL_P[3]); put(o, img, x, y + 1, STEEL_P[1])
+    put(o, img, 1, 10, STEEL_P[2]); put(o, img, 12, 10, STEEL_P[2]); put(o, img, 6, 5, STEEL_P[4])
+    for i in range(4): rect(o, img, 6, 8 + i, 7, 8 + i, WOOD[4] if i % 2 else WOOD[3])
+    put(o, img, 6, 12, (236, 216, 176)); put(o, img, 7, 12, (200, 180, 140))   # splinters
+    for i in range(6): put(o, img, 8 + i, 14 - i // 2, WOOD[4] if i % 2 else WOOD[3]); put(o, img, 8 + i, 15 - i // 2, WOOD[2])
+    put(o, img, 8, 14, (236, 216, 176))
+    for x, y in ((3, 13), (12, 12), (2, 14)): put(o, img, x, y, STONE[3])
+    return shadow(outline(img), 60)
+
+STEEL_P = [(44, 46, 54), (74, 78, 88), (112, 116, 126), (156, 160, 168), (200, 204, 210)]
+BRASS = [(96, 66, 24), (150, 110, 40), (204, 162, 70), (240, 214, 130)]
+
+
+def gear(o, img, cx, cy, r, ramp, teeth=8):
+    for y in range(cy - r - 2, cy + r + 3):
+        for x in range(cx - r - 2, cx + r + 3):
+            dx, dy = x - cx, y - cy
+            d = math.hypot(dx, dy)
+            a = math.atan2(dy, dx)
+            tooth = math.cos(a * teeth) > .45
+            if d <= r - .5 or (r - .5 < d <= r + 1.2 and tooth):
+                c = ramp[3] if dx + dy < -r * .6 else ramp[2] if dx + dy < r * .4 else ramp[1]
+                if d < r * .35: c = ramp[0]                 # axle hole
+                elif r * .5 < d < r * .7: c = ramp[1]       # inner ring
+                put(o, img, x, y, c)
+
+def gears():
+    img, o = P(blank())
+    # a big iron gear standing on its edge with a brass one leaning on it
+    gear(o, img, 6, 7, 5, STEEL_P[1:], 8)
+    gear(o, img, 11, 11, 3, BRASS, 6)
+    rect(o, img, 2, 13, 9, 14, IRON[0])    # its foot on the floor
+    return shadow(outline(img))
+
+
+def springs():
+    img, o = P(blank())
+    # springs, bolts and nuts spilled on the floor (FLOOR kind)
+    for cx, cy, n in ((5, 6, 4), (11, 9, 3)):
+        for i in range(n):
+            y = cy + i
+            put(o, img, cx - 1, y, IRON[3]); put(o, img, cx, y, IRON[2] if i % 2 else IRON[3]); put(o, img, cx + 1, y, IRON[1])
+            put(o, img, cx + (1 if i % 2 else -1) * 2, y, IRON[2])
+    for x, y in ((3, 12), (8, 13), (13, 13)):   # bolts
+        put(o, img, x, y, IRON[3]); put(o, img, x + 1, y, IRON[2]); put(o, img, x + 2, y, IRON[1])
+    for x, y in ((8, 4), (2, 9), (12, 5)):     # nuts
+        put(o, img, x, y, BRASS[2]); put(o, img, x + 1, y, BRASS[1])
+    return soften(outline(img), .8)
+
+
+def boiler():
+    img, o = P(blank())
+    # a squat copper boiler with a pressure gauge and a bent pipe, a puff of steam
+    for y in range(5, 15):
+        for x in range(2, 12):
+            e = abs(x + .5 - 7) / 5
+            c = COPPER[3] if e < .3 else COPPER[2] if e < .65 else COPPER[1]
+            if y in (7, 12): c = COPPER[0]   # rivet bands
+            put(o, img, x, y, c)
+    for x in range(3, 11, 2): put(o, img, x, 7, COPPER[3]); put(o, img, x, 12, COPPER[3])
+    rect(o, img, 3, 4, 10, 4, COPPER[2]); rect(o, img, 5, 3, 8, 3, COPPER[3])
+    # gauge
+    rect(o, img, 5, 8, 8, 11, (230, 226, 210)); put(o, img, 6, 9, RED[2]); put(o, img, 7, 10, (40, 30, 30))
+    rect(o, img, 5, 8, 8, 8, IRON[2])
+    # pipe going out to the right and down
+    for y in range(3, 9): put(o, img, 13, y, IRON[2])
+    rect(o, img, 11, 3, 13, 3, IRON[3]); rect(o, img, 12, 9, 14, 9, IRON[1])
+    put(o, img, 13, 14, IRON[1]); put(o, img, 13, 13, IRON[2])
+    for x, y, a in ((10, 2, 140), (11, 1, 110), (9, 1, 90), (12, 0, 70)): put(o, img, x, y, (230, 230, 236), a)
+    return shadow(outline(img))
+
+
+def mech_arm():
+    img, o = P(blank())
+    # a brass mechanical arm torn off some machine: shoulder joint, forearm, three-finger claw
+    rect(o, img, 1, 10, 4, 13, BRASS[1]); rect(o, img, 1, 10, 4, 10, BRASS[3]); put(o, img, 2, 11, IRON[0])   # shoulder
+    for i in range(6): rect(o, img, 4 + i, 10 - i // 2, 4 + i, 11 - i // 2, BRASS[2] if i % 2 else BRASS[3])  # upper arm
+    rect(o, img, 9, 6, 10, 7, IRON[2]); put(o, img, 9, 6, IRON[3])   # elbow
+    for i in range(3): rect(o, img, 11, 6 + i, 12, 6 + i, BRASS[2])
+    # claw
+    for x, y in ((13, 8), (14, 7), (14, 9), (15, 10), (13, 10), (13, 11), (14, 6)): put(o, img, x, y, IRON[3])
+    # wires hanging out of the shoulder
+    for x, y, c in ((0, 13, RED[2]), (0, 14, RED[1]), (2, 14, (60, 90, 160)), (3, 15, (60, 90, 160))): put(o, img, x, y, c)
+    for x in (5, 8): put(o, img, x, 9 - (x - 5) // 2, (60, 40, 20))   # rivets
+    return shadow(outline(img))
+
+
+STEEL = [(44, 46, 54), (74, 78, 88), (112, 116, 126), (156, 160, 168), (200, 204, 210)]
+
+
+def helm_broken():
+    img, o = P(blank())
+    # a dented helmet on its side, visor torn off, a crack through it
+    for y in range(5, 13):
+        for x in range(3, 13):
+            d = ((x + .5 - 8) / 5) ** 2 + ((y + .5 - 10) / 5) ** 2
+            if d > 1 or y > 12: continue
+            put(o, img, x, y, STEEL[3] if x < 7 and y < 9 else STEEL[2] if d < .6 else STEEL[1])
+    rect(o, img, 4, 10, 11, 11, (26, 24, 30))   # eye slit / open face
+    rect(o, img, 3, 12, 12, 12, STEEL[1])
+    for x, y in ((9, 5), (9, 6), (10, 7), (10, 8)): put(o, img, x, y, (30, 30, 36))   # crack
+    put(o, img, 6, 6, STEEL[4])
+    # the torn visor lying apart
+    rect(o, img, 11, 13, 14, 14, STEEL[2]); put(o, img, 12, 13, (30, 30, 36))
+    put(o, img, 8, 4, RUST[2]); put(o, img, 7, 4, RUST[1])   # broken plume stub
+    return shadow(outline(img))
+
+
+def chest_broken():
+    img, o = P(blank())
+    # a breastplate lying on the floor with a hole punched through it, a strap torn
+    for y in range(4, 14):
+        hw = 5 if y < 11 else 4 if y < 13 else 3
+        for x in range(8 - hw, 8 + hw):
+            c = STEEL[3] if x < 7 else STEEL[2]
+            if x == 7 or x == 8: c = STEEL[4] if y < 9 else STEEL[3]   # the ridge
+            put(o, img, x, y, c)
+    rect(o, img, 5, 4, 10, 4, (26, 24, 30))   # neck opening
+    for x, y in ((2, 5), (3, 4), (13, 5), (12, 4)): put(o, img, x, y, STEEL[1])   # shoulder plates
+    rect(o, img, 9, 8, 10, 9, (22, 20, 26)); put(o, img, 11, 8, STEEL[1]); put(o, img, 9, 10, STEEL[1])   # the hole
+    for x, y in ((3, 10), (2, 11), (2, 12)): put(o, img, x, y, (110, 70, 40))   # leather strap
+    put(o, img, 6, 12, RUST[2]); put(o, img, 5, 11, RUST[1])
+    return shadow(outline(img))
+
+
+def greaves_broken():
+    img, o = P(blank())
+    # a pair of leg plates: one standing, one fallen, one knee guard rolled away
+    rect(o, img, 3, 3, 6, 12, STEEL[2]); rect(o, img, 3, 3, 3, 12, STEEL[3]); rect(o, img, 6, 3, 6, 12, STEEL[1])
+    rect(o, img, 2, 7, 7, 8, STEEL[3]); put(o, img, 4, 7, STEEL[4])   # knee
+    rect(o, img, 2, 12, 7, 13, STEEL[1])   # foot
+    for i in range(7): rect(o, img, 8 + i // 2 + 0, 10 + i % 2, 8 + i, 11, STEEL[2])
+    rect(o, img, 8, 12, 14, 12, STEEL[1]); put(o, img, 14, 10, (30, 30, 36))
+    rect(o, img, 11, 4, 13, 6, STEEL[3]); put(o, img, 12, 5, STEEL[1])   # loose knee guard
+    put(o, img, 5, 10, RUST[2]); put(o, img, 10, 11, RUST[1])
+    return shadow(outline(img))
+
+
+def fallen_column():
+    img, o = P(blank())
+    # a column toppled over, broken in two drums, with its capital
+    for x0, x1 in ((1, 7), (8, 13)):
+        for y in range(7, 13):
+            for x in range(x0, x1 + 1):
+                c = STONE[4] if y == 7 else STONE[3] if y < 10 else STONE[2] if y < 12 else STONE[1]
+                if (x - x0) % 3 == 2 and 8 <= y <= 11: c = STONE[1]   # fluting
+                put(o, img, x, y, c)
+    rect(o, img, 14, 6, 15, 13, STONE[3]); rect(o, img, 15, 6, 15, 13, STONE[1])   # capital end
+    for y in range(7, 13): put(o, img, 7, y, STONE[0] if y % 2 else STONE[1])   # broken face
+    for x, y in ((3, 13), (9, 14), (5, 14)): put(o, img, x, y, STONE[2])
+    put(o, img, 11, 9, MOSS[1]); put(o, img, 2, 11, MOSS[2])
+    return shadow(outline(img))
+
+
+def ruins():
+    img, o = P(blank())
+    # a heap of cut masonry: squared blocks, one with a carved line, dust
+    blocks = [(1, 9, 6, 13), (6, 10, 11, 14), (10, 8, 14, 12), (4, 5, 9, 9)]
+    for x0, y0, x1, y1 in blocks:
+        rect(o, img, x0, y0, x1, y1, STONE[2]); rect(o, img, x0, y0, x1, y0, STONE[4]); rect(o, img, x1, y0, x1, y1, STONE[1])
+    rect(o, img, 5, 7, 8, 7, STONE[1])   # carving
+    put(o, img, 6, 6, RED[1])            # a trace of old paint
+    for x, y in ((0, 14), (12, 14), (14, 13), (3, 14)): put(o, img, x, y, STONE[3])
+    return shadow(outline(img))
+
+
+def scorch():
+    img, o = P(blank())
+    # a burned patch of floor: black in the middle, brown at the edge, a few embers (FLOOR kind, melts in)
+    for y in range(16):
+        for x in range(16):
+            n = math.sin(x * 1.7 + y * .9) * .08 + math.cos(x * .7 - y * 1.9) * .08
+            e = ((x + .5 - 8) / 7.2) ** 2 + ((y + .5 - 8.5) / 6) ** 2 + n
+            if e > 1: continue
+            a = int(235 * min(1, (1 - e) * 2.2))
+            c = (18, 14, 14) if e < .45 else (40, 28, 22) if e < .75 else (70, 48, 30)
+            put(o, img, x, y, c, a)
+    for x, y in ((7, 8), (9, 9), (6, 10), (10, 7)): put(o, img, x, y, FIRE[2])
+    put(o, img, 8, 9, FIRE[3])
+    for x, y in ((4, 7), (11, 11), (5, 12)): put(o, img, x, y, (120, 116, 110), 200)   # ash
+    return img
+
+
 REGIONS = [
-    ('Cavernas (11-15)', 'tiles_caves.png', [
+    ('Prisão (6-10): +2', 'tiles_prison.png', [
+        (keys_wall, 'Molho de chaves', 'parede; vasculhar: chave/ouro'),
+        (tally_marks, 'Dias riscados', 'parede; ler: lore')]),
+    ('Cavernas (11-15): extração, +4', 'tiles_caves.png', [
         (cart_tipped, 'Carrinho tombado', 'vasculhar: minério, pederneira'),
-        (pool, 'Poça de água limpa', 'beber: -sede (3 goles)'),
-        (miner_skeleton, 'Minerador morto', 'vasculhar: tocha, corda, picareta'),
-        (cocoon, 'Casulo de aranha', 'cortar: item ou aranha!')]),
+        (pool, 'Poça de água limpa', 'beber: -sede'),
+        (miner_skeleton, 'Minerador morto', 'vasculhar: tocha, corda'),
+        (cocoon, 'Casulo de aranha', 'cortar: item ou aranha!'),
+        (pick_broken, 'Picareta quebrada', 'vasculhar: tralha/pedra'),
+        (dynamite_crate, 'Caixa de dinamite', 'vasculhar: bomba')]),
     ('Mina (missão do ferreiro)', 'tiles_caves.png', [
-        (wall_brace, 'Escora de madeira', 'parede; quebrar = desaba'),
-        (dynamite_crate, 'Caixa de dinamite', 'vasculhar: bomba; fogo = BUM'),
+        (wall_brace, 'Escora de madeira', 'parede'),
         (carbide_lamp, 'Lanterna de carbureto', 'parede; luz amarela'),
-        (rail_cart, 'Vagonete nos trilhos', 'vasculhar: minério / ouro')]),
-    ('Cidade anã (16-20)', 'tiles_city.png', [
-        (anvil, 'Bigorna anã', 'afiar a arma (1x)'),
-        (ale_barrel, 'Barril de cerveja anã', 'beber: -sede, +mente, tonto'),
-        (brazier, 'Braseiro de pedra', 'luz + calor, cozinhar'),
-        (king_statue, 'Estátua do rei anão', 'ler a placa: +mente / lore')]),
-    ('Profundezas (21-25)', 'tiles_halls.png', [
-        (bone_altar, 'Altar de ossos', 'oferecer vida: bênção ou maldição'),
-        (rune_pillar, 'Pilar de runas', 'luz vermelha; tocar = visão'),
-        (hanging_cage, 'Gaiola pendurada', 'vasculhar: anel/chave rara'),
-        (sulfur_vent, 'Fenda de enxofre', 'luz; gás venenoso às vezes')]),
+        (rail_cart, 'Vagonete nos trilhos', 'vasculhar: minério / ouro'),
+        (dynamite_crate, 'Caixa de dinamite', 'vasculhar: bomba')]),
+    ('Cidade anã (16-20): tecnologia, +6', 'tiles_city.png', [
+        (anvil, 'Bigorna anã', 'vasculhar: pedra de afiar'),
+        (ale_barrel, 'Barril de cerveja anã', 'tirar uma cerveja'),
+        (brazier, 'Braseiro de pedra', 'luz + calor'),
+        (king_statue, 'Estátua do rei anão', 'ler a placa: lore'),
+        (gears, 'Engrenagens', 'vasculhar: peças'),
+        (springs, 'Molas e parafusos', 'vasculhar: peças'),
+        (boiler, 'Caldeira', 'vasculhar: óleo/peças'),
+        (mech_arm, 'Braço mecânico', 'vasculhar: peças raras')]),
+    ('Profundezas (21-25): ruína e guerra, +8', 'tiles_halls.png', [
+        (bone_altar, 'Altar de ossos', 'luz de vela; vasculhar: ouro'),
+        (rune_pillar, 'Pilar de runas', 'luz vermelha'),
+        (hanging_cage, 'Gaiola pendurada', 'vasculhar: anel/raro'),
+        (sulfur_vent, 'Fenda de enxofre', 'luz amarela'),
+        (helm_broken, 'Elmo quebrado', 'vasculhar: armadura'),
+        (chest_broken, 'Peitoral quebrado', 'vasculhar: armadura'),
+        (greaves_broken, 'Grevas quebradas', 'vasculhar: armadura'),
+        (fallen_column, 'Coluna caída', 'vasculhar'),
+        (ruins, 'Escombros de ruína', 'vasculhar'),
+        (scorch, 'Chão queimado', 'brasas')]),
 ]
 
-WALLS = {wall_brace, carbide_lamp}
+WALLS = {wall_brace, carbide_lamp, keys_wall, tally_marks}
 
 
 def preview(path):
     Z, cw, rh = 4, 310, 128 + 56
-    W = 4 * cw + 20; H = 34 + len(REGIONS) * (rh + 26) + 6
+    W = 4 * cw + 20; H = 34 + sum(24 + ((len(it) + 3) // 4) * (rh + 6) + 8 for _, _, it in REGIONS) + 6
     sheet = Image.new('RGB', (W, H), (18, 16, 20)); d = ImageDraw.Draw(sheet)
     try:
         f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
@@ -388,6 +629,7 @@ def preview(path):
     for name, tiles, items in REGIONS:
         d.text((10, y), name, fill=(150, 220, 160), font=f)
         y += 24
+        y0 = y
         ts = Image.open('core/src/main/assets/environment/' + tiles).convert('RGBA')
         floor = ts.crop((0, 0, 16, 16)); wall = ts.crop((0, 16 * 12, 16, 16 * 13))
         for i, (fn, title, use) in enumerate(items):
@@ -397,14 +639,48 @@ def preview(path):
                 for ty in range(2):
                     bg.paste(wall if (fn in WALLS and ty == 1 and tx == 1) or ty == 0 and fn in WALLS else floor, (tx * 16, ty * 16))
             bg.alpha_composite(spr, (16, 32 - spr.height))
-            x = 10 + i * cw
+            x = 10 + (i % 4) * cw
+            y = y0 + (i // 4) * (rh + 6)
             sheet.paste(bg.resize((48 * Z, 32 * Z), Image.NEAREST).convert('RGB'), (x, y))
             sheet.paste(bg.resize((96, 64), Image.NEAREST).convert('RGB'), (x + 48 * Z + 8, y + 64))
             d.text((x, y + 32 * Z + 6), title, fill=(240, 236, 220), font=f)
             d.text((x, y + 32 * Z + 26), use, fill=(180, 176, 168), font=fs)
-        y += rh + 26
+        y = y0 + ((len(items) + 3) // 4) * (rh + 6) + 8
     sheet.save(path)
 
 
+
+
+
+# ------------------------------------------------------------------ 970: into sprites/seshpd_props.png
+SHEET = 'core/src/main/assets/sprites/seshpd_props.png'
+# (frame, function, part) - part 0 = whole 16x16, 'lo' / 'hi' = bottom / top half of a 16x32 piece
+FRAMES = [(234, keys_wall, 0), (235, tally_marks, 0), (236, cart_tipped, 0), (237, pool, 0), (238, miner_skeleton, 0),
+          (239, cocoon, 0), (240, pick_broken, 0), (241, dynamite_crate, 0), (242, wall_brace, 0), (243, carbide_lamp, 0),
+          (244, rail_cart, 0), (245, anvil, 0), (246, ale_barrel, 0), (247, brazier, 0), (248, king_statue, 'lo'),
+          (249, king_statue, 'hi'), (250, gears, 0), (251, springs, 0), (252, boiler, 0), (253, mech_arm, 0),
+          (254, bone_altar, 0), (255, rune_pillar, 'lo'), (256, rune_pillar, 'hi'), (257, hanging_cage, 'lo'),
+          (258, hanging_cage, 'hi'), (259, sulfur_vent, 0), (260, helm_broken, 0), (261, chest_broken, 0),
+          (262, greaves_broken, 0), (263, fallen_column, 0), (264, ruins, 0), (265, scorch, 0)]
+
+
+def apply():
+    old = Image.open(SHEET).convert('RGBA')
+    rows = (max(f for f, _, _ in FRAMES) // 16) + 1
+    sheet = Image.new('RGBA', (256, max(old.height, rows * 16)), (0, 0, 0, 0))
+    sheet.paste(old, (0, 0))
+    cache = {}
+    for f, fn, part in FRAMES:
+        img = cache.setdefault(fn, fn())
+        if part == 'lo': img = img.crop((0, 16, 16, 32))
+        elif part == 'hi': img = img.crop((0, 0, 16, 16))
+        x, y = (f % 16) * 16, (f // 16) * 16
+        sheet.paste((0, 0, 0, 0), (x, y, x + 16, y + 16)); sheet.alpha_composite(img, (x, y))
+    sheet.save(SHEET)
+    print('sheet', sheet.size)
+
+
 if __name__ == '__main__':
-    preview(sys.argv[1] if len(sys.argv) > 1 else 'poi969.png')
+    if '--apply' in sys.argv: apply()
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if args: preview(args[0])

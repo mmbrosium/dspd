@@ -30,6 +30,8 @@ import java.util.HashSet;
 
 public class SceneryRooms {
 
+	static boolean DEBUG970 = false;
+
 	public static void place(RegularLevel level) {
 		if (!Pavor.active() || Dungeon.depth <= 0) return;
 
@@ -38,18 +40,25 @@ public class SceneryRooms {
 			if (!(r instanceof StandardRoom) || odd(r) || r instanceof FountainRoom || r instanceof SafeRoom || r.isEntrance() || r.isExit()) continue;
 			if (r instanceof SpecialRoom || r instanceof SecretRoom) continue;
 			if (r.width() < 5 || r.height() < 5) continue;
-			if (isPlain(level, r) && Dungeon.depth <= 10) plain.add(r);
+			if (isPlain(level, r)) plain.add(r);   //970: every region has themed rooms now
 			else other.add(r);
 		}
 
 		// 1 in 3 rooms becomes a themed room (at least one when there is a plain room)
 		int total = plain.size() + other.size();
-		int themed = Math.min(plain.size(), Math.max(plain.isEmpty() ? 0 : 1, Math.round(total / 3f)));
+		//970: the deeper, the more of them (sewers/prison 1 in 3, caves 1 in 2.5, city 1 in 2, depths 1 in 1.7)
+		int dz = Dungeon.depth;
+		float per = dz <= 10 ? 3f : dz <= 15 ? 2.5f : dz <= 20 ? 2f : 1.7f;
+		int themed = Math.min(plain.size(), Math.max(plain.isEmpty() ? 0 : 1, Math.round(total / per)));
 		Random.shuffle(plain);
 		int[] pool = Dungeon.depth <= 5
 				? new int[]{SceneryTexts.DEPOSITO, SceneryTexts.COZINHA, SceneryTexts.LATRINA, SceneryTexts.TOCA, SceneryTexts.SALA}
-				: new int[]{SceneryTexts.REFEITORIO, SceneryTexts.ARSENAL, SceneryTexts.CELA, SceneryTexts.GUARDAS,
-				SceneryTexts.TORTURA, SceneryTexts.CAPELA};
+				: Dungeon.depth <= 10 ? new int[]{SceneryTexts.REFEITORIO, SceneryTexts.ARSENAL, SceneryTexts.CELA, SceneryTexts.GUARDAS,
+				SceneryTexts.TORTURA, SceneryTexts.CAPELA}
+				: level instanceof com.shatteredpixel.shatteredpixeldungeon.levels.MiningLevel ? new int[]{SceneryTexts.MINA}   //970
+				: Dungeon.depth <= 15 ? new int[]{SceneryTexts.GALERIA, SceneryTexts.ACAMPAMENTO, SceneryTexts.NINHO}
+				: Dungeon.depth <= 20 ? new int[]{SceneryTexts.OFICINA, SceneryTexts.MAQUINAS, SceneryTexts.SALAO}
+				: new int[]{SceneryTexts.BATALHA, SceneryTexts.RUINAS, SceneryTexts.SANTUARIO};
 		ArrayList<Integer> themes = new ArrayList<>();
 		for (int t : pool) themes.add(t);
 		Random.shuffle(themes);
@@ -72,6 +81,14 @@ public class SceneryRooms {
 			}
 		}
 		for (Room r : other) new Ctx(level, r).scatter();
+		if (DEBUG970) {
+			Scenery sb = (Scenery) level.blobs.get(Scenery.class);
+			int[] cnt = new int[SceneryDefs.DEFS.length];
+			if (sb != null) for (int i = 0; i < sb.cur.length; i++) if (sb.cur[i] > 0) cnt[Scenery.decode(sb.cur[i])]++;
+			StringBuilder t = new StringBuilder("[SCN] depth " + Dungeon.depth + " themed " + themed + "/" + total + " plain " + plain.size() + ":");
+			for (int i = 0; i < cnt.length; i++) if (cnt[i] > 0) t.append(' ').append(SceneryDefs.DEFS[i].bare()).append('=').append(cnt[i]);
+			System.out.println(t);
+		}
 
 		//950: the prison has lanterns on the floor and lamp posts (decorative, they only give light)
 		//960: every region has its own light sources now (torches, campfires, fire barrels, candles, lamps)
@@ -487,8 +504,10 @@ public class SceneryRooms {
 					some(Random.IntRange(2, 3), false, true, false, CHAINS_, SHACKLES_, BALL_CHAIN_);
 					wallSome(1, WALL_HOOKS_);
 					wallSome(1, WALL_CRACK_, Random.Int(4) == 0 ? WALL_EYES_ : WALL_HOLE_);
+					wallSome(1, TALLY_);   //970
 					break;
 				case SceneryTexts.GUARDAS:
+					wallSome(1, KEYS_WALL_);   //970
 					some(1, false, true, true, TABLE_SET_);
 					some(Random.IntRange(1, 2), false, true, true, CHAIR_, STOOL_);
 					tallTop(1, BOOKCASE_);
@@ -496,6 +515,75 @@ public class SceneryRooms {
 					some(Random.IntRange(1, 2), false, true, false, PAPERS_, OPEN_BOOK_);
 					some(1, true, false, true, CRATE_, JUG_);
 					if (Random.Int(3) == 0) tallTop(1, CABINET_, CABINET_BROKEN_);   //965
+					break;
+				case SceneryTexts.GALERIA:
+					wallSome(Random.IntRange(2, 3), BRACE_);
+					wallSome(1, CARBIDE_);
+					some(Random.IntRange(1, 2), true, false, true, RAIL_CART_, CART_TIPPED_);
+					some(1, true, false, true, DYNAMITE_);
+					some(Random.IntRange(1, 2), false, true, false, PICK_BROKEN_);
+					some(Random.IntRange(0, 1), true, false, true, CRATE_STONE_, BARREL_);
+					break;
+				case SceneryTexts.MINA:
+					wallSome(Random.IntRange(1, 3), BRACE_);
+					wallSome(Random.IntRange(0, 1), CARBIDE_);
+					some(Random.IntRange(1, 2), true, false, true, RAIL_CART_, DYNAMITE_, CART_TIPPED_);
+					some(Random.IntRange(0, 1), false, true, false, PICK_BROKEN_, MINER_);
+					break;
+				case SceneryTexts.ACAMPAMENTO:
+					some(1, false, true, false, MINER_);
+					some(1, false, true, false, POOL_);
+					some(Random.IntRange(2, 3), true, false, true, BARREL_, CRATE_, CRATE_FOOD_, BARREL_OPEN_);
+					some(1, true, false, true, DYNAMITE_);
+					wallSome(1, CARBIDE_);
+					some(Random.IntRange(0, 1), false, true, false, PICK_BROKEN_);
+					break;
+				case SceneryTexts.NINHO:
+					some(Random.IntRange(2, 3), true, true, true, COCOON_);
+					wallSome(2, WALL_WEB_);
+					some(Random.IntRange(1, 2), true, false, true, BONES_);
+					some(Random.IntRange(0, 1), false, true, false, MINER_);
+					break;
+				case SceneryTexts.OFICINA:
+					some(1, true, false, true, ANVIL_);
+					some(Random.IntRange(1, 2), true, false, true, GEARS_, MECH_ARM_);
+					some(Random.IntRange(1, 2), false, true, false, SPRINGS_);
+					some(1, true, false, true, BRAZIER_);
+					some(Random.IntRange(0, 1), true, false, true, WEAPONS_, CRATE_);
+					break;
+				case SceneryTexts.MAQUINAS:
+					some(Random.IntRange(1, 2), true, false, true, BOILER_);
+					some(2, true, false, true, GEARS_);
+					some(2, false, true, false, SPRINGS_);
+					some(Random.IntRange(0, 1), true, false, true, MECH_ARM_);
+					some(1, true, false, true, BARREL_RUSTY_);
+					break;
+				case SceneryTexts.SALAO:
+					tallTop(1, KING_STATUE_);
+					some(Random.IntRange(1, 2), true, false, true, BRAZIER_);
+					some(Random.IntRange(1, 2), true, false, true, ALE_KEG_);
+					if (!longTable()) some(1, false, true, true, TABLE_SET_);
+					some(Random.IntRange(1, 2), false, true, true, CHAIR_, STOOL_);
+					break;
+				case SceneryTexts.BATALHA:
+					some(Random.IntRange(2, 4), false, true, false, HELM_BROKEN_, CHEST_BROKEN_, GREAVES_BROKEN_);
+					some(Random.IntRange(1, 2), false, true, false, SCORCH_);
+					some(Random.IntRange(1, 2), true, false, true, WEAPONS_, SHIELD_RACK_, BONES_);
+					some(Random.IntRange(0, 1), true, false, true, RUINS_);
+					break;
+				case SceneryTexts.RUINAS:
+					some(Random.IntRange(1, 2), true, true, true, COLUMN_);
+					some(Random.IntRange(1, 2), true, false, true, RUINS_, RUBBLE_);
+					some(1, false, true, false, SCORCH_);
+					tallTop(Random.IntRange(0, 1), RUNE_PILLAR_);
+					some(Random.IntRange(0, 1), false, true, false, CHEST_BROKEN_, HELM_BROKEN_);
+					break;
+				case SceneryTexts.SANTUARIO:
+					some(1, false, true, true, BONE_ALTAR_);
+					tallTop(Random.IntRange(1, 2), RUNE_PILLAR_);
+					tallTop(1, CAGE_);
+					some(1, false, true, false, SULFUR_);
+					some(Random.IntRange(1, 2), true, false, true, BONES_, URN_OLD_);
 					break;
 				case SceneryTexts.TORTURA:
 					torture();
@@ -529,11 +617,14 @@ public class SceneryRooms {
 		/** ordinary room: a few loose barrels and crates as before */
 		void scatter() {
 			int[] pool;
-			if (Dungeon.depth <= 15) pool = new int[]{BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, WEAPONS_, CRATE_STONE_,
+			if (Dungeon.depth <= 10) pool = new int[]{BARREL_, BARREL_, CRATE_, CRATE_, CRATE_FOOD_, WEAPONS_, CRATE_STONE_,
 					BARREL_OPEN_, BARREL_RUSTY_, BARREL_BROKEN_, URN_, URN_OLD_, URN_BROKEN_, POT_};   //965
-			else if (Dungeon.depth <= 20) pool = new int[]{BOOKCASE_, TABLE_, CHAIR_, BARREL_, CRATE_};
-			else pool = new int[]{RUBBLE_, RUBBLE_, BONES_};
-			int want = Random.IntRange(0, 2);
+			else if (Dungeon.depth <= 15) pool = new int[]{BARREL_, CRATE_, CRATE_STONE_, BARREL_RUSTY_, URN_OLD_,   //970: extraction
+					CART_TIPPED_, PICK_BROKEN_, DYNAMITE_, MINER_, POOL_, COCOON_};
+			else if (Dungeon.depth <= 20) pool = new int[]{BOOKCASE_, TABLE_, CHAIR_, BARREL_, CRATE_,   //970: technology
+					GEARS_, SPRINGS_, BOILER_, ALE_KEG_, BRAZIER_};
+			else pool = new int[]{RUBBLE_, BONES_, HELM_BROKEN_, CHEST_BROKEN_, GREAVES_BROKEN_, COLUMN_, RUINS_, SCORCH_, SCORCH_};   //970: ruin and war
+			int want = Dungeon.depth <= 10 ? Random.IntRange(0, 2) : Random.IntRange(1, 2 + Dungeon.depth / 10);   //970: more deeper down
 			for (int c : cells(true, false)) {
 				if (want <= 0) break;
 				int id = pool[Random.Int(pool.length)];

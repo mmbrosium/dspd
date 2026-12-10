@@ -44,7 +44,9 @@ public class SceneryTexts {
 
 	// ------------------------------------------------------------ themed rooms
 	public static final int DEPOSITO = 0, COZINHA = 1, LATRINA = 2, TOCA = 3,
-			REFEITORIO = 4, ARSENAL = 5, CELA = 6, GUARDAS = 7, TORTURA = 8, CAPELA = 9, SALA = 10;   //966: sala de estar
+			REFEITORIO = 4, ARSENAL = 5, CELA = 6, GUARDAS = 7, TORTURA = 8, CAPELA = 9, SALA = 10,   //966: sala de estar
+			GALERIA = 11, ACAMPAMENTO = 12, NINHO = 13, OFICINA = 14, MAQUINAS = 15, SALAO = 16,
+			BATALHA = 17, RUINAS = 18, SANTUARIO = 19, MINA = 20;   //970: caves, dwarf city, depths, the mine
 
 	public static final String[][] ROOM_LINES = {
 			{"Um depósito. Barris e caixas empilhados por alguém que pretendia voltar.",
@@ -69,6 +71,27 @@ public class SceneryTexts {
 					"Bancos virados para uma parede nua. Alguém rezava aqui, e não faz muito tempo."},
 			{"Uma sala de estar esquecida. Cadeiras em volta de uma mesa, como se esperassem visita.",
 					"Livros mofados, uma vela no fim e um tapete comido pelos ratos. Já foi um lugar aconchegante."},   //966
+			//970
+			{"Uma galeria de mineração. Escoras rangendo e trilhos que somem no escuro.",
+					"Aqui se tirava minério. Ficaram as ferramentas, quebradas, e o pó."},
+			{"Um acampamento de mineiros abandonado. Caixas, barris e uma poça de água limpa.",
+					"Alguém dormia aqui entre um turno e outro. Não acordou para o próximo."},
+			{"Um ninho. Casulos de seda pendem do teto e as paredes estão cobertas de teia.",
+					"Silêncio demais. Os casulos têm o tamanho de gente."},
+			{"Uma oficina anã. Bigorna, engrenagens e peças espalhadas por todo lado.",
+					"Cheira a graxa e metal quente. Os anões consertavam máquinas aqui."},
+			{"Uma casa de máquinas. Caldeiras chiando, engrenagens paradas.",
+					"O chão vibra de leve. Alguma máquina, em algum lugar, ainda trabalha."},
+			{"Um salão anão. Braseiros acesos, barris de cerveja e a estátua de um rei sem cabeça.",
+					"Aqui se bebia e se cantava. Hoje só o fogo faz barulho."},
+			{"Um campo de batalha. Armaduras partidas e o chão queimado.",
+					"Ninguém venceu esta luta. Os dois lados ficaram aqui."},
+			{"Ruínas de um salão antigo. Colunas caídas e pedras talhadas pelo chão.",
+					"Já foi grandioso. O fundo engoliu tudo devagar."},
+			{"Um santuário profano. Runas vermelhas brilham e um altar de ossos espera oferendas.",
+					"O ar pesa. Algo aqui está prestando atenção em você."},
+			{"Uma frente de lavra. Escoras, carrinhos e caixas de dinamite.",
+					"Os mineiros trabalhavam rápido aqui. Rápido demais, pelo jeito."},
 	};
 
 	// ------------------------------------------------------------ the game's tiles, with Pavor on

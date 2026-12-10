@@ -103,4 +103,10 @@ public class SceneryArt {
 	public static final int WALL_VINES = 231, WALL_WEB = 232;
 	//969: the safe room sign (tools/safe_sign.py)
 	public static final int SAFE_SIGN = 233;
+	//970: points of interest by region (tools/poi969.py)
+	public static final int KEYS_WALL = 234, TALLY = 235, CART_TIPPED = 236, POOL = 237, MINER = 238, COCOON = 239,
+			PICK_BROKEN = 240, DYNAMITE = 241, BRACE = 242, CARBIDE = 243, RAIL_CART = 244, ANVIL = 245, ALE_KEG = 246,
+			BRAZIER = 247, KING_STATUE = 248, KING_STATUE_UP = 249, GEARS = 250, SPRINGS = 251, BOILER = 252, MECH_ARM = 253,
+			BONE_ALTAR = 254, RUNE_PILLAR = 255, RUNE_PILLAR_UP = 256, CAGE = 257, CAGE_UP = 258, SULFUR = 259,
+			HELM_BROKEN = 260, CHEST_BROKEN = 261, GREAVES_BROKEN = 262, COLUMN = 263, RUINS = 264, SCORCH = 265;
 }

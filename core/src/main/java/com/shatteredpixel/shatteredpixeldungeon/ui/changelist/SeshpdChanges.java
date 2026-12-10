@@ -26,6 +26,31 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//970
+		changes = new ChangeInfo("Maiores (970)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Pontos de interesse por região",
+				"Quanto mais fundo, mais coisa para explorar. O esgoto fica como estava; cada região abaixo ganha mais peças e mais salas com tema.\n\n"
+				+ "_Prisão:_ molho de chaves e dias riscados na parede.\n"
+				+ "_Cavernas (extração):_ carrinho tombado, poça de água (beber mata a sede), minerador morto, casulo de aranha "
+				+ "(cuidado ao cortar), picareta quebrada e caixa de dinamite.\n"
+				+ "_Mina:_ escoras, lanterna de carbureto, vagonete e dinamite.\n"
+				+ "_Cidade anã (tecnologia):_ bigorna, barril de cerveja (tira uma caneca), braseiro, estátua do rei sem cabeça, "
+				+ "engrenagens, molas e parafusos, caldeira e braço mecânico.\n"
+				+ "_Profundezas (ruína e guerra):_ altar de ossos, pilar de runas, gaiola pendurada, fenda de enxofre, elmo, peitoral e grevas "
+				+ "quebrados, coluna caída, escombros e chão queimado."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Salas com tema no fundo",
+				"Cavernas: _galeria de mineração_, _acampamento de mineiros_ e _ninho de aranhas_. "
+				+ "Cidade anã: _oficina_, _casa de máquinas_ e _salão_. Profundezas: _campo de batalha_, _ruínas_ e _santuário_. "
+				+ "A mina tem a sua _frente de lavra_. E quanto mais fundo, mais salas com tema por andar."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.BACKPACK), "Armaduras e armas de volta",
+				"Elmos, peitorais e grevas quebrados das profundezas podem ter _armaduras e armas de verdade_ (gastas). "
+				+ "Gaiolas e braços mecânicos às vezes guardam anéis e varinhas."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.PREFS), "Luzes novas",
+				"Lanterna de carbureto (branca), braseiro (fogo), pilar de runas (vermelho), fenda de enxofre (amarelo), "
+				+ "velas do altar e brasas do chão queimado."));
+
 		//969
 		changes = new ChangeInfo("Maiores (969)", false, null);
 		changes.hardlight(0xCCCCCC);

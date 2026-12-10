@@ -36,7 +36,7 @@ public class Decay {
 
 	/** called for every enemy a level spawns (next to the champion roll) */
 	public static void roll(Mob m) {
-		if (!Pavor.active() || Dungeon.depth < 2 || IntroLevel.on()) return;
+		if (!Pavor.active() || Dungeon.depth < 2 || IntroLevel.on() || TestLevel.on()) return;
 		float r = Random.Float(); // always rolled, so the level generation stays the same with or without a hit
 		if (m.properties().contains(Char.Property.BOSS) || m.properties().contains(Char.Property.MINIBOSS)
 				|| m.properties().contains(Char.Property.INORGANIC) || m.properties().contains(Char.Property.FIERY)

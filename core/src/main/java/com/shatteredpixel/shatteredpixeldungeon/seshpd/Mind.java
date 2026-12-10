@@ -119,6 +119,7 @@ public class Mind {
 		private final HashSet<Integer> seen = new HashSet<>();   // feared enemies already met (not saved: a reload re-scares)
 
 		public void change(float d) {
+			if (d < 0 && TestLevel.on()) return;   //968: the test map is calm
 			value = Math.max(0, Math.min(MAX, value + d));
 			int t = tier();
 			if (t > lastTier && target instanceof Hero) {

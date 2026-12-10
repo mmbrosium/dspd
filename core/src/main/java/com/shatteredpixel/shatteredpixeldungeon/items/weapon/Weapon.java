@@ -364,6 +364,7 @@ abstract public class Weapon extends KindOfWeapon {
 	}
 
 	public int STRReq(){
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.on()) return 0;   //seshpd 968: test map
 		return STRReq(level());
 	}
 

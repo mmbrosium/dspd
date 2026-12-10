@@ -64,6 +64,9 @@ public class WndEditor extends Window {
 		pos = bigButton(this, "Teleporte de andar", Icons.STAIRS.get(), pos, width, new Runnable() {
 			public void run() { hide(); GameScene.show(new WndTeleport()); }
 		});
+		pos = bigButton(this, "Inimigo", Icons.WARNING.get(), pos, width, new Runnable() {   //968
+			public void run() { hide(); GameScene.show(new WndSpawn(-1)); }
+		});
 		pos = bigButton(this, "Voltar", Icons.EXIT.get(), pos, width, new Runnable() {
 			public void run() { hide(); GameScene.show(new WndGame()); }
 		});
@@ -132,8 +135,119 @@ public class WndEditor extends Window {
 					com.watabou.noosa.Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.class);
 				}
 			});
+			pos = bigButton(this, "Mapa de testes", Icons.WARNING.get(), pos, width, new Runnable() {   //968
+				public void run() {
+					if (TestLevel.on()) { hide(); return; }
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.mode =
+							com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.Mode.RETURN;
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnDepth = Math.max(1, Dungeon.depth);
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnBranch = TestLevel.BRANCH;
+					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnPos = -1;
+					com.watabou.noosa.Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.class);
+				}
+			});
+			RenderedTextBlock note2 = PixelScene.renderTextBlock("Corredor só com inimigos presos no lugar: não gasta nada, não machuca, armas com força 0. A escada te traz de volta.", 6);
+			note2.maxWidth(width);
+			add(note2);
+			note2.setPos(0, pos + 1);
+			pos = note2.bottom() + 2;
 			pos = backButton(this, pos, width);
 			resize(width, (int) pos);
+		}
+	}
+
+	// ---------------------------------------------------------------- Inimigo (968)
+
+	public static class WndSpawn extends Window {
+		static final String[] REGIONS = {"Esgoto (1-4)", "Prisão (6-9)", "Cavernas (11-14)", "Cidade (16-19)", "Salões (21-24)"};
+		static final String[] SHORT = {"1-4", "6-9", "11-14", "16-19", "21-24"};
+		static final Class<?>[][] MOBS = {
+				{com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Rat.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Albino.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Snake.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Gnoll.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Swarm.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Crab.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Slime.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.CausticSlime.class},
+				{com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Skeleton.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Thief.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bandit.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM100.class,
+						RareMobs.OverloadedDM.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Guard.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Necromancer.class},
+				{com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Bat.class, RareMobs.PaleBat.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Brute.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.ArmoredBrute.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman.RedShaman.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman.BlueShaman.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Shaman.PurpleShaman.class, RareMobs.WhiteShaman.class, RareMobs.BlackShaman.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Spinner.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM200.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.DM201.class},
+				{com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Ghoul.class, RareMobs.PutridGhoul.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.FireElemental.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.FrostElemental.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Elemental.ShockElemental.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Warlock.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Monk.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Senior.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Golem.class, RareMobs.RunicGolem.class},
+				{com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Succubus.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Eye.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Scorpio.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Acidic.class,
+						com.shatteredpixel.shatteredpixeldungeon.actors.mobs.RipperDemon.class}};
+
+		static int last = -1;
+
+		public WndSpawn(int region) {
+			super();
+			int width = width();
+			if (region < 0) region = last >= 0 ? last : Math.max(0, Math.min(4, (Math.max(1, Dungeon.depth) - 1) / 5));
+			last = region;
+
+			IconTitle title = new IconTitle(Icons.WARNING.get(), "Inimigo: " + REGIONS[region]);
+			title.setRect(0, 0, width, 0);
+			add(title);
+			float pos = title.bottom() + 4;
+
+			float bw = (width - 4 * GAP) / 5f;
+			for (int i = 0; i < 5; i++) {
+				final int r = i;
+				RedButton b = new RedButton(SHORT[i], 6) {
+					@Override protected void onClick() { hide(); GameScene.show(new WndSpawn(r)); }
+				};
+				if (i == region) b.textColor(Window.TITLE_COLOR);
+				add(b);
+				b.setRect(i * (bw + GAP), pos, bw, BTN_H - 2);
+			}
+			pos += BTN_H;
+
+			for (final Class<?> c : MOBS[region]) {
+				final com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob probe =
+						(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob) com.watabou.utils.Reflection.newInstance(c);
+				if (probe == null) continue;
+				RedButton b = new RedButton(com.shatteredpixel.shatteredpixeldungeon.messages.Messages.titleCase(probe.name()), 7) {
+					@Override protected void onClick() { hide(); place(c); }
+				};
+				add(b);
+				b.setRect(0, pos, width, BTN_H - 2);
+				pos = b.bottom() + 1;
+			}
+			pos = backButton(this, pos, width);
+			resize(width, (int) pos);
+		}
+
+		static void place(final Class<?> c) {
+			GameScene.selectCell(new com.shatteredpixel.shatteredpixeldungeon.scenes.CellSelector.Listener() {
+				@Override
+				public void onSelect(Integer cell) {
+					if (cell == null) return;
+					if (cell < 0 || cell >= Dungeon.level.length() || !Dungeon.level.passable[cell]
+							|| com.shatteredpixel.shatteredpixeldungeon.actors.Actor.findChar(cell) != null) {
+						GLog.w("Não dá para o inimigo nascer aí.");
+						return;
+					}
+					com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m =
+							(com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob) com.watabou.utils.Reflection.newInstance(c);
+					if (m == null) return;
+					m.pos = cell;
+					m.state = m.WANDERING;
+					GameScene.add(m);
+					if (TestLevel.on()) { TestLevel.pin(m); TestLevel.Pin pn = m.buff(TestLevel.Pin.class); if (pn != null) pn.home = cell; }
+					Dungeon.level.occupyCell(m);
+					GLog.i(m.name() + " apareceu.");
+				}
+				@Override
+				public String prompt() { return "Selecione onde o inimigo vai nascer"; }
+			});
 		}
 	}
 

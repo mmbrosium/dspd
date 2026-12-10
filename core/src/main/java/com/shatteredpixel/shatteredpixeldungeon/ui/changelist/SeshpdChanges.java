@@ -26,6 +26,18 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//968
+		changes = new ChangeInfo("Editor (968)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Mapa de testes",
+				"No _Teleporte de andar_, embaixo de \"Ir\": um corredor com 10 salinhas 3x3, cada uma com uma tocha e um inimigo preso no meio "
+				+ "(rato, cobra, caranguejo, gnoll, esqueleto, morcego, bruto, aranha, monge, golem). Eles batem, mas _não machucam_.\n\n"
+				+ "Lá nada gasta (fome, sede, óleo, comida, sanidade) e as _armas do chão pedem força 0_. A escada te devolve ao andar de onde veio."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Inimigo",
+				"Novo botão no editor: escolha a região (1-4, 6-9, 11-14, 16-19, 21-24), o inimigo (sem chefes) e toque no chão onde ele vai nascer. "
+				+ "Não gasta turno. No mapa de testes ele já nasce preso no lugar."));
+
 		//967
 		changes = new ChangeInfo("Maiores (967)", false, null);
 		changes.hardlight(0xCCCCCC);

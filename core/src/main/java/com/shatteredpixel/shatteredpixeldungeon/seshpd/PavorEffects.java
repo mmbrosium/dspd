@@ -107,7 +107,7 @@ public class PavorEffects {
 
 	/** called from Hero.defenseProc when an enemy lands a hit */
 	public static void onHeroHit(Hero hero, Char enemy, int damage) {
-		if (!Pavor.active() || enemy == null || damage <= 0 || !hero.isAlive()) return;
+		if (!Pavor.active() || enemy == null || damage <= 0 || !hero.isAlive() || Cheats.invulnerable(hero)) return;   //968: no wounds while invulnerable
 		Mind.onHeroHit(hero, enemy, damage);   //953: sanity
 		E[] list = TABLE.get(enemy.getClass().getSimpleName());
 		if (list == null) return;

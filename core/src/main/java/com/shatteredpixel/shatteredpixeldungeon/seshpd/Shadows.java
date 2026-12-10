@@ -41,8 +41,10 @@ public class Shadows {
 		//951: the lamp burns per step
 		if (lastPos >= 0 && h.pos != lastPos && Dungeon.level.adjacent(h.pos, lastPos)) {
 			Lamp l = Lamp.get();
-			if (l != null) l.step();
-			Fresh.step(h);   //952: food goes off per step
+			if (!TestLevel.on()) {   //968: nothing is spent on the test map
+				if (l != null) l.step();
+				Fresh.step(h);
+			}   //952: food goes off per step
 		}
 		Fresh.floorCheck();
 		if (lastPos < 0) Lamp.ensure(h);

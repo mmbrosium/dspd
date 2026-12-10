@@ -372,6 +372,8 @@ public class Dungeon {
 				default:
 					level = new DeadEndLevel();
 			}
+		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.BRANCH) {
+			level = new com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel(); //seshpd 968: editor test map
 		} else if (branch == com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel.BRANCH) {
 			level = new com.shatteredpixel.shatteredpixeldungeon.seshpd.IntroLevel(); //seshpd 958: floor 0
 		} else if ((branch == 2 || branch == 3) && depth >= 11 && depth <= 14) {

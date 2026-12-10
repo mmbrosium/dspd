@@ -30,6 +30,7 @@ public class Cheats extends Buff {
 	public static boolean on(int flag) {
 		Hero h = Dungeon.hero;
 		if (h == null) return false;
+		if ((flag == INVINCIBLE || flag == INVULNERABLE) && TestLevel.on()) return true;   //968: the test map hurts nobody
 		Cheats c = h.buff(Cheats.class);
 		return c != null && (c.mask & (1 << flag)) != 0;
 	}

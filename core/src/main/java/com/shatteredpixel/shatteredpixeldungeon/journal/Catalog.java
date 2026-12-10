@@ -305,9 +305,11 @@ public enum Catalog {
 	
 	//seshpd: set while the seed finder simulates levels, so it never touches the real journal
 	public static boolean seshpdSuppress = false;
+	/** 968: also on the editor's test map */
+	public static boolean quiet() { return seshpdSuppress || com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.quiet(); }
 
 	public static void setSeen(Class<?> cls){
-		if (seshpdSuppress) return;
+		if (quiet()) return;
 		for (Catalog cat : values()) {
 			if (cat.seen.containsKey(cls) && !cat.seen.get(cls)) {
 				cat.seen.put(cls, true);
@@ -331,7 +333,7 @@ public enum Catalog {
 	}
 
 	public static void countUses(Class<?> cls, int uses){
-		if (seshpdSuppress) return;
+		if (quiet()) return;
 		for (Catalog cat : values()) {
 			if (cat.useCount.containsKey(cls) && cat.useCount.get(cls) != Integer.MAX_VALUE) {
 				cat.useCount.put(cls, cat.useCount.get(cls)+uses);

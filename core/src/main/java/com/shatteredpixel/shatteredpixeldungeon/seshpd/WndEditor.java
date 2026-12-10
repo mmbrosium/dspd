@@ -135,22 +135,19 @@ public class WndEditor extends Window {
 					com.watabou.noosa.Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.class);
 				}
 			});
-			pos = bigButton(this, "Mapa de testes", Icons.WARNING.get(), pos, width, new Runnable() {   //968
+			if (TestLevel.ENABLED) pos = bigButton(this, "Mapa de testes", Icons.WARNING.get(), pos, width, new Runnable() {   //968
 				public void run() {
 					if (TestLevel.on()) { hide(); return; }
-					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.mode =
-							com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.Mode.RETURN;
-					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnDepth = Math.max(1, Dungeon.depth);
-					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnBranch = TestLevel.BRANCH;
-					com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.returnPos = -1;
-					com.watabou.noosa.Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.class);
+					TestLevel.enter();
 				}
 			});
-			RenderedTextBlock note2 = PixelScene.renderTextBlock("Corredor só com inimigos presos no lugar: não gasta nada, não machuca, armas com força 0. A escada te traz de volta.", 6);
+			if (TestLevel.ENABLED) {
+			RenderedTextBlock note2 = PixelScene.renderTextBlock("Todos os inimigos presos no lugar, todas as armas, poções e pergaminhos no chão. Não gasta nada, não machuca, força 0. Ao sair, você volta exatamente como entrou.", 6);
 			note2.maxWidth(width);
 			add(note2);
 			note2.setPos(0, pos + 1);
 			pos = note2.bottom() + 2;
+			}
 			pos = backButton(this, pos, width);
 			resize(width, (int) pos);
 		}

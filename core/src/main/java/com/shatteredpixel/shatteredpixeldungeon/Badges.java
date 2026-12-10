@@ -637,6 +637,7 @@ public class Badges {
 
 	//several badges all tie into catalog completion
 	public static void validateCatalogBadges(){
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.quiet()) return; //seshpd 968
 
 		int totalSeen = 0;
 		int totalThings = 0;
@@ -1176,6 +1177,7 @@ public class Badges {
 	}
 	
 	private static void displayBadge( Badge badge ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.quiet()) return; //seshpd 968: no badges from the test map
 
 		if (badge == null || (badge.type != BadgeType.JOURNAL && !Dungeon.customSeedText.isEmpty())) {
 			return;

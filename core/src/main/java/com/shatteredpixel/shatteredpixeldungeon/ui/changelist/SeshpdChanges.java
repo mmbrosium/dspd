@@ -31,9 +31,12 @@ public class SeshpdChanges {
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);
 		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Mapa de testes",
-				"No _Teleporte de andar_, embaixo de \"Ir\": um corredor com 10 salinhas 3x3, cada uma com uma tocha e um inimigo preso no meio "
-				+ "(rato, cobra, caranguejo, gnoll, esqueleto, morcego, bruto, aranha, monge, golem). Eles batem, mas _não machucam_.\n\n"
-				+ "Lá nada gasta (fome, sede, óleo, comida, sanidade) e as _armas do chão pedem força 0_. A escada te devolve ao andar de onde veio."));
+				"No _Teleporte de andar_, embaixo de \"Ir\": um corredor com uma salinha 3x3 para _cada inimigo comum e raro_ (sem chefes), "
+				+ "cada uma com tocha e o inimigo preso no meio. Eles batem, mas _não machucam_.\n\n"
+				+ "No chão: _todas as armas_ (tiers 1 a 5 e de arremesso), _varinhas_, _poções e pergaminhos com as versões exóticas_, já identificados. "
+				+ "Lá nada gasta e as armas pedem _força 0_.\n\n"
+				+ "_Ao sair, você volta exatamente como entrou:_ mochila, vida, experiência, ouro e o que você conhecia de poções e pergaminhos. "
+				+ "Diário e emblemas não contam nada do que acontece lá. O mapa é refeito a cada entrada."));
 		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Inimigo",
 				"Novo botão no editor: escolha a região (1-4, 6-9, 11-14, 16-19, 21-24), o inimigo (sem chefes) e toque no chão onde ele vai nascer. "
 				+ "Não gasta turno. No mapa de testes ele já nasce preso no lugar."));

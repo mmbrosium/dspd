@@ -485,6 +485,7 @@ public class Dungeon {
 		
 		PathFinder.setMapSize(level.width(), level.height());
 		
+		com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.onSwitch(Dungeon.level, level); //seshpd 968: the test map leaves no trace
 		Dungeon.level = level;
 		hero.pos = pos;
 

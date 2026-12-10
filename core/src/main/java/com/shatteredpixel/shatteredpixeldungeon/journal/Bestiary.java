@@ -303,7 +303,7 @@ public enum Bestiary {
 	}
 
 	public static void setSeen(Class<?> cls){
-		if (Catalog.seshpdSuppress) return;
+		if (Catalog.quiet()) return;
 		if (classConversions.containsKey(cls)){
 			cls = classConversions.get(cls);
 		}
@@ -333,7 +333,7 @@ public enum Bestiary {
 	}
 
 	public static void countEncounters(Class<?> cls, int encounters){
-		if (Catalog.seshpdSuppress) return;
+		if (Catalog.quiet()) return;
 		if (skipCountingEncounters){
 			return;
 		}

@@ -74,8 +74,18 @@ public class Weight {
 
 	private static float tierOf(float[] t, int tier) { return t[Math.max(0, Math.min(t.length - 1, tier - 1))]; }
 
-	/** weight of ONE unit, in kg */
+	/** 969: a better backpack spreads the load: each level above 1 makes everything lighter (lv5 = 65%) */
+	public static float packMult() {
+		return Pavor.active() ? 1f - 0.0875f * (Math.max(1, Backpacks.level) - 1) : 1f;
+	}
+
+	/** weight of ONE unit, in kg, as carried in the current backpack */
 	public static float unit(Item i) {
+		return Math.round(rawUnit(i) * packMult() * 100f) / 100f;
+	}
+
+	/** weight of ONE unit, in kg, before the backpack */
+	public static float rawUnit(Item i) {
 		if (i == null) return 0;
 		if (i instanceof Gold || i instanceof Dewdrop || i instanceof EnergyCrystal || i instanceof Key) return 0;
 		if (i instanceof Backpacks.Upgrade) return 0;
@@ -147,8 +157,11 @@ public class Weight {
 	}
 
 	public static float capacity(Hero h) {
-		return baseCapacity(h) + subclassBonus(h) + Math.max(0, h.STR() - 10);
+		return baseCapacity(h) + subclassBonus(h) + Math.max(0, h.STR() - 10) + packBonus();
 	}
+
+	/** 969: +2 kg of room per backpack level above 1 */
+	public static float packBonus() { return Pavor.active() ? 2f * (Math.max(1, Backpacks.level) - 1) : 0; }
 
 	/** compartments you own: 5% off the whole load each, at most 35% */
 	public static int compartments(Hero h) {

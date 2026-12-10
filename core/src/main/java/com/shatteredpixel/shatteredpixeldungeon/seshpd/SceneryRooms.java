@@ -35,7 +35,7 @@ public class SceneryRooms {
 
 		ArrayList<Room> plain = new ArrayList<>(), other = new ArrayList<>();
 		for (Room r : level.rooms()) {
-			if (!(r instanceof StandardRoom) || r instanceof FountainRoom || r instanceof SafeRoom || r.isEntrance() || r.isExit()) continue;
+			if (!(r instanceof StandardRoom) || odd(r) || r instanceof FountainRoom || r instanceof SafeRoom || r.isEntrance() || r.isExit()) continue;
 			if (r instanceof SpecialRoom || r instanceof SecretRoom) continue;
 			if (r.width() < 5 || r.height() < 5) continue;
 			if (isPlain(level, r) && Dungeon.depth <= 10) plain.add(r);
@@ -76,7 +76,7 @@ public class SceneryRooms {
 		//950: the prison has lanterns on the floor and lamp posts (decorative, they only give light)
 		//960: every region has its own light sources now (torches, campfires, fire barrels, candles, lamps)
 		for (Room r : level.rooms()) {
-			if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
+			if (!(r instanceof StandardRoom) || odd(r) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
 			if (r.width() < 5 || r.height() < 5) continue;
 			int n = (r.width() >= 8 && r.height() >= 8) ? 2 : (Random.Int(10) < 6 ? 1 : 0);
 			new Ctx(level, r).lights(n);
@@ -85,7 +85,7 @@ public class SceneryRooms {
 		//965: vines and cobwebs on the walls (sewers and caves; only cobwebs in the prison) - they give a rope
 		if (Dungeon.depth <= 15) {
 			for (Room r : level.rooms()) {
-				if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
+				if (!(r instanceof StandardRoom) || odd(r) || r instanceof SecretRoom || r instanceof SafeRoom) continue;
 				if (r.width() < 4 || Random.Int(4) != 0) continue;
 				boolean prison = Dungeon.depth >= 6 && Dungeon.depth <= 10;
 				new Ctx(level, r).wallSome(1, prison ? new int[]{WALL_WEB_} : new int[]{WALL_VINES_, WALL_VINES_, WALL_WEB_});
@@ -97,12 +97,22 @@ public class SceneryRooms {
 		if (dd % 5 != 0 && dd % 5 != 4) {
 			ArrayList<Room> rs = new ArrayList<>();
 			for (Room r : level.rooms()) {
-				if (!(r instanceof StandardRoom) || r instanceof SecretRoom || r instanceof SafeRoom || r instanceof FountainRoom) continue;
+				if (!(r instanceof StandardRoom) || odd(r) || r instanceof SecretRoom || r instanceof SafeRoom || r instanceof FountainRoom) continue;
 				if (r.width() >= 6 && r.height() >= 6) rs.add(r);
 			}
 			Random.shuffle(rs);
 			for (Room r : rs) if (new Ctx(level, r).campfire()) break;
 		}
+	}
+
+	/** 969: rooms that already have a look of their own (burned, minefield, ritual, shop...) get no furniture */
+	static boolean odd(Room r) {
+		return r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.BurnedRoom
+				|| r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.MinefieldRoom
+				|| r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.RitualRoom
+				|| r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.ImpShopRoom
+				|| r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.SuspiciousChestRoom
+				|| r instanceof com.shatteredpixel.shatteredpixeldungeon.levels.rooms.standard.GrassyGraveRoom;
 	}
 
 	/** room with enough ordinary floor to furnish (pillars, deco lines, cells etc. are fine: every piece checks

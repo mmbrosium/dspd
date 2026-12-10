@@ -199,6 +199,7 @@ public class Scenery extends Blob {
 	/** called at the end of RegularLevel.createItems when the challenge is on */
 	public static void place(RegularLevel level) {
 		SceneryRooms.place(level);
+		SafeRoom.signs(level);   //969
 		Forage.place(level);   //960
 	}
 

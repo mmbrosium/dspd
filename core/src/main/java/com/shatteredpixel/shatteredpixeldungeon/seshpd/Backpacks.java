@@ -108,7 +108,8 @@ public class Backpacks {
 		public String desc() {
 			String u = unlock(target);
 			return "Uma mochila maior, " + look(target) + ". Troca na hora pela sua.\n\n"
-					+ "_+" + SLOTS_PER_LEVEL + " espaços_ na mochila" + (u == null ? "." : ", e vem com " + u + ", que guarda as coisas à parte e diminui o peso da carga.");
+					+ "_+" + SLOTS_PER_LEVEL + " espaços_ e _+2 kg_ de capacidade. Tudo dentro fica _" + Math.round(8.75f * (target - 1)) + "% mais leve_ (já contando as anteriores)"
+					+ (u == null ? "." : ". Vem com " + u + ", que guarda as coisas à parte e diminui o peso da carga.");
 		}
 
 		@Override public boolean isUpgradable() { return false; }
@@ -125,7 +126,9 @@ public class Backpacks {
 				if (!c.collect(hero.belongings.backpack)) Dungeon.level.drop(c, hero.pos).sprite.drop();
 			}
 			Sample.INSTANCE.play(Assets.Sounds.UNLOCK);
-			GLog.p("Você troca de mochila. Agora ela é de nível " + level + " (+" + SLOTS_PER_LEVEL + " espaços).");
+			Weight.invalidate();
+			GLog.p("Você troca de mochila. Agora ela é de nível " + level + " (+" + SLOTS_PER_LEVEL + " espaços, +2 kg, itens "
+					+ Math.round((1f - Weight.packMult()) * 100) + "% mais leves).");
 			GameScene.pickUp(this, pos);
 			hero.spendAndNext(pickupDelay());
 			Item.updateQuickslot();

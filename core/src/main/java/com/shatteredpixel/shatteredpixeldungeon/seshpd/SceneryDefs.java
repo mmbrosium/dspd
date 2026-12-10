@@ -54,7 +54,8 @@ public class SceneryDefs {
 			CANDEEIRO_ = 55, WALL_FUNGI_ = 56, WALL_CRYSTAL_ = 57, GEYSER_ = 58, LAVA_ROCK_ = 59, FIRE_CRYSTAL_ = 60,   //964: lights by area
 			BARREL_OPEN_ = 61, BARREL_RUSTY_ = 62, BARREL_BROKEN_ = 63, URN_ = 64, URN_OLD_ = 65, URN_BROKEN_ = 66,
 			JUG_ = 67, POT_ = 68, PLATES_ = 69, CABINET_ = 70, CABINET_BROKEN_ = 71, CABINET_MOULD_ = 72,
-			WALL_VINES_ = 73, WALL_WEB_ = 74;   //965: storage
+			WALL_VINES_ = 73, WALL_WEB_ = 74,   //965: storage
+			SAFE_SIGN_ = 75;   //969
 
 	private static final String LONG_TABLE = "Uma mesa comprida de mogno, escura e pesada. Os arranhões contam muitas refeições.";
 
@@ -292,6 +293,11 @@ public class SceneryDefs {
 					"Uma teia grossa no canto da parede. A dona não parece estar em casa.",
 					"Os fios são grossos como barbante. Enrolados, dariam uma corda.",
 					"Tem uma aranha pequena pendurada. Ela te encara."),
+			//969: marks the safe room's doors
+			new Def("a placa de abrigo", SAFE_SIGN, -1, WALL, L_NONE,
+					"Uma placa de madeira com uma casinha verde pintada. Do outro lado da porta: um _quarto seguro_.",
+					"Alguém pendurou isso para quem viesse depois. Gentileza rara aqui embaixo.",
+					"A tinta verde ainda brilha um pouco no escuro."),
 	};
 
 	static {

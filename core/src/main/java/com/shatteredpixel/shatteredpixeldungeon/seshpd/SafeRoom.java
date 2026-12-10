@@ -87,6 +87,26 @@ public class SafeRoom extends StandardRoom {
 		paintFurniture(level, x0, y0);
 	}
 
+	/** 969: a green shelter sign on the wall beside a door, so the room can be found */
+	static void sign(Level level, int door) {
+		int w = level.width();
+		for (int c : new int[]{door + 1, door - 1, door - w}) {
+			if (c < 0 || c >= level.length()) continue;
+			if (level.map[c] != Terrain.WALL && level.map[c] != Terrain.WALL_DECO) continue;
+			if (Scenery.typeAt0(level, c) >= 0) continue;
+			Scenery.put(level, c, SceneryDefs.SAFE_SIGN_, 0);
+			return;
+		}
+	}
+
+	/** 969: signs go up once the floor is finished (the caves painter turns walls into floor after the rooms) */
+	public static void signs(com.shatteredpixel.shatteredpixeldungeon.levels.RegularLevel level) {
+		for (com.shatteredpixel.shatteredpixeldungeon.levels.rooms.Room r : level.rooms()) {
+			if (!(r instanceof SafeRoom)) continue;
+			for (Door d : r.connected.values()) if (d != null) sign(level, level.pointToCell(d));
+		}
+	}
+
 	/** furniture + safe zone; also used by the floor 0 map */
 	public void paintFurniture(Level level, int x0, int y0) {
 		int w = level.width();

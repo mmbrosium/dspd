@@ -221,12 +221,17 @@ public class SceneryView {
 		}
 	}
 
+	/** 969: the icon of a nail plank (info window, journal) - the same plank as on the floor */
+	public static Image plankIcon(com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t) {
+		return Scenery.image(SceneryArt.PLANK + Math.abs(t.pos * 7 + 3) % 5);
+	}
+
 	/** 960: one image per active nail plank: 75% size, barely visible until found */
 	private static void syncPlanks() {
 		if (ground == null || Dungeon.level == null) return;
 		java.util.HashSet<Integer> live = new java.util.HashSet<>();
 		for (com.shatteredpixel.shatteredpixeldungeon.levels.traps.Trap t : Dungeon.level.traps.valueList()) {
-			if (!(t instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap) || !t.active) continue;
+			if (!(t instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap)) continue;
 			live.add(t.pos);
 			Image im = planks.get(t.pos);
 			if (im == null) {
@@ -237,7 +242,8 @@ public class SceneryView {
 				ground.add(im);
 				planks.put(t.pos, im);
 			}
-			im.alpha(t.visible ? 1f : 0.28f);
+			im.alpha(!t.active ? 0.6f : t.visible ? 1f : 0.28f);   //969: a sprung plank stays, dimmer and darker
+			if (!t.active) im.brightness(0.55f);
 		}
 		for (Integer c : new java.util.ArrayList<>(planks.keySet())) {
 			if (!live.contains(c)) planks.remove(c).killAndErase();

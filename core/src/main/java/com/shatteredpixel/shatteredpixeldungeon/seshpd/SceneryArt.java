@@ -101,4 +101,6 @@ public class SceneryArt {
 	public static final int CABINET = 225, CABINET_UP = 226, CABINET_BROKEN = 227, CABINET_BROKEN_UP = 228,
 			CABINET_MOULD = 229, CABINET_MOULD_UP = 230;
 	public static final int WALL_VINES = 231, WALL_WEB = 232;
+	//969: the safe room sign (tools/safe_sign.py)
+	public static final int SAFE_SIGN = 233;
 }

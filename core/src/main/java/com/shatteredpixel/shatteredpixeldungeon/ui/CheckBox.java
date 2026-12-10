@@ -33,6 +33,12 @@ public class CheckBox extends RedButton {
 		icon( Icons.get( Icons.UNCHECKED ) );
 	}
 
+	//seshpd 969: smaller text for compact windows
+	public CheckBox( String label, int size ) {
+		super( label, size );
+		icon( Icons.get( Icons.UNCHECKED ) );
+	}
+
 	@Override
 	protected void layout() {
 		super.layout();

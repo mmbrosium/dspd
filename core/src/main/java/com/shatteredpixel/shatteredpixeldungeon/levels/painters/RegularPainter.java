@@ -506,7 +506,7 @@ public abstract class RegularPainter extends Painter {
 
 		//958 (Pavor): 1-3 rotten planks with nails, always hidden
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active() && Dungeon.depth > 1) {
-			int planks = 1 + Random.Int(3);
+			int planks = 1 + Random.Int(3) + Dungeon.depth / 6;   //969: more of them the deeper you go
 			for (int i = 0; i < planks && !validCells.isEmpty(); i++) {
 				Integer pos = Random.element(validCells);
 				validCells.remove(pos);

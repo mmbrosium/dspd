@@ -46,7 +46,7 @@ public class Lighting {
 	/** 964: the veil's colour per cell (weighted sum of the colours of the lights that reach it) */
 	private static float[] tintR, tintG, tintB, tintW;
 	/** 964: light colours: 1 fire (amber), 2 pale yellow (prison), 3 teal (fungi), 4 ice blue (crystals), 5 violet (city), 6 red-orange (halls) */
-	static final int[][] TINT = {{0, 0, 0}, {255, 150, 50}, {255, 226, 140}, {70, 232, 200}, {130, 196, 255}, {196, 110, 255}, {255, 84, 40}};
+	static final int[][] TINT = {{0, 0, 0}, {255, 150, 50}, {255, 226, 140}, {70, 232, 200}, {130, 196, 255}, {196, 110, 255}, {255, 84, 40}, {120, 236, 140}};
 	private static Level lightLevel;
 	private static float lightTime = -1;
 	private static int lightHeroPos = -1;
@@ -164,13 +164,15 @@ public class Lighting {
 			if (sc != null) {
 				int st = Scenery.typeAt(c);
 				if (st == SceneryDefs.CANDLES_)          tinted(src, c, 3.4f + flicker * 0.25f, 0.95f, prison ? 2 : 1);
+				else if (st == SceneryDefs.LAMP_ && SafeRoom.safe(c)) tinted(src, c, 4.4f + flicker * 0.2f, 1f, 7);   //969: the safe room glows green
 				else if (st == SceneryDefs.LAMP_)        source(src, c, 3.8f + flicker * 0.25f, 0.95f);   // floor lantern
-				else if (st == SceneryDefs.LAMP_POST_)   source(src, c, 5.0f + flicker * 0.3f, 1f);      // lamp post
+				else if (st == SceneryDefs.SAFE_SIGN_)   tinted(src, c, 1.6f, 0.5f, 7);   //969: the sign glows a little
+				else if (st == SceneryDefs.LAMP_POST_)   source(src, c >= w ? c - w : c, 5.0f + flicker * 0.3f, 1f);   // lamp post; 969: the light is in its head, one tile up
 				else if (st == SceneryDefs.TORCH_)       fire(src, c, 4.2f + flicker * 0.35f, 1f);     //960: wall torch
 				else if (st == SceneryDefs.CAMPFIRE_)    fire(src, c, 4.6f + flicker * 0.4f, 1f);
 				else if (st == SceneryDefs.FIRE_BARREL_) fire(src, c, 5.2f + flicker * 0.4f, 1f);
 				//964: lights by area
-				else if (st == SceneryDefs.CANDEEIRO_)   tinted(src, c, 5.0f + flicker * 0.3f, 1f, 2);
+				else if (st == SceneryDefs.CANDEEIRO_)   tinted(src, c >= w ? c - w : c, 5.0f + flicker * 0.3f, 1f, 2);   //969: head, one tile up
 				else if (st == SceneryDefs.WALL_FUNGI_)  tinted(src, c, 3.6f + Math.abs(flicker) * 0.3f, 0.9f, 3);
 				else if (st == SceneryDefs.WALL_CRYSTAL_) tinted(src, c, 4.0f + flicker * 0.2f, 0.95f, 4);
 				else if (st == SceneryDefs.GEYSER_)      tinted(src, c, 4.4f + flicker * 0.4f, 1f, 5);
@@ -347,7 +349,7 @@ public class Lighting {
 					if (x < 0 || x >= w) continue;
 					int o = x + y * w;
 					if (isWallish(lv, o)) continue;
-					float k = dy <= 1 ? 0.95f : dy == 2 ? 0.85f : 0.75f;
+					float k = dy <= 0 ? 0.8f : dy == 1 ? 0.72f : dy == 2 ? 0.55f : 0.4f;   //969: walls no longer outshine the floor in front of them (the caves looked washed out)
 					l = Math.max(l, light[o] * k);
 				}
 			}

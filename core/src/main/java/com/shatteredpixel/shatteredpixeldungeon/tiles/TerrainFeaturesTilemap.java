@@ -56,6 +56,7 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 	protected int getTileVisual(int pos, int tile, boolean flat){
 		if (traps.get(pos) != null){
 			Trap trap = traps.get(pos);
+			if (trap instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap) return -1; //seshpd 969: drawn as a plank by SceneryView, no grid
 			if (!trap.visible)
 				return -1;
 			else
@@ -152,6 +153,7 @@ public class TerrainFeaturesTilemap extends DungeonTilemap {
 	}
 
 	public static Image getTrapVisual( Trap trap ){
+		if (trap instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap) return com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryView.plankIcon(trap); //seshpd 969
 		if (instance == null) instance = new TerrainFeaturesTilemap(null, null);
 
 		RectF uv = instance.tileset.get((trap.active ? trap.color : Trap.BLACK) + (trap.shape * 16));

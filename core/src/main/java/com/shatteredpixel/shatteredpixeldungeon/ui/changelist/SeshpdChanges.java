@@ -26,6 +26,39 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//969
+		changes = new ChangeInfo("Maiores (969)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.BACKPACK), "Mochila maior = itens mais leves",
+				"Cada nível de mochila agora faz _todos os itens pesarem menos_ (cerca de 9% por nível: o que pesava 0,8 kg passa a 0,6 kg lá pelo nível 4) "
+				+ "e aumenta a _capacidade em +2 kg_ por nível (20, 22, 24...)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Incógnito",
+				"A trapaça \"inimigos não atacam\" virou _Incógnito_: os inimigos simplesmente _não te veem_. Sem \"!\" nem \"?\" em cima deles, "
+				+ "e quem já estava te caçando volta a vagar."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Sala segura com placa",
+				"Toda sala segura tem uma _placa de madeira com uma casinha verde_ na parede ao lado da porta, e o lampião de dentro brilha _verde_. "
+				+ "Dá pra achar de longe."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.ALERT), "Armadilhas",
+				"As tábuas com pregos usam a _arte nova_ em tudo (no chão, no ícone e na janela), sem a grade laranja antiga, e continuam visíveis depois de pisadas. "
+				+ "Quanto _mais fundo_, mais tábuas por andar."));
+
+		changes = new ChangeInfo("Menores (969)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.PREFS), "Editor",
+				"Menu de Status _compacto_: trapaças em duas colunas, letra menor. Os botões de teste foram para uma janela própria, _Testes..._"));
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Luz",
+				"A luz do _poste_ e do _candeeiro_ sai da cabeça deles (um quadrado acima), não do pé. "
+				+ "Nas _cavernas_ as paredes não ficam mais claras que o chão na frente delas."));
+
+		changes = new ChangeInfo("Correções (969)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(ChangeIcons.V061_BUGFIX, com.shatteredpixel.shatteredpixeldungeon.messages.Messages.get(com.shatteredpixel.shatteredpixeldungeon.scenes.ChangesScene.class, "bugfixes"),
+				"- Estante, mesa e outros móveis não aparecem mais em _salas queimadas_, campos minados, salas de ritual e outras salas especiais\n"
+				+ "- O peso das _correntes etéreas_ (e de tudo) agora cai com a mochila"));
+
 		//968
 		changes = new ChangeInfo("Editor (968)", false, null);
 		changes.hardlight(0xCCCCCC);

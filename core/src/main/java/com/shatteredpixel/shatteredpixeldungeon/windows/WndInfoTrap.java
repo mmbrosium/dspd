@@ -30,7 +30,9 @@ public class WndInfoTrap extends WndTitledMessage {
 
 	public WndInfoTrap(Trap trap) {
 
-		super(TerrainFeaturesTilemap.tile( trap.pos, Dungeon.level.map[trap.pos]),
+		super(trap instanceof com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap
+						? com.shatteredpixel.shatteredpixeldungeon.seshpd.SceneryView.plankIcon(trap) //seshpd 969
+						: TerrainFeaturesTilemap.tile( trap.pos, Dungeon.level.map[trap.pos]),
 				Messages.titleCase(trap.name()),
 				trap.desc());
 

@@ -309,18 +309,27 @@ public class WndEditor extends Window {
 				@Override
 				protected void onClick() { GameScene.show(new WndConstants()); }
 			};
-			add(constants);
-			constants.setRect(0, pos, width, BTN_H);
-			pos = constants.bottom() + GAP;
+			if (SeshpdRun.dev()) {
+				row(constants, new RedButton("Testes...", 7) {   //969: the [teste] buttons live in their own window
+					@Override
+					protected void onClick() { hide(); GameScene.show(new WndTests()); }
+				});
+			} else {
+				add(constants);
+				constants.setRect(0, pos, width, BTN_H);
+				pos = constants.bottom() + GAP;
+			}
 
-			//963: on/off switches (Ankh)
-			IconTitle cheatsTitle = new IconTitle(new com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSprite(com.shatteredpixel.shatteredpixeldungeon.sprites.ItemSpriteSheet.ANKH), "Trapaças (liga/desliga)");
-			cheatsTitle.setRect(0, pos, width, 0);
+			//963: on/off switches; 969: two columns, short names
+			RenderedTextBlock cheatsTitle = PixelScene.renderTextBlock("Trapaças (liga/desliga)", 7);
+			cheatsTitle.hardlight(Window.TITLE_COLOR);
 			add(cheatsTitle);
-			pos = cheatsTitle.bottom() + GAP;
+			cheatsTitle.setPos(0, pos + 1);
+			pos = cheatsTitle.bottom() + GAP + 1;
+			CheckBox[] boxes = new CheckBox[Cheats.NAMES.length + 1];
 			for (int ci = 0; ci < Cheats.NAMES.length; ci++) {
 				final int flag = ci;
-				CheckBox cb = new CheckBox(Cheats.NAMES[ci]) {
+				CheckBox cb = new CheckBox(Cheats.SHORT[ci], 7) {
 					@Override
 					protected void onClick() {
 						super.onClick();
@@ -329,12 +338,9 @@ public class WndEditor extends Window {
 					}
 				};
 				cb.checked(Cheats.on(flag));
-				add(cb);
-				cb.setRect(0, pos, width, BTN_H);
-				pos = cb.bottom() + GAP;
+				boxes[ci] = cb;
 			}
-
-			CheckBox show = new CheckBox("Atributos na tela") {
+			CheckBox show = new CheckBox("Atributos", 7) {
 				@Override
 				protected void onClick() {
 					super.onClick();
@@ -342,13 +348,67 @@ public class WndEditor extends Window {
 				}
 			};
 			show.checked(SeshpdStatsPane.enabled());
-			add(show);
-			show.setRect(0, pos, width, BTN_H);
-			pos = show.bottom() + GAP;
+			boxes[Cheats.NAMES.length] = show;
+			for (int i = 0; i < boxes.length; i += 2) {
+				if (i + 1 < boxes.length) row(boxes[i], boxes[i + 1]);
+				else { add(boxes[i]); boxes[i].setRect(0, pos, width, BTN_H); pos = boxes[i].bottom() + GAP; }
+			}
+			RenderedTextBlock help = PixelScene.renderTextBlock("Invencível: sem status ruins. Invulnerável: sem dano. Incógnito: os inimigos não te veem.", 5);
+			help.maxWidth(width);
+			add(help);
+			help.setPos(0, pos);
+			pos = help.bottom() + GAP;
 
-			//debug builds only (desktop testing): preview each death animation
-			if (SeshpdRun.dev()) {
-				RedButton die = new RedButton("[teste] animações de morte", 7) {
+			pos = backButton(this, pos, width);
+			resize(width, (int) pos);
+			refresh();
+		}
+
+		private abstract class Action extends RedButton {
+			Action(String label) { super(label, 7); }
+
+			abstract void run(Hero h);
+
+			@Override
+			protected void onClick() {
+				Hero h = Dungeon.hero;
+				if (h == null || !h.isAlive()) return;
+				run(h);
+				refresh();
+			}
+		}
+
+		private void row(RedButton left, RedButton right) {
+			float half = (width - GAP) / 2f;
+			add(left);
+			left.setRect(0, pos, half, BTN_H);
+			add(right);
+			right.setRect(left.right() + GAP, pos, width - left.right() - GAP, BTN_H);
+			pos += BTN_H + GAP;
+		}
+
+		private void refresh() {
+			Hero h = Dungeon.hero;
+			if (h == null) return;
+			stats.text("Vida _" + h.HP + "/" + h.HT + "_   Força _" + h.STR + "_   Nível _" + h.lvl + "_\n"
+					+ "Ouro _" + Dungeon.gold + "_   Energia _" + Dungeon.energy + "_", width);
+		}
+	}
+
+	// ---------------------------------------------------------------- Testes (969: moved out of Status)
+
+	public static class WndTests extends Window {
+		private final int width;
+		private float pos;
+
+		public WndTests() {
+			super();
+			width = width();
+			IconTitle title = new IconTitle(Icons.WARNING.get(), "Testes");
+			title.setRect(0, 0, width, 0);
+			add(title);
+			pos = title.bottom() + 3;
+				RedButton die = new RedButton("animações de morte", 7) {
 					@Override
 					protected void onClick() {
 						hide();
@@ -369,7 +429,7 @@ public class WndEditor extends Window {
 				die.setRect(0, pos, width, BTN_H);
 				pos = die.bottom() + GAP;
 
-				RedButton fountain = new RedButton("[teste] ir para a fonte", 7) {
+				RedButton fountain = new RedButton("ir para a fonte", 7) {
 					@Override
 					protected void onClick() {
 						com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b =
@@ -391,7 +451,7 @@ public class WndEditor extends Window {
 				fountain.setRect(0, pos, width, BTN_H);
 				pos = fountain.bottom() + GAP;
 
-				RedButton safe = new RedButton("[teste] ir para o quarto seguro", 7) {
+				RedButton safe = new RedButton("ir para o quarto seguro", 7) {
 					@Override
 					protected void onClick() {
 						com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob b =
@@ -414,7 +474,7 @@ public class WndEditor extends Window {
 				pos = safe.bottom() + GAP;
 
 				//963: jump next to a torch (964: cycles through every light of the floor) / campfire / fire barrel (to look at the flames)
-				RedButton fire = new RedButton("[teste] ir até um fogo", 7) {
+				RedButton fire = new RedButton("ir até um fogo", 7) {
 					@Override
 					protected void onClick() {
 						com.shatteredpixel.shatteredpixeldungeon.levels.Level l = Dungeon.level;
@@ -441,7 +501,7 @@ public class WndEditor extends Window {
 				fire.setRect(0, pos, width, BTN_H);
 				pos = fire.bottom() + GAP;
 
-				RedButton themed = new RedButton("[teste] ir para sala com tema", 7) {
+				RedButton themed = new RedButton("ir para sala com tema", 7) {
 					@Override
 					protected void onClick() {
 						int dest = Scenery.nextThemedRoomCell();
@@ -474,7 +534,7 @@ public class WndEditor extends Window {
 				themed.setRect(0, pos, width, BTN_H);
 				pos = themed.bottom() + GAP;
 
-				RedButton worn = new RedButton("[teste] equipamento danificado", 7) {
+				RedButton worn = new RedButton("equipamento danificado", 7) {
 					@Override
 					protected void onClick() {
 						for (int w = 1; w <= 3; w++) {
@@ -494,7 +554,7 @@ public class WndEditor extends Window {
 				worn.setRect(0, pos, width, BTN_H);
 				pos = worn.bottom() + GAP;
 
-				RedButton wounds = new RedButton("[teste] ferimentos", 7) {
+				RedButton wounds = new RedButton("ferimentos", 7) {
 					@Override
 					protected void onClick() {
 						Hero h = Dungeon.hero;
@@ -512,7 +572,7 @@ public class WndEditor extends Window {
 				wounds.setRect(0, pos, width, BTN_H);
 				pos = wounds.bottom() + GAP;
 
-				RedButton arms = new RedButton("[teste] armas de golpe", 7) {
+				RedButton arms = new RedButton("armas de golpe", 7) {
 					@Override
 					protected void onClick() {
 						String w = "com.shatteredpixel.shatteredpixeldungeon.items.weapon.melee.";
@@ -527,7 +587,7 @@ public class WndEditor extends Window {
 				arms.setRect(0, pos, width, BTN_H);
 				pos = arms.bottom() + GAP;
 
-				RedButton mob = new RedButton("[teste] inimigo ao lado", 7) {
+				RedButton mob = new RedButton("inimigo ao lado", 7) {
 					@Override
 					protected void onClick() {
 						hide();
@@ -639,7 +699,7 @@ public class WndEditor extends Window {
 				mob.setRect(0, pos, width, BTN_H);
 				pos = mob.bottom() + GAP;
 
-				RedButton map = new RedButton("[teste] revelar mapa", 7) {
+				RedButton map = new RedButton("revelar mapa", 7) {
 					@Override
 					protected void onClick() {
 						for (int i = 0; i < Dungeon.level.length(); i++) {
@@ -671,41 +731,9 @@ public class WndEditor extends Window {
 				add(map);
 				map.setRect(0, pos, width, BTN_H);
 				pos = map.bottom() + GAP;
-			}
-
+			
 			pos = backButton(this, pos, width);
 			resize(width, (int) pos);
-			refresh();
-		}
-
-		private abstract class Action extends RedButton {
-			Action(String label) { super(label, 7); }
-
-			abstract void run(Hero h);
-
-			@Override
-			protected void onClick() {
-				Hero h = Dungeon.hero;
-				if (h == null || !h.isAlive()) return;
-				run(h);
-				refresh();
-			}
-		}
-
-		private void row(RedButton left, RedButton right) {
-			float half = (width - GAP) / 2f;
-			add(left);
-			left.setRect(0, pos, half, BTN_H);
-			add(right);
-			right.setRect(left.right() + GAP, pos, width - left.right() - GAP, BTN_H);
-			pos += BTN_H + GAP;
-		}
-
-		private void refresh() {
-			Hero h = Dungeon.hero;
-			if (h == null) return;
-			stats.text("Vida _" + h.HP + "/" + h.HT + "_   Força _" + h.STR + "_   Nível _" + h.lvl + "_\n"
-					+ "Ouro _" + Dungeon.gold + "_   Energia _" + Dungeon.energy + "_", width);
 		}
 	}
 

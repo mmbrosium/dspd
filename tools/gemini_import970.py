@@ -16,6 +16,12 @@ from gemini_props970 import NAMES, TALL, piece, F
 
 FLOOR = {235, 237, 251, 259, 265}          # flat on the ground / on the wall: no outline, soft edge
 WALLS = {234, 235, 242, 243}               # hang on a wall: no floor shadow
+THIN = {235, 240, 243, 251, 253}           # 971: thin strokes vanish at 16px -> no rim erosion, lower coverage cut
+# 971 repaginada: pieces that turned to mud with box-average. crisp = most-common colour per cell, pop = contrast/colour boost,
+# crop = (x0,y0,x1,y1) in the source to keep only the readable part (wide drawings get tiny at 16 wide)
+REDO = {241: dict(crisp=True, pop=1.35, ncol=10), 244: dict(crisp=True, pop=1.3, ncol=10), 246: dict(crisp=True, pop=1.25, ncol=10),
+        250: dict(crisp=True, pop=1.35, ncol=10), 251: dict(crisp=True, pop=1.4, ncol=8), 253: dict(crisp=True, pop=1.3, ncol=10),
+        257: dict(crisp=True, pop=1.2, ncol=8), 260: dict(crisp=True, pop=1.4, ncol=10)}
 
 
 def is_pink(c):
@@ -24,8 +30,18 @@ def is_pink(c):
     return min(r, b) - g > 55 and abs(r - b) < 110
 
 
-def reduce(src, tall, ncol=12):
+def reduce(src, tall, ncol=12, thin=False, crisp=False, pop=1.0, crop=None):
     im = src.convert('RGB')
+    if crop: im = im.crop(crop)
+    if pop != 1.0:
+        from PIL import ImageEnhance
+        keep = im.copy()
+        im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(pop)).enhance(pop)
+        # do not let the boost turn the pink background into something else
+        kp, ip = keep.load(), im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                if is_pink(kp[x, y]): ip[x, y] = kp[x, y]
     W, H = im.size
     mask = Image.new('L', (W, H)); m = mask.load(); p = im.load()
     for y in range(H):
@@ -34,7 +50,7 @@ def reduce(src, tall, ncol=12):
     # eat the blended rim: a couple of source pixels per side (scaled to the drawing size)
     from PIL import ImageFilter
     er = max(1, min(W, H) // 160) * 2 + 1
-    mask = mask.filter(ImageFilter.MinFilter(er))
+    if not thin: mask = mask.filter(ImageFilter.MinFilter(er))
     box = mask.getbbox()
     if box is None: raise ValueError('imagem vazia (só rosa)')
     im, mask = im.crop(box), mask.crop(box)
@@ -52,10 +68,27 @@ def reduce(src, tall, ncol=12):
     pal = sw.quantize(colors=ncol, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     out = Image.new('RGBA', (tw, th)); o = out.load()
     ox, oy = (tw - nw) // 2, th - nh
+    if crisp:
+        qi = im.quantize(palette=pal, dither=Image.Dither.NONE); qp = qi.load(); mp = mask.load()
+        prgb = pal.getpalette()
+        cov = mask.resize((nw, nh), Image.BOX); cp = cov.load()
+        for y in range(nh):
+            for x in range(nw):
+                if cp[x, y] < (70 if thin else 110): continue
+                x0, x1 = int(x * im.width / nw), max(int(x * im.width / nw) + 1, int((x + 1) * im.width / nw))
+                y0, y1 = int(y * im.height / nh), max(int(y * im.height / nh) + 1, int((y + 1) * im.height / nh))
+                cnt = {}
+                for yy in range(y0, y1, max(1, (y1 - y0) // 12)):
+                    for xx in range(x0, x1, max(1, (x1 - x0) // 12)):
+                        if mp[xx, yy]: i = qp[xx, yy]; cnt[i] = cnt.get(i, 0) + 1
+                if not cnt: continue
+                i = max(cnt, key=cnt.get)
+                o[ox + x, oy + y] = tuple(prgb[i * 3:i * 3 + 3]) + (255,)
+        return out
     sp, cp = small.load(), cov.load()
     for y in range(nh):
         for x in range(nw):
-            if cp[x, y] < 128: continue
+            if cp[x, y] < (70 if thin else 128): continue
             r, g, b, a = sp[x, y]
             f = 255 / max(1, a)
             c = (min(255, round(r * f)), min(255, round(g * f)), min(255, round(b * f)))
@@ -76,8 +109,12 @@ def run(d, apply=False, ncol=12):
     for path in sorted(glob.glob(os.path.join(d, '[0-9][0-9][0-9]_*'))):
         if not path.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')) or '_EDITAR' in path: continue
         f = int(os.path.basename(path)[:3])
-        if f not in NAMES: continue
-        new = finish(reduce(Image.open(path), f in TALL, ncol), f)
+        if f not in NAMES or (ONLY and f not in ONLY): continue
+        src = Image.open(path)
+        if src.size in ((16, 16), (16, 32)): new = finish(src.convert('RGBA'), f)      # already hand-drawn at size (971 _mao)
+        else:
+            o = dict(REDO.get(f, {})); nc = o.pop('ncol', ncol)
+            new = finish(reduce(src, f in TALL, nc, f in THIN, **o), f)
         done.append((f, piece(sheet, f), new))
         print('ok', f, NAMES[f])
     if not done: print('nada para importar em', d); return
@@ -101,7 +138,11 @@ def run(d, apply=False, ncol=12):
         print('folha atualizada')
 
 
+ONLY = set()
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if '--only' in a:
+        ONLY.update(int(x) for x in a[a.index('--only') + 1].split(',')); a.pop(a.index('--only') + 1)
     n = int(a[a.index('--colors') + 1]) if '--colors' in a else 12
     run([x for x in a if not x.startswith('--') and not x.isdigit()][0], '--apply' in a, n)

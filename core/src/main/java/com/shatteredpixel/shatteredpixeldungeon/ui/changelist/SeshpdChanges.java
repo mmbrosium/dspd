@@ -37,6 +37,9 @@ public class SeshpdChanges {
 		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Painel com chances",
 				"Siglas em maiúscula e minúscula. Precisão e esquiva agora mostram a _chance_ contra os inimigos do andar, "
 				+ "e a esquiva se divide em _física_ e _mágica_ (magia mira com o dobro da precisão)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Cenário repaginado",
+				"28 peças de cenário da mina, cidade anã e profundezas com arte nova (estátua do rei, pilar de runas, caldeira, "
+				+ "gaiola, altar de ossos, restos de armadura e outras)."));
 
 		changes = new ChangeInfo("Menores (971)", false, null);
 		changes.hardlight(0xCCCCCC);

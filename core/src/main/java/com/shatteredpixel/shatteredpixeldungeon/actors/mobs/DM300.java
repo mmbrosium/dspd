@@ -523,7 +523,7 @@ public class DM300 extends Mob {
 
 	public void supercharge(){
 		supercharged = true;
-		((CavesBossLevel)Dungeon.level).activatePylon();
+		if (Dungeon.level instanceof CavesBossLevel) ((CavesBossLevel)Dungeon.level).activatePylon();   //seshpd 972
 		pylonsActivated++;
 
 		spend(Dungeon.isChallenged(Challenges.STRONGER_BOSSES) ? 2f : 3f);

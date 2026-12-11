@@ -26,6 +26,24 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//972
+		changes = new ChangeInfo("Maiores (972)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Mapa de testes com chefes",
+				"Cada inimigo fica numa sala fechada por porta (sem o \"!?\" toda hora) e o chefe da região numa arena 7x7. "
+				+ "Uma placa provisória perto da escada (e outra na porta da arena) escolhe o andar: troca os inimigos e o chefe "
+				+ "(Goo, Tengu, DM-300, Rei dos Anões, Yog-Dzewa).\n\n"
+				+ "Lá os inimigos levam sempre 0 de dano e não morrem, para testar animações e combate; nada vai para conquistas "
+				+ "ou bestiário, o chefe não tranca o andar e o peso da mochila não conta."));
+
+		changes = new ChangeInfo("Correções (972)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Correções",
+				"9 peças de cenário voltaram para a arte anterior (dinamite, barril de cerveja, bigorna, engrenagens, molas, braço, "
+				+ "vagonete, gaiola, elmo).\nO jogo agora se chama DSPD também nos links e no pacote de PC."));
+
 		//971
 		changes = new ChangeInfo("Maiores (971)", false, null);
 		changes.hardlight(0xCCCCCC);

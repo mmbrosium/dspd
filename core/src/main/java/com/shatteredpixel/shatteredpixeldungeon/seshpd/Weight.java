@@ -200,7 +200,7 @@ public class Weight {
 	public static final int LIGHT = 0, NORMAL = 1, HEAVY = 2, OVER1 = 3, OVER2 = 4, STUCK = 5;
 
 	public static int tier(Hero h) {
-		if (!Pavor.active() || h == null) return NORMAL;
+		if (!Pavor.active() || h == null || TestLevel.on()) return NORMAL;   //972: weight never matters on the test map
 		float r = ratio(h);
 		if (r <= 0.40f) return LIGHT;
 		if (r <= 0.70f) return NORMAL;

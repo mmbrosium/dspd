@@ -305,6 +305,16 @@ public abstract class Mob extends Char {
 			return true;
 		}
 
+		//seshpd 972: pinned on the test map and nothing to hit from here: just wait (large bosses would loop looking for a path)
+		if (rooted && state != PASSIVE && com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.on()
+				&& buff(com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.Pin.class) != null
+				&& (enemy == null || !enemyInFOV || !canAttack(enemy))) {
+			if (enemyInFOV && state != HUNTING) { state = HUNTING; target = enemy.pos; }
+			enemySeen = enemyInFOV;
+			spend( TICK );
+			return true;
+		}
+
 		AiState curState = state;
 		boolean result = state.act( enemyInFOV, justAlerted );
 
@@ -947,6 +957,10 @@ public abstract class Mob extends Char {
 
 	@Override
 	public void damage( int dmg, Object src ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.shielded(this)) {   //seshpd 972: test map, enemies always take 0
+			if (sprite != null && sprite.visible && dmg > 0) sprite.showStatus(com.shatteredpixel.shatteredpixeldungeon.sprites.CharSprite.NEUTRAL, "0");
+			return;
+		}
 
 		if (!isInvulnerable(src.getClass())) {
 			if (state == SLEEPING) {
@@ -1030,6 +1044,7 @@ public abstract class Mob extends Char {
 	
 	@Override
 	public void die( Object cause ) {
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.shielded(this)) { HP = HT; return; }   //seshpd 972: nothing dies on the test map
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Keepsakes.onMobDeath(this); //seshpd: moeda antiga
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Moodles.onMobKilled(this); //seshpd: perder o medo
 		com.shatteredpixel.shatteredpixeldungeon.seshpd.Decay.onDeath(this); //seshpd 958: mouldy enemies burst in spores

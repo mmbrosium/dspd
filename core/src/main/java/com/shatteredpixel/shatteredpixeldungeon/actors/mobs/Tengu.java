@@ -122,7 +122,8 @@ public class Tengu extends Mob {
 	//Tengu is immune to debuffs and damage when removed from the level
 	@Override
 	public boolean add(Buff buff) {
-		if (Actor.chars().contains(this) || buff instanceof Doom || loading){
+		if (Actor.chars().contains(this) || buff instanceof Doom || loading
+				|| buff instanceof com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.Pin){   //seshpd 972
 			return super.add(buff);
 		}
 		return false;
@@ -130,6 +131,7 @@ public class Tengu extends Mob {
 
 	@Override
 	public void damage(int dmg, Object src) {
+		if (!(Dungeon.level instanceof PrisonBossLevel)) { super.damage(dmg, src); return; }   //seshpd 972: test map arena
 		if (!Dungeon.level.mobs.contains(this)){
 			return;
 		}

@@ -60,7 +60,8 @@ public class Cheats extends Buff {
 		if (!(ch instanceof Hero) || effect == null || !Buff.class.isAssignableFrom(effect) || !on(INVINCIBLE)) return false;
 		Boolean neg = NEG.get(effect);
 		if (neg == null) {
-			try { neg = ((Buff) Reflection.newInstance(effect)).type == buffType.NEGATIVE; } catch (Throwable t) { neg = false; }
+			if (effect.isMemberClass() && !java.lang.reflect.Modifier.isStatic(effect.getModifiers())) neg = false;   //972: inner buffs (wand charger) cannot be made alone
+			else try { neg = ((Buff) Reflection.newInstance(effect)).type == buffType.NEGATIVE; } catch (Throwable t) { neg = false; }
 			NEG.put(effect, neg);
 		}
 		return neg;

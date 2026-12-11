@@ -326,7 +326,8 @@ public class DwarfKing extends Mob {
 
 	private boolean summonSubject( int delay, Class<?extends Mob> type ){
 		Summoning s = new Summoning();
-		s.pos = ((CityBossLevel)Dungeon.level).getSummoningPos();
+		s.pos = Dungeon.level instanceof CityBossLevel ? ((CityBossLevel)Dungeon.level).getSummoningPos()
+				: com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.summonCell(pos);   //seshpd 972: test map arena
 		if (s.pos == -1) return false;
 		s.summon = type;
 		s.delay = delay;

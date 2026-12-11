@@ -139,6 +139,7 @@ public class Scenery extends Blob {
 
 	/** tapping it walks next to it and searches (only things that can hold loot) */
 	public static boolean searchableAt(int cell) {
+		if (TestLevel.isSign(cell)) return true;   //972: the floor picker
 		if (Forage.at(cell)) return true;   //960: green glint in the grass
 		SceneryDefs.Def d = defAt(cell);
 		int t = typeAt(cell);
@@ -174,6 +175,7 @@ public class Scenery extends Blob {
 
 	/** inspection window: name */
 	public static String name(int cell) {
+		if (TestLevel.isSign(cell)) return "Seletor de andar";   //972: placeholder
 		SceneryDefs.Def d = defAt(cell);
 		if (d == null) return null;
 		String n = d.bare();
@@ -182,6 +184,7 @@ public class Scenery extends Blob {
 
 	/** inspection window: description */
 	public static String describe(int cell) {
+		if (TestLevel.isSign(cell)) return "Placa provisória do mapa de testes. Toque para escolher o andar: troca os inimigos das salas e o chefe da arena.";   //972
 		int t = typeAt(cell);
 		SceneryDefs.Def d = SceneryDefs.get(t);
 		if (d == null) return null;
@@ -272,6 +275,7 @@ public class Scenery extends Blob {
 
 	/** searches the object at cell; returns the time it took */
 	public static float search(Hero hero, int cell) {
+		if (TestLevel.isSign(cell)) { TestLevel.menu(cell); return 0; }   //972
 		if (FountainRoom.isFountain(cell)) { FountainRoom.menu(hero, cell); return 0; } //959
 		if (Forage.at(cell)) return Forage.collect(hero, cell); //960
 		if (typeAt(cell) == SceneryDefs.CAMPFIRE_) { Campfire.menu(hero, cell); return 0; }   //964

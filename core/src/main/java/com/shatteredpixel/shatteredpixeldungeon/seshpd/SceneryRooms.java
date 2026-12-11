@@ -147,6 +147,14 @@ public class SceneryRooms {
 	}
 
 	// ------------------------------------------------------------ painting one room
+	/** 971: everything that gives light (placement spacing, and it stays drawn once seen, like the map) */
+	public static boolean isLight(int t) {
+		return t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_ || t == SceneryDefs.CANDLES_ || t == SceneryDefs.TORCH_
+				|| t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_ || (t >= SceneryDefs.CANDEEIRO_ && t <= SceneryDefs.FIRE_CRYSTAL_)
+				|| t == SceneryDefs.CARBIDE_ || t == SceneryDefs.BRAZIER_ || t == SceneryDefs.RUNE_PILLAR_ || t == SceneryDefs.SULFUR_
+				|| t == SceneryDefs.BONE_ALTAR_ || t == SceneryDefs.SAFE_SIGN_;
+	}
+
 	private static class Ctx {
 		final Level level;
 		final Room r;
@@ -279,10 +287,7 @@ public class SceneryRooms {
 			return false;
 		}
 
-		static boolean isLight(int t) {
-			return t == SceneryDefs.LAMP_ || t == SceneryDefs.LAMP_POST_ || t == SceneryDefs.CANDLES_ || t == SceneryDefs.TORCH_
-					|| t == SceneryDefs.CAMPFIRE_ || t == SceneryDefs.FIRE_BARREL_ || (t >= SceneryDefs.CANDEEIRO_ && t <= SceneryDefs.FIRE_CRYSTAL_);
-		}
+		static boolean isLight(int t) { return SceneryRooms.isLight(t); }
 
 		boolean nearWall(int c) {
 			for (int n : PathFinder.NEIGHBOURS4) {

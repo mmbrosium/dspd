@@ -26,6 +26,33 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//971
+		changes = new ChangeInfo("Maiores (971)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.DEPTH), "Luz que respeita paredes",
+				"A luz agora para nas paredes e nas portas fechadas: uma tocha na sala vizinha não ilumina mais a sua. "
+				+ "Tochas, barris de fogo, fogueiras e as outras luzes continuam desenhadas depois de vistas, junto com a luz delas. "
+				+ "O topo das paredes já vistas não fica mais preto (parecia corredor vazio)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Painel com chances",
+				"Siglas em maiúscula e minúscula. Precisão e esquiva agora mostram a _chance_ contra os inimigos do andar, "
+				+ "e a esquiva se divide em _física_ e _mágica_ (magia mira com o dobro da precisão)."));
+
+		changes = new ChangeInfo("Menores (971)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Sono e brilho",
+				"Com sono: a descrição ensina a dormir (segurar o botão de esperar sem inimigos à vista) e mostra quanto falta; "
+				+ "dormir tira o cansaço duas vezes mais rápido.\n\n"
+				+ "O brilho de coisas para explorar pisca mais forte e mais vezes; nas paredes ele fica na frente da parede."));
+
+		changes = new ChangeInfo("Correções (971)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Correções",
+				"Luz de tocha \"fantasma\" (vinha de uma tocha fora de vista ou da sala ao lado).\n"
+				+ "28 ícones de itens com a base cortada (argila, terra seca, barro, cascalho e outros) agora têm o contorno fechado embaixo."));
+
 		//970
 		changes = new ChangeInfo("Maiores (970)", false, null);
 		changes.hardlight(0xCCCCCC);

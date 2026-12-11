@@ -76,11 +76,11 @@ public class SceneryView {
 					im.alpha(im.alpha() + (target - im.alpha()) * Math.min(1f, Game.elapsed * 10f));
 				}
 				for (HashMap.Entry<Integer, Image> e : glints.entrySet()) {
-					float ph = (time * 1.6f + e.getKey() * 0.37f) % 3f;      // a short twinkle every few seconds
-					float a = ph < 1f ? (float) Math.sin(ph * Math.PI) : 0f;
+					float ph = (time * 1.6f + e.getKey() * 0.37f) % 2.2f;    //971: brighter and more often - it says "look here"
+					float a = ph < 1.1f ? (float) Math.sin(ph / 1.1f * Math.PI) : 0f;
 					Image g = e.getValue();
-					g.alpha(0.15f + 0.85f * a);
-					g.scale.set(0.6f + 0.4f * a);
+					g.alpha(0.4f + 0.6f * a);
+					g.scale.set(0.75f + 0.55f * a);
 				}
 				//decoration is only drawn while in view; searchable things stay (remembered like the map)
 				boolean[] fov = Dungeon.level.heroFOV;
@@ -88,6 +88,9 @@ public class SceneryView {
 					int c = e.getValue();
 					boolean see = c >= 0 && c < fov.length && fov[c];
 					if (!see && c + w < fov.length && c + w >= 0) see = fov[c + w];   // a top is seen with its base
+					//971: a light, once seen, stays drawn (its light is still on the map, so must be the torch)
+					if (!see && c >= 0 && c < fov.length && (Dungeon.level.visited[c] || Dungeon.level.mapped[c])
+							&& SceneryRooms.isLight(Scenery.typeAt(c))) see = true;
 					e.getKey().visible = see;
 				}
 				plankSync -= Game.elapsed;
@@ -215,7 +218,8 @@ public class SceneryView {
 		if (d.searchable() && !Scenery.searched(cell)) {
 			Image g = Scenery.image(SceneryArt.GLINT);
 			g.origin.set(8, 8);
-			g.point(new PointF(p.x + 4 + Random.Int(3), p.y - 3 + Random.Int(3)));
+			//971: on a wall face the glint sits on the face itself (above it, it hid behind the wall's top)
+			g.point(new PointF(p.x + 4 + Random.Int(3), d.kind == SceneryDefs.WALL ? p.y + 2 + Random.Int(3) : p.y - 3 + Random.Int(3)));
 			upper.add(g);
 			glints.put(cell, g);
 		}
@@ -269,7 +273,7 @@ public class SceneryView {
 		}
 		@Override public void update() {
 			boolean[] fov = Dungeon.level == null ? null : Dungeon.level.heroFOV;
-			if (visible = (fov != null && pos < fov.length && fov[pos])) super.update();
+			if (visible = (fov != null && pos < fov.length && (fov[pos] || Dungeon.level.visited[pos] || Dungeon.level.mapped[pos]))) super.update();   //971: burns while remembered too
 		}
 	}
 }

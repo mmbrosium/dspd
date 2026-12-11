@@ -67,6 +67,7 @@ public class Moodles {
 				int lv = level();
 				if (lv > lastLevel) {
 					GLog.w(lv == 1 ? "Você está com sono." : lv == 2 ? "Você está cansado." : "Você está exausto!");
+					if (lv == 1) GLog.i("Segure o botão de esperar, sem inimigos à vista, para dormir ali mesmo.");   //971
 				}
 				lastLevel = lv;
 			}
@@ -107,9 +108,14 @@ public class Moodles {
 			int lv = level();
 			int dmg = lv == 1 ? 40 : lv == 2 ? 60 : 80;
 			int eva = lv == 1 ? 15 : lv == 2 ? 30 : 60;
+			int left = Math.round(100f * (points - lv * STEP) / STEP);
 			return "O corpo pesa. Seu dano cai _" + dmg + "%_ e sua esquiva cai _" + eva + "%_.\n\n"
-					+ "Cansa mais com fome, com sede e lutando. Dormir numa cama tira o cansaço. "
-					+ "Por enquanto (até os quartos seguros existirem), _descansar_ também recupera aos poucos.";
+					+ "Cansa mais com fome, com sede, com peso demais e lutando. "
+					+ "Para passar (" + Math.max(0, left) + "% acima deste nível):\n"
+					+ "_- Dormir:_ segure o botão de esperar sem inimigos à vista. Você dorme ali mesmo até descansar "
+					+ "(na grama dorme melhor, na água pior).\n"
+					+ "_- Cama do quarto seguro:_ tira todo o cansaço de uma vez.\n"
+					+ "_- Fogueira_ e _tônico amarelo_ também ajudam.";
 		}
 
 		public float damageMult() {

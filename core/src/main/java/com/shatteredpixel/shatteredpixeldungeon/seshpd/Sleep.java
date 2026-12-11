@@ -109,7 +109,7 @@ public class Sleep {
 				}
 			}
 			Moodles.Tiredness t = h.buff(Moodles.Tiredness.class);
-			if (t != null) t.points = Math.max(0, t.points - Moodles.Tiredness.REST_RECOVERY * (s / 0.7f - 1f));  // the extra over normal resting
+			if (t != null) t.points = Math.max(0, t.points - Moodles.Tiredness.REST_RECOVERY * (2f * s / 0.7f - 1f));  // the extra over normal resting; 971: sleeping clears it twice as fast
 			if (h.HP >= h.HT && (t == null || t.points <= 0)) {
 				GLog.p("Você acorda descansado.");
 				h.resting = false;

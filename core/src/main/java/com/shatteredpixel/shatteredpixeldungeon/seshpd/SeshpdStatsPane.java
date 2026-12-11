@@ -46,7 +46,8 @@ public class SeshpdStatsPane extends Component {
 	public static void setMode(int value) { mode = Math.max(0, Math.min(2, value)); SPDSettings.put(KEY_MODE, mode); forceRefresh = true; }
 	public static boolean names() { return mode == 2; }
 	private static boolean forceRefresh = false;
-	private static final String[] CODES = {"DAN", "PRE", "ESQ", "DEF", "VEL", "VDA", "FOM", "SED", "VIS", "MEN", "LAM", "CAR"};
+	//971: upper and lower case, easier to read; physical and magic evasion apart
+	private static final String[] CODES = {"Dan", "Pre", "EsF", "EsM", "Def", "Vel", "VdA", "Fom", "Sed", "Vis", "Men", "Lam", "Car"};
 
 	static String shortRow(String row, int i) {
 		if (row == null || row.isEmpty()) return row;
@@ -70,16 +71,20 @@ public class SeshpdStatsPane extends Component {
 	}
 
 	//icons: damage, accuracy, evasion, defense, speed, attack speed, hunger, thirst, visibility, mind, lamp
-	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK,
+	private static final int[] ICONS = {BuffIndicator.WEAPON, BuffIndicator.MARK, BuffIndicator.MARK, BuffIndicator.MARK,
 			BuffIndicator.ARMOR, BuffIndicator.HASTE, BuffIndicator.FURY, BuffIndicator.HUNGER, BuffIndicator.HUNGER,
 			BuffIndicator.SHADOWS, BuffIndicator.VERTIGO, BuffIndicator.LIGHT, BuffIndicator.WEAKNESS};
-	private static final String[] TITLES = {"Dano", "Precisão", "Esquiva", "Defesa", "Velocidade", "Velocidade de ataque",
+	private static final String[] TITLES = {"Dano", "Precisão", "Esquiva física", "Esquiva mágica", "Defesa", "Velocidade", "Velocidade de ataque",
 			"Fome", "Sede", "Visibilidade", "Mente", "Lampião", "Carga"};
 	/** 960: what each row means (tap a row in the hero window) */
 	public static final String[] EXPLAIN = {
 			"Quanto cada golpe seu tira de vida, do menor ao maior. Já conta arma, força, ferimentos e bônus da história.",
-			"Chance de acertar. Quanto maior que a esquiva do inimigo, mais você acerta. Ferimentos e mente baixa reduzem.",
-			"Chance de desviar. Armaduras pesadas, ferimentos e cansaço reduzem.",
+			"Chance de acertar um golpe nos inimigos deste andar (a média deles). O número ao lado é a precisão em pontos: "
+					+ "quanto maior que a esquiva do inimigo, mais você acerta. Ferimentos e mente baixa reduzem.",
+			"Chance de desviar de um golpe físico (mordida, espada, flecha) dos inimigos deste andar. "
+					+ "O número ao lado é a esquiva em pontos. Armaduras pesadas, ferimentos e cansaço reduzem.",
+			"Chance de desviar de magia (raios, feitiços, rajadas) dos inimigos deste andar. "
+					+ "A magia mira com o dobro da precisão, por isso é bem mais difícil de evitar do que um golpe.",
 			"Quanto a armadura bloqueia de cada golpe recebido (do menor ao maior). Força abaixo do pedido pela armadura reduz.",
 			"Velocidade de movimento. 100% = um passo por turno. Perna machucada, cansaço e peso reduzem.",
 			"Velocidade de ataque. 100% = um golpe por turno. Armas leves batem mais rápido, pesadas mais devagar.",
@@ -179,10 +184,11 @@ public class SeshpdStatsPane extends Component {
 
 	private static void tint(BuffIcon ic, int i) {
 		if (i == 2) ic.hardlight(0.3f, 0.6f, 1f);    // evasion: blue target
-		if (i == 7) ic.hardlight(0.35f, 0.65f, 1f);  // thirst: blue
-		if (i == 10 && !Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
-		if (i == 8 && mode != 2 && Shadows.hidden()) ic.hardlight(0.55f, 0.4f, 0.9f);   //966: hidden in the shadows (purple eye)
-		if (i == 11 && Dungeon.hero != null) {   //961: load tier colour
+		if (i == 3) ic.hardlight(0.75f, 0.4f, 1f);   //971: magic evasion: violet target
+		if (i == 8) ic.hardlight(0.35f, 0.65f, 1f);  // thirst: blue
+		if (i == 11 && !Lamp.heroLit()) ic.hardlight(0.4f, 0.4f, 0.4f);
+		if (i == 9 && mode != 2 && Shadows.hidden()) ic.hardlight(0.55f, 0.4f, 0.9f);   //966: hidden in the shadows (purple eye)
+		if (i == 12 && Dungeon.hero != null) {   //961: load tier colour
 			int t = Weight.tier(Dungeon.hero);
 			if (t == Weight.LIGHT) ic.hardlight(0.4f, 1f, 0.4f);
 			else if (t == Weight.HEAVY) ic.hardlight(1f, 0.7f, 0.2f);
@@ -281,8 +287,12 @@ public class SeshpdStatsPane extends Component {
 
 		java.util.ArrayList<String> out = new java.util.ArrayList<>();
 		out.add("Dano _" + dmin + "-" + dmax + "_");
-		out.add("Precisão _" + Math.max(1, Math.round(acc)) + "_");
-		out.add("Esquiva _" + Math.max(1, Math.round(eva)) + "_");
+		//971: as chances against this floor's enemies (Char.hit: uniform rolls, magic aims with twice the accuracy)
+		float[] foe = foe();
+		int a = Math.max(1, Math.round(acc)), e = Math.max(1, Math.round(eva));
+		out.add("Precisão " + a + " _" + pct(hitChance(acc, foe[1])) + "%_");
+		out.add("Esquiva física " + e + " _" + pct(1f - hitChance(foe[0], eva)) + "%_");
+		out.add("Esquiva mágica _" + pct(1f - hitChance(2f * foe[0], eva)) + "%_");
 		out.add("Defesa _" + bmin + "-" + bmax + "_");
 		out.add("Velocidade _" + speed + "%_");
 		out.add("Vel. de ataque _" + Math.round(100f / Math.max(0.05f, h.attackDelay())) + "%_");   //960
@@ -296,24 +306,56 @@ public class SeshpdStatsPane extends Component {
 			out.add("Sede _" + Math.round(100f * thirst.level() / Thirst.PARCHED) + "%_");
 		}
 		if (Lighting.active()) {    //950: how easy our hero is to spot
-			while (out.size() < 8) out.add("");
+			while (out.size() < 9) out.add("");
 			out.add("Visibilidade _" + Shadows.visibility() + "%_" + (Shadows.hidden() ? " (nas sombras)" : ""));
 		}
 		Mind.Sanity san = h.buff(Mind.Sanity.class);
 		if (san != null) {   //953: sanity
-			while (out.size() < 9) out.add("");
+			while (out.size() < 10) out.add("");
 			out.add("Mente _" + Math.round(san.value) + "%_" + (san.tier() == 0 ? "" : " (" + san.name().toLowerCase() + ")"));
 		}
 		Lamp lamp = Lamp.get();
 		if (lamp != null) {  //960: how long the oil lasts
-			while (out.size() < 10) out.add("");
+			while (out.size() < 11) out.add("");
 			out.add("Lampião " + (Lamp.heroLit() ? "_aceso_ " : "apagado ") + "_" + lamp.stepsLeft() + "_ passos");
 		}
 		if (Pavor.active()) {  //961: load
-			while (out.size() < 11) out.add("");
+			while (out.size() < 12) out.add("");
 			int t = Weight.tier(h);
 			out.add("Carga _" + Weight.statsValue(h) + "_" + (t == Weight.NORMAL ? "" : " (" + Weight.tierName(t) + ")"));
 		}
 		return out.toArray(new String[0]);
+	}
+
+	/** 971: P(hit) when the attacker rolls U(0, acu) against U(0, def) */
+	static float hitChance(float acu, float def) {
+		if (acu <= 0) return 0f;
+		if (def <= 0) return 1f;
+		return acu >= def ? 1f - def / (2f * acu) : acu / (2f * def);
+	}
+
+	static int pct(float p) { return Math.round(100f * Math.max(0f, Math.min(1f, p))); }
+
+	/** 971: average accuracy and evasion of the enemies on this floor (or a guess by depth when there are none) */
+	static float[] foe() {
+		Hero h = Dungeon.hero;
+		float atk = 0, def = 0;
+		int n = 0;
+		if (Dungeon.level != null) {
+			for (com.shatteredpixel.shatteredpixeldungeon.actors.mobs.Mob m : Dungeon.level.mobs) {
+				if (m.alignment != com.shatteredpixel.shatteredpixeldungeon.actors.Char.Alignment.ENEMY || !m.isAlive()) continue;
+				if (m.properties().contains(com.shatteredpixel.shatteredpixeldungeon.actors.Char.Property.BOSS)) continue;
+				try {
+					atk += m.attackSkill(h);
+					def += Math.max(m.defenseSkill, m.defenseSkill(h));   // asleep or unaware a mob reads 0 here
+					n++;
+				} catch (Throwable ignored) {}
+			}
+		}
+		if (n == 0) {
+			int d = Math.max(1, Dungeon.depth);
+			return new float[]{8f + 1.5f * d, 2f + 1.2f * d};
+		}
+		return new float[]{atk / n, def / n};
 	}
 }

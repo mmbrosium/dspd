@@ -146,6 +146,7 @@ public class Lighting {
 		if (tintW == null || tintW.length != len) { tintR = new float[len]; tintG = new float[len]; tintB = new float[len]; tintW = new float[len]; }
 		java.util.Arrays.fill(tintR, 0f); java.util.Arrays.fill(tintG, 0f); java.util.Arrays.fill(tintB, 0f); java.util.Arrays.fill(tintW, 0f);
 
+		blockTime = -1;   //971: walls/doors read again for every new light map
 		ArrayList<float[]> src = new ArrayList<>();
 		//951: our hero's lamp - lit 3.4, out only a faint glow around them
 		boolean lit = Dungeon.hero.buff(Light.class) != null || Lamp.heroLit();
@@ -197,10 +198,12 @@ public class Lighting {
 			int sc0 = (int) s[0];
 			float r = s[1], str = s[2], inner = s[3];
 			int sx = sc0 % w, sy = sc0 / w, ir = (int) Math.ceil(r);
+			reach(lv, sc0, ir);   //971: light stops at walls (a torch next door no longer lights this room)
 			for (int y = Math.max(0, sy - ir); y <= Math.min(lv.height() - 1, sy + ir); y++) {
 				for (int x = Math.max(0, sx - ir); x <= Math.min(w - 1, sx + ir); x++) {
 					float d = (float) Math.sqrt((x - sx) * (x - sx) + (y - sy) * (y - sy));
 					if (d >= r) continue;
+					if (!lit(x - sx, y - sy, ir)) continue;
 					float f = d <= inner ? 1f : 1f - (d - inner) / (r - inner);
 					f = str * f * f * (3 - 2 * f);           // smooth falloff
 					int c = x + y * w;
@@ -212,6 +215,81 @@ public class Lighting {
 					}
 				}
 			}
+		}
+	}
+
+	// ---------------------------------------------------------------- 971: walls stop the light
+
+	private static boolean[] reachBox = new boolean[0];
+	private static int reachSide = 0;
+
+	/** which cells around a source its light reaches: open cells in a clear line from it, and the walls next to them */
+	private static void reach(Level lv, int src, int ir) {
+		int w = lv.width(), h = lv.height(), side = 2 * ir + 1;
+		if (reachBox.length < side * side) reachBox = new boolean[side * side];
+		reachSide = side;
+		boolean[] los = blockers(lv);
+		int sx = src % w, sy = src / w;
+		//a light on a wall (torch, crystal, a lamp post's head) shines from the floor in front of it
+		int ox = sx, oy = sy;
+		if (los[src] && sy + 1 < h && !los[src + w]) oy = sy + 1;
+		boolean[] open = new boolean[side * side];
+		for (int dy = -ir; dy <= ir; dy++) {
+			for (int dx = -ir; dx <= ir; dx++) {
+				int x = sx + dx, y = sy + dy, i = (dx + ir) + (dy + ir) * side;
+				open[i] = false;
+				if (x < 0 || y < 0 || x >= w || y >= h) continue;
+				int c = x + y * w;
+				open[i] = !los[c] && clear(los, w, ox, oy, x, y);
+			}
+		}
+		for (int dy = -ir; dy <= ir; dy++) {
+			for (int dx = -ir; dx <= ir; dx++) {
+				int i = (dx + ir) + (dy + ir) * side;
+				boolean r = open[i] || (Math.abs(dx) <= 1 && Math.abs(dy) <= 1);
+				if (!r) {
+					int x = sx + dx, y = sy + dy;
+					if (x >= 0 && y >= 0 && x < w && y < h && los[x + y * w]) {
+						for (int ny = -1; ny <= 1 && !r; ny++) for (int nx = -1; nx <= 1 && !r; nx++) {
+							int ax = dx + nx, ay = dy + ny;
+							if (ax < -ir || ay < -ir || ax > ir || ay > ir) continue;
+							if (open[(ax + ir) + (ay + ir) * side]) r = true;
+						}
+					}
+				}
+				reachBox[i] = r;
+			}
+		}
+	}
+
+	private static boolean[] block;
+	private static Level blockLevel;
+	private static float blockTime = -1;
+
+	/** only walls and closed doors stop the light (tall grass, smoke and the like do not) */
+	private static boolean[] blockers(Level lv) {
+		float now = Actor.now();
+		if (block != null && block.length == lv.length() && blockLevel == lv && blockTime == now) return block;
+		if (block == null || block.length != lv.length()) block = new boolean[lv.length()];
+		for (int c = 0; c < block.length; c++) block[c] = lv.losBlocking[c] && lv.solid[c];
+		blockLevel = lv; blockTime = now;
+		return block;
+	}
+
+	private static boolean lit(int dx, int dy, int ir) {
+		return reachBox[(dx + ir) + (dy + ir) * reachSide];
+	}
+
+	/** no wall between two cells (Bresenham, the ends not counted) */
+	private static boolean clear(boolean[] los, int w, int x0, int y0, int x1, int y1) {
+		int dx = Math.abs(x1 - x0), dy = Math.abs(y1 - y0), stx = x0 < x1 ? 1 : -1, sty = y0 < y1 ? 1 : -1, err = dx - dy;
+		int x = x0, y = y0;
+		while (true) {
+			if (x == x1 && y == y1) return true;
+			if ((x != x0 || y != y0) && los[x + y * w]) return false;
+			int e2 = 2 * err;
+			if (e2 > -dy) { err -= dy; x += stx; }
+			if (e2 < dx)  { err += dx; y += sty; }
 		}
 	}
 
@@ -360,8 +438,13 @@ public class Lighting {
 					l = Math.max(l, light[o] * k);
 				}
 			}
+			//971: the tops of walls already seen keep a floor of light: dark wall tops between two rows of
+			//edges read as empty corridors
+			if (l < WALL_MIN && (lv.visited[c] || lv.mapped[c] || (c + w < lv.length() && (lv.visited[c + w] || lv.mapped[c + w])))) l = WALL_MIN;
 			return l;
 		}
+
+		private static final float WALL_MIN = 0.5f;
 
 		private static boolean isWallish(Level lv, int c) {
 			int t = lv.map[c];

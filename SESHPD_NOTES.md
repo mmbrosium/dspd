@@ -7,11 +7,11 @@ Este arquivo é o "ponto de partida" para uma sessão nova do Claude Code (ou qu
 App Android **seshpd**: Shattered Pixel Dungeon **4.0.3** modificado, com Seed Finder, editor dentro da partida e
 mudanças de gameplay. Instala **ao lado** do jogo oficial (`com.mmbrosium.seshpd`), com saves próprios.
 
-- Repositório: `mmbrosium/seshpd`
+- Repositório: `mmbrosium/dspd` (antes seshpd)
   - branch **`app`**: código do jogo (este arquivo)
-  - branch `main`: editor de save em Svelte (site em https://mmbrosium.github.io/seshpd/)
+  - branch `main`: editor de save em Svelte (site em https://mmbrosium.github.io/dspd/)
   - branch `gh-pages`: site publicado + o APK em `app/seshpd.apk`
-- Link do APK: https://mmbrosium.github.io/seshpd/app/seshpd.apk
+- Link do APK: https://mmbrosium.github.io/dspd/app/dspd.apk
 - O jogador joga **no celular, em pé (retrato)**. Teste sempre nesse formato.
 - Idioma do jogador: português. Textos novos em PT (e EN em `items.properties` quando for item).
 
@@ -108,7 +108,7 @@ DISPLAY=:99 ./gradlew --no-daemon -q --max-workers=1 desktop:debug &
 
 ## Versão de PC (Windows)
 
-Link: https://mmbrosium.github.io/seshpd/app/seshpd-pc.zip (pasta com `jre/` do Windows, `seshpd.jar` e `Jogar seshpd.bat`).
+Link: https://mmbrosium.github.io/dspd/app/dspd-pc.zip (pasta com `jre/` do Windows, `dspd.jar` e `Jogar DSPD.bat`).
 Como gerar: `./gradlew desktop:release` → `desktop/build/libs/desktop-4.0.3.jar`; tirar do jar os nativos que não são
 de Windows x64 (`zip -d seshpd.jar '*.so' '*.dylib' 'linux/*' 'macos/*' 'windows/x86/*' 'windows/arm64/*'`);
 juntar com o JRE 17 Temurin de Windows (github.com/adoptium/temurin17-binaries, arquivo `..._jre_x64_windows_...zip`).

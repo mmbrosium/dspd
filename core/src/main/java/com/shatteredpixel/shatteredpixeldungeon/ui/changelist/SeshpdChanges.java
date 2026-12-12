@@ -40,6 +40,14 @@ public class SeshpdChanges {
 				+ "não podem ser pegos (as armas, poções e pergaminhos do corredor podem, para equipar e testar). "
 				+ "A placa troca também os objetos e o visual do chão conforme o andar escolhido. O mapa já vem todo revelado."));
 
+		changes = new ChangeInfo("Menores (973)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Logo e ícone provisórios",
+				"A tela de título agora mostra _Dread and Starvation_ grande e _Pixel Dungeon_ pequeno (as chamas verdes foram para "
+				+ "os cantos). O ícone do aplicativo virou um lampião aceso; na tela do celular o nome continua DSPD. "
+				+ "Os dois são provisórios, até a arte final ficar pronta. Os créditos originais seguem intactos em Sobre."));
+
 		//972
 		changes = new ChangeInfo("Maiores (972)", false, null);
 		changes.hardlight(0xCCCCCC);

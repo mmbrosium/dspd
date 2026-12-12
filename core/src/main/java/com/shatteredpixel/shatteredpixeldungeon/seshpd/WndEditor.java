@@ -142,7 +142,7 @@ public class WndEditor extends Window {
 				}
 			});
 			if (TestLevel.ENABLED) {
-			RenderedTextBlock note2 = PixelScene.renderTextBlock("Cada inimigo numa sala com porta, o chefe numa arena 7x7, todas as armas, poções e pergaminhos no chão. A placa perto da escada escolhe o andar. Inimigos levam 0 de dano; nada vai para conquistas ou bestiário. Não gasta nada, força 0. Ao sair, você volta exatamente como entrou.", 6);
+			RenderedTextBlock note2 = PixelScene.renderTextBlock("Norte: cada inimigo numa sala com porta. Sul: rato de treino, grama, água com itens, objetos do andar e o chefe numa arena 7x7. No fim do corredor, a vitrine dos itens novos (só para ver). Armas, poções e pergaminhos do corredor podem ser pegos. A placa perto da escada escolhe o andar. Inimigos levam 0 de dano; nada vai para conquistas ou bestiário. Não gasta nada, força 0. Ao sair, você volta exatamente como entrou.", 6);
 			note2.maxWidth(width);
 			add(note2);
 			note2.setPos(0, pos + 1);

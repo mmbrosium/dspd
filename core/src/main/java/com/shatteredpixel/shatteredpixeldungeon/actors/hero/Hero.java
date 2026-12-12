@@ -1185,6 +1185,11 @@ public class Hero extends Char {
 		if (pos == dst) {
 			
 			Heap heap = Dungeon.level.heaps.get( pos );
+			if (heap != null && com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.locked(pos)) { //973: only to look at
+				GLog.i("Mapa de testes: " + heap.peek().name() + " fica aí, é só para ver.");
+				ready();
+				return false;
+			}
 			if (heap != null) {
 				Item item = heap.peek();
 				if (item.doPickUp( this )) {

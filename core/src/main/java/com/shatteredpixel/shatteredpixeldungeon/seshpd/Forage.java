@@ -83,6 +83,16 @@ public class Forage extends Blob {
 	public static float collect(Hero hero, int cell) {
 		Forage f = get();
 		if (f == null) return 0;
+		if (TestLevel.on()) {   //973: the effect only, nothing found (the glint goes, as in a real floor)
+			f.cur[cell] = 0;
+			f.off[cell] = 0;
+			SceneryView.searched(cell);
+			hero.sprite.turnTo(hero.pos, cell);
+			CellEmitter.get(cell).burst(LeafParticle.LEVEL_SPECIFIC, 4);
+			Sample.INSTANCE.play(Assets.Sounds.TRAMPLE, 0.8f, 1.2f);
+			GLog.i("Mapa de testes: você remexe no mato, mas aqui não sai nada.");
+			return 1f;
+		}
 		f.cur[cell] = 0;
 		f.off[cell] = 0;
 		SceneryView.searched(cell);

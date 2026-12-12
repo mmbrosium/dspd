@@ -97,6 +97,19 @@ public class WndSpawnCategory extends Window {
 		return new ArrayList<>(Arrays.asList(classes));
 	}
 
+	static List<Class<?>> COMIDAS() { return list(Food963.Crop.class, Food963.Spice.class, Food963.Dish.class, Food963.Naco.class, Produce.Apple.class, Produce.Carrot.class, Produce.Potato.class, Healing962.Rosemary.class, Healing962.Meal.class); }
+	static List<Class<?>> PAVOR() { return list(Bandage.class, Alcohol.class, SewingKit.class, TornCloth.class, Splint.class, Junk.Rope.class, Healing960.Stick.class); }
+	static List<Class<?>> OUTROS() { return list(GooJelly.class, BigShard.class, WearFixer.Whetstone.class, WearFixer.PolishCream.class, Oil.Drop.class, Oil.Flask.class, Oil.Empty.class, Herb.Red.class, Herb.Blue.class, Herb.Yellow.class, Herb.MixRR.class, Herb.MixRB.class, Herb.MixRBY.class, Produce.Apple.class, Produce.Carrot.class, Produce.Potato.class, Produce.Cookie.class, Produce.Bolacha.class, Drinks.Beer.class, Drinks.Mead.class, Drinks.Water.class, Drinks.Molotov.class, SporeMask.class, Healing962.PRed.class, Healing962.PBlue.class, Healing962.PYellow.class, Healing962.PotRed.class, Healing962.PotOrange.class, Healing962.PotGreen.class, Healing962.StrongYellow.class, Healing962.Hortela.class, Healing962.Menta.class, Healing962.ErvaDoce.class, Healing962.BeerLarge.class, Healing962.WineSmall.class, Healing962.WineLarge.class, Healing962.Milk.class, Healing962.HoneyWater.class, Healing962.Tea.class, Healing962.Must.class, Healing962.Broth.class, Healing962.Rosemary.class, Healing962.Meal.class, Backpacks.Upgrade.class, Compartments.WeaponBag.class, Compartments.ArmorBag.class, Compartments.TrinketBag.class, Junk.Rag.class, Junk.BrokenBlade.class, Junk.ArmorPiece.class, Junk.BentNail.class, Junk.BurntWood.class, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.class, MineItems.Glove.class, MineItems.Bag.class, MineItems.Shard.class, MineItems.Node.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
+						TengusMask.class, VelvetPouch.class, ScrollHolder.class, PotionBandolier.class,
+						MagicalHolster.class); }
+	/** 973: everything the mod adds (for the test map showcase), no repeats */
+	public static List<Class<?>> modItems() {
+		ArrayList<Class<?>> out = new ArrayList<>();
+		for (List<Class<?>> l : java.util.Arrays.asList(armorsByTier(), PAVOR(), COMIDAS(), OUTROS()))
+			for (Class<?> c : l) if (!out.contains(c)) out.add(c);
+		return out;
+	}
+
 	public WndSpawnCategory() {
 		super();
 		int width = PixelScene.landscape() ? WIDTH_L : WIDTH_P;
@@ -137,11 +150,9 @@ public class WndSpawnCategory extends Window {
 						PhaseShift.class, ReclaimTrap.class, Recycle.class, SummonElemental.class,
 						TelekineticGrab.class, UnstableSpell.class, WildEnergy.class,
 						ArcaneResin.class, LiquidMetal.class, EnergyCrystal.class)},
-				{"Comidas", list(Food963.Crop.class, Food963.Spice.class, Food963.Dish.class, Food963.Naco.class, Produce.Apple.class, Produce.Carrot.class, Produce.Potato.class, Healing962.Rosemary.class, Healing962.Meal.class)},   //963
-				{"Pavor", list(Bandage.class, Alcohol.class, SewingKit.class, TornCloth.class, Splint.class, Junk.Rope.class, Healing960.Stick.class)},
-				{"Outros", list(GooJelly.class, BigShard.class, WearFixer.Whetstone.class, WearFixer.PolishCream.class, Oil.Drop.class, Oil.Flask.class, Oil.Empty.class, Herb.Red.class, Herb.Blue.class, Herb.Yellow.class, Herb.MixRR.class, Herb.MixRB.class, Herb.MixRBY.class, Produce.Apple.class, Produce.Carrot.class, Produce.Potato.class, Produce.Cookie.class, Produce.Bolacha.class, Drinks.Beer.class, Drinks.Mead.class, Drinks.Water.class, Drinks.Molotov.class, SporeMask.class, Healing962.PRed.class, Healing962.PBlue.class, Healing962.PYellow.class, Healing962.PotRed.class, Healing962.PotOrange.class, Healing962.PotGreen.class, Healing962.StrongYellow.class, Healing962.Hortela.class, Healing962.Menta.class, Healing962.ErvaDoce.class, Healing962.BeerLarge.class, Healing962.WineSmall.class, Healing962.WineLarge.class, Healing962.Milk.class, Healing962.HoneyWater.class, Healing962.Tea.class, Healing962.Must.class, Healing962.Broth.class, Healing962.Rosemary.class, Healing962.Meal.class, Backpacks.Upgrade.class, Compartments.WeaponBag.class, Compartments.ArmorBag.class, Compartments.TrinketBag.class, Junk.Rag.class, Junk.BrokenBlade.class, Junk.ArmorPiece.class, Junk.BentNail.class, Junk.BurntWood.class, com.shatteredpixel.shatteredpixeldungeon.items.artifacts.CapeOfThorns.class, MineItems.Glove.class, MineItems.Bag.class, MineItems.Shard.class, MineItems.Node.class, Ankh.class, Honeypot.class, Stylus.class, Torch.class, KingsCrown.class,
-						TengusMask.class, VelvetPouch.class, ScrollHolder.class, PotionBandolier.class,
-						MagicalHolster.class)},
+				{"Comidas", COMIDAS()},   //963
+				{"Pavor", PAVOR()},
+				{"Outros", OUTROS()},
 		};
 
 		float pos = title.bottom() + 3;

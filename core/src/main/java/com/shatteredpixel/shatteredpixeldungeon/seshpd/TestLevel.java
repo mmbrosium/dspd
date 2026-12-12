@@ -17,7 +17,9 @@ import com.shatteredpixel.shatteredpixeldungeon.levels.features.LevelTransition;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Reflection;
 
-/** 968 (editor): the test map. A long corridor with 3x3 rooms above it, each shut by a door (so the enemy inside does not
+/** 973: north = enemy rooms; south = training rat, grass (glints), water with items, the region's objects, boss arena;
+ *  end of the corridor = showcase of the mod's items (look only). Searching shows the effect and finds nothing.
+ *  968 (editor): the test map. A long corridor with 3x3 rooms above it, each shut by a door (so the enemy inside does not
  *  keep spotting you) with a wall torch and one pinned enemy, and a 7x7 boss arena with a door at the far end.
  *  972: a placeholder sign by the stairs picks the floor (region): it swaps the enemies in the rooms and the boss.
  *  Enemies here take no damage (always 0) and never die; nothing goes to badges or the bestiary.
@@ -35,11 +37,42 @@ public class TestLevel extends Level {
 	static final Class<?>[] BOSSES = {Goo.class, Tengu.class, DM300.class, DwarfKing.class, YogDzewa.class};
 	static int maxRooms() { int m = 0; for (Class<?>[] r : WndEditor.WndSpawn.MOBS) m = Math.max(m, r.length); return m; }
 	static final int ROOMS = maxRooms();
-	static final int RW = 3 + ROOMS * 4;          // rooms + corridor part; the arena comes after it
-	static final int W = RW + 8, H = 9;
-	static final int AX = RW, AY = 1;             // arena: 7x7 inside, from (AX, AY)
+	/** 973: north rooms + corridor; the south side needs 51 columns (dummy, grass, water, objects, arena) */
+	static final int RW = Math.max(51, 3 + ROOMS * 4);
+	/** 973: everything the mod adds, shown (not taken) in a room at the end of the corridor */
+	static java.util.List<Class<?>> showcase() {
+		java.util.ArrayList<Class<?>> l = new java.util.ArrayList<>();
+		java.util.List<Class<?>> armors = new java.util.ArrayList<>();
+		for (Class<?>[] t : com.shatteredpixel.shatteredpixeldungeon.items.armor.SeshpdArmors.TIERS) armors.addAll(java.util.Arrays.asList(t));
+		for (Class<?> c : WndSpawnCategory.modItems())
+			if (armors.contains(c) || c.getName().toLowerCase(java.util.Locale.ROOT).contains("seshpd")) l.add(c);
+		return l;
+	}
+	static final int SHOW_H = 15;                                      // showcase rows (y 1..15)
+	static final int SC = Math.max(3, (showcase().size() + SHOW_H - 1) / SHOW_H);
+	static final int W = RW + SC + 1, H = 17;
+	static final int SOUTH = 9;                                        // first row of the south rooms (7 rows, wall row 8 above)
+	static final int DX = 1, GX = 9, WX = 21, OX = 31, AX = 43;        // dummy, grass, water, objects, arena (left columns)
+	static final int AY = SOUTH;                                       // arena: 7x7 inside, from (AX, AY)
 	static final int SIGN = 1 + 4 * W;            // the floor picker, on the wall above the start of the corridor
-	static final int SIGN2 = (RW - 2) + 4 * W;    // and a second one by the arena door
+	static final int SIGN2 = (RW - 2) + 4 * W;    // and a second one at the far end
+	/** 973: interactable pieces per region (the scenery room swaps with the floor picked) */
+	static final int[][] PROPS = {
+			{SceneryDefs.BARREL_, SceneryDefs.CRATE_, SceneryDefs.CRATE_FOOD_, SceneryDefs.WEAPONS_, SceneryDefs.CRATE_STONE_,
+					SceneryDefs.BARREL_OPEN_, SceneryDefs.BARREL_RUSTY_, SceneryDefs.BARREL_BROKEN_, SceneryDefs.URN_, SceneryDefs.URN_OLD_,
+					SceneryDefs.URN_BROKEN_, SceneryDefs.POT_, SceneryDefs.JUG_, SceneryDefs.BONES_, SceneryDefs.CABINET_MOULD_},
+			{SceneryDefs.BARREL_, SceneryDefs.CRATE_, SceneryDefs.WEAPONS_, SceneryDefs.SHIELD_RACK_, SceneryDefs.BOOKCASE_,
+					SceneryDefs.BARREL_OPEN_, SceneryDefs.URN_, SceneryDefs.POT_, SceneryDefs.JUG_, SceneryDefs.PLATES_,
+					SceneryDefs.CABINET_, SceneryDefs.CABINET_BROKEN_, SceneryDefs.BUCKET_, SceneryDefs.BONES_, SceneryDefs.RUBBLE_},
+			{SceneryDefs.CART_TIPPED_, SceneryDefs.POOL_, SceneryDefs.MINER_, SceneryDefs.COCOON_, SceneryDefs.PICK_BROKEN_,
+					SceneryDefs.DYNAMITE_, SceneryDefs.BRACE_, SceneryDefs.CARBIDE_, SceneryDefs.RAIL_CART_, SceneryDefs.BARREL_RUSTY_,
+					SceneryDefs.URN_OLD_, SceneryDefs.CRATE_STONE_, SceneryDefs.KEYS_WALL_, SceneryDefs.TALLY_},
+			{SceneryDefs.ANVIL_, SceneryDefs.ALE_KEG_, SceneryDefs.BRAZIER_, SceneryDefs.KING_STATUE_, SceneryDefs.GEARS_,
+					SceneryDefs.SPRINGS_, SceneryDefs.BOILER_, SceneryDefs.MECH_ARM_, SceneryDefs.BOOKCASE_, SceneryDefs.TABLE_,
+					SceneryDefs.BARREL_, SceneryDefs.CRATE_},
+			{SceneryDefs.BONE_ALTAR_, SceneryDefs.RUNE_PILLAR_, SceneryDefs.CAGE_, SceneryDefs.SULFUR_, SceneryDefs.HELM_BROKEN_,
+					SceneryDefs.CHEST_BROKEN_, SceneryDefs.GREAVES_BROKEN_, SceneryDefs.COLUMN_, SceneryDefs.RUINS_, SceneryDefs.SCORCH_,
+					SceneryDefs.RUBBLE_, SceneryDefs.BONES_}};
 
 	public static int regionOf(int depth) { return Math.max(0, Math.min(4, (Math.max(1, depth) - 1) / 5)); }
 	/** the region the next map is built for (-1: the floor the map was opened from) */
@@ -66,8 +99,23 @@ public class TestLevel extends Level {
 		color2 = 0x59994a;
 	}
 
-	@Override public String tilesTex() { return Assets.Environment.TILES_PRISON; }
-	@Override public String waterTex() { return Assets.Environment.WATER_PRISON; }
+	//973: the tiles follow the floor picked
+	@Override public String tilesTex() {
+		return new String[]{Assets.Environment.TILES_SEWERS, Assets.Environment.TILES_PRISON, Assets.Environment.TILES_CAVES,
+				Assets.Environment.TILES_CITY, Assets.Environment.TILES_HALLS}[Math.max(0, Math.min(4, region))];
+	}
+	@Override public String waterTex() {
+		return new String[]{Assets.Environment.WATER_SEWERS, Assets.Environment.WATER_PRISON, Assets.Environment.WATER_CAVES,
+				Assets.Environment.WATER_CITY, Assets.Environment.WATER_HALLS}[Math.max(0, Math.min(4, region))];
+	}
+	/** 973: the depth the picked floor stands for (scenery looks, moss in the sewers) */
+	public static int fakeDepth() { return on() ? ((TestLevel) Dungeon.level).region * 5 + 3 : Dungeon.depth; }
+	/** 973: only the corridor's weapons, wands, potions and scrolls can be taken; the rest is to look at */
+	public static boolean locked(int cell) {
+		if (!on()) return false;
+		int w = Dungeon.level.width(), x = cell % w, y = cell / w;
+		return y >= SOUTH || x >= RW;
+	}
 
 	@Override
 	public void storeInBundle(Bundle bundle) {
@@ -165,11 +213,17 @@ public class TestLevel extends Level {
 		com.watabou.noosa.Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.class);
 	}
 
-	public static boolean isSign(int cell) { return on() && (cell == SIGN || cell == SIGN2); }
+	/** (uses the saved map's own width, so older test maps still work) */
+	public static boolean isSign(int cell) {
+		if (!on()) return false;
+		int w = Dungeon.level.width();
+		return cell == 1 + 4 * w || cell == (RW - 2) + 4 * w;
+	}
 
 	/** 972: the sign: pick the floor */
 	public static void menu(int cell) {
-		reloadPos = cell == SIGN2 ? SIGN2 + W : -1;
+		int w = Dungeon.level.width();
+		reloadPos = cell == (RW - 2) + 4 * w ? (RW - 2) + 5 * W : -1;
 		com.watabou.noosa.Game.runOnRenderThread(new com.watabou.utils.Callback() {   //windows are built on the render thread
 			@Override public void call() { com.shatteredpixel.shatteredpixeldungeon.scenes.GameScene.show(new WndFloor()); }
 		});
@@ -186,7 +240,7 @@ public class TestLevel extends Level {
 			add(title);
 			float pos = title.bottom() + 3;
 			com.shatteredpixel.shatteredpixeldungeon.ui.RenderedTextBlock t = com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.renderTextBlock(
-					"Troca os inimigos das salas e o chefe da arena. O mapa é refeito; você continua como está.", 6);
+					"Troca os inimigos das salas, o chefe da arena, os objetos da sala de objetos e o visual do chão. O mapa é refeito; você continua como está.", 6);
 			t.maxWidth(width);
 			t.setPos(0, pos);
 			add(t);
@@ -220,6 +274,7 @@ public class TestLevel extends Level {
 	public void create() {
 		building = true;
 		try { super.create(); } finally { building = false; }
+		for (int i = 0; i < length(); i++) mapped[i] = true;   //973: the whole map shows from the start
 	}
 
 	@Override
@@ -232,23 +287,74 @@ public class TestLevel extends Level {
 		for (int i = 0; i < length(); i++) map[i] = Terrain.WALL;
 		// corridor
 		for (int y = 5; y <= 7; y++) for (int x = 1; x <= RW - 2; x++) map[x + y * W] = Terrain.EMPTY;
-		// one closed room per enemy: 3x3, door at the bottom, torch on the top wall
+		// north: one closed room per enemy, 3x3, door at the bottom, torch on the top wall
 		for (int i = 0; i < n; i++) {
 			for (int y = 1; y <= 3; y++) for (int x = room(i); x < room(i) + 3; x++) map[x + y * W] = Terrain.EMPTY_SP;
 			map[room(i) + 1 + 4 * W] = Terrain.DOOR;
 		}
-		// the boss arena, 7x7, door on its left wall
-		for (int y = AY; y < AY + 7; y++) for (int x = AX; x < AX + 7; x++) map[x + y * W] = Terrain.EMPTY_SP;
-		map[(AX - 1) + 6 * W] = Terrain.DOOR;
+		// east, end of the corridor: the showcase of the mod's items
+		for (int y = 1; y <= SHOW_H; y++) for (int x = RW; x < RW + SC; x++) map[x + y * W] = Terrain.EMPTY_SP;
+		map[(RW - 1) + 6 * W] = Terrain.DOOR;
+		// south, left to right, each behind a door: training dummy, grass, water, objects, boss arena
+		southRoom(DX, 7, Terrain.EMPTY_SP);
+		southRoom(GX, 11, Terrain.HIGH_GRASS);
+		for (int y = SOUTH; y < SOUTH + 7; y++) {
+			for (int x = GX + 4; x <= GX + 6; x++) map[x + y * W] = Terrain.FURROWED_GRASS;
+			for (int x = GX + 7; x <= GX + 10; x++) map[x + y * W] = Terrain.GRASS;
+		}
+		southRoom(WX, 9, Terrain.WATER);
+		southRoom(OX, 11, Terrain.EMPTY);
+		southRoom(AX, 7, Terrain.EMPTY_SP);
 		int entrance = 1 + 6 * W;
 		map[entrance] = Terrain.ENTRANCE;
 		transitions.add(new LevelTransition(this, entrance, LevelTransition.Type.REGULAR_ENTRANCE, back, 0, LevelTransition.Type.REGULAR_ENTRANCE));
 		for (int i = 0; i < n; i++) Scenery.put(this, room(i) + 1, SceneryDefs.TORCH_, 0);
-		Scenery.put(this, AX + 1, SceneryDefs.TORCH_, 0);
-		Scenery.put(this, AX + 5, SceneryDefs.TORCH_, 0);
+		Scenery.put(this, AX + 1 + 8 * W, SceneryDefs.TORCH_, 0);
+		Scenery.put(this, AX + 5 + 8 * W, SceneryDefs.TORCH_, 0);
+		Scenery.put(this, RW + 1, SceneryDefs.TORCH_, 0);
 		Scenery.put(this, SIGN, SceneryDefs.SAFE_SIGN_, 0);
 		Scenery.put(this, SIGN2, SceneryDefs.SAFE_SIGN_, 0);
+		// half the grass glints, in a checkerboard (so there is always a way through)
+		Forage f = null;
+		for (int y = SOUTH; y < SOUTH + 7; y++) for (int x = GX; x <= GX + 10; x++) {
+			if ((x + y) % 2 == 0) continue;
+			int c = x + y * W;
+			if (f == null) f = com.shatteredpixel.shatteredpixeldungeon.actors.blobs.Blob.seed(c, 1, Forage.class, this);
+			else f.seed(this, c, 1);
+		}
+		// the region's objects: on the floor in rows (every other cell), wall pieces on the wall above
+		int[] props = PROPS[Math.max(0, Math.min(4, region))];
+		int fx = OX + 1, fy = SOUTH + 1, wx = OX + 1;
+		for (int id : props) {
+			SceneryDefs.Def d = SceneryDefs.get(id);
+			if (d == null) continue;
+			if (d.kind == SceneryDefs.WALL) {
+				if (wx == OX + 5) wx++;   // the door
+				if (wx > OX + 9) continue;
+				Scenery.put(this, wx + 8 * W, id, 0);
+				wx += 2;
+				continue;
+			}
+			if (fy > SOUTH + 5) continue;
+			int c = fx + fy * W;
+			if (d.kind == SceneryDefs.SOLID) map[c] = Terrain.CUSTOM_DECO;
+			Scenery.put(this, c, id, 0);
+			fx += 2;
+			if (fx > OX + 9) { fx = OX + 1; fy += 2; }
+		}
 		return true;
+	}
+
+	/** 973: a 7-row room south of the corridor, from column x0, width w, floor t, door in the middle of its top wall */
+	void southRoom(int x0, int w, int t) {
+		for (int y = SOUTH; y < SOUTH + 7; y++) for (int x = x0; x < x0 + w; x++) map[x + y * W] = t;
+		map[(x0 + w / 2) + (SOUTH - 1) * W] = Terrain.DOOR;
+	}
+
+	/** 973: a rat that never fights back, to see the weapons hit */
+	public static class Dummy extends Rat {
+		@Override public String name() { return "rato de treino"; }
+		@Override public String description() { return "Um rato que não reage. Bata nele para ver a animação das armas; ele não sofre dano."; }
 	}
 
 	@Override public Mob createMob() { return null; }
@@ -267,11 +373,21 @@ public class TestLevel extends Level {
 		}
 		Mob boss = (Mob) Reflection.newInstance(BOSSES[region]);   //972
 		if (boss != null) {
-			boss.pos = (AX + 3) + (AY + 3) * W;
+			boss.pos = (AX + 3) + (AY + 4) * W;
 			pin(boss);
 			if (boss.buff(Pin.class) != null) boss.buff(Pin.class).home = boss.pos;
 			mobs.add(boss);
 		}
+		addDummy();
+	}
+
+	/** 973 */
+	void addDummy() {
+		Dummy d = new Dummy();
+		d.pos = (DX + 3) + (SOUTH + 4) * W;
+		Buff.affect(d, Pin.class).home = d.pos;
+		d.state = d.PASSIVE;
+		mobs.add(d);
 	}
 
 	/** keeps a mob on its square and makes it notice our hero */
@@ -323,6 +439,30 @@ public class TestLevel extends Level {
 			x++;
 			if (x >= RW - 2) { x = 3; y--; }
 		}
+		//973: the showcase, column by column
+		int i = 0;
+		for (Class<?> c : showcase()) {
+			Item it = make(c);
+			if (it == null) continue;
+			drop(it, (RW + i / SHOW_H) + (1 + i % SHOW_H) * W);
+			i++;
+		}
+		//973: a few things lying in the water
+		Class<?>[] wet = {WornShortsword.class, Junk.Rope.class, Healing960.Stick.class, Bandage.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.potions.PotionOfHealing.class, Produce.Apple.class,
+				com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfIdentify.class, Junk.Rag.class, Drinks.Beer.class};
+		for (int k = 0; k < wet.length; k++) {
+			Item it = make(wet[k]);
+			if (it != null) drop(it, (WX + 1 + (k % 4) * 2) + (SOUTH + 1 + (k / 4) * 2) * W);
+		}
+	}
+
+	static Item make(Class<?> c) {
+		try {
+			Item it = (Item) Reflection.newInstance(c);
+			if (it != null) it.identify();
+			return it;
+		} catch (Throwable t) { return null; }
 	}
 
 	@Override

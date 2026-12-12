@@ -163,7 +163,8 @@ public class Scenery extends Blob {
 
 	/** in the sewers every piece uses its grimy, mossy copy (visual only) */
 	public static int regional(int frame) {
-		return Dungeon.depth >= 1 && Dungeon.depth <= 5 ? frame + SceneryArt.MOSS : frame;
+		int dz = TestLevel.fakeDepth();   //973
+		return dz >= 1 && dz <= 5 ? frame + SceneryArt.MOSS : frame;
 	}
 
 	public static Image image(int frame) {
@@ -288,6 +289,13 @@ public class Scenery extends Blob {
 		if (!d.searchable()) {
 			GLog.i(SceneryTexts.pick(d.desc, cell));
 			return 0;
+		}
+		if (TestLevel.on()) {   //973: the effect only; nothing found, never used up
+			hero.sprite.turnTo(hero.pos, cell);
+			CellEmitter.get(cell).burst(Speck.factory(Speck.DUST), 4);
+			Sample.INSTANCE.play(Assets.Sounds.OPEN, 0.5f, 1.3f);
+			GLog.i("Mapa de testes: você vasculha " + d.name + ", mas aqui não sai nada.");
+			return 1f;
 		}
 		if (isSearched(blob.cur[cell])) {
 			GLog.i("Você já vasculhou " + d.name + ".");

@@ -26,6 +26,20 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//973
+		changes = new ChangeInfo("Maiores (973)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Mapa de testes repaginado",
+				"_Norte:_ os inimigos, cada um na sua sala.\n"
+				+ "_Sul:_ um rato de treino que não reage (para ver a animação das armas), uma sala de grama alta, pisoteada e baixa "
+				+ "com o brilho de coisa escondida, uma sala alagada com itens na água, uma sala com os objetos de vasculhar do andar "
+				+ "e a arena do chefe.\n"
+				+ "_Fim do corredor:_ a vitrine com todos os itens novos do mod (armaduras, comidas, ervas, bebidas, tralhas...).\n\n"
+				+ "Lá é só para testar: vasculhar mostra a fumacinha e o som, mas não sai nada; os itens da vitrine, da água e da grama "
+				+ "não podem ser pegos (as armas, poções e pergaminhos do corredor podem, para equipar e testar). "
+				+ "A placa troca também os objetos e o visual do chão conforme o andar escolhido. O mapa já vem todo revelado."));
+
 		//972
 		changes = new ChangeInfo("Maiores (972)", false, null);
 		changes.hardlight(0xCCCCCC);

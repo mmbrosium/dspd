@@ -35,7 +35,19 @@ public class BannerSprites {
 		GAME_OVER,
 	}
 
+	/** 973b: the DSPD logo (Dread / and / Starvation / Pixel Dungeon), same frame in portrait and landscape */
+	public static final String DSPD = "interfaces/banners_dspd.png";
+	public static final int LOGO_W = 133, LOGO_H = 88;
+	/** where "and" sits on the logo: left, right, bottom (the two flames go beside it) */
+	public static final int AND_L = 49, AND_R = 84, AND_B = 43;
+
 	public static Image get( Type type ) {
+		if (type == Type.TITLE_PORT || type == Type.TITLE_LAND || type == Type.TITLE_GLOW_PORT || type == Type.TITLE_GLOW_LAND) {
+			Image logo = new Image( DSPD );
+			boolean glow = type == Type.TITLE_GLOW_PORT || type == Type.TITLE_GLOW_LAND;
+			logo.frame( logo.texture.uvRect( glow ? LOGO_W : 0, 0, glow ? 2 * LOGO_W : LOGO_W, LOGO_H ) );
+			return logo;
+		}
 		Image icon = new Image( Assets.Interfaces.BANNERS );
 		switch (type) {
 			case TITLE_PORT:

@@ -43,10 +43,11 @@ public class SeshpdChanges {
 		changes = new ChangeInfo("Menores (973)", false, null);
 		changes.hardlight(0xCCCCCC);
 		changeInfos.add(changes);
-		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Logo e ícone provisórios",
-				"A tela de título agora mostra _Dread and Starvation_ grande e _Pixel Dungeon_ pequeno (as chamas verdes foram para "
-				+ "os cantos). O ícone do aplicativo virou um lampião aceso; na tela do celular o nome continua DSPD. "
-				+ "Os dois são provisórios, até a arte final ficar pronta. Os créditos originais seguem intactos em Sobre."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.INFO), "Logo nova e ícone provisório",
+				"Tela de título com a logo do DSPD: _Dread_ em cima, _and_ no meio entre duas chamas pretas com um leve roxo, "
+				+ "_Starvation_ embaixo e _Pixel Dungeon_ pequeno por último, em letra gótica com a pedra do jogo original. "
+				+ "O ícone do aplicativo virou um lampião aceso; na tela do celular o nome continua DSPD. "
+				+ "Os créditos originais seguem intactos em Sobre."));
 
 		//972
 		changes = new ChangeInfo("Maiores (972)", false, null);

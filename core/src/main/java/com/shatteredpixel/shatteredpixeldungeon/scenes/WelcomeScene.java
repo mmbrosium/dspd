@@ -118,13 +118,9 @@ public class WelcomeScene extends PixelScene {
 
 		align(title);
 
-		if (landscape()){
-			placeTorch(title.x + 30, title.y + 35);
-			placeTorch(title.x + title.width - 30, title.y + 35);
-		} else {
-			placeTorch(title.x + 16, title.y + 70);
-			placeTorch(title.x + title.width - 16, title.y + 70);
-		}
+		//973b: the two flames beside "and" on the DSPD logo
+		placeTorch(title.x + BannerSprites.AND_L - 30, title.y + BannerSprites.AND_B + 8);
+		placeTorch(title.x + BannerSprites.AND_R + 30, title.y + BannerSprites.AND_B + 8);
 
 		Image signs = new Image(BannerSprites.get( landscape() ? BannerSprites.Type.TITLE_GLOW_LAND : BannerSprites.Type.TITLE_GLOW_PORT)){
 			private float time = 0;

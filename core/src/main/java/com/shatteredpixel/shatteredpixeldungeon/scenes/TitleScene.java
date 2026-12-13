@@ -123,13 +123,9 @@ public class TitleScene extends PixelScene {
 
 		align(title);
 
-		if (landscape()){
-			leftFB = placeTorch(title.x - 10, title.y + 50);   //973: beside "PIXEL DUNGEON" on the DSPD logo
-			rightFB = placeTorch(title.x + title.width + 10, title.y + 50);
-		} else {
-			leftFB = placeTorch(title.x + 6, title.y + 96);   //973
-			rightFB = placeTorch(title.x + title.width - 6, title.y + 96);
-		}
+		//973b: the two flames beside "and" on the DSPD logo
+		leftFB = placeTorch(title.x + BannerSprites.AND_L - 30, title.y + BannerSprites.AND_B + 8);
+		rightFB = placeTorch(title.x + BannerSprites.AND_R + 30, title.y + BannerSprites.AND_B + 8);
 
 		signs = new Image(BannerSprites.get( landscape() ? BannerSprites.Type.TITLE_GLOW_LAND : BannerSprites.Type.TITLE_GLOW_PORT)){
 			private float time = 0;

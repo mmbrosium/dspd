@@ -101,6 +101,7 @@ public class InterlevelScene extends PixelScene {
 	private RenderedTextBlock loadingText;
 
 	private RenderedTextBlock storyMessage;
+	private boolean dspdBoss;   //973d
 	private ShadowBox storyBG;
 	private StyledButton btnContinue;
 	private IconButton btnHideStory;
@@ -213,6 +214,19 @@ public class InterlevelScene extends PixelScene {
 					break;
 			}
 		Random.popGenerator();
+
+		//973d: DSPD's own loading screens with Pavor: a picture per region, and the boss's picture the first time down to its floor
+		dspdBoss = false;
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on() && lastRegion >= 1 && lastRegion <= 5) {
+			loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.regionSplash(lastRegion);
+			loadingCenter = 400;
+			if (mode == Mode.DESCEND && Dungeon.hero != null && (curTransition == null || curTransition.destBranch == 0)
+					&& loadingDepth > Statistics.deepestFloor
+					&& com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossFloor(loadingDepth)) {
+				loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossSplash(loadingDepth);
+				dspdBoss = true;
+			}
+		}
 		
 		if (DeviceCompat.isDebug()){
 			fadeTime = 0f;
@@ -276,9 +290,12 @@ public class InterlevelScene extends PixelScene {
 		align(loadingText);
 		add(loadingText);
 
-		if (mode == Mode.DESCEND && lastRegion <= 5 && !DeviceCompat.isDebug()){
-			if (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
-					storyMessage = PixelScene.renderTextBlock(Document.INTROS.pageBody(region), 6);
+		if ((mode == Mode.DESCEND || dspdBoss) && lastRegion <= 5 && !DeviceCompat.isDebug()){
+			if (dspdBoss || Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
+					String story = dspdBoss ? com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossText(loadingDepth)
+							: com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on() ? com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.regionText(region)
+							: Document.INTROS.pageBody(region);   //973d
+					storyMessage = PixelScene.renderTextBlock(story, 6);
 					storyMessage.maxWidth( PixelScene.landscape() ? 180 : 125);
 					storyMessage.setPos(insets.left+(w-storyMessage.width())/2f, insets.top+(h-storyMessage.height())/2f);
 
@@ -288,14 +305,14 @@ public class InterlevelScene extends PixelScene {
 					add(storyBG);
 					add(storyMessage);
 
-					btnContinue = new StyledButton(Chrome.Type.TOAST_TR, Messages.get(InterlevelScene.class, "continue"), 9){
+					btnContinue = new StyledButton(Chrome.Type.TOAST_TR, dspdBoss ? com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.FACE : Messages.get(InterlevelScene.class, "continue"), 9){
 						@Override
 						protected void onClick() {
 							phase = Phase.FADE_OUT;
 							timeLeft = fadeTime;
 
 							btnContinue.enable(false);
-							Document.INTROS.readPage(region);
+							if (!dspdBoss) Document.INTROS.readPage(region);
 						}
 					};
 					btnContinue.icon(Icons.STAIRS.get());
@@ -327,7 +344,7 @@ public class InterlevelScene extends PixelScene {
 									phase = Phase.FADE_OUT;
 									timeLeft = fadeTime;
 									btnContinue.enable(false);
-									Document.INTROS.readPage(region);
+									if (!dspdBoss) Document.INTROS.readPage(region);
 								}
 								return true;
 							}

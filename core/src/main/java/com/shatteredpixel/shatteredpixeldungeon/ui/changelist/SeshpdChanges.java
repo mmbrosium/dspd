@@ -49,6 +49,16 @@ public class SeshpdChanges {
 				+ "O ícone do aplicativo virou um lampião aceso; na tela do celular o nome continua DSPD. "
 				+ "Os créditos originais seguem intactos em Sobre."));
 
+		changes = new ChangeInfo("Maiores (973d)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Telas de região e de chefe",
+				"Com o Pavor, cada região tem a sua própria imagem na tela de carregamento e um texto de entrada novo, "
+				+ "no clima de fome e medo.\n\n"
+				+ "E na primeira vez que você desce para o andar de um chefe (5, 10, 15, 20 e 25) aparece uma tela com a imagem dele e "
+				+ "uma historinha de quem ele é, com o botão _Enfrentar_.\n\n"
+				+ "As imagens ainda são provisórias, até a arte final ficar pronta."));
+
 		//972
 		changes = new ChangeInfo("Maiores (972)", false, null);
 		changes.hardlight(0xCCCCCC);

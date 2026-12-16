@@ -59,6 +59,13 @@ public class SeshpdChanges {
 				+ "uma historinha de quem ele é, com o botão _Enfrentar_.\n\n"
 				+ "As imagens ainda são provisórias, até a arte final ficar pronta."));
 
+		changes = new ChangeInfo("Menores (973e)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Primeira arte das telas",
+				"As telas de região (esgoto, prisão, mina, cidade anã e profundezas) e as dos cinco chefes ganharam a primeira versão "
+				+ "da arte nova, no lugar dos provisórios. Ainda vão ser ajustadas para combinar mais com o jogo."));
+
 		//972
 		changes = new ChangeInfo("Maiores (972)", false, null);
 		changes.hardlight(0xCCCCCC);

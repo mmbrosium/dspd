@@ -794,6 +794,22 @@ public class WndEditor extends Window {
 					GLog.p("Todos os itens da mochila foram identificados.");
 				}
 			});
+			//975: clear out whatever piled up (e.g. items an older version let out of the test map); keeps what is worn and the bags
+			pos = bigButton(this, "Esvaziar mochila", Icons.CLOSE.get(), pos, width, new Runnable() {
+				public void run() {
+					GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.windows.WndOptions(Icons.CLOSE.get(), "Esvaziar mochila",
+							"Apaga tudo o que está na mochila e nas bolsas. Fica o que está equipado e as próprias bolsas. Não dá para desfazer.",
+							"Esvaziar", "Cancelar") {
+						@Override protected void onSelect(int index) {
+							if (index != 0) return;
+							int n = 0;
+							for (Item i : new java.util.ArrayList<>(Dungeon.hero.belongings.backpack.items)) n += WndEditItem.clearItem(i);
+							Item.updateQuickslot();
+							GLog.w("Mochila esvaziada: " + n + " itens apagados.");
+						}
+					});
+				}
+			});
 
 			pos = backButton(this, pos, width);
 			resize(width, (int) pos);
@@ -896,6 +912,19 @@ public class WndEditor extends Window {
 			pos = other.bottom();
 
 			resize(width, (int) pos);
+		}
+
+		/** 975: deletes an item (or a bag's contents); worn items and the bags stay */
+		static int clearItem(Item i) {
+			if (i instanceof com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag) {
+				int n = 0;
+				for (Item j : new java.util.ArrayList<>(((com.shatteredpixel.shatteredpixeldungeon.items.bags.Bag) i).items)) n += clearItem(j);
+				return n;
+			}
+			if (i instanceof EquipableItem && ((EquipableItem) i).isEquipped(Dungeon.hero)) return 0;
+			i.detachAll(Dungeon.hero.belongings.backpack);
+			Dungeon.quickslot.clearItem(i);
+			return 1;
 		}
 
 		static void delete(Item item) {

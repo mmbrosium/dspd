@@ -26,6 +26,18 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//975
+		changes = new ChangeInfo("Menores (975)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Chefes e mapa de testes",
+				"Os golpes dos chefes ficaram maiores, mais lentos e dourados, com tremor de tela, e chefe sempre mostra o golpe. "
+				+ "No mapa de testes, os Salões trazem as 6 mãos do Yog-Dzewa, cada uma na sua sala."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.BACKPACK_LRG), "Editor e arte",
+				"Editor > Itens > _Esvaziar mochila_: apaga tudo o que está na mochila (fica o que está equipado e as bolsas), "
+				+ "para limpar o que vazou do mapa de testes antes do 974.\n"
+				+ "Caldeira e escora redesenhadas; o contorno preto das peças de cenário virou um tom escuro da própria cor."));
+
 		//974
 		changes = new ChangeInfo("Maiores (974)", false, null);
 		changes.hardlight(0xCCCCCC);

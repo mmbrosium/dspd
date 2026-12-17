@@ -135,7 +135,8 @@ public class SeshpdAttackFx extends Gizmo {
 			if (s == 3) return;
 			move = moves[s];
 		} else {
-			if (Random.Int(4) == 0) return;   // the game's own attack
+			boolean boss = ch.properties().contains(Char.Property.BOSS);
+			if (!boss && Random.Int(4) == 0) return;   // the game's own attack (975: bosses always show a blow)
 			move = Random.element(moves);
 		}
 		//966: the actor thread holds the sprite's lock here - adding to the scene from it deadlocked the game
@@ -156,6 +157,9 @@ public class SeshpdAttackFx extends Gizmo {
 	private boolean fxDone = false;
 	private final float baseScaleX, baseScaleY;
 	private final boolean baseFlip;
+	/** 975: bosses hit bigger, slower and in gold, and shake the screen */
+	private final boolean boss;
+	private final float big;
 
 	private SeshpdAttackFx(CharSprite sprite, int cell, Move move) {
 		this.sprite = sprite;
@@ -170,11 +174,16 @@ public class SeshpdAttackFx extends Gizmo {
 		this.baseScaleX = sprite.scale.x;
 		this.baseScaleY = sprite.scale.y;
 		this.baseFlip = sprite.flipHorizontal;
+		this.boss = sprite.ch != null && sprite.ch.properties().contains(Char.Property.BOSS);
+		this.big = boss ? 1.6f : 1f;
+		float d;
 		switch (move) {
-			case HOP_SMASH: case GROUND_SLAM: case C_DOWN: case C_UP: case TRIANGLE: duration = 0.42f; break;
-			case SPIT_GOO: case SPIT_ROT: case KISS: case TOSS: duration = 0.40f; break;
-			default: duration = 0.30f;
+			case HOP_SMASH: case GROUND_SLAM: case C_DOWN: case C_UP: case TRIANGLE: d = 0.42f; break;
+			case SPIT_GOO: case SPIT_ROT: case KISS: case TOSS: d = 0.40f; break;
+			default: d = 0.30f;
 		}
+		duration = boss ? d * 1.7f : d;
+		if (boss) sprite.flash();   // the wind-up
 	}
 
 	private static float bump(float t) {          // 0 -> 1 -> 0
@@ -256,8 +265,9 @@ public class SeshpdAttackFx extends Gizmo {
 				break;
 		}
 
-		sprite.x = base.x + ox;
-		sprite.y = base.y + oy;
+		if (boss && !bossFx && t > 0.55f) { bossFx = true; bossHit(); }
+		sprite.x = base.x + ox * big;
+		sprite.y = base.y + oy * big;
 
 		if (t >= 1f || sprite.ch == null || !sprite.ch.isAlive()) {
 			sprite.x = base.x;
@@ -269,6 +279,40 @@ public class SeshpdAttackFx extends Gizmo {
 	}
 
 	// ------------------------------------------------------------ small effects
+
+	private boolean bossFx = false;
+
+	/** 975: the boss's blow lands: a wide gold arc or ring at the target, by move, and the screen shakes */
+	private void bossHit() {
+		Group g = fxLayer();
+		if (g == null) return;
+		int gold = 0xFFFFD060, white = 0xFFFFFFFF;
+		int n = 24;
+		switch (move) {
+			case C_DOWN: case C_UP: case SLASH_H: case SLASH_V: case SLASH_D: case CLAW3: case TRIANGLE: {
+				// a big crescent across the hero, perpendicular to the blow
+				float px = -dy, py = dx;
+				for (int i = 0; i < n; i++) {
+					float k = i / (n - 1f) - 0.5f;
+					float bow = (1 - 4 * k * k) * 7f;
+					float x = target.x + px * k * 34 - dx * bow, y = target.y + py * k * 34 - dy * bow;
+					int th = 1 + Math.round(3 * (1 - 4 * k * k));
+					g.add(new Spark(x, y, i * 0.01f, 0.40f, white, th, th));
+					g.add(new Spark(x - dx * 2, y - dy * 2, i * 0.01f + 0.04f, 0.45f, gold, Math.max(1, th - 1), Math.max(1, th - 1)));
+				}
+				break;
+			}
+			default: {
+				// a gold shock ring round the hero
+				for (int i = 0; i < n; i++) {
+					double a = 2 * Math.PI * i / n;
+					g.add(new Spark(target.x + (float) Math.cos(a) * 11, target.y + (float) Math.sin(a) * 8, 0, 0.35f, gold, 2, 2));
+					g.add(new Spark(target.x + (float) Math.cos(a) * 15, target.y + (float) Math.sin(a) * 11, 0.06f, 0.35f, white, 1, 1));
+				}
+			}
+		}
+		com.shatteredpixel.shatteredpixeldungeon.scenes.PixelScene.shake(1.5f, 0.25f);
+	}
 
 	private Group fxLayer() {
 		return sprite.parent;
@@ -317,7 +361,7 @@ public class SeshpdAttackFx extends Gizmo {
 		if (sprite.ch == null) return;
 		String n = sprite.ch.getClass().getSimpleName();
 		boolean small = n.contains("Slime") || n.contains("Mimic") || n.contains("Elemental") || n.contains("Crab");
-		SlashFx.impactCell(fxLayer(), sprite.ch.pos, small ? 1f : 2f);
+		SlashFx.impactCell(fxLayer(), sprite.ch.pos, small ? 1f : boss ? 3f : 2f);
 	}
 
 	private void lash(int color) {

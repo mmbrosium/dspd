@@ -35,7 +35,19 @@ public class TestLevel extends Level {
 	/** 972: the regions the sign offers, with their enemies (same lists as the editor's enemy button) and boss */
 	static final String[] FLOORS = {"1-5 Esgoto", "6-10 Prisão", "11-15 Cavernas", "16-20 Cidade anã", "21-25 Salões"};
 	static final Class<?>[] BOSSES = {Goo.class, Tengu.class, DM300.class, DwarfKing.class, YogDzewa.class};
-	static int maxRooms() { int m = 0; for (Class<?>[] r : WndEditor.WndSpawn.MOBS) m = Math.max(m, r.length); return m; }
+	static int maxRooms() { int m = 0; for (int r = 0; r < 5; r++) m = Math.max(m, mobsOf(r).length); return m; }
+	/** 975: the halls also get Yog's six fists (boss 5's hands), each in its own room */
+	static final Class<?>[] FISTS = {com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist.BurningFist.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist.SoiledFist.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist.RottingFist.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist.RustedFist.class, com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist.BrightFist.class,
+			com.shatteredpixel.shatteredpixeldungeon.actors.mobs.YogFist.DarkFist.class};
+	static Class<?>[] mobsOf(int region) {
+		Class<?>[] base = WndEditor.WndSpawn.MOBS[region];
+		if (region != 4) return base;
+		Class<?>[] all = java.util.Arrays.copyOf(base, base.length + FISTS.length);
+		System.arraycopy(FISTS, 0, all, base.length, FISTS.length);
+		return all;
+	}
 	static final int ROOMS = maxRooms();
 	/** 973: north rooms + corridor; the south side needs 51 columns (dummy, grass, water, objects, arena) */
 	static final int RW = Math.max(51, 3 + ROOMS * 4);
@@ -252,6 +264,7 @@ public class TestLevel extends Level {
 				final int r = i;
 				Mob boss = (Mob) Reflection.newInstance(BOSSES[i]);
 				String bn = boss == null ? "" : " · " + com.shatteredpixel.shatteredpixeldungeon.messages.Messages.titleCase(boss.name());
+				if (i == 4) bn += " + 6 mãos";   //975
 				com.shatteredpixel.shatteredpixeldungeon.ui.RedButton b = new com.shatteredpixel.shatteredpixeldungeon.ui.RedButton(FLOORS[i] + bn, 7) {
 					@Override protected void onClick() {
 						hide();
@@ -271,7 +284,7 @@ public class TestLevel extends Level {
 	// ------------------------------------------------------------ the map
 
 	static int room(int i) { return 2 + i * 4; }
-	Class<?>[] roomMobs() { return WndEditor.WndSpawn.MOBS[region]; }
+	Class<?>[] roomMobs() { return mobsOf(region); }
 
 	@Override
 	public void create() {

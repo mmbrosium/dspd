@@ -78,6 +78,8 @@ public class MenuPane extends Component {
 		bg = new Image(Assets.Interfaces.MENU, 1, 0, 31, 21);
 		add(bg);
 
+		add(new EditorKey()); //seshpd 974
+
 		versionOverflowBG = new NinePatch(bg.texture, 1, 22, 6, 8, 3, 0, 2, 0);
 		add(versionOverflowBG);
 
@@ -362,6 +364,19 @@ public class MenuPane extends Component {
 		@Override
 		protected String hoverText() {
 			return Messages.titleCase(Messages.get(WndKeyBindings.class, "journal"));
+		}
+	}
+
+	//seshpd 974: a key (M by default) opens the cheat menu, when the run has cheats on
+	private static class EditorKey extends Button {
+		@Override
+		public GameAction keyAction() { return SPDAction.DSPD_EDITOR; }
+		@Override
+		protected void onClick() {
+			if (com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero == null || !com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.isAlive()) return;
+			if (!com.shatteredpixel.shatteredpixeldungeon.seshpd.SeshpdRun.cheats || !com.shatteredpixel.shatteredpixeldungeon.seshpd.Pavor.active()) return;
+			if (!com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.ready) return;
+			GameScene.show(new com.shatteredpixel.shatteredpixeldungeon.seshpd.WndEditor());
 		}
 	}
 

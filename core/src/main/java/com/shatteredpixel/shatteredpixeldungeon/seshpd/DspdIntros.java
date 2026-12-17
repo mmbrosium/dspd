@@ -18,10 +18,29 @@ public class DspdIntros {
 	static final String[] REGION_FILES = {"sewers", "prison", "caves", "city", "halls"};
 	static final String[] BOSS_FILES = {"goo", "tengu", "dm300", "king", "yog"};
 
-	/** region 1..5 */
-	public static String regionSplash(int region) {
-		return "splashes/dspd/" + REGION_FILES[clamp(region) - 1] + ".jpg";
+	/** region 1..5; 974: three pictures per region, a different one on each floor */
+	public static String regionSplash(int region, int depth) {
+		return "splashes/dspd/" + REGION_FILES[clamp(region) - 1] + "_" + "abc".charAt(Math.floorMod(depth, 3)) + ".jpg";
 	}
+
+	/** 974: the boss of this floor still stands in this run (the stairs down stay shut until it falls) */
+	public static boolean bossAlive(int depth) {
+		return bossFloor(depth) && com.shatteredpixel.shatteredpixeldungeon.Statistics.deepestFloor <= depth;
+	}
+
+	/** 974: beaten at least once, in any run */
+	public static boolean beatenEver(int depth) {
+		com.shatteredpixel.shatteredpixeldungeon.Badges.Badge[] b = {
+				com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.BOSS_SLAIN_1, com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.BOSS_SLAIN_2,
+				com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.BOSS_SLAIN_3, com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.BOSS_SLAIN_4,
+				com.shatteredpixel.shatteredpixeldungeon.Badges.Badge.VICTORY};
+		return com.shatteredpixel.shatteredpixeldungeon.Badges.isUnlocked(b[clamp(depth / 5) - 1]);
+	}
+
+	/** 974 (Interface settings): bosses already beaten show only their picture, no story */
+	public static void skipBeaten(boolean v) { SPDSettings.put("dspd_skip_boss_intro", v); }
+	public static boolean skipBeaten() { return SPDSettings.getBoolean("dspd_skip_boss_intro", false); }
+	public static boolean showBossStory(int depth) { return !(skipBeaten() && beatenEver(depth)); }
 
 	/** boss floor 5, 10, 15, 20, 25 */
 	public static boolean bossFloor(int depth) { return depth >= 5 && depth <= 25 && depth % 5 == 0; }

@@ -85,9 +85,14 @@ public class DesktopPlatformSupport extends PlatformSupport {
 					//seshpd: borderless window covering the monitor instead of exclusive fullscreen (alt-tab friendly)
 					Graphics.DisplayMode mode = Gdx.graphics.getDisplayMode(monitors[monitorNum]);
 					Lwjgl3Graphics.Lwjgl3Monitor mon = (Lwjgl3Graphics.Lwjgl3Monitor) monitors[monitorNum];
-					Gdx.graphics.setUndecorated(true);
-					Gdx.graphics.setWindowedMode(mode.width, mode.height);
-					((Lwjgl3Graphics) Gdx.graphics).getWindow().setPosition(mon.virtualX, mon.virtualY);
+					if (com.shatteredpixel.shatteredpixeldungeon.seshpd.ScreenMode.exclusive()) {
+						//974: real full screen by default, so the task bar can't sit on top of the game
+						Gdx.graphics.setFullscreenMode(mode);
+					} else {
+						Gdx.graphics.setUndecorated(true);
+						Gdx.graphics.setWindowedMode(mode.width, mode.height);
+						((Lwjgl3Graphics) Gdx.graphics).getWindow().setPosition(mon.virtualX, mon.virtualY);
+					}
 					SPDSettings.fulLScreenMonitor(monitorNum);
 				} else {
 					Gdx.graphics.setUndecorated(false); //seshpd

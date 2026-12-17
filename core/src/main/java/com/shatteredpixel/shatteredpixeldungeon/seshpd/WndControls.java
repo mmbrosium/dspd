@@ -55,6 +55,7 @@ public class WndControls extends WndTitledMessage {
 				+ line("diário", SPDAction.JOURNAL)
 				+ line("aproximar / afastar", SPDAction.ZOOM_IN)
 				+ "_1-6_  itens rápidos (quickslots)\n"
+				+ line("menu de trapaças (se a partida tiver trapaças)", SPDAction.DSPD_EDITOR)
 				+ line("voltar / fechar janela / menu", SPDAction.BACK)
 				+ "\nPara mudar as teclas: Ajustes > Teclado.";
 	}

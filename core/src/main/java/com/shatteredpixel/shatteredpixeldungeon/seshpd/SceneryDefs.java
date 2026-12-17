@@ -227,9 +227,9 @@ public class SceneryDefs {
 					"Fungos minúsculos crescem nas frestas da pedra e brilham num verde-azulado. Pulsam devagar, como se respirassem.",
 					"Esporos luminosos flutuam perto da parede. É bonito, de um jeito meio inquietante.",
 					"Eles iluminam a sala dos dois lados da parede. Os mineiros usavam isso como lampião."),
-			new Def("os cristais", WALL_CRYSTAL, -1, WALL, L_NONE,
-					"Cristais azuis brotam de uma rachadura na parede. A luz deles vai e volta, escurece e clareia.",
-					"Frios ao toque. Brilham para os dois lados da parede.",
+			new Def("os cristais", WALL_CRYSTAL, -1, SOLID, L_NONE,   //974: on the floor, not the wall
+					"Cristais azuis brotam de uma rachadura no chão. A luz deles vai e volta, escurece e clareia.",
+					"Frios ao toque. A luz deles chega longe pela caverna.",
 					"Os anões arrancavam isso para vender. Estes sobraram."),
 			new Def("o feixe de luz", GEYSER, GEYSER_UP, FLOOR, L_NONE,
 					"Uma fenda fina no chão. De tempos em tempos, um raio violeta sobe dela até o teto.",

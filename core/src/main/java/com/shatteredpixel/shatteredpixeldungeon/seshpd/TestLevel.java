@@ -50,7 +50,8 @@ public class TestLevel extends Level {
 	}
 	static final int SHOW_H = 15;                                      // showcase rows (y 1..15)
 	static final int SC = Math.max(3, (showcase().size() + SHOW_H - 1) / SHOW_H);
-	static final int W = RW + SC + 1, H = 17;
+	static final int GY = 17, GW = 31, GH = 13;                         // 974: gallery under the dummy room (all scenery, animated first)
+	static final int W = RW + SC + 1, H = GY + GH + 1;
 	static final int SOUTH = 9;                                        // first row of the south rooms (7 rows, wall row 8 above)
 	static final int DX = 1, GX = 9, WX = 21, OX = 31, AX = 43;        // dummy, grass, water, objects, arena (left columns)
 	static final int AY = SOUTH;                                       // arena: 7x7 inside, from (AX, AY)
@@ -165,16 +166,18 @@ public class TestLevel extends Level {
 	public static void onSwitch(Level from, Level to) {
 		boolean loading = com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.mode == com.shatteredpixel.shatteredpixeldungeon.scenes.InterlevelScene.Mode.CONTINUE;
 		if (from instanceof TestLevel) current = (TestLevel) from;
-		if (to instanceof TestLevel && from instanceof TestLevel && !loading) {   //972: floor changed, keep the picture
-			((TestLevel) to).snap = ((TestLevel) from).snap;
-			pending = null;
-			current = (TestLevel) to;
-			return;
-		}
 		if (to instanceof TestLevel) {
-			if (!loading && current == null && pending != null) ((TestLevel) to).snap = pending;
+			TestLevel t = (TestLevel) to;
+			if (!loading && t.snap == null) {
+				//974: Dungeon.newLevel() clears Dungeon.level, so when the sign rebuilds the map 'from' is null:
+				//the picture must come from the map we were on, or leaving would keep everything taken here
+				if (from instanceof TestLevel && ((TestLevel) from).snap != null) t.snap = ((TestLevel) from).snap;
+				else if (current != null && current != t && current.snap != null) t.snap = current.snap;
+				else if (pending != null) t.snap = pending;
+			}
 			pending = null;
-			current = (TestLevel) to;
+			current = t;
+			cleanse();
 			return;
 		}
 		TestLevel was = current;
@@ -342,7 +345,49 @@ public class TestLevel extends Level {
 			fx += 2;
 			if (fx > OX + 9) { fx = OX + 1; fy += 2; }
 		}
+		gallery();
 		return true;
+	}
+
+	/** 974: every piece of scenery, to see the animations and the art: lights and animated pieces first,
+	 *  floor pieces every other cell, wall pieces on the gallery's top wall; a nail plank to see the trap */
+	void gallery() {
+		for (int y = GY; y < GY + GH; y++) for (int x = 1; x <= GW; x++) map[x + y * W] = Terrain.EMPTY_SP;
+		int door = (DX + 3) + (GY - 1) * W;
+		map[door] = Terrain.DOOR;
+		java.util.ArrayList<int[]> floor = new java.util.ArrayList<>(), wall = new java.util.ArrayList<>();
+		int[] first = {SceneryDefs.CAMPFIRE_, SceneryDefs.FIRE_BARREL_, SceneryDefs.LAMP_POST_, SceneryDefs.CANDEEIRO_,
+				SceneryDefs.GEYSER_, SceneryDefs.LAVA_ROCK_, SceneryDefs.FIRE_CRYSTAL_, SceneryDefs.BRAZIER_, SceneryDefs.LAMP_,
+				SceneryDefs.CANDLES_, SceneryDefs.WALL_CRYSTAL_, SceneryDefs.WALL_CRYSTAL_, SceneryDefs.WALL_CRYSTAL_,
+				SceneryDefs.TORCH_, SceneryDefs.WALL_FUNGI_, SceneryDefs.WALL_FUNGI_, SceneryDefs.WALL_FUNGI_, SceneryDefs.SAFE_SIGN_};
+		java.util.HashMap<Integer, Integer> looks = new java.util.HashMap<>();
+		java.util.ArrayList<Integer> order = new java.util.ArrayList<>();
+		for (int id : first) order.add(id);
+		for (int id = 0; id < SceneryDefs.DEFS.length; id++) if (!order.contains(id)) order.add(id);
+		for (int id : order) {
+			SceneryDefs.Def d = SceneryDefs.get(id);
+			if (d == null) continue;
+			int v = looks.containsKey(id) ? looks.get(id) + 1 : 0;
+			looks.put(id, v);
+			(d.kind == SceneryDefs.WALL ? wall : floor).add(new int[]{id, v});
+		}
+		int x = 1, y = GY + 1;
+		for (int[] e : floor) {
+			if (y >= GY + GH) break;
+			int c = x + y * W;
+			if (SceneryDefs.get(e[0]).kind == SceneryDefs.SOLID) map[c] = Terrain.CUSTOM_DECO;
+			Scenery.put(this, c, e[0], e[1]);
+			x += 2;
+			if (x > GW) { x = 1; y += 2; }
+		}
+		// wall pieces: odd columns first, then the even ones, never by the door
+		java.util.ArrayList<Integer> spots = new java.util.ArrayList<>();
+		for (int i = 1; i <= GW; i += 2) spots.add(i);
+		for (int i = 2; i <= GW; i += 2) if (Math.abs(i - (DX + 3)) > 1) spots.add(i);
+		spots.remove(Integer.valueOf(DX + 3));
+		for (int i = 0; i < wall.size() && i < spots.size(); i++) Scenery.put(this, spots.get(i) + (GY - 1) * W, wall.get(i)[0], wall.get(i)[1]);
+		// the trap, revealed, in the free corner
+		setTrap(new com.shatteredpixel.shatteredpixeldungeon.levels.traps.NailPlankTrap().reveal(), GW + (GY + GH - 1) * W);
 	}
 
 	/** 973: a 7-row room south of the corridor, from column x0, width w, floor t, door in the middle of its top wall */
@@ -472,9 +517,71 @@ public class TestLevel extends Level {
 	@Override public void seal() { }
 	@Override public void unseal() { }
 
+	/** 974: nothing bad sticks to our hero here: no debuffs, no stress or panic from the crowded rooms */
+	public static boolean blocks(Char c, com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b) {
+		if (!(c instanceof Hero) || !(on() || building)) return false;
+		return b.type == com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE
+				|| b instanceof Moodles.Panic;
+	}
+	static void cleanse() {
+		Hero h = Dungeon.hero;
+		if (h == null) return;
+		for (com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff b : h.buffs().toArray(new com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff[0]))
+			if (b.type == com.shatteredpixel.shatteredpixeldungeon.actors.buffs.Buff.buffType.NEGATIVE || b instanceof Moodles.Panic) b.detach();
+	}
+
 	/** 972: enemies here take no damage and do not die */
 	public static boolean shielded(Char c) {
 		return on() && c instanceof Mob && c.alignment == Char.Alignment.ENEMY;
+	}
+
+	/** 974: the boss arena (7x7 inside) */
+	public static boolean inArena(int cell) {
+		if (!on() || cell < 0) return false;
+		int w = Dungeon.level.width(), x = cell % w, y = cell / w;
+		return x >= AX && x < AX + 7 && y >= AY && y < AY + 7;
+	}
+
+	/** 974: whatever stands in the arena (the boss and all it calls up) belongs to the arena: it never leaves it,
+	 *  and it does nothing at all while our hero is outside. Called by Actor.process before a char acts;
+	 *  true = skip this turn. */
+	public static boolean hold(Char c) {
+		if (!on() || !(c instanceof Mob) || c instanceof Dummy || c.alignment != Char.Alignment.ENEMY) return false;
+		Mob m = (Mob) c;
+		if (m.buff(ArenaBound.class) == null) {
+			if (!inArena(m.pos)) return false;
+			Buff.affect(m, ArenaBound.class);
+		}
+		Hero h = Dungeon.hero;
+		boolean heroIn = h != null && inArena(h.pos);
+		if (!inArena(m.pos)) {
+			int back = arenaCell(m.pos);
+			if (back >= 0) {
+				com.shatteredpixel.shatteredpixeldungeon.items.scrolls.ScrollOfTeleportation.appear(m, back);
+				Dungeon.level.occupyCell(m);
+			}
+		}
+		if (!heroIn) {
+			if (m.state == m.HUNTING) m.state = m.WANDERING;
+			return true;
+		}
+		return false;
+	}
+
+	static int arenaCell(int near) {
+		Level lv = Dungeon.level;
+		int best = -1, bd = Integer.MAX_VALUE, w = lv.width();
+		for (int y = AY; y < AY + 7; y++) for (int x = AX; x < AX + 7; x++) {
+			int c = x + y * w;
+			if (!lv.passable[c] || Actor.findChar(c) != null) continue;
+			int d = lv.distance(c, near);
+			if (d < bd) { bd = d; best = c; }
+		}
+		return best;
+	}
+
+	public static class ArenaBound extends Buff {
+		{ revivePersists = true; }
 	}
 
 	/** 972: a free cell near a boss for its summons (the Dwarf King looks for his own arena's spots) */
@@ -482,7 +589,8 @@ public class TestLevel extends Level {
 		java.util.ArrayList<Integer> l = new java.util.ArrayList<>();
 		Level lv = Dungeon.level;
 		for (int i = 0; i < lv.length(); i++)
-			if (lv.passable[i] && Actor.findChar(i) == null && lv.distance(i, near) >= 2 && lv.distance(i, near) <= 3) l.add(i);
+			if (lv.passable[i] && Actor.findChar(i) == null && lv.distance(i, near) >= 2 && lv.distance(i, near) <= 3
+					&& (!inArena(near) || inArena(i))) l.add(i);   //974
 		return l.isEmpty() ? -1 : com.watabou.utils.Random.element(l);
 	}
 

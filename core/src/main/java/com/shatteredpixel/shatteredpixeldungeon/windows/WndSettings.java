@@ -224,7 +224,7 @@ public class WndSettings extends WndTabbed {
 		ColorBlock sep1;
 		CheckBox chkFullscreen;
 		CheckBox chkLandscape;
-		CheckBox chkPhone; //seshpd 958
+		RedButton btnScreen; //seshpd 974 (replaces the phone-mode box)
 		CheckBox chkPounds; //seshpd 961
 		RedButton chkStatNames; //seshpd 966
 		ColorBlock sep2;
@@ -261,19 +261,18 @@ public class WndSettings extends WndTabbed {
 				chkFullscreen.checked(true);
 				chkFullscreen.enable(false);
 			}
-			add(chkFullscreen);
+			if (!DeviceCompat.isDesktop()) add(chkFullscreen);
 
-			//seshpd 958: phone mode on PC, a standing window shaped like a phone screen
+			//seshpd 974: on PC one button steps through full screen, full screen in a window and free window sizes (and phone shape)
 			if (DeviceCompat.isDesktop()) {
-				chkPhone = new CheckBox("Modo celular (janela em pé)") {
+				btnScreen = new RedButton(com.shatteredpixel.shatteredpixeldungeon.seshpd.ScreenMode.label()) {
 					@Override
 					protected void onClick() {
-						super.onClick();
-						com.shatteredpixel.shatteredpixeldungeon.seshpd.PhoneMode.set(checked());
+						com.shatteredpixel.shatteredpixeldungeon.seshpd.ScreenMode.next();
+						text(com.shatteredpixel.shatteredpixeldungeon.seshpd.ScreenMode.label());
 					}
 				};
-				chkPhone.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.PhoneMode.on());
-				add(chkPhone);
+				add(btnScreen);
 			}
 
 			//seshpd 961: weight in pounds instead of kilos
@@ -369,13 +368,14 @@ public class WndSettings extends WndTabbed {
 
 			bottom = sep1.y + 1;
 
-			chkFullscreen.setRect(0, bottom + GAP, width, BTN_HEIGHT);
-			bottom = chkFullscreen.bottom();
-
-			if (chkPhone != null) {
-				chkPhone.setRect(0, bottom + GAP, width, BTN_HEIGHT);
-				bottom = chkPhone.bottom();
+			if (btnScreen != null) {
+				btnScreen.setRect(0, bottom + GAP, width, BTN_HEIGHT);
+				bottom = btnScreen.bottom();
+			} else {
+				chkFullscreen.setRect(0, bottom + GAP, width, BTN_HEIGHT);
+				bottom = chkFullscreen.bottom();
 			}
+
 			if (chkPounds != null) {
 				chkPounds.setRect(0, bottom + GAP, width, BTN_HEIGHT);
 				bottom = chkPounds.bottom();
@@ -425,6 +425,7 @@ public class WndSettings extends WndTabbed {
 		ColorBlock sep2;
 		CheckBox chkFont;
 		CheckBox chkVibrate;
+		CheckBox chkBossIntro; //seshpd 974
 
 		@Override
 		protected void createChildren() {
@@ -658,6 +659,17 @@ public class WndSettings extends WndTabbed {
 				chkVibrate.checked(SPDSettings.vibration());
 			}
 			add(chkVibrate);
+
+			//seshpd 974: bosses already beaten (in any run) can skip their story and show only their picture
+			chkBossIntro = new CheckBox("Pular introdução de chefes já abatidos"){
+				@Override
+				protected void onClick() {
+					super.onClick();
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.skipBeaten(checked());
+				}
+			};
+			chkBossIntro.checked(com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.skipBeaten());
+			add(chkBossIntro);
 		}
 
 		@Override
@@ -705,6 +717,8 @@ public class WndSettings extends WndTabbed {
 				chkVibrate.setRect(0, chkFont.bottom() + GAP, width, BTN_HEIGHT);
 				height = chkVibrate.bottom();
 			}
+			chkBossIntro.setRect(0, height + GAP, width, BTN_HEIGHT);
+			height = chkBossIntro.bottom();
 		}
 
 	}

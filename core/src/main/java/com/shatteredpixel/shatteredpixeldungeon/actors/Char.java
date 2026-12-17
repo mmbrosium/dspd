@@ -1224,6 +1224,8 @@ public abstract class Char extends Actor {
 
 	public synchronized boolean add( Buff buff ) {
 
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.blocks(this, buff)) return false; //seshpd 974
+
 		if (buff(PotionOfCleansing.Cleanse.class) != null) { //cleansing buff
 			if (buff.type == Buff.buffType.NEGATIVE
 					&& !(buff instanceof AllyBuff)

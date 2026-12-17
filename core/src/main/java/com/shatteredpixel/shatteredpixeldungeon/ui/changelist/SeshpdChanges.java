@@ -26,6 +26,33 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//974
+		changes = new ChangeInfo("Maiores (974)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Telas de carregamento",
+				"Cada região tem 3 pinturas que se alternam de andar em andar, agora borradas e enevoadas, como quadros. "
+				+ "A tela do chefe aparece sempre que tu desce para o andar dele enquanto ele estiver vivo.\n\n"
+				+ "Nova opção em Configurações > Interface: _pular a introdução de chefes já abatidos_ (mostra só a imagem)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.DISPLAY), "Versão de PC",
+				"Interface maior por padrão. O botão de tela troca entre _tela cheia_, _tela cheia em janela_ e janelas de "
+				+ "tamanho fixo (1280x720, 1600x900, 1920x1080) e modo celular.\n"
+				+ "Atalho: _M_ abre o menu de trapaças, se a partida tiver trapaças (dá para trocar a tecla nos controles)."));
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Mapa de testes",
+				"Nova galeria embaixo da sala do rato de treino, com todas as peças de cenário (as animadas primeiro) e a "
+				+ "tábua com pregos, para testar animação e arte.\n\n"
+				+ "Lá nada de ruim pega no herói (inclusive o Estressado). Os chefes não saem mais da arena: se tu sai, eles esperam."));
+
+		changes = new ChangeInfo("Correções (974)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.WARNING), "Correções",
+				"Sair do mapa de testes por teleporte não dá mais conquista nem deixa os itens de lá com o herói.\n"
+				+ "12 ícones de itens que apareciam cortados (creme de polir, nó de fungo, lampião, frasco, coquetel, máscara, "
+				+ "luva, saco, cristal, gota de óleo, capa leve) foram arrumados.\n"
+				+ "Poste e candeeiro com a cabeça menor; cristais das cavernas no chão, não na parede; tábua com pregos sem o "
+				+ "contorno preto."));
+
 		//973
 		changes = new ChangeInfo("Maiores (973)", false, null);
 		changes.hardlight(0xCCCCCC);

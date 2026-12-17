@@ -218,11 +218,11 @@ public class InterlevelScene extends PixelScene {
 		//973d: DSPD's own loading screens with Pavor: a picture per region, and the boss's picture the first time down to its floor
 		dspdBoss = false;
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on() && lastRegion >= 1 && lastRegion <= 5) {
-			loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.regionSplash(lastRegion);
+			loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.regionSplash(lastRegion, loadingDepth);
 			loadingCenter = 400;
+			//974: every time our hero goes down to a boss that still stands (not only the first time)
 			if (mode == Mode.DESCEND && Dungeon.hero != null && (curTransition == null || curTransition.destBranch == 0)
-					&& loadingDepth > Statistics.deepestFloor
-					&& com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossFloor(loadingDepth)) {
+					&& com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossAlive(loadingDepth)) {
 				loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossSplash(loadingDepth);
 				dspdBoss = true;
 			}
@@ -291,7 +291,7 @@ public class InterlevelScene extends PixelScene {
 		add(loadingText);
 
 		if ((mode == Mode.DESCEND || dspdBoss) && lastRegion <= 5 && !DeviceCompat.isDebug()){
-			if (dspdBoss || Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)){
+			if ((dspdBoss && com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.showBossStory(loadingDepth)) || (!dspdBoss && (Dungeon.hero == null || (loadingDepth > Statistics.deepestFloor && loadingDepth % 5 == 1)))){
 					String story = dspdBoss ? com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossText(loadingDepth)
 							: com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on() ? com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.regionText(region)
 							: Document.INTROS.pageBody(region);   //973d

@@ -311,6 +311,10 @@ public abstract class Actor implements Bundlable {
 					doNext = false;
 					current = null;
 				} else {
+					if (acting instanceof Char && com.shatteredpixel.shatteredpixeldungeon.seshpd.TestLevel.hold((Char) acting)) { //seshpd 974: arena
+						acting.spend(Actor.TICK);
+						doNext = true;
+					} else
 					doNext = acting.act();
 					if (doNext && (Dungeon.hero == null || !Dungeon.hero.isAlive())) {
 						doNext = false;

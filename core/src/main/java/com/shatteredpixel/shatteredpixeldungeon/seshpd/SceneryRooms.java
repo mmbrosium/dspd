@@ -211,8 +211,14 @@ public class SceneryRooms {
 					if (placed >= n) break;
 					int c = cell(x, r.top);
 					if (tooClose(c)) continue;
-					int id = Random.Int(2) == 0 ? SceneryDefs.WALL_FUNGI_ : SceneryDefs.WALL_CRYSTAL_;
-					if (wall(x, id, Random.Int(3))) { placed++; used.add(c); }
+					if (Random.Int(2) == 0) continue;   //974: crystals stand on the floor now (below), fungi stay on the wall
+					if (wall(x, SceneryDefs.WALL_FUNGI_, Random.Int(3))) { placed++; used.add(c); }
+				}
+				//974: crystal clusters grow out of the floor, next to the walls (never on the wall face)
+				for (int c : wallSide) {
+					if (placed >= n) break;
+					if (tooClose(c)) continue;
+					if (solid(c, SceneryDefs.WALL_CRYSTAL_, Random.Int(3))) placed++;
 				}
 				return;
 			}

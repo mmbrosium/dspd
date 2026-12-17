@@ -140,6 +140,10 @@ public class PixelScene extends Scene {
 			if (SPDSettings.interfaceSize() > 0 && defaultZoom < (maxDefaultZoom+1)/2){
 				defaultZoom = (maxDefaultZoom+1)/2;
 			}
+			//seshpd 974: on PC the default came out tiny (icons and text too small); start one step below the biggest
+			if (com.watabou.utils.DeviceCompat.isDesktop() && SPDSettings.interfaceSize() == 0){
+				defaultZoom = (int)GameMath.gate(2, Math.max(3, maxDefaultZoom - 1), maxDefaultZoom);
+			}
 		}
 
 		minZoom = 1;

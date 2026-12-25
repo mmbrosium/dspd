@@ -220,6 +220,9 @@ public class InterlevelScene extends PixelScene {
 		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on() && lastRegion >= 1 && lastRegion <= 5) {
 			loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.regionSplash(lastRegion, loadingDepth);
 			loadingCenter = 400;
+			//977: going back up with the Amulet
+			if (mode == Mode.ASCEND && com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.hasAmulet())
+				loadingAsset = com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.ascendSplash(lastRegion);
 			//974: every time our hero goes down to a boss that still stands (not only the first time)
 			if (mode == Mode.DESCEND && Dungeon.hero != null && (curTransition == null || curTransition.destBranch == 0)
 					&& com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.bossAlive(loadingDepth)) {

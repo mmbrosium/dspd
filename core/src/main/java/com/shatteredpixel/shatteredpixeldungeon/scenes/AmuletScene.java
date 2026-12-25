@@ -72,6 +72,19 @@ public class AmuletScene extends PixelScene {
 			text.maxWidth( PixelScene.landscape() ? 2*WIDTH-4 : WIDTH);
 		}
 		
+		//977: with Pavor, a picture behind: the amulet taken, or the way out at the end
+		if (com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on()) {
+			Image bg = new Image(noText ? com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.ESCAPE : com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.AMULET);
+			float sc = Math.max(Camera.main.width / bg.width, Camera.main.height / bg.height);
+			bg.scale.set(sc);
+			bg.x = (Camera.main.width - bg.width()) / 2f;
+			bg.y = (Camera.main.height - bg.height()) / 2f;
+			add(bg);
+			add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.FilmFx(bg));
+			com.watabou.noosa.ColorBlock dim = new com.watabou.noosa.ColorBlock(Camera.main.width, Camera.main.height, 0xFF000000);
+			dim.alpha(0.45f);
+			add(dim);
+		}
 		amulet = new Image( Assets.Sprites.AMULET );
 		add( amulet );
 

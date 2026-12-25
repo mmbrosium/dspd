@@ -45,6 +45,13 @@ public class DspdIntros {
 	/** boss floor 5, 10, 15, 20, 25 */
 	public static boolean bossFloor(int depth) { return depth >= 5 && depth <= 25 && depth % 5 == 0; }
 
+	/** 977: going back up with the Amulet: one picture per region, the amulet taken, and the way out */
+	public static String ascendSplash(int region) { return "splashes/dspd/ascend_" + REGION_FILES[clamp(region) - 1] + ".jpg"; }
+	public static final String AMULET = "splashes/dspd/amulet.jpg", ESCAPE = "splashes/dspd/escape.jpg";
+	public static boolean hasAmulet() {
+		return com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero != null
+				&& com.shatteredpixel.shatteredpixeldungeon.Dungeon.hero.belongings.getItem(com.shatteredpixel.shatteredpixeldungeon.items.Amulet.class) != null;
+	}
 	public static String bossSplash(int depth) { return "splashes/dspd/boss_" + BOSS_FILES[clamp(depth / 5) - 1] + ".jpg"; }
 
 	static int clamp(int r) { return Math.max(1, Math.min(5, r)); }

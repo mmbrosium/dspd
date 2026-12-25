@@ -26,6 +26,15 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//977
+		changes = new ChangeInfo("Menores (977)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Telas da ascensão",
+				"Com o Pavor: pegar o Amuleto de Yendor mostra uma imagem atrás da cena do amuleto; subir com ele mostra uma tela "
+				+ "por região (Salões, Cidade anã, Cavernas, Prisão, Esgoto); e sair da masmorra no fim mostra a saída ao amanhecer. "
+				+ "Imagens provisórias até a arte final.\nO amuleto também aparece no Editor > Criar item > Outros, para testar."));
+
 		//976
 		changes = new ChangeInfo("Menores (976)", false, null);
 		changes.hardlight(0xCCCCCC);

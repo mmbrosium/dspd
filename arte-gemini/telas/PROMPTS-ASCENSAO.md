@@ -50,3 +50,14 @@ An old brick sewer with arches and murky green water. At the far end, a rusty la
 ```
 Dawn outside the dungeon: the dark stone mouth of the dungeon entrance in a hillside, overgrown with dead vines. The adventurer, a small ragged silhouette seen from behind, has just stepped out into cold grey-pink morning light, the golden amulet in hand. A misty valley with a distant ruined village and a lonely road. Quiet, tired, bittersweet: they survived, but at a cost.
 ```
+
+---
+
+## Cena final por subclasse (fundo único) → `exit_bg.jpg`
+
+O herói é animado por mim em pixel art por cima, então o fundo **não leva personagem nenhum**.
+A porta tem que ficar **bem no centro** e o chão na frente dela, livre, no quarto de baixo da imagem (é onde o herói fica de pé e o terço cai).
+
+```
+The stone mouth of a dungeon carved into a dark hillside, seen from outside, front view, at dawn. A tall round stone archway in the exact center of the image, completely black inside, overgrown with dead vines. In front of it, an empty flat dirt path in the bottom quarter of the image, lit by cold grey-pink morning light coming from the right. Misty hills and a pale sky on both sides. Quiet, empty, no people, no creatures. Pixel art, clean square pixels, limited palette, 16:9.
+```

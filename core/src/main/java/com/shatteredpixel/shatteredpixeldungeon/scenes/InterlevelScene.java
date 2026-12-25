@@ -249,6 +249,7 @@ public class InterlevelScene extends PixelScene {
 		background.y = (Camera.main.height - background.height())/2f;
 		PixelScene.align(background);
 		add(background);
+		if (loadingAsset != null && loadingAsset.startsWith("splashes/dspd/")) add(new com.shatteredpixel.shatteredpixeldungeon.seshpd.FilmFx(background));   //976
 
 		Image fadeLeft, fadeRight;
 		fadeLeft = new Image(TextureCache.createGradient(0xFF000000, 0xFF000000, 0x00000000));

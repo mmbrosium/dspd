@@ -26,6 +26,15 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//976
+		changes = new ChangeInfo("Menores (976)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Telas com cara de filme velho",
+				"As pinturas das telas de região e dos chefes ganharam um filtro de fita VHS / filme antigo: cor desbotada, "
+				+ "linhas de varredura, grão, poeira e vinheta. Na tela, a imagem tremula de leve, uma faixa clara desce devagar "
+				+ "e de vez em quando passa uma falha de fita. Só nas imagens, o jogo em si não muda."));
+
 		//975
 		changes = new ChangeInfo("Menores (975)", false, null);
 		changes.hardlight(0xCCCCCC);

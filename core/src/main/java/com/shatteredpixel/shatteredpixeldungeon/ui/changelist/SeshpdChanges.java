@@ -26,6 +26,16 @@ public class SeshpdChanges {
 		changes.hardlight(0x88DDFF);
 		changeInfos.add(changes);
 
+		//978
+		changes = new ChangeInfo("Maiores (978)", false, null);
+		changes.hardlight(0xCCCCCC);
+		changeInfos.add(changes);
+		changes.addButton(new ChangeButton(Icons.get(Icons.STAIRS), "Cena final: a Monge",
+				"Com o Pavor, sair da masmorra com o Amuleto agora mostra uma despedida do herói, uma por subclasse. "
+				+ "A primeira é a Duelista Monge: na porta da masmorra ela arranca o terço do pescoço, segura no alto, "
+				+ "solta no chão e vai embora, deixando a fé para trás. Toque na tela para pular.\n"
+				+ "Dá para ver pelo Editor > Cena final. As outras subclasses vêm depois."));
+
 		//977
 		changes = new ChangeInfo("Menores (977)", false, null);
 		changes.hardlight(0xCCCCCC);

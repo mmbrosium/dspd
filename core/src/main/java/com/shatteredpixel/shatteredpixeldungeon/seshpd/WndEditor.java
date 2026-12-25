@@ -67,6 +67,13 @@ public class WndEditor extends Window {
 		pos = bigButton(this, "Inimigo", Icons.WARNING.get(), pos, width, new Runnable() {   //968
 			public void run() { hide(); GameScene.show(new WndSpawn(-1)); }
 		});
+		pos = bigButton(this, "Cena final (Monge)", Icons.STAIRS.get(), pos, width, new Runnable() {   //978
+			@Override public void run() {
+				hide();
+				ExitScene.preview = true;
+				com.watabou.noosa.Game.switchScene(ExitScene.class);
+			}
+		});
 		pos = bigButton(this, "Voltar", Icons.EXIT.get(), pos, width, new Runnable() {
 			public void run() { hide(); GameScene.show(new WndGame()); }
 		});

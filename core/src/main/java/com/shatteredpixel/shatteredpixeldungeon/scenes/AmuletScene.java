@@ -97,6 +97,13 @@ public class AmuletScene extends PixelScene {
 				btnExit.enable(false);
 				btnStay.enable(false);
 
+				//978: the hero's farewell (per subclass) before the rankings
+				if (com.shatteredpixel.shatteredpixeldungeon.seshpd.DspdIntros.on() && com.shatteredpixel.shatteredpixeldungeon.seshpd.ExitScene.hasFor()) {
+					com.shatteredpixel.shatteredpixeldungeon.seshpd.ExitScene.preview = false;
+					Game.switchScene(com.shatteredpixel.shatteredpixeldungeon.seshpd.ExitScene.class);
+					return;
+				}
+
 				AmuletScene.this.add(new Delayer(0.1f){
 					@Override
 					protected void onComplete() {
